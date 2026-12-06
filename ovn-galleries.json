@@ -1,0 +1,698 @@
+[
+  {
+    "id": "our-valley",
+    "title": "Our Valley",
+    "category": "Community",
+    "date": "Updated 6 December 2026",
+    "description": "",
+    "cover": "",
+    "photos": [
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/001-fog-in-eden-barbie-sunderland.webp",
+        "caption": "Fog in Eden image submitted by Barbie Sunderland."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/002-deer-joanne-crockford.webp",
+        "caption": "Image submitted by Joanne Crockford."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/003-blue-herons-near-pineview-by-bill-ca.webp",
+        "caption": "Blue Herons near Pineview submitted by Bill Carnahan"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/004-bull-moose-by-dennis-maher-custom.webp",
+        "caption": "Bull Moose submitted by Dennis Maher"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/005-huntsville-moon-by-tom-sprafke-2.webp",
+        "caption": "Huntsville Moon submitted by Tom Sprafke"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/006-rainbow-over-huntsville-barn-by-tim.webp",
+        "caption": "Rainbow Over Huntsville Barn submitted by Tim Ludlum"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/007-middle-fork-elk-2.webp",
+        "caption": "Elk in Middle Fork submitted by ?"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/008-dragonfly-by-cynthia-beck-2.webp",
+        "caption": "Dragonfly submitted by Cynthia Beck"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/009-pack-mural-on-barn-corbin-mcpherson.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/010-osprey-by-paydn-augustine-custom.webp",
+        "caption": "Osprey submitted by Paydn Augustine"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/011-moon-over-pineview-by-devin-christen.webp",
+        "caption": "Pineview Submitted by Devin Christensen"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/012-moon-and-jupiter-and-mercury-by-beck.webp",
+        "caption": "Moon, Jupiter and Mercury submitted by Becky Wook"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/013-beautiful-4th-of-july-nortern-light.webp",
+        "caption": "4th of July Northern Light in Eden submitted by Jill Tingey Lowry"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/014-tom-sprafke-of-huntsville-rainbow-v3.webp",
+        "caption": "Double Rainbow Submitted by Tom Sprafke"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/015-bigboy-at-devils-gate-by-tom-sprafke.webp",
+        "caption": "Big Boy No. 4014 at Devils Gate submitted by Tom Sprafke"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/016-fall-colors-huntsville-tommy-lee.webp",
+        "caption": "Fall colors in Huntsville submitted by Tommy Lee"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/017-ospreys-in-winter-by-bill-carnahan.webp",
+        "caption": "Ospreys in Winter submitted by Bill Carnahan"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/018-pineview-by-the-ogden-valley-news.webp",
+        "caption": "Pineview Reservoir submitted by The Ogden Valley News"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/019-rhodes-mural-barn-by-ron-gleason.webp",
+        "caption": "Solenne Songer Mural on the Rhodes Family Barn submitted by Ron Gleason"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/020-spring-blossoms-by-noelle-tuttle.webp",
+        "caption": "Spring Blossoms submitted by Noelle Tuttle"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/021-balloon-reflection-photo-kevin-mikke.webp",
+        "caption": "Balloon Reflection submitted by Kevin Mikkelsen"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/022-highland-cows-sunnyfield-farm-alan-v.webp",
+        "caption": "HIghland calves submitted by Alan Vause"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/023-sam-crump-photo-3.webp",
+        "caption": "Pineview submitted by Sam Crump"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/024-trappers-loop-by-paydn-augustine-cus.webp",
+        "caption": "Trappers Loop submitted by Paydn Augustine"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/025-terry-murphy-pineview-3.webp",
+        "caption": "Pineview submitted by Terry Murphy"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/026-sheep-grazing-in-huntsville-at-hwy-3.webp",
+        "caption": "Sheep grazing in Huntsville submitted by Jeff Keeney"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/027-moose-in-eden-ray-bertoldi-3.webp",
+        "caption": "Moose in Eden submitted by Ray Bertoldi"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/028-kit-foxes-by-brian-clopp-3.webp",
+        "caption": "Fox Kits submitted by Brian Clopp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/029-aurora-borealis-by-the-ogden-valley.webp",
+        "caption": "Aurora Borealis submitted by The Ogden Valley News"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/030-balloon-fest-by-bruce-grandin.webp",
+        "caption": "Balloon Fest Submitted by Bruce Grandin"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/031-balloon-glow-by-alex-crabtree.webp",
+        "caption": "Balloon Glow Submitted by Alex Crabtree"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/032-barn-owl-by-norman-hall.webp",
+        "caption": "Barn Owl submitted by Norman Hall"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/033-eden-horses-by-morgan-heiner.webp",
+        "caption": "Eden Horses submitted by Morgan Heiner"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/034-fawn-by-cynthia-beck.webp",
+        "caption": "Fawn submitted by Cynthia Beck"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/035-moose-in-north-fork-park-by-cynthia.webp",
+        "caption": "Moose in North Fork Park submitted by Cynthia Beck"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/036-rainbow-by-tom-sprafke.webp",
+        "caption": "Rainbow submitted by Tom Sprafke"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/037-snowbasin-view-by-sprafke.webp",
+        "caption": "Snowbasin View submitted by Tom Sprafke"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/038-sunset-in-eden-by-bruce-grandin.webp",
+        "caption": "Sunset in Eden submitted by Bruce Grandin"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/039-dancing-cranes-by-ron-gleason-custom.webp",
+        "caption": "Dancing Cranes submitted by Ron Gleason"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/040-sunrise-by-ron-gleason-custom.webp",
+        "caption": "Sunrise submitted by Ron Gleason"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/041-pineview-mirror-by-tyler-holbrook-cu.webp",
+        "caption": "Pineview Mirror Submitted by Tyler Holbrook"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/042-monte-cristo-snow-by-trails-foundati.webp",
+        "caption": "Monte Cristo Highway. Photo courtesy of Trails Foundation of Northern Utah."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/043-new-bull-at-sunnyfield-farm-by-alan.webp",
+        "caption": "New Bull at Sunnyfield Farm submitted by Alan Vause"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/044-bumble-bee-by-linda-lawless-lastayo.webp",
+        "caption": "Bumble Bee submitted by Linda Lawless LaStayo"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/045-albino-deer-by-ann-spencer.webp",
+        "caption": "Albino Deer submitted by Ann Spencer"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/046-eagle-duo-becky-zaheri.webp",
+        "caption": "Eagle Duo submitted by Becky Zaheri"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/047-golden-eagle-by-brent-stettler.webp",
+        "caption": "Golden Eagle submitted by Brent Stettler"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/048-horse-by-lizzy-schiller.webp",
+        "caption": "Horse submitted by Lizzy Schiller"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/049-last-snowfall-by-grace-dulaney.webp",
+        "caption": "Last Snowfall submitted by Grace Dulaney"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/050-osprey-by-bryce-larkin.webp",
+        "caption": "Osprey submitted by Bryce Larkin"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/051-pineview-mirrored-by-jeff-keeney.webp",
+        "caption": "Pineview Mirrored submitted by Jeff Keeney"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/052-porcupine-by-dennis-shaw.webp",
+        "caption": "Porcupine submitted by Dennis Shaw"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/053-pronghorn-by-dennis-shaw.webp",
+        "caption": "Pronghorns submitted by Dennis Shaw"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/054-red-barn-by-bruce-grandin.webp",
+        "caption": "Red Barn submitted by Bruce Grandin"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/055-table-for-twelve-by-tracy-woodworth.webp",
+        "caption": "Table for Twelve submitted by Tracy Woodworth"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/056-bobcat-by-ron-sandona1.webp",
+        "caption": "Bobcat submitted by Ron Sandona"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/057-bald-eagle-by-mike-formica-custom.webp",
+        "caption": "Bald Eagle submitted by Mike Formica"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/058-elsa-with-calf-spring-2025-custom.webp",
+        "caption": "Elsa with Calf Spring 2025"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/059-owl-by-josephine-best-custom.webp",
+        "caption": "Owl submitted by Josephine Best"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/060-deer-in-the-snow-by-bryce-larkin.webp",
+        "caption": "Deer in snow submitted by Bryce Larkin"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/061-mckay-home-by-becky-wood.webp",
+        "caption": "Historic David O. McKay home in Huntsville submitted by Willow Wood Buttars"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/062-llamas-in-lloops-in-ogden-valley-by.webp",
+        "caption": "Llamas in winter by Ulla Kaufman"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/063-moose-and-baby-by-cariane-bowles.webp",
+        "caption": "Moose and calf submitted by Cariane Bowles"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/064-moose-by-betsey-deangelis.webp",
+        "caption": "Patio Springs Moose and calf submitted by Betsey DeAngelis"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/065-moose-by-karen-belnap.webp",
+        "caption": "Moose submitted by Karen Belnap"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/066-snow-by-elodie-craig.webp",
+        "caption": "Deep snow in Liberty submitted by Elodie Craig"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/067-north-ogden-divide-by-michael-beddom.webp",
+        "caption": "North Ogden Divide submitted by Michael Beddome"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/068-spring-balloon-by-kevin-mikkelsen.webp",
+        "caption": "Spring Balloon submitted by Kevin Mikkelsen"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/069-pelicans-by-bryce-larkin-custom.webp",
+        "caption": "Pelicans submitted by Bryce Larkin"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/070-turkey-trot-by-michelle-evans-custom.webp",
+        "caption": "Turkey Trot submitted by Michelle Evans"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/071-moose-by-dennis-maher.webp",
+        "caption": "Moose submitted by Dennis Maher"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/072-pineview-in-winter.webp",
+        "caption": "Pineview submitted by The Ogden Valley News"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/073-sunrise-from-liberty-1.webp",
+        "caption": "Sunrise from Liberty submitted by The Ogden Valley News"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/074-cariane-bowles-morning-sun-jan-25-20.webp",
+        "caption": "Morning sun submitted by Cariane Bowles"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/our-valley/075-osprey-by-bill-carnahan.webp",
+        "caption": "Ospreys near the Pineview North Arm submitted by Bill Carnahan"
+      }
+    ]
+  },
+  {
+    "id": "pineview-drawdown-2026",
+    "title": "Pineview Drawdown 2026",
+    "category": "Community",
+    "date": "Updated 6 December 2026",
+    "description": "",
+    "cover": "",
+    "photos": [
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/001-stump1.webp",
+        "caption": "From left to right, back row: June, Ruby & Gale Fuller. Front row: Pheobe [Fuller] & Dean Sigman posing with a tree stump in 1953 in what is now Pineview Reservoir. With the drawdown of Pineview this stump is visible once again. Present day photo taken by Bruce Grandin of Eden. Historical photo and information courtesy of Ruby Raccasi and Robert Fuller of Eden."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/002-artisian-well.webp",
+        "caption": "Photo submitted by OVWAG/Pete Gompert."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/003-fish-habitats.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/004-historical-artesian-well-box-inlet-p.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/005-jodi-goodenough-found-grenade-92026.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/006-pineview-doorway.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/007-pineview-drawdown-horses.webp",
+        "caption": "Photo submitted by Becky Wood."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/008-pipe.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/009-structure.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/010-foundation.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/011-825323937-18637371682043047-72385710.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/012-828562173-18637371721043047-86135924.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/013-cody-ross-92826-8571-custom.webp",
+        "caption": "Image submitted by Cody Ross."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/014-img-4328-custom.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/015-fish-habitats-2-custom.webp",
+        "caption": "Fish habitats."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/pineview-drawdown-2026/016-img-4353-custom.webp"
+      }
+    ]
+  },
+  {
+    "id": "eden-balloon-festival-2026",
+    "title": "Eden Balloon Festival 2026",
+    "category": "Events",
+    "date": "Updated 6 December 2026",
+    "description": "",
+    "cover": "",
+    "photos": [
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/eden-balloon-festival-2026/001-sam-crump-1-reduced.webp",
+        "caption": "Image submitted by Sam Crump."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/eden-balloon-festival-2026/002-sam-crump-2-reduced.webp",
+        "caption": "Image submitted by Sam Crump."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/eden-balloon-festival-2026/003-sam-crump-3-reduced.webp",
+        "caption": "Image submitted by Sam Crump."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/eden-balloon-festival-2026/004-sam-crump-4-reduced.webp",
+        "caption": "Image submitted by Sam Crump."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/eden-balloon-festival-2026/005-sam-crump-5-reduced.webp",
+        "caption": "Image submitted by Sam Crump."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/eden-balloon-festival-2026/006-crump-front1-custom.webp",
+        "caption": "Image submitted by Sam Crump."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/eden-balloon-festival-2026/007-crump-front2-custom.webp",
+        "caption": "Image submitted by Sam Crump."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/eden-balloon-festival-2026/008-crump-front3-custom.webp",
+        "caption": "Image submitted by Sam Crump."
+      }
+    ]
+  },
+  {
+    "id": "easter-2026",
+    "title": "Easter 2026",
+    "category": "Events",
+    "date": "Updated 6 December 2026",
+    "description": "",
+    "cover": "",
+    "photos": [
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/001-20260404-111027.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/002-20260404-111441.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/003-20260404-111650.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/004-20260404-111955.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/005-20260404-124142.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/006-20260404-124620.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/007-20260404-124855.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/008-20260404-125039.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/009-20260404-125214.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/010-20260404-125450.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/011-20260404-125953.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/012-20260404-131304.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/013-20260404-131309.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/014-20260404-130353.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/easter-2026/015-20260404-131340.webp"
+      }
+    ]
+  },
+  {
+    "id": "memorial-day-2026",
+    "title": "Memorial Day 2026",
+    "category": "Events",
+    "date": "Updated 6 December 2026",
+    "description": "",
+    "cover": "",
+    "photos": [
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/memorial-day-2026/001-20260525-090908.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/memorial-day-2026/002-20260525-090742.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/memorial-day-2026/003-20260525-090918-cropped.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/memorial-day-2026/004-20260525-090410.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/memorial-day-2026/005-20260525-090422-cropped.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/memorial-day-2026/006-20260525-091654.webp"
+      }
+    ]
+  },
+  {
+    "id": "4th-of-july-2026",
+    "title": "4th of July 2026",
+    "category": "Events",
+    "date": "Updated 6 December 2026",
+    "description": "",
+    "cover": "",
+    "photos": [
+      {
+        "type": "section",
+        "title": "Eden"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/001-eden-car.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/002-eden-float.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/003-marne-pack.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/004-eden-bicycles.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/005-eden-train.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/006-eden-train1.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/007-eden-verl-creager.webp"
+      },
+      {
+        "type": "section",
+        "title": "Liberty"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/008-img-3660.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/009-img-3675.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/010-liberty1.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/011-liberty2.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/012-liberty-parade-tia-shaw-and-peggy-do.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/013-liberty-parade-truck-250.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/014-img-1006.webp"
+      },
+      {
+        "type": "section",
+        "title": "Huntsville"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/015-front-page-huntsville-parade-boat.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/016-flag-men.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/017-front-page-huntsville-parade.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/018-honor-guard.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/019-huntsville-snowcrest-cheerleaders-20.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/020-20260704-103536.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/021-huntsville-tractor-2026.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/022-huntsville-tractor-four-2026.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/023-huntsville-tractor-three-2026.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/024-huntsville-tractor-two-2026.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/025-img-0890.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/026-img-0893.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/027-img-0899.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/028-img-0902.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/029-img-0905.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/030-img-0920-1.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/031-img-0947-1.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/032-img-0972-1.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/033-ovcc-float-1.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/034-patriotic-float-1.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/035-veteran-100-year-old-1.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/036-img-0962-1.webp"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/4th-of-july-2026/037-fly-topaz-gigapixel-2x-scale-1.webp"
+      }
+    ]
+  },
+  {
+    "id": "historical-photos",
+    "title": "Historical Photos",
+    "category": "Historical",
+    "date": "Updated 6 December 2026",
+    "description": "",
+    "cover": "",
+    "photos": [
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/001-historical-1953-pineview-drained-jun.webp",
+        "caption": "Sitting on a tree stump in 1953 in what is now Pineview Reservoir. From left to right, back row June, Ruby & Gale Fuller. Front row Pheobe [Fuller] & Dean Sigman."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/002-historical-ritter-home-1898-custom.webp",
+        "caption": "Pictured is the old Ritter home in 1898, one of many homes, which used to be where the Pineview Reservoir is. This house was torn down and replaced circa 1915. The new house was torn down in 1935 to clear the ground for Pineview Reservoir. Pictured from left to right are: Maggie and Mattie (twins), George Ritter children, Frank Hegginbotham, Uncle John Ritter sitting in a chair, Oregon Columbia Ritter sitting on the porch, John Thompson Ritter leaning against tree. Photo courtesy of Fuller family."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/003-historical-ogden-canyon-pipeline-190.webp",
+        "caption": "Ogden Canyon Pipeline Circa 1908."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/004-historical-basketball-team-1950-orig.webp",
+        "caption": "Huntsville team from the annual “Valley Tournament” (1950). From left to right, front row: Gordon Madsen, Bryant McKay, Don McEntire, Monroe McKay, Quinn McKay. Back row: George Larkin, Norman Montgomery, Leon McKay, Grant Crezee, Moyer Grow, Bryan Renstrom, and Coach Floyd Barnett. Photo courtesy of Rosemary Wangsgard Waite of Huntsville."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/005-valley-elementary-class-1950-2.webp",
+        "caption": "Valley Elementary class 1950. Photo submitted by Nancy Marty of Huntsville."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/006-historical-avalanche-north-divide-19.webp",
+        "caption": "Shown below: Noah Jensen, Eldon Jensen, Marcus Orton, Calvin Chandler, Halver Bailey, Lloyd Shaw, Jennabie Ballif, Beth Ellis, and Doris Lowder. People are standing on an avalanche that came down in the winter of 1929 in North Ogden. The snow slid down to 3100 N. in the vicinity of Bates Elementary (about 900 E.) Alice Wyatt remembers sledding for seven consecutive weeks on snow-packed North Ogden roads during that winter. Photo courtesy of the North Ogden Historical Museum www.wp.nohmuseum.org"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/007-historical-pioneer-plant-penstock-og.webp",
+        "caption": "Photo from black-and-white negative, showing a crowd of people standing around the pipeline bringing water from the reservoir to the Pioneer hydroelectric plant in Ogden. Possibly the landslide of January 13, 1901. Photo courtesy of Vicki Jorgensen."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/008-historical-joseph-charlotte-stalling.webp",
+        "caption": "Above is a picture of Joseph and Charlotte Stallings and the first two of their children. They were some of the earliest settlers in Eden, and the grandparents of the late Lowell G. Stallings, Patriarch of the Huntsville Utah LDS Stake. Photo courtesy of Blaine Gardner."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/009-historical-liberty-school-1st-2nd-3r.webp",
+        "caption": "Liberty School - First, Second and Third Grade Classes for 1938 - 1939 School Year. 3rd Row, Left to Right: Melvin Whiteley, Clair Shaw, Rita Holmes, Dan Rhodes, Richard Gomm, Sharlene Ward, Norma Rhodes, and Teacher Doris Stallings. 2nd Row, Left to Right: Avon Holmes, Willis Montgomery, Lorraine Storey, Aus Montgomery, Dee Holmes, Dale Bybee, Donald Bybee, Larry Bailey, and Marvel Montgomery. 1st Row, Left to Right: Margaret Hill, Barbara Gardner, Joy Ward, and Donald Whiteley. Photo courtesy of Melvin Whiteley of Banning, California. Mr. Whiteley, shown above, is formerly of Liberty, Utah."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/010-historical-ogden-canyon-at-waterfall.webp",
+        "caption": "Ogden Canyon at Waterfall Circa 1910"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/011-historical-snowbasin-wildcat-run-cir.webp",
+        "caption": "Snowbasin Wildcat run circa 1950s."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/012-ski-lessons-by-the-engen-brothers.webp",
+        "caption": "Ski lessons by the Engen Brothers"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/013-historical-pineview-dam-1934.webp",
+        "caption": "Work on Pineview dam circa 1934."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/galleries/historical-photos/014-historical-artesian-well-box-inlet-p.webp",
+        "caption": "Artesian well box inlet pipes from 1915."
+      }
+    ]
+  }
+]

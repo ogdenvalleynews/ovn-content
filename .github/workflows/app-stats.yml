@@ -1,0 +1,42 @@
+name: Update OVN App Stats
+
+on:
+  schedule:
+    - cron: "0 13 * * *"   # Daily at 6:00 AM MST / 7:00 AM MDT
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install google-cloud-storage PyJWT cryptography requests
+
+      - name: Fetch Google Play & App Store stats
+        env:
+          GP_SERVICE_ACCOUNT_JSON: ${{ secrets.GP_SERVICE_ACCOUNT_JSON }}
+          GP_BUCKET_ID: ${{ secrets.GP_BUCKET_ID }}
+          APPLE_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          APPLE_PRIVATE_KEY: ${{ secrets.APPLE_PRIVATE_KEY }}
+          APPLE_APP_ID: ${{ secrets.APPLE_APP_ID }}
+        run: python fetch_app_stats.py
+
+      - name: Commit ovn-app-stats.json
+        run: |
+          git config user.name "OVN Stats Bot"
+          git config user.email "actions@github.com"
+          git add ovn-app-stats.json
+          git diff --staged --quiet || git commit -m "Update daily app install stats"
+          git push

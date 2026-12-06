@@ -1,0 +1,161 @@
+{
+  "sb-i84-wb": [
+    "Head <strong>west</strong> on <strong>I-80 W</strong> to <strong>exit 96 (W 4300 N)</strong>.",
+    "Take <strong>exit 96</strong> toward <strong>Peterson/Mtn.Green</strong>.",
+    "Turn <strong>right</strong> onto <strong>W 4300 N</strong>.",
+    "Turn <strong>left</strong> onto <strong>W Old Hwy Rd</strong>.",
+    "Turn <strong>right</strong> onto <strong>UT-167 N (Trappers Loop Rd)</strong>.",
+    "Climb Trappers Loop and turn <strong>left (west)</strong> onto <strong>SR-226 (Snowbasin Rd)</strong>.",
+    "Follow <strong>SR-226</strong> to <strong>Snowbasin Resort</strong>."
+  ],
+  "sb-i15-i84": [
+    "Take <strong>I-15 N</strong> to <strong>Exit 324 (US-89 N)</strong> toward <strong>I-84 E / South Ogden</strong>.",
+    "Continue on <strong>US-89 North</strong>.",
+    "Take <strong>exit 406</strong> to merge onto <strong>I-84 E toward Morgan/Evanston/Cheyenne</strong>.",
+    "Drive <strong>east</strong> through <strong>Weber Canyon</strong> and take <strong>Exit 92</strong> for <strong>UT-167 toward Mountain Green/Huntsville</strong>.",
+    "Turn <strong>left</strong> at the bottom of the exit ramp, pass under the interstate, then turn <strong>right</strong> onto <strong>W Old Hwy Rd</strong>.",
+    "Turn <strong>left (north)</strong> onto <strong>SR-167 (Trappers Loop Rd)</strong>.",
+    "Climb Trappers Loop and turn <strong>left (west)</strong> onto <strong>SR-226 (Snowbasin Rd)</strong>.",
+    "Follow SR-226 to <strong>Snowbasin Resort</strong>."
+  ],
+  "sb-12th": [
+    "Exit <strong>I-15 at Exit 344 (12th St)</strong> and head <strong>east</strong> on <strong>SR-39 (12th St)</strong>.",
+    "Continue east through <strong>Ogden Canyon (SR-39)</strong> past Pineview Dam.",
+    "Stay on <strong>SR-39</strong> along the south shore of Pineview Reservoir to <strong>SR-167</strong>.",
+    "Turn <strong>right (south)</strong> onto <strong>SR-167 (Trappers Loop Rd)</strong>.",
+    "Turn <strong>right (west)</strong> onto <strong>SR-226 (Snowbasin Rd)</strong>.",
+    "Follow SR-226 to <strong>Snowbasin Resort</strong>."
+  ],
+  "pm-i84-wb": [
+    "Head <strong>west</strong> on <strong>I-80 W</strong> to <strong>exit 96 (W 4300 N)</strong>.",
+    "Take <strong>exit 96</strong> toward <strong>Peterson/Mtn.Green</strong>.",
+    "Turn <strong>right</strong> onto <strong>W 4300 N</strong>.",
+    "Turn <strong>left</strong> onto <strong>W Old Hwy Rd</strong>.",
+    "Turn <strong>right</strong> onto <strong>UT-167 N (Trappers Loop Rd)</strong>.",
+    "Follow <strong>SR-167</strong> north to <strong>SR-39</strong>.",
+    "Turn <strong>left (west)</strong> on to <strong>SR-39</strong> and continue around Pineview Reservoir to <strong>SR-158</strong>.",
+    "Turn <strong>right</strong> at the dam onto <strong>SR-158</strong> toward <strong>Eden</strong>.",  
+    "Continue <strong>straight</strong> at the <strong>4-way stop</strong> and climb <strong>SR-158 (Powder Mountain Rd)</strong> to <strong>Powder Mountain</strong>."
+  ],
+  "pm-i15-i84": [
+    "Take <strong>I-15 N</strong> to <strong>Exit 324 (US-89 N)</strong> toward <strong>I-84 E / South Ogden</strong>.",
+    "Continue on <strong>US-89 North</strong>.",
+    "Take <strong>exit 406</strong> to merge onto <strong>I-84 E</strong> toward <strong>Morgan/Evanston/Cheyenne</strong>.",
+    "Drive <strong>east</strong> through <strong>Weber Canyon</strong> and take <strong>Exit 92</strong> for <strong>UT-167 toward Mountain Green/Huntsville</strong>.",
+    "Turn <strong>left</strong> at the bottom of the exit ramp, pass under the interstate, then turn <strong>right</strong> onto <strong>W Old Hwy Rd</strong>.",
+    "Turn <strong>left (north)</strong> onto <strong>SR-167 (Trappers Loop Rd)</strong>.",
+    "Follow <strong>SR-167</strong> north to <strong>SR-39</strong>.",
+    "Turn <strong>left (west)</strong> on to <strong>SR-39</strong> and continue around Pineview Reservoir to <strong>SR-158</strong>.",
+    "Turn <strong>right</strong> at the dam onto <strong>SR-158</strong> toward <strong>Eden</strong>.",  
+    "Continue <strong>straight</strong> at the <strong>4-way stop</strong> and climb <strong>SR-158 (Powder Mountain Rd)</strong> to <strong>Powder Mountain</strong>."
+  ],
+  "pm-12th": [
+    "Exit <strong>I-15 at Exit 344 (12th St)</strong> and head <strong>east</strong> on <strong>SR-39 (12th St)</strong>.",
+    "Continue east through <strong>Ogden Canyon (SR-39)</strong> to Pineview Dam.",
+    "At the north end of the dam, turn <strong>left (north)</strong> onto <strong>SR-158</strong> toward <strong>Eden</strong>.",
+    "Continue <strong>straight</strong> at the <strong>4-way stop</strong> and climb <strong>SR-158 (Powder Mountain Rd)</strong> to <strong>Powder Mountain</strong>."
+  ],
+  "pm-2700n": [
+    "Exit <strong>I-15</strong> at <strong>Exit 349</strong> for <strong>UT-134/2700 N</strong> and head <strong>east</strong> through <strong>North Ogden</strong> (<strong>W 2700 N</strong> becomes <strong>E 2600 N</strong>).",
+    "Turn <strong>left (north)</strong> onto <strong>N 1050 E</strong>.",
+    "Turn <strong>right (east)</strong> onto <strong>E 3100 N</strong> which becomes <strong>North Ogden Divide Rd</strong>.",
+    "Climb over <strong>North Ogden Divide</strong> and descend into Liberty / Eden (<strong>North Ogden Divide Rd</strong> becomes <strong>E 4100 N</strong>).",
+    "Continue east on <strong>E 4100 N</strong> which becomes <strong>E Fairways Dr</strong>, then turn <strong>left (north)</strong> onto <strong>SR-158 (Powder Mountain Rd)</strong>.",
+    "Climb <strong>SR-158</strong> to <strong>Powder Mountain</strong>."
+  ],
+  "nv-i84-wb": [
+    "Head <strong>west</strong> on <strong>I-80 W</strong> to <strong>exit 96 (W 4300 N)</strong>.",
+    "Take <strong>exit 96</strong> toward <strong>Peterson/Mtn.Green</strong>.",
+    "Turn <strong>right</strong> onto <strong>W 4300 N</strong>.",
+    "Turn <strong>left</strong> onto <strong>W Old Hwy Rd</strong>.",
+    "Turn <strong>right</strong> onto <strong>UT-167 N (Trappers Loop Rd)</strong>.",
+    "Follow <strong>SR-167</strong> north to <strong>SR-39</strong>.",
+    "Turn <strong>left (west)</strong> on to <strong>SR-39</strong> and continue around Pineview Reservoir to <strong>SR-158</strong>.",
+    "Turn <strong>right</strong> at the dam onto <strong>SR-158</strong> toward <strong>Eden</strong>.",
+    "At the <strong>4-way</strong> stop turn <strong>left</strong> onto <strong>SR-162</strong>.",
+    "Turn <strong>left</strong> onto <strong>E 3300 N</strong>.",
+    "Turn <strong>left</strong> at <strong>N 3850 E</strong> and and follow it to <strong>Nordic Valley</strong>."
+  ],
+  "nv-i15-i84": [
+    "Take <strong>I-15 N</strong> to <strong>Exit 324 (US-89 N)</strong> toward <strong>I-84 E / South Ogden</strong>.",
+    "Continue on <strong>US-89 North</strong>.",
+    "Take <strong>exit 406</strong> to merge onto <strong>I-84 E toward Morgan/Evanston/Cheyenne</strong>.",
+    "Drive <strong>east</strong> through <strong>Weber Canyon</strong> and take <strong>Exit 92</strong> for <strong>UT-167 toward Mountain Green/Huntsville</strong>.",
+    "Turn <strong>left</strong> at the bottom of the exit ramp, pass under the interstate, then turn <strong>right</strong> onto <strong>W Old Hwy Rd</strong>.",
+    "Turn <strong>left (north)</strong> onto <strong>SR-167 (Trappers Loop Rd)</strong>.",
+    "Follow <strong>SR-167</strong> north to <strong>SR-39</strong>.",
+    "Turn <strong>left (west)</strong> on to <strong>SR-39</strong> and continue around Pineview Reservoir to <strong>SR-158</strong>.",
+    "Turn <strong>right</strong> at the dam onto <strong>SR-158</strong> toward <strong>Eden</strong></strong>.",
+    "At the <strong>4-way</strong> stop turn <strong>left</strong> onto <strong>SR-162</strong>.",
+    "Turn <strong>left</strong> onto <strong>E 3300 N</strong>.",
+    "Turn <strong>left</strong> at <strong>N 3850 E</strong> and and follow it to <strong>Nordic Valley</strong>."
+  ],
+  "nv-12th": [
+    "Exit <strong>I-15 at Exit 344 (12th St)</strong> and head <strong>east</strong> on <strong>SR-39 (12th St)</strong>.",
+    "Continue east through <strong>Ogden Canyon (SR-39)</strong> to Pineview Dam.",
+    "At the dam turn <strong>left (north)</strong> onto <strong>SR-158</strong> toward <strong>Eden</strong>.",
+    "At the <strong>4-way</strong> stop turn <strong>left</strong> onto <strong>SR-162</strong>.",
+    "Turn <strong>left</strong> onto <strong>E 3300 N</strong>.",
+    "Turn <strong>left</strong> at <strong>N 3850 E</strong> and and follow it to <strong>Nordic Valley</strong>."
+  ],
+  "nv-2700n": [
+    "Exit <strong>I-15</strong> at <strong>Exit 349</strong> for <strong>UT-134/2700 N</strong> and head <strong>east</strong> through <strong>North Ogden</strong> (<strong>W 2700 N</strong> becomes <strong>E 2600 N</strong>).",
+    "Turn <strong>left (north)</strong> onto <strong>N 1050 E</strong>.",
+    "Turn <strong>right (east)</strong> onto <strong>E 3100 N</strong> which becomes <strong>North Ogden Divide Rd</strong>.",
+    "Climb over <strong>North Ogden Divide</strong> and descend into Liberty / Eden (<strong>North Ogden Divide Rd</strong> becomes <strong>E 4100 N</strong>).",
+    "Continue down <strong>SR-162</strong> toward Eden and take a <strong>slight right (west)</strong> onto <strong>N 3500 E</strong>.",
+    "Climb <strong>N 3500 E</strong> directly to <strong>Nordic Valley</strong>."
+  ],
+  "on-i84-wb": [
+    "Head <strong>west</strong> on <strong>I-80 W</strong> to <strong>exit 96 (W 4300 N)</strong>.",
+    "Take <strong>exit 96</strong> toward <strong>Peterson/Mtn.Green</strong>.",
+    "Turn <strong>right</strong> onto <strong>W 4300 N</strong>.",
+    "Turn <strong>left</strong> onto <strong>W Old Hwy Rd</strong>.",
+    "Turn <strong>right</strong> onto <strong>UT-167 N (Trappers Loop Rd)</strong>.",
+    "Follow <strong>SR-167</strong> north to <strong>SR-39</strong>.",
+    "Turn <strong>left (west)</strong> on to <strong>SR-39</strong> and continue around Pineview Reservoir to <strong>SR-158</strong>.",
+    "Turn <strong>right</strong> at the dam onto <strong>SR-158</strong> toward <strong>Eden</strong>.",
+    "At the <strong>4-way stop</strong> turn <strong>left</strong> onto <strong>SR-162</strong>.",
+    "At the <strong>3-way stop</strong> turn <strong>left</strong> onto <strong>E 4100 N</strong> then turn <strong>right</strong> onto <strong>N 3300 E</strong>.",
+    "Turn <strong>slight left</strong> onto <strong>North Fork Rd</strong> and follow it to <strong>E 5950 N</strong>.",
+    "Turn <strong>left</strong> onto <strong>E 5950 N</strong>.",
+    "<strong>E 5950 N</strong> turns slightly left and becomes <strong>E 6225 N</strong>, follow it to <strong>North Fork Park / Ogden Nordic</strong>."
+  ],
+  "on-i15-i84": [
+    "Take <strong>I-15 N</strong> to <strong>Exit 324 (US-89 N)</strong> toward <strong>I-84 E / South Ogden</strong>.",
+    "Continue on <strong>US-89 North</strong>.",
+    "Take <strong>exit 406</strong> to merge onto <strong>I-84 E toward Morgan/Evanston/Cheyenne</strong>.",
+    "Drive <strong>east</strong> through <strong>Weber Canyon</strong> and take <strong>Exit 92</strong> for <strong>UT-167</strong> toward <strong>Mountain Green/Huntsville</strong>.",
+    "Turn <strong>left (north)</strong> onto <strong>SR-167 (Trappers Loop Rd)</strong>.",
+    "Follow <strong>SR-167</strong> north to <strong>SR-39</strong>.",
+    "Turn <strong>left (west)</strong> on to <strong>SR-39</strong> and continue around Pineview Reservoir to <strong>SR-158</strong>.",
+    "Turn <strong>right</strong> at the dam onto <strong>SR-158</strong> toward <strong>Eden</strong>.",
+    "At the <strong>4-way stop</strong> turn <strong>left</strong> onto <strong>SR-162</strong>.",
+    "At the <strong>3-way stop</strong> turn <strong>left</strong> onto <strong>E 4100 N</strong>.",
+    "Turn <strong>right</strong> onto <strong>N 3300 E</strong>.",
+    "Turn <strong>slight left</strong> onto <strong>North Fork Rd</strong> and follow it to <strong>E 5950 N</strong>.",
+    "Turn <strong>left</strong> onto <strong>E 5950 N</strong>.",
+    "<strong>E 5950 N</strong> turns slightly left and becomes <strong>E 6225 N</strong>, follow it to <strong>North Fork Park / Ogden Nordic</strong>."
+  ],
+  "on-12th": [
+    "Exit <strong>I-15 at Exit 344 (12th St)</strong> and head <strong>east</strong> on <strong>SR-39 (12th St)</strong>.",
+    "Continue east through <strong>Ogden Canyon (SR-39)</strong> to Pineview Dam.",
+    "At the north end of the dam, turn <strong>left (north)</strong> onto <strong>SR-158</strong> toward Eden.",
+    "At the <strong>4-way</strong> stop turn <strong>left</strong> onto <strong>SR-162</strong>.",
+    "At the <strong>3-way stop</strong> turn <strong>left</strong> onto <strong>E 4100 N</strong>.",
+    "Turn <strong>right</strong> onto <strong>N 3300 E</strong>.",
+    "Turn <strong>slight left</strong> onto <strong>North Fork Rd</strong> and follow it to <strong>E 5950 N</strong>.",
+    "Turn <strong>left</strong> onto <strong>E 5950 N</strong>.",
+    "<strong>E 5950 N</strong> turns slightly left and becomes <strong>E 6225 N</strong>, follow it to <strong>North Fork Park / Ogden Nordic</strong>."
+  ],
+  "on-2700n": [
+    "Exit <strong>I-15</strong> at <strong>Exit 349</strong> for <strong>UT-134/2700 N</strong> and head <strong>east</strong> through <strong>North Ogden</strong> (<strong>W 2700 N</strong> becomes <strong>E 2600 N</strong>).",
+    "Turn <strong>left (north)</strong> onto <strong>N 1050 E</strong>.",
+    "Turn <strong>right (east)</strong> onto <strong>E 3100 N</strong> which becomes <strong>North Ogden Divide Rd</strong>.",
+    "Climb over <strong>North Ogden Divide</strong> and descend into Liberty / Eden (<strong>North Ogden Divide Rd</strong> becomes <strong>E 4100 N</strong>).",
+    "Turn <strong>left (north)</strong> onto <strong>N 3300 E</strong>.",
+    "Turn <strong>slight left</strong> onto <strong>North Fork Rd</strong> and follow it to <strong>E 5950 N</strong>.",
+    "Turn <strong>left</strong> onto <strong>E 5950 N</strong>.",
+    "<strong>E 5950 N</strong> turns slightly left and becomes <strong>E 6225 N</strong>, follow it to <strong>North Fork Park / Ogden Nordic</strong>."
+  ]
+}

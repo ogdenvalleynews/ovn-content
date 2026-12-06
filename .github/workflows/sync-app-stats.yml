@@ -1,0 +1,46 @@
+name: Sync OVN App Store & Play Store Downloads
+
+on:
+  schedule:
+    # Runs daily at 12:30 UTC (5:30 AM MST / 6:30 AM MDT), right before morning email digests
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ovn-content
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install google-cloud-storage pyjwt cryptography requests
+
+      - name: Sync Play Store & App Store downloads
+        env:
+          GOOGLE_PLAY_BUCKET: ${{ secrets.GOOGLE_PLAY_BUCKET }}
+          GOOGLE_PLAY_SA_JSON: ${{ secrets.GOOGLE_PLAY_SA_JSON }}
+          GOOGLE_PLAY_PACKAGE: "com.ogdenvalleynews.ovn"
+          APPLE_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          APPLE_PRIVATE_KEY: ${{ secrets.APPLE_PRIVATE_KEY }}
+          APPLE_VENDOR_NUMBER: ${{ secrets.APPLE_VENDOR_NUMBER }}
+          APPLE_SKU: ${{ secrets.APPLE_SKU }}
+          APPLE_BUNDLE_ID: "com.ogdenvalleynews.ovn"
+        run: python scripts/sync_app_stats.py
+
+      - name: Commit updated ovn-app-stats.json
+        run: |
+          git config user.name "OVN Stats Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ovn-app-stats.json
+          git diff --staged --quiet || git commit -m "Sync app store & play store download stats"
+          git push
