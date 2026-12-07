@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T16:56:56.341750+00:00",
+  "updated_utc": "2026-12-07T17:02:09.175388+00:00",
   "udot": {
     "cameras": [
       {
@@ -5714,7 +5714,7 @@
         "name": "I-15 NB @ 3200 N / MP 350.3, PLV",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nTREMONTON\t24min\nBRIGHAM CY\t10min"
+          "TIME TO\nTREMONTON\t23min\nBRIGHAM CY\t10min"
         ],
         "lat": 41.320558,
         "lon": -112.026625
@@ -5777,7 +5777,7 @@
         "name": "I-15 SB @ 200 N / 1700 W / MP 274.52, LDN",
         "roadway": "I-15",
         "messages": [
-          "CENTER LANE BLKD\n2 MILES AHEAD\nEXPECT DELAYS "
+          "TIME TO\nUS-6\t15min\nPAYSON\t20min"
         ],
         "lat": 40.341762,
         "lon": -111.75664
@@ -5868,7 +5868,7 @@
         "name": "I-15 SB @ Milepost 246.48, STQ",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nNEPHI\t17min\nST GEORGE\t3hr 8min"
+          "TIME TO\nNEPHI\t18min\nST GEORGE\t3hr 9min"
         ],
         "lat": 39.997945,
         "lon": -111.763864
@@ -5958,7 +5958,7 @@
         "name": "I-15 SB @ I-70 / Cove Fort / MP 135.25, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t1hr 1min\nST GEORGE\t1hr 39min"
+          "TIME TO\nCEDAR CITY\t1hr 2min\nST GEORGE\t1hr 41min"
         ],
         "lat": 38.600974,
         "lon": -112.608983
@@ -5985,8 +5985,8 @@
         "name": "I-15 SB @ Beaver / MP 113.3, BV",
         "roadway": "I-15",
         "messages": [
-          "CEDAR CITY\n45min",
-          "ST GEORGE\n1hr 23min"
+          "CEDAR CITY\n46min",
+          "ST GEORGE\n1hr 25min"
         ],
         "lat": 38.312656,
         "lon": -112.654862
@@ -5995,7 +5995,7 @@
         "name": "I-15 SB @ Scipio / MP 190.66, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nFILLMORE\t19min\nCEDAR CITY\t1hr 47min"
+          "TIME TO\nFILLMORE\t19min\nCEDAR CITY\t1hr 46min"
         ],
         "lat": 39.280265,
         "lon": -112.094556
@@ -6040,7 +6040,7 @@
         "name": "I-15 NB @ Fillmore / MP 161.43, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nNEPHI\t51min\nPROVO\t1hr 21min"
+          "TIME TO\nNEPHI\t51min\nPROVO\t1hr 22min"
         ],
         "lat": 38.931807,
         "lon": -112.365068
@@ -7991,7 +7991,7 @@
         "is_full_closure": false,
         "lat": 41.1398811340332,
         "lon": -112.061683654785,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 37264,
@@ -8004,7 +8004,7 @@
         "is_full_closure": false,
         "lat": 40.7536087036133,
         "lon": -111.57202911377,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 37356,
@@ -8017,7 +8017,7 @@
         "is_full_closure": false,
         "lat": 41.1846084594727,
         "lon": -112.011108398438,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 37551,
@@ -8030,7 +8030,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 37552,
@@ -8043,7 +8043,7 @@
         "is_full_closure": false,
         "lat": 40.9654884338379,
         "lon": -111.890907287598,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 38315,
@@ -8056,7 +8056,7 @@
         "is_full_closure": false,
         "lat": 41.0032272338867,
         "lon": -111.92830657959,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 38319,
@@ -8069,7 +8069,7 @@
         "is_full_closure": false,
         "lat": 40.9887390136719,
         "lon": -111.901420593262,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 38320,
@@ -8082,7 +8082,7 @@
         "is_full_closure": false,
         "lat": 40.9921798706055,
         "lon": -111.903396606445,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 38332,
@@ -8095,7 +8095,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 39014,
@@ -8108,7 +8108,7 @@
         "is_full_closure": false,
         "lat": 41.2544212341309,
         "lon": -111.85994720459,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 39113,
@@ -8121,7 +8121,7 @@
         "is_full_closure": false,
         "lat": 41.1372184753418,
         "lon": -111.862312316895,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 39247,
@@ -8134,7 +8134,7 @@
         "is_full_closure": false,
         "lat": 41.1396598815918,
         "lon": -111.853317260742,
-        "last_updated": 1796662536
+        "last_updated": 1796662776
       },
       {
         "id": 39534,
@@ -8147,20 +8147,7 @@
         "is_full_closure": false,
         "lat": 40.9892196655273,
         "lon": -111.905921936035,
-        "last_updated": 1796662536
-      },
-      {
-        "id": 40044,
-        "type": "accidentsAndIncidents",
-        "subtype": "traffic incident",
-        "roadway": "I-15",
-        "direction": "SB",
-        "description": "Crash, SB I-15 at MP 284 OFR (Timpanogos Hwy, Lehi). 1 (of 2)  Shoulder Lanes Blocked.",
-        "severity": "Minor",
-        "is_full_closure": false,
-        "lat": 40.4341926574707,
-        "lon": -111.894119262695,
-        "last_updated": 1796647704
+        "last_updated": 1796662776
       },
       {
         "id": 40054,
@@ -8168,12 +8155,12 @@
         "subtype": "traffic incident",
         "roadway": "I-15",
         "direction": "SB",
-        "description": "Disabled Vehicle, SB I-15 at MP 273 (1600 N, Lindon). No Lanes Blocked.",
+        "description": "Disabled Vehicle, SB I-15 at MP 273 (1600 N, Lindon). Right Shoulder Blocked.",
         "severity": "Minor",
         "is_full_closure": false,
         "lat": 40.3307571411133,
         "lon": -111.738784790039,
-        "last_updated": 1796662560
+        "last_updated": 1796662626
       }
     ],
     "alerts": []
@@ -8185,8 +8172,8 @@
       "current_speed": 27,
       "free_flow_speed": 39,
       "current_travel_time": 652,
-      "free_flow_travel_time": 455,
-      "confidence": 0.964319,
+      "free_flow_travel_time": 463,
+      "confidence": 0.963122,
       "road_closure": false,
       "coordinates": [
         [
@@ -14503,7 +14490,7 @@
         "current_period": {
           "number": 1,
           "name": "Today",
-          "startTime": "2026-12-07T09:00:00-07:00",
+          "startTime": "2026-12-07T08:00:00-07:00",
           "endTime": "2026-12-07T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 26,
@@ -14517,7 +14504,7 @@
           "windDirection": "WNW",
           "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
           "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. Wind chill values as low as 8. West northwest wind around 3 mph."
+          "detailedForecast": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. Wind chill values as low as 5. West northwest wind around 3 mph."
         },
         "upcoming": [
           {
@@ -14526,7 +14513,7 @@
             "unit": "F",
             "wind": "3 mph",
             "short": "Sunny",
-            "detail": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. Wind chill values as low as 8. West northwest wind around 3 mph."
+            "detail": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. Wind chill values as low as 5. West northwest wind around 3 mph."
           },
           {
             "name": "Tonight",
@@ -14911,7 +14898,7 @@
         "current_period": {
           "number": 1,
           "name": "Today",
-          "startTime": "2026-12-07T08:00:00-07:00",
+          "startTime": "2026-12-07T09:00:00-07:00",
           "endTime": "2026-12-07T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 31,
@@ -14925,7 +14912,7 @@
           "windDirection": "W",
           "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
           "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. Wind chill values as low as 7. West wind around 3 mph."
+          "detailedForecast": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. West wind around 3 mph."
         },
         "upcoming": [
           {
@@ -14934,7 +14921,7 @@
             "unit": "F",
             "wind": "3 mph",
             "short": "Sunny",
-            "detail": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. Wind chill values as low as 7. West wind around 3 mph."
+            "detail": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. West wind around 3 mph."
           },
           {
             "name": "Tonight",
@@ -15138,32 +15125,32 @@
       "wind_mph": 3,
       "wind_gust_mph": 3,
       "winddir": 120,
-      "humidity": 85,
-      "pressure_in": 30.33,
+      "humidity": 86,
+      "pressure_in": 30.34,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 09:56:53"
+      "obs_time_local": "2026-12-07 10:02:05"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
       "temp_f": 23,
-      "wind_mph": 2,
+      "wind_mph": 5,
       "wind_gust_mph": 6,
       "winddir": 113,
-      "humidity": 86,
+      "humidity": 85,
       "pressure_in": 30.24,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 09:56:37"
+      "obs_time_local": "2026-12-07 10:02:01"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
       "temp_f": 23,
       "wind_mph": 2,
       "wind_gust_mph": 2,
-      "winddir": 126,
+      "winddir": 173,
       "humidity": 88,
       "pressure_in": 29.96,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 09:54:00"
+      "obs_time_local": "2026-12-07 10:01:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
@@ -15171,32 +15158,32 @@
       "wind_mph": 0,
       "wind_gust_mph": 0,
       "winddir": 189,
-      "humidity": 91,
+      "humidity": 92,
       "pressure_in": 30.66,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 09:55:00"
+      "obs_time_local": "2026-12-07 10:01:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
       "temp_f": 19,
       "wind_mph": 0,
       "wind_gust_mph": 2,
-      "winddir": 215,
+      "winddir": 186,
       "humidity": 92,
       "pressure_in": 30.63,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 09:45:09"
+      "obs_time_local": "2026-12-07 10:00:12"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
       "temp_f": 24,
       "wind_mph": 4,
       "wind_gust_mph": 4,
-      "winddir": 77,
-      "humidity": 82,
+      "winddir": 68,
+      "humidity": 83,
       "pressure_in": 30.33,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 09:50:00"
+      "obs_time_local": "2026-12-07 09:55:00"
     }
   }
 }
