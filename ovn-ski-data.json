@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T19:00:52.400963+00:00",
+  "updated_utc": "2026-12-07T19:40:34.667584+00:00",
   "udot": {
     "cameras": [
       {
@@ -5597,7 +5597,7 @@
         "name": "I-80 WB @ Milepost 84.73, TE",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nWENDOVER\t1hr 12min"
+          "TIME TO\nWENDOVER\t1hr 10min"
         ],
         "lat": 40.706238,
         "lon": -112.508751
@@ -5633,7 +5633,7 @@
         "name": "I-80 WB @ Lake Point / MP 100, TE",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nWENDOVER\t1hr 22min"
+          "TIME TO\nWENDOVER\t1hr 19min"
         ],
         "lat": 40.709873,
         "lon": -112.24946
@@ -5642,7 +5642,7 @@
         "name": "I-80 WB @ MP 105.5, SL",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nTOOELE\t10min\nWENDOVER\t1hr 26min"
+          "TIME TO\nTOOELE\t10min\nWENDOVER\t1hr 23min"
         ],
         "lat": 40.757853,
         "lon": -112.168192
@@ -5741,7 +5741,7 @@
         "name": "I-15 NB @ I-70 / Cove Fort / MP 130.15, BV",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nRICHFIELD\t32min\nFILLMORE\t27min"
+          "TIME TO\nRICHFIELD\t31min\nFILLMORE\t27min"
         ],
         "lat": 38.560146,
         "lon": -112.60467
@@ -5795,7 +5795,7 @@
         "name": "I-80 EB @ 400 E / MP 123.7, SSL",
         "roadway": "I-80",
         "messages": [
-          "U OF U\nVIA 700 E\t10min\nVIA FOOTHILL\t13min"
+          "U OF U\nVIA 700 E\t9min\nVIA FOOTHILL\t14min"
         ],
         "lat": 40.717777,
         "lon": -111.880924
@@ -5868,7 +5868,7 @@
         "name": "I-15 SB @ Milepost 246.48, STQ",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nNEPHI\t17min\nST GEORGE\t3hr 9min"
+          "TIME TO\nNEPHI\t18min\nST GEORGE\t3hr 10min"
         ],
         "lat": 39.997945,
         "lon": -111.763864
@@ -5958,7 +5958,7 @@
         "name": "I-15 SB @ I-70 / Cove Fort / MP 135.25, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t59min\nST GEORGE\t1hr 38min"
+          "TIME TO\nCEDAR CITY\t59min\nST GEORGE\t1hr 37min"
         ],
         "lat": 38.600974,
         "lon": -112.608983
@@ -5967,7 +5967,7 @@
         "name": "I-70 WB @ I-15 / Cove Fort / MP 2.4, MD",
         "roadway": "I-70",
         "messages": [
-          "TIME TO\nFILLMORE\t27min\nBEAVER\t19min"
+          "TIME TO\nFILLMORE\t27min\nBEAVER\t20min"
         ],
         "lat": 38.591336,
         "lon": -112.583242
@@ -5986,7 +5986,7 @@
         "roadway": "I-15",
         "messages": [
           "CEDAR CITY\n44min",
-          "ST GEORGE\n1hr 23min"
+          "ST GEORGE\n1hr 22min"
         ],
         "lat": 38.312656,
         "lon": -112.654862
@@ -6087,7 +6087,7 @@
         "name": "I-15 NB @ Milepost 90.05, RN",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBEAVER\t17min\nRICHFIELD\t1hr 2min"
+          "LEFT LANE CLOSED\nAHEAD\nREDUCE SPEED"
         ],
         "lat": 38.017388,
         "lon": -112.717684
@@ -6123,7 +6123,7 @@
         "name": "I-15 NB @ Milepos 24.35, LED",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t25min\nBEAVER\t1hr 4min"
+          "TIME TO\nCEDAR CITY\t25min\nBEAVER\t1hr 6min"
         ],
         "lat": 37.244814,
         "lon": -113.351955
@@ -6240,7 +6240,7 @@
         "name": "I-80 EB @ 1200 W / MP 118.45, SLC",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nPARK CITY\t22min\nLAS VEGAS\t5hr 28min"
+          "TIME TO\nPARK CITY\t22min\nLAS VEGAS\t5hr 27min"
         ],
         "lat": 40.764267,
         "lon": -111.925753
@@ -6431,7 +6431,7 @@
         "name": "I-80 WB @ Echo Canyon / Rest Stop / MP 170.44, SU",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nPARK CITY\t24min\nOGDEN\t41min"
+          "TIME TO\nPARK CITY\t24min\nOGDEN\t42min"
         ],
         "lat": 41.004062,
         "lon": -111.385188
@@ -6468,7 +6468,7 @@
         "name": "I-15 NB @ Milepost 0.28, STG",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nZION PARK\t56min\nCEDAR CITY\t46min"
+          "TIME TO\nZION PARK\t57min\nCEDAR CITY\t47min"
         ],
         "lat": 37.004178,
         "lon": -113.618146
@@ -6531,7 +6531,7 @@
         "name": "I-15 NB @ 200 S / MP 356.43, WIL",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nLOGAN\t35min\nBEAR LAKE\t1hr 31min"
+          "TIME TO\nLOGAN\t36min\nBEAR LAKE\t1hr 32min"
         ],
         "lat": 41.405993,
         "lon": -112.048637
@@ -6540,7 +6540,7 @@
         "name": "I-80 EB @ Wendover / UT MP -1.4 / NV MP 409.25, WEN",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nTOOELE\t1hr 11min\nSLC\t1hr 33min"
+          "TIME TO\nTOOELE\t1hr 12min\nSLC\t1hr 33min"
         ],
         "lat": 40.735712,
         "lon": -114.052926
@@ -7978,24 +7978,7 @@
         "polyline": "sz~xFvh}iTk@h@sCjDqCbFsB~Gq@vFKfFMhGEnFe@vGw@jFcBfFuCpFaC`DgBfCeBxBkE|FsBzFuAlEiArEq@jEi@vGMrGC~H?fLDtEGhFBzFOzIu@rGsAzHkBtFuDbHcDfEmDrCgEfDsFbBaMtBiMfCcH^iGg@sLmDeIsBsEaAmGZyEnAiGtDmDxDwG~G{FzGyFhKoDvJsCtJ{DdJwNlPsPjPqPhQ_JnIiDdGmFfPyHdLkPhPkP|OuP~OiPzO}OdOgPtTaKpYuMr]gB|C"
       }
     ],
-    "plows": [
-      {
-        "id": 267053,
-        "name": "1M2GR4GC6NM029011",
-        "lat": 41.048552,
-        "lon": -111.678934,
-        "bearing": "121",
-        "last_updated": 1796669668
-      },
-      {
-        "id": 267054,
-        "name": "1M2GR4GC8NM029009",
-        "lat": 41.103009,
-        "lon": -111.953179,
-        "bearing": "280",
-        "last_updated": 1796669658
-      }
-    ],
+    "plows": [],
     "events": [
       {
         "id": 37257,
@@ -8008,7 +7991,7 @@
         "is_full_closure": false,
         "lat": 41.1398811340332,
         "lon": -112.061683654785,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 37264,
@@ -8021,7 +8004,7 @@
         "is_full_closure": false,
         "lat": 40.7536087036133,
         "lon": -111.57202911377,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 37356,
@@ -8034,7 +8017,7 @@
         "is_full_closure": false,
         "lat": 41.1846084594727,
         "lon": -112.011108398438,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 37551,
@@ -8047,7 +8030,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 37552,
@@ -8060,7 +8043,7 @@
         "is_full_closure": false,
         "lat": 40.9654884338379,
         "lon": -111.890907287598,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 38315,
@@ -8073,7 +8056,7 @@
         "is_full_closure": false,
         "lat": 41.0032272338867,
         "lon": -111.92830657959,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 38319,
@@ -8086,7 +8069,7 @@
         "is_full_closure": false,
         "lat": 40.9887390136719,
         "lon": -111.901420593262,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 38320,
@@ -8099,7 +8082,7 @@
         "is_full_closure": false,
         "lat": 40.9921798706055,
         "lon": -111.903396606445,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 38332,
@@ -8112,7 +8095,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 39014,
@@ -8125,7 +8108,7 @@
         "is_full_closure": false,
         "lat": 41.2544212341309,
         "lon": -111.85994720459,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 39113,
@@ -8138,7 +8121,7 @@
         "is_full_closure": false,
         "lat": 41.1372184753418,
         "lon": -111.862312316895,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 39247,
@@ -8151,7 +8134,7 @@
         "is_full_closure": false,
         "lat": 41.1396598815918,
         "lon": -111.853317260742,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 39534,
@@ -8164,7 +8147,7 @@
         "is_full_closure": false,
         "lat": 40.9892196655273,
         "lon": -111.905921936035,
-        "last_updated": 1796669976
+        "last_updated": 1796672316
       },
       {
         "id": 40056,
@@ -8191,6 +8174,19 @@
         "lat": 40.7676811218262,
         "lon": -111.949775695801,
         "last_updated": 1796669615
+      },
+      {
+        "id": 40061,
+        "type": "accidentsAndIncidents",
+        "subtype": "traffic incident",
+        "roadway": "I-15",
+        "direction": "SB",
+        "description": "Crash, SB I-15 at MP 90 (N of Lunt Park Rest Area, Paragonah). Left Lane (of 2 Lanes) Blocked, Left Shoulder Blocked, Right Shoulder Blocked.",
+        "severity": "Minor",
+        "is_full_closure": false,
+        "lat": 37.9931144714355,
+        "lon": -112.730941772461,
+        "last_updated": 1796670526
       }
     ],
     "alerts": []
@@ -8199,11 +8195,11 @@
     {
       "id": "ogden_canyon",
       "name": "Ogden Canyon (SR-39)",
-      "current_speed": 32,
+      "current_speed": 31,
       "free_flow_speed": 39,
-      "current_travel_time": 552,
+      "current_travel_time": 574,
       "free_flow_travel_time": 455,
-      "confidence": 0.923871,
+      "confidence": 0.918769,
       "road_closure": false,
       "coordinates": [
         [
@@ -13727,11 +13723,11 @@
     {
       "id": "i15_12th_st",
       "name": "I-15 Ogden (12th St)",
-      "current_speed": 35,
+      "current_speed": 25,
       "free_flow_speed": 35,
-      "current_travel_time": 240,
+      "current_travel_time": 336,
       "free_flow_travel_time": 240,
-      "confidence": 1,
+      "confidence": 0.996342,
       "road_closure": false,
       "coordinates": [
         [
@@ -14259,9 +14255,9 @@
     {
       "id": "i15_2700_n",
       "name": "I-15 Pleasant View (2700 N)",
-      "current_speed": 27,
+      "current_speed": 24,
       "free_flow_speed": 35,
-      "current_travel_time": 141,
+      "current_travel_time": 156,
       "free_flow_travel_time": 107,
       "confidence": 1,
       "road_closure": false,
@@ -14519,8 +14515,8 @@
         "name": "Snowbasin",
         "current_period": {
           "number": 1,
-          "name": "This Afternoon",
-          "startTime": "2026-12-07T12:00:00-07:00",
+          "name": "Today",
+          "startTime": "2026-12-07T08:00:00-07:00",
           "endTime": "2026-12-07T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 26,
@@ -14530,20 +14526,20 @@
             "unitCode": "wmoUnit:percent",
             "value": 1
           },
-          "windSpeed": "2 mph",
+          "windSpeed": "3 mph",
           "windDirection": "WNW",
           "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
           "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. West northwest wind around 2 mph."
+          "detailedForecast": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. Wind chill values as low as 5. West northwest wind around 3 mph."
         },
         "upcoming": [
           {
-            "name": "This Afternoon",
+            "name": "Today",
             "temp": 26,
             "unit": "F",
-            "wind": "2 mph",
+            "wind": "3 mph",
             "short": "Sunny",
-            "detail": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. West northwest wind around 2 mph."
+            "detail": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. Wind chill values as low as 5. West northwest wind around 3 mph."
           },
           {
             "name": "Tonight",
@@ -14656,7 +14652,7 @@
         "current_period": {
           "number": 1,
           "name": "Today",
-          "startTime": "2026-12-07T11:00:00-07:00",
+          "startTime": "2026-12-07T08:00:00-07:00",
           "endTime": "2026-12-07T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 20,
@@ -14666,20 +14662,20 @@
             "unitCode": "wmoUnit:percent",
             "value": 1
           },
-          "windSpeed": "3 mph",
-          "windDirection": "WNW",
+          "windSpeed": "5 mph",
+          "windDirection": "W",
           "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
           "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 20, with temperatures falling to around 16 in the afternoon. Wind chill values as low as 10. West northwest wind around 3 mph."
+          "detailedForecast": "Sunny. High near 20, with temperatures falling to around 16 in the afternoon. Wind chill values as low as 3. West wind around 5 mph."
         },
         "upcoming": [
           {
             "name": "Today",
             "temp": 20,
             "unit": "F",
-            "wind": "3 mph",
+            "wind": "5 mph",
             "short": "Sunny",
-            "detail": "Sunny. High near 20, with temperatures falling to around 16 in the afternoon. Wind chill values as low as 10. West northwest wind around 3 mph."
+            "detail": "Sunny. High near 20, with temperatures falling to around 16 in the afternoon. Wind chill values as low as 3. West wind around 5 mph."
           },
           {
             "name": "Tonight",
@@ -14792,7 +14788,7 @@
         "current_period": {
           "number": 1,
           "name": "Today",
-          "startTime": "2026-12-07T11:00:00-07:00",
+          "startTime": "2026-12-07T09:00:00-07:00",
           "endTime": "2026-12-07T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 31,
@@ -14802,20 +14798,20 @@
             "unitCode": "wmoUnit:percent",
             "value": 1
           },
-          "windSpeed": "2 mph",
+          "windSpeed": "0 to 3 mph",
           "windDirection": "WNW",
           "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
           "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. West northwest wind around 2 mph."
+          "detailedForecast": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. Wind chill values as low as 10. West northwest wind 0 to 3 mph."
         },
         "upcoming": [
           {
             "name": "Today",
             "temp": 31,
             "unit": "F",
-            "wind": "2 mph",
+            "wind": "0 to 3 mph",
             "short": "Sunny",
-            "detail": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. West northwest wind around 2 mph."
+            "detail": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. Wind chill values as low as 10. West northwest wind 0 to 3 mph."
           },
           {
             "name": "Tonight",
@@ -14928,7 +14924,7 @@
         "current_period": {
           "number": 1,
           "name": "Today",
-          "startTime": "2026-12-07T11:00:00-07:00",
+          "startTime": "2026-12-07T08:00:00-07:00",
           "endTime": "2026-12-07T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 31,
@@ -14938,20 +14934,20 @@
             "unitCode": "wmoUnit:percent",
             "value": 1
           },
-          "windSpeed": "2 mph",
+          "windSpeed": "3 mph",
           "windDirection": "W",
           "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
           "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. West wind around 2 mph."
+          "detailedForecast": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. Wind chill values as low as 7. West wind around 3 mph."
         },
         "upcoming": [
           {
             "name": "Today",
             "temp": 31,
             "unit": "F",
-            "wind": "2 mph",
+            "wind": "3 mph",
             "short": "Sunny",
-            "detail": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. West wind around 2 mph."
+            "detail": "Sunny. High near 31, with temperatures falling to around 25 in the afternoon. Wind chill values as low as 7. West wind around 3 mph."
           },
           {
             "name": "Tonight",
@@ -15130,19 +15126,19 @@
   },
   "resort_weather": {
     "powder_mountain": {
-      "temp_f": 22,
+      "temp_f": 23,
       "condition": null,
-      "wind": "3.16",
+      "wind": "3.82",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
-      "temp_f": 25,
+      "temp_f": 26,
       "condition": "Sunny",
-      "wind": "SE 2 MPH",
+      "wind": "SSW 2 MPH",
       "source_url": "https://www.nordicvalley.ski/wp-content/uploads/sites/10/m-json/weather.json"
     },
     "snowbasin": {
-      "temp_f": 25,
+      "temp_f": 24,
       "condition": "Sunny",
       "wind": "0 mph",
       "source_url": "https://www.snowbasin.com/the-mountain/mountain-report/"
@@ -15151,36 +15147,36 @@
   "pws": {
     "KUTEDEN87": {
       "station_id": "KUTEDEN87",
-      "temp_f": 23,
+      "temp_f": 25,
       "wind_mph": 2,
       "wind_gust_mph": 2,
-      "winddir": 210,
-      "humidity": 84,
+      "winddir": 168,
+      "humidity": 83,
       "pressure_in": 30.32,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 12:00:28"
+      "obs_time_local": "2026-12-07 12:40:28"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
       "temp_f": 25,
-      "wind_mph": 0,
+      "wind_mph": 3,
       "wind_gust_mph": 6,
-      "winddir": 270,
-      "humidity": 83,
+      "winddir": 135,
+      "humidity": 82,
       "pressure_in": 30.22,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 12:00:33"
+      "obs_time_local": "2026-12-07 12:40:28"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
-      "temp_f": 25,
-      "wind_mph": 3,
-      "wind_gust_mph": 3,
-      "winddir": 87,
-      "humidity": 82,
+      "temp_f": 27,
+      "wind_mph": 0,
+      "wind_gust_mph": 0,
+      "winddir": 208,
+      "humidity": 79,
       "pressure_in": 29.94,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 11:59:00"
+      "obs_time_local": "2026-12-07 12:39:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
@@ -15188,32 +15184,32 @@
       "wind_mph": 0,
       "wind_gust_mph": 0,
       "winddir": 189,
-      "humidity": 90,
-      "pressure_in": 30.62,
+      "humidity": 89,
+      "pressure_in": 30.6,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 11:59:00"
+      "obs_time_local": "2026-12-07 12:39:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
-      "temp_f": 20,
+      "temp_f": 21,
       "wind_mph": 0,
-      "wind_gust_mph": 3,
-      "winddir": 84,
-      "humidity": 91,
-      "pressure_in": 30.63,
+      "wind_gust_mph": 1,
+      "winddir": 38,
+      "humidity": 90,
+      "pressure_in": 30.62,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 12:00:20"
+      "obs_time_local": "2026-12-07 12:30:21"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
-      "temp_f": 25,
-      "wind_mph": 2,
-      "wind_gust_mph": 2,
-      "winddir": 96,
+      "temp_f": 26,
+      "wind_mph": 0,
+      "wind_gust_mph": 0,
+      "winddir": 81,
       "humidity": 81,
-      "pressure_in": 30.32,
+      "pressure_in": 30.31,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 11:55:00"
+      "obs_time_local": "2026-12-07 12:35:00"
     }
   }
 }
