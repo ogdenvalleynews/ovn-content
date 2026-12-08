@@ -1,6 +1,6 @@
 /* ==========================================================================
    ovn-engine.css — Unified Ogden Valley News Feed, Reader, Flipbook & Events
-   Host via GitHub Pages: https://ogdenvalleynews.github.io/ovn-content/ovn-engine.css
+   Host via GitHub Pages: https://apollux57.github.io/ovn-content/ovn-engine.css
    Updated for OVN Publisher v22 (Unified Photo Galleries, Paragraph Spacing,
    Alignment, Fonts, Colors, Sup/Sub, 8 Bullet Styles, and 0.25in Tab Indentation)
    ========================================================================== */
@@ -89,17 +89,12 @@
 .ovn-feed .ovn-thumb {
   width: 150px;
   height: 112px;
-  aspect-ratio: 4 / 3;
-  display: block;
-  object-fit: cover;
-  object-position: center center;
+  object-fit: contain;
+  object-position: center;
   border-radius: 4px;
   border: none;
   flex-shrink: 0;
   background: #fff;
-}
-.ovn-feed .ovn-thumb.ovn-thumb-fit {
-  object-fit: scale-down;
 }
 .ovn-feed .ovn-summary { flex: 1; min-width: 0; }
 .ovn-feed .ovn-title {
@@ -1080,55 +1075,8 @@
 
 /* Mobile Responsive */
 @media (max-width: 600px) {
-  .ovn-feed .ovn-card {
-    --ovn-mobile-thumb: 105px;
-    display: grid;
-    grid-template-columns: var(--ovn-mobile-thumb) 1fr;
-    grid-template-rows: auto auto auto auto 1fr;
-    column-gap: 12px;
-    row-gap: 0;
-    align-items: start;
-  }
-  .ovn-feed .ovn-summary {
-    display: contents;
-  }
-  .ovn-feed .ovn-thumb {
-    grid-column: 1;
-    grid-row: 1 / 6;
-    width: var(--ovn-mobile-thumb);
-    height: var(--ovn-mobile-thumb);
-    aspect-ratio: 1 / 1;
-    margin: 0;
-  }
-  .ovn-feed .ovn-gs-sec-badge {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: start;
-  }
-  .ovn-feed .ovn-title {
-    grid-column: 2;
-    grid-row: 2;
-  }
-  .ovn-feed .ovn-lifespan {
-    grid-column: 2;
-    grid-row: 3;
-  }
-  .ovn-feed .ovn-meta {
-    grid-column: 2;
-    grid-row: 4;
-  }
-  .ovn-feed .ovn-excerpt {
-    grid-column: 1 / -1;
-    grid-row: 6;
-    margin: 8px 0 0 0 !important;
-  }
-  .ovn-feed .ovn-card:not(:has(.ovn-thumb)) {
-    display: block;
-  }
-  .ovn-feed .ovn-card:not(:has(.ovn-thumb)) .ovn-excerpt {
-    margin: 4px 0 0 0 !important;
-  }
-
+  .ovn-feed .ovn-card { flex-direction: column; gap: 8px; }
+  .ovn-feed .ovn-thumb { width: 150px; height: 112px; }
   .ovn-feed .ovn-portrait-wrap { float: none; width: 100%; max-width: 260px; margin: 0 auto 12px auto; }
   .ovn-feed .ovn-inline-fig.ovn-align-left,
   .ovn-feed .ovn-inline-fig.ovn-align-right,
