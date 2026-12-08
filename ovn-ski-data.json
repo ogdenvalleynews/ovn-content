@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T23:40:44.833811+00:00",
+  "updated_utc": "2026-12-08T00:00:47.576350+00:00",
   "udot": {
     "cameras": [
       {
@@ -5570,7 +5570,7 @@
         "name": "I-15 NB @ 600 S / MP 255, SPF",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nUNIV PKWY\t13min\nSLC\t1hr 3min"
+          "TIME TO\nUNIV PKWY\t13min\nSLC\t1hr 18min"
         ],
         "lat": 40.104442,
         "lon": -111.680033
@@ -5589,7 +5589,7 @@
         "name": "I-15 SB @ 350 N / MP 308.92, SLC",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nAIRPORT\t5min\n7200 S\t12min"
+          "TIME TO\nAIRPORT\t5min\n7200 S\t11min"
         ],
         "lat": 40.776706,
         "lon": -111.910922
@@ -5598,7 +5598,7 @@
         "name": "I-80 WB @ Milepost 84.73, TE",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nWENDOVER\t1hr 11min"
+          "TIME TO\nWENDOVER\t1hr 12min"
         ],
         "lat": 40.706238,
         "lon": -112.508751
@@ -5607,7 +5607,7 @@
         "name": "I-80 WB @ Mouth of Parley's Canyon / MP 129.64, SL",
         "roadway": "I-80",
         "messages": [
-          "TIME TO  I-15\nVIA I-80\t7min\nVIA I-215\t12min"
+          "TIME TO  I-15\nVIA I-80\t7min\nVIA I-215\t11min"
         ],
         "lat": 40.721903,
         "lon": -111.776382
@@ -5616,7 +5616,7 @@
         "name": "I-80 WB @ 3400 W / MP 116.21, SLC",
         "roadway": "I-80",
         "messages": [
-          "TOOELE\nVIA I-80\t18min\nVIA SR-201\t26min"
+          "TOOELE\nVIA I-80\t18min\nVIA SR-201\t27min"
         ],
         "lat": 40.765981,
         "lon": -111.970596
@@ -5634,7 +5634,7 @@
         "name": "I-80 WB @ Lake Point / MP 100, TE",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nWENDOVER\t1hr 22min"
+          "TIME TO\nWENDOVER\t1hr 23min"
         ],
         "lat": 40.709873,
         "lon": -112.24946
@@ -5643,7 +5643,7 @@
         "name": "I-80 WB @ MP 105.5, SL",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nTOOELE\t10min\nWENDOVER\t1hr 26min"
+          "TIME TO\nTOOELE\t10min\nWENDOVER\t1hr 28min"
         ],
         "lat": 40.757853,
         "lon": -112.168192
@@ -5697,7 +5697,7 @@
         "name": "I-15 NB @ 1900 N / MP 311.16, SLC",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nSR-177\t11min\nLAYTON\t24min"
+          "TIME TO\nSR-177\t9min\nLAYTON\t19min"
         ],
         "lat": 40.807085,
         "lon": -111.922854
@@ -5706,7 +5706,7 @@
         "name": "I-15 NB @ 2700 S / MP 54.1, RN",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBEAVER CITY     \t45min\nFILLMORE CTY \t1hr 24min"
+          "TIME TO\nBEAVER CITY     \t46min\nFILLMORE CTY \t1hr 26min"
         ],
         "lat": 37.627782,
         "lon": -113.119951
@@ -5733,7 +5733,7 @@
         "name": "I-15 NB @ 800 S / MP 327.4, KAY",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nANTELOPE DR\t5min\nOGDEN 31 ST\t16min"
+          "TIME TO\nANTELOPE DR\t5min\nOGDEN 31 ST\t15min"
         ],
         "lat": 41.021291,
         "lon": -111.941915
@@ -5796,7 +5796,7 @@
         "name": "I-80 EB @ 400 E / MP 123.7, SSL",
         "roadway": "I-80",
         "messages": [
-          "U OF U\nVIA 700 E\t9min\nVIA FOOTHILL\t13min"
+          "U OF U\nVIA 700 E\t10min\nVIA FOOTHILL\t13min"
         ],
         "lat": 40.717777,
         "lon": -111.880924
@@ -5841,8 +5841,8 @@
         "name": "I-15 NB @ 700 N / MP 314.74, NSL",
         "roadway": "I-15",
         "messages": [
-          "ANTELOPE DR\nVIA I-15\t22min\nVIA US89\t22min",
-          "ANTELOPE DR\n\nVIA SR-177\t21min"
+          "ANTELOPE DR\nVIA I-15\t20min\nVIA US89\t19min",
+          "ANTELOPE DR\n\nVIA SR-177\t20min"
         ],
         "lat": 40.8555,
         "lon": -111.906137
@@ -5851,7 +5851,7 @@
         "name": "I-15 NB @ 8050 S / MP 296.85, MDV",
         "roadway": "I-15",
         "messages": [
-          "RIGHT   LANES   BLKD\n3   MILES   AHEAD\nREDUCE   SPEED"
+          "TIME TO\nI-80 EAST\t28min\nAIRPORT\t35min"
         ],
         "lat": 40.603771,
         "lon": -111.904463
@@ -5869,7 +5869,7 @@
         "name": "I-15 SB @ Milepost 246.48, STQ",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nNEPHI\t17min\nST GEORGE\t3hr 3min"
+          "TIME TO\nNEPHI\t17min\nST GEORGE\t3hr 4min"
         ],
         "lat": 39.997945,
         "lon": -111.763864
@@ -5932,7 +5932,7 @@
         "name": "I-80 WB @ Milepost 135.4, SL",
         "roadway": "I-80",
         "messages": [
-          "65"
+          "55"
         ],
         "lat": 40.744087,
         "lon": -111.684962
@@ -5950,7 +5950,7 @@
         "name": "I-15 NB @ Milepost 14.02, WAS",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t35min\nZION PARK\t46min"
+          "TIME TO\nCEDAR CITY\t39min\nZION PARK\t44min"
         ],
         "lat": 37.153049,
         "lon": -113.479415
@@ -5959,7 +5959,7 @@
         "name": "I-15 SB @ I-70 / Cove Fort / MP 135.25, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t58min\nST GEORGE\t1hr 36min"
+          "TIME TO\nCEDAR CITY\t59min\nST GEORGE\t1hr 37min"
         ],
         "lat": 38.600974,
         "lon": -112.608983
@@ -5986,7 +5986,7 @@
         "name": "I-15 SB @ Beaver / MP 113.3, BV",
         "roadway": "I-15",
         "messages": [
-          "CEDAR CITY\n43min",
+          "CEDAR CITY\n44min",
           "ST GEORGE\n1hr 22min"
         ],
         "lat": 38.312656,
@@ -5996,7 +5996,7 @@
         "name": "I-15 SB @ Scipio / MP 190.66, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nFILLMORE\t19min\nCEDAR CITY\t1hr 41min"
+          "TIME TO\nFILLMORE\t19min\nCEDAR CITY\t1hr 42min"
         ],
         "lat": 39.280265,
         "lon": -112.094556
@@ -6023,7 +6023,7 @@
         "name": "I-15 NB @ Milepost 246.48, STQ",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nPROVO\t17min\nSLC\t1hr 14min"
+          "TIME TO\nPROVO\t17min\nSLC\t1hr 32min"
         ],
         "lat": 39.997945,
         "lon": -111.762672
@@ -6079,7 +6079,7 @@
         "name": "I-15 NB @ Beaver / MP 106, BV",
         "roadway": "I-15",
         "messages": [
-          "I-70\n19min"
+          "I-70\n20min"
         ],
         "lat": 38.209103,
         "lon": -112.646606
@@ -6088,7 +6088,7 @@
         "name": "I-15 NB @ Milepost 90.05, RN",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBEAVER\t17min\nRICHFIELD\t1hr 3min"
+          "TIME TO\nBEAVER\t17min\nRICHFIELD\t1hr 5min"
         ],
         "lat": 38.017388,
         "lon": -112.717684
@@ -6115,8 +6115,7 @@
         "name": "I-15 NB @ 9800 S / MP 294.59, SND",
         "roadway": "I-15",
         "messages": [
-          "RIGHT   LANES   BLKD\n5   MILES   AHEAD\nEXPECT   DELAY",
-          "RIGHT   LANES   BLKD\n5   MILES   AHEAD\nUSE   NB   I-215"
+          "NO_MESSAGE"
         ],
         "lat": 40.571166,
         "lon": -111.899561
@@ -6125,7 +6124,7 @@
         "name": "I-15 NB @ Milepos 24.35, LED",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t26min\nBEAVER\t1hr 5min"
+          "TIME TO\nCEDAR CITY\t26min\nBEAVER\t1hr 6min"
         ],
         "lat": 37.244814,
         "lon": -113.351955
@@ -6144,7 +6143,7 @@
         "name": "I-80 WB @ Milepost 136.93, SL",
         "roadway": "I-80",
         "messages": [
-          "65"
+          "55"
         ],
         "lat": 40.743791,
         "lon": -111.658471
@@ -6153,7 +6152,7 @@
         "name": "I-15 NB @ 4000 S / MP 340.76, RDL",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\n12TH ST\t4min\n2700 N\t8min"
+          "TIME TO\n12TH ST\t4min\n2700 N\t9min"
         ],
         "lat": 41.190539,
         "lon": -112.003726
@@ -6198,7 +6197,7 @@
         "name": "I-15 SB @ 4800 S / MP 301.15, MUR",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBANGERTER HWY\t19min\nTIMP HWY\t26min"
+          "TIME TO\nBANGERTER HWY\t20min\nTIMP HWY\t25min"
         ],
         "lat": 40.667325,
         "lon": -111.901867
@@ -6216,7 +6215,7 @@
         "name": "I-15 SB @ 8200 S / MP 296.64, MDV",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBANGERTER\t11min\nTIMP HWY\t17min"
+          "TIME TO\nBANGERTER\t12min\nTIMP HWY\t18min"
         ],
         "lat": 40.601832,
         "lon": -111.904506
@@ -6243,7 +6242,7 @@
         "name": "I-80 EB @ 1200 W / MP 118.45, SLC",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nPARK CITY\t22min\nLAS VEGAS\t5hr 35min"
+          "TIME TO\nPARK CITY\t22min\nLAS VEGAS\t5hr 37min"
         ],
         "lat": 40.764267,
         "lon": -111.925753
@@ -6252,7 +6251,7 @@
         "name": "I-80 EB @ 3400 W / MP 116.21, SLC",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nOGDEN\t43min\nPROVO\t51min"
+          "TIME TO\nOGDEN\t44min\nPROVO\t56min"
         ],
         "lat": 40.764258,
         "lon": -111.969265
@@ -6288,7 +6287,7 @@
         "name": "I-80 WB @ Mountain Dell / MP 134.54, SL",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nI-215\t6min\nAIRPORT\t18min"
+          "LEFT LANE BLKD\nAHEAD\nSLOW DOWN NOW"
         ],
         "lat": 40.748347,
         "lon": -111.696844
@@ -6297,7 +6296,7 @@
         "name": "I-80 WB @ Silvercreek Jct / US-40 / MP 147.5, SU",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nHEBER\t14min\nPROVO\t43min"
+          "TIME TO\nHEBER\t14min\nPROVO\t44min"
         ],
         "lat": 40.736949,
         "lon": -111.488399
@@ -6306,7 +6305,7 @@
         "name": "I-15 NB @ 1100 S / MP 333.54, CFD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\n5600 S\t5min\n31 ST\t8min"
+          "TIME TO\n5600 S\t6min\n31 ST\t9min"
         ],
         "lat": 41.097949,
         "lon": -111.998105
@@ -6352,7 +6351,7 @@
         "name": "I-80 EB @ Jeremy Ranch / MP 142.61, SU",
         "roadway": "I-80",
         "messages": [
-          "TO PARK CITY SR248\nVIA KIMBALL JCT\n10min",
+          "TO PARK CITY SR248\nVIA KIMBALL JCT\n9min",
           "TO PARK CITY SR248\nVIA US-40\n12min"
         ],
         "lat": 40.744542,
@@ -6407,7 +6406,7 @@
         "name": "I-15 NB @ 4000 S / MP 302.45, SL",
         "roadway": "I-15",
         "messages": [
-          "AIRPORT\nVIA I-80\t9min\nVIA SR-201\t12min"
+          "AIRPORT\nVIA I-80\t9min\nVIA SR-201\t11min"
         ],
         "lat": 40.685031,
         "lon": -111.902124
@@ -6452,8 +6451,8 @@
         "name": "I-15 NB @1100 N / MP 320.42, CVL",
         "roadway": "I-15",
         "messages": [
-          "RIGHT LANE CLOSED\n3 MILES AHEAD\nUSE CAUTION",
-          "CONGESTION\nAHEAD\nUSE CAUTION"
+          "ANTELOPE DR\nVIA I-15\t32min\nVIA US-89\t14min",
+          "ANTELOPE DR\n\nVIA SR-177\t15min"
         ],
         "lat": 40.929596,
         "lon": -111.889915
@@ -6471,7 +6470,7 @@
         "name": "I-15 NB @ Milepost 0.28, STG",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nZION PARK\t58min\nCEDAR CITY\t48min"
+          "TIME TO\nZION PARK\t56min\nCEDAR CITY\t51min"
         ],
         "lat": 37.004178,
         "lon": -113.618146
@@ -6543,7 +6542,7 @@
         "name": "I-80 EB @ Wendover / UT MP -1.4 / NV MP 409.25, WEN",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nTOOELE\t1hr 13min\nSLC\t1hr 33min"
+          "TIME TO\nTOOELE\t1hr 14min\nSLC\t1hr 33min"
         ],
         "lat": 40.735712,
         "lon": -114.052926
@@ -6562,7 +6561,7 @@
         "name": "I-15 SB @ 3900 S / MP 302.57, SSL",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBANGERTER HWY\t21min\nTIMP HWY\t27min"
+          "TIME TO\nBANGERTER HWY\t21min\nTIMP HWY\t26min"
         ],
         "lat": 40.687537,
         "lon": -111.903283
@@ -6571,8 +6570,7 @@
         "name": "I-15 NB @ 11450 S / MP 292.46, DPR",
         "roadway": "I-15",
         "messages": [
-          "RIGHT   LANES   BLKD\n7   MILES   AHEAD\nEXPECT   DELAY",
-          "RIGHT   LANES   BLKD\n5   MILES   AHEAD\nUSE   I-215   W"
+          "AIRPORT\nVIA I-215\t30min\nVIA I-15\t52min"
         ],
         "lat": 40.542126,
         "lon": -111.893833
@@ -6581,7 +6579,7 @@
         "name": "I-15 NB @ 1300 S / MP 306.41, SLC",
         "roadway": "I-15",
         "messages": [
-          "LAYTON\nVIA I-15\t29min\nVIA LEGACY\t27min"
+          "LAYTON\nVIA I-15\t25min\nVIA LEGACY\t26min"
         ],
         "lat": 40.74264,
         "lon": -111.903948
@@ -7264,11 +7262,11 @@
         "roadway": "",
         "lat": 38.7379,
         "lon": -112.5844,
-        "air_temp": "28.15",
+        "air_temp": "27.76",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "3.52",
-        "wind_gust": "5.70"
+        "wind_speed": "1.62",
+        "wind_gust": "4.16"
       },
       {
         "station": "US-89 @ MP 406 Weber River",
@@ -7982,24 +7980,7 @@
         "polyline": "sz~xFvh}iTk@h@sCjDqCbFsB~Gq@vFKfFMhGEnFe@vGw@jFcBfFuCpFaC`DgBfCeBxBkE|FsBzFuAlEiArEq@jEi@vGMrGC~H?fLDtEGhFBzFOzIu@rGsAzHkBtFuDbHcDfEmDrCgEfDsFbBaMtBiMfCcH^iGg@sLmDeIsBsEaAmGZyEnAiGtDmDxDwG~G{FzGyFhKoDvJsCtJ{DdJwNlPsPjPqPhQ_JnIiDdGmFfPyHdLkPhPkP|OuP~OiPzO}OdOgPtTaKpYuMr]gB|C"
       }
     ],
-    "plows": [
-      {
-        "id": 267177,
-        "name": "1M2GR4GCXNM029027",
-        "lat": 41.137558,
-        "lon": -111.799548,
-        "bearing": "97",
-        "last_updated": 1796686738
-      },
-      {
-        "id": 267178,
-        "name": "1M2GR4GC6NM029011",
-        "lat": 41.137361,
-        "lon": -111.797344,
-        "bearing": "96",
-        "last_updated": 1796686748
-      }
-    ],
+    "plows": [],
     "events": [
       {
         "id": 37257,
@@ -8012,7 +7993,7 @@
         "is_full_closure": false,
         "lat": 41.1398811340332,
         "lon": -112.061683654785,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 37264,
@@ -8025,7 +8006,7 @@
         "is_full_closure": false,
         "lat": 40.7536087036133,
         "lon": -111.57202911377,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 37356,
@@ -8038,7 +8019,7 @@
         "is_full_closure": false,
         "lat": 41.1846084594727,
         "lon": -112.011108398438,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 37551,
@@ -8051,7 +8032,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 37552,
@@ -8064,7 +8045,7 @@
         "is_full_closure": false,
         "lat": 40.9654884338379,
         "lon": -111.890907287598,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 38315,
@@ -8077,7 +8058,7 @@
         "is_full_closure": false,
         "lat": 41.0032272338867,
         "lon": -111.92830657959,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 38319,
@@ -8090,7 +8071,7 @@
         "is_full_closure": false,
         "lat": 40.9887390136719,
         "lon": -111.901420593262,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 38320,
@@ -8103,7 +8084,7 @@
         "is_full_closure": false,
         "lat": 40.9921798706055,
         "lon": -111.903396606445,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 38332,
@@ -8116,7 +8097,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 39014,
@@ -8129,7 +8110,7 @@
         "is_full_closure": false,
         "lat": 41.2544212341309,
         "lon": -111.85994720459,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 39113,
@@ -8142,7 +8123,7 @@
         "is_full_closure": false,
         "lat": 41.1372184753418,
         "lon": -111.862312316895,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 39247,
@@ -8155,7 +8136,7 @@
         "is_full_closure": false,
         "lat": 41.1396598815918,
         "lon": -111.853317260742,
-        "last_updated": 1796686776
+        "last_updated": 1796687915
       },
       {
         "id": 39534,
@@ -8168,20 +8149,7 @@
         "is_full_closure": false,
         "lat": 40.9892196655273,
         "lon": -111.905921936035,
-        "last_updated": 1796686776
-      },
-      {
-        "id": 40073,
-        "type": "accidentsAndIncidents",
-        "subtype": "traffic incident",
-        "roadway": "I-15",
-        "direction": "Unknown",
-        "description": "Crash, NB I-15 at US-89 Interchange, Farmington. Right Lane (of 5 Lanes) Blocked, Right Shoulder Blocked.",
-        "severity": "Minor",
-        "is_full_closure": false,
-        "lat": 40.9811973571777,
-        "lon": -111.897201538086,
-        "last_updated": 1796684267
+        "last_updated": 1796687915
       },
       {
         "id": 40076,
@@ -8189,12 +8157,12 @@
         "subtype": "traffic incident",
         "roadway": "I-15",
         "direction": "Unknown",
-        "description": "Crash, NB I-15 N of I-215 S Interchange. 3 Right Lanes (of 6 Lanes) Blocked, Right Shoulder Blocked.",
-        "severity": "Minor",
+        "description": "Crash, NB I-15 N of I-215 S Interchange. No Lanes Blocked.",
+        "severity": "Intermediate",
         "is_full_closure": false,
         "lat": 40.6410102844238,
         "lon": -111.902984619141,
-        "last_updated": 1796685707
+        "last_updated": 1796687744
       },
       {
         "id": 40077,
@@ -8208,18 +8176,26 @@
         "lat": 41.1304168701172,
         "lon": -112.025131225586,
         "last_updated": 1796685031
+      },
+      {
+        "id": 40079,
+        "type": "accidentsAndIncidents",
+        "subtype": "traffic incident",
+        "roadway": "I-80",
+        "direction": "WB",
+        "description": "Disabled Vehicle, WB I-80 at MP 133.8 (East Canyon). Left Lane (of 3 Lanes) Blocked.",
+        "severity": "Minor",
+        "is_full_closure": false,
+        "lat": 40.7516174316406,
+        "lon": -111.716873168945,
+        "last_updated": 1796687306
       }
     ],
     "alerts": [
       {
-        "id": 2777,
-        "message": "Crash: Right lanes are blocked NB I-15 at MP 323, Farmington. ",
-        "high_importance": false
-      },
-      {
         "id": 2778,
-        "message": "Crash: Right lanes are blocked NB I-15 at MP 299, 5800 S Murray/. Expect Heavy Delays in the area. ",
-        "high_importance": true
+        "message": "Crash Update: All lanes are now open NB I-15 at MP 299, 5800 S Murray/. Expect residual Delays in the area. ",
+        "high_importance": false
       }
     ]
   },
@@ -8227,11 +8203,11 @@
     {
       "id": "ogden_canyon",
       "name": "Ogden Canyon (SR-39)",
-      "current_speed": 35,
-      "free_flow_speed": 39,
-      "current_travel_time": 512,
-      "free_flow_travel_time": 455,
-      "confidence": 0.960922,
+      "current_speed": 40,
+      "free_flow_speed": 40,
+      "current_travel_time": 448,
+      "free_flow_travel_time": 448,
+      "confidence": 1,
       "road_closure": false,
       "coordinates": [
         [
@@ -13756,10 +13732,10 @@
       "id": "i15_12th_st",
       "name": "I-15 Ogden (12th St)",
       "current_speed": 24,
-      "free_flow_speed": 35,
-      "current_travel_time": 345,
-      "free_flow_travel_time": 236,
-      "confidence": 0.99924,
+      "free_flow_speed": 34,
+      "current_travel_time": 354,
+      "free_flow_travel_time": 244,
+      "confidence": 0.998171,
       "road_closure": false,
       "coordinates": [
         [
@@ -14287,10 +14263,10 @@
     {
       "id": "i15_2700_n",
       "name": "I-15 Pleasant View (2700 N)",
-      "current_speed": 26,
-      "free_flow_speed": 36,
-      "current_travel_time": 145,
-      "free_flow_travel_time": 105,
+      "current_speed": 29,
+      "free_flow_speed": 35,
+      "current_travel_time": 132,
+      "free_flow_travel_time": 107,
       "confidence": 1,
       "road_closure": false,
       "coordinates": [
@@ -14548,7 +14524,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-07T13:00:00-07:00",
+          "startTime": "2026-12-07T14:00:00-07:00",
           "endTime": "2026-12-07T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 26,
@@ -14559,10 +14535,10 @@
             "value": 0
           },
           "windSpeed": "2 mph",
-          "windDirection": "WNW",
+          "windDirection": "W",
           "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
           "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. West northwest wind around 2 mph."
+          "detailedForecast": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. West wind around 2 mph."
         },
         "upcoming": [
           {
@@ -14571,7 +14547,7 @@
             "unit": "F",
             "wind": "2 mph",
             "short": "Sunny",
-            "detail": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. West northwest wind around 2 mph."
+            "detail": "Sunny. High near 26, with temperatures falling to around 22 in the afternoon. West wind around 2 mph."
           },
           {
             "name": "Tonight",
@@ -14820,7 +14796,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-07T15:00:00-07:00",
+          "startTime": "2026-12-07T14:00:00-07:00",
           "endTime": "2026-12-07T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 31,
@@ -14956,7 +14932,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-07T16:00:00-07:00",
+          "startTime": "2026-12-07T14:00:00-07:00",
           "endTime": "2026-12-07T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 31,
@@ -15098,20 +15074,20 @@
       "reference_for": "Snowbasin / Nordic Valley",
       "snow_depth_in": 20,
       "snow_24h_in": 0,
-      "swe_in": 5.7,
-      "temp_f": 19.0,
-      "observed_at": "2026-12-07 00:00"
+      "swe_in": 5.8,
+      "temp_f": 20.7,
+      "observed_at": "2026-12-07 15:00"
     },
     "monte_cristo": {
       "name": "Monte Cristo",
       "triplet": "634:UT:SNTL",
       "elevation_ft": 8960,
       "reference_for": "Powder Mountain / Upper Valley",
-      "snow_depth_in": 30,
+      "snow_depth_in": 29,
       "snow_24h_in": 0,
       "swe_in": 5.9,
-      "temp_f": 14.5,
-      "observed_at": "2026-12-07 00:00"
+      "temp_f": 19.8,
+      "observed_at": "2026-12-07 15:00"
     }
   },
   "snow_reports": {
@@ -15158,15 +15134,15 @@
   },
   "resort_weather": {
     "powder_mountain": {
-      "temp_f": 20,
+      "temp_f": 19,
       "condition": null,
-      "wind": "6.3",
+      "wind": "6.47",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
       "temp_f": 24,
-      "condition": "Sunny",
-      "wind": "W 4 MPH",
+      "condition": "Mostly Sunny",
+      "wind": "WNW 4 MPH",
       "source_url": "https://www.nordicvalley.ski/wp-content/uploads/sites/10/m-json/weather.json"
     },
     "snowbasin": {
@@ -15179,69 +15155,69 @@
   "pws": {
     "KUTEDEN87": {
       "station_id": "KUTEDEN87",
-      "temp_f": 24,
+      "temp_f": 23,
       "wind_mph": 2,
       "wind_gust_mph": 2,
-      "winddir": 192,
+      "winddir": 210,
       "humidity": 87,
       "pressure_in": 30.29,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 16:40:40"
+      "obs_time_local": "2026-12-07 17:00:40"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
       "temp_f": 24,
       "wind_mph": 0,
       "wind_gust_mph": 5,
-      "winddir": 68,
-      "humidity": 85,
+      "winddir": 315,
+      "humidity": 86,
       "pressure_in": 30.18,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 16:40:33"
+      "obs_time_local": "2026-12-07 17:00:39"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
-      "temp_f": 23,
+      "temp_f": 22,
       "wind_mph": 0,
-      "wind_gust_mph": 1,
-      "winddir": 231,
-      "humidity": 90,
-      "pressure_in": 29.91,
+      "wind_gust_mph": 0,
+      "winddir": 233,
+      "humidity": 92,
+      "pressure_in": 29.92,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 16:40:00"
+      "obs_time_local": "2026-12-07 16:59:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
-      "temp_f": 20,
+      "temp_f": 19,
       "wind_mph": 0,
       "wind_gust_mph": 0,
       "winddir": 189,
-      "humidity": 93,
-      "pressure_in": 30.6,
+      "humidity": 94,
+      "pressure_in": 30.61,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 16:40:00"
+      "obs_time_local": "2026-12-07 16:59:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
       "temp_f": 21,
-      "wind_mph": 0,
-      "wind_gust_mph": 0,
-      "winddir": 165,
+      "wind_mph": 1,
+      "wind_gust_mph": 1,
+      "winddir": 164,
       "humidity": 92,
       "pressure_in": 30.61,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 16:30:29"
+      "obs_time_local": "2026-12-07 17:00:30"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
       "temp_f": 24,
-      "wind_mph": 2,
-      "wind_gust_mph": 2,
-      "winddir": 139,
-      "humidity": 85,
-      "pressure_in": 30.27,
+      "wind_mph": 1,
+      "wind_gust_mph": 1,
+      "winddir": 126,
+      "humidity": 87,
+      "pressure_in": 30.28,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-07 16:35:00"
+      "obs_time_local": "2026-12-07 16:55:00"
     }
   }
 }
