@@ -1,14 +1,15 @@
 /* ==========================================================================
-   ovn-engine.js — Unified Ogden Valley News Feed, Reader, Flipbook, Events
-                   & Unified Site-Wide Search (/apps/search)
-   Host via GitHub Pages: https://apollux57.github.io/ovn-content/ovn-engine.js
+   ovn-engine.js (v14) — Unified Ogden Valley News Feed, Reader, Flipbook, Events
+                         & Unified Site-Wide Search (/apps/search)
+   Host via GitHub Pages: https://ogdenvalleynews.github.io/ovn-content/ovn-engine.js
    Updated for OVN Publisher v22 (Unified Photo Galleries, Paragraph Spacing,
-   Alignment, Fonts, Size, Color, Sup/Sub, 8 Bullet Styles, and 0.25in Tabs)
+   Alignment, Fonts, Size, Color, Sup/Sub, 8 Bullet Styles, 0.25in Tabs,
+   and Smart Cover/Scale-Down Card Thumbnails)
    ========================================================================== */
 (function() {
   'use strict';
 
-  var REPO_BASE = 'https://raw.githubusercontent.com/apollux57/ovn-content/main/';
+  var REPO_BASE = 'https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/';
   var EMAILJS_PUBLIC_KEY = '5iNU30CA3HTnNuwdd';
   var EMAILJS_SERVICE_ID = 'service_mig1p94';
   var EMAILJS_TEMPLATE_ID = 'template_97wixfi';
@@ -397,6 +398,31 @@
   });
 
   var memSearchCache = null;
+
+  /* ---------- Smart Card Thumbnail Fit (Cover vs. Scale-Down) ---------- */
+  function fitThumb(img) {
+    if (!img || !img.complete || !img.naturalWidth || !img.naturalHeight) return;
+    var w = img.clientWidth;
+    var h = img.clientHeight;
+    if (!w || !h) return;
+    var isSmaller = img.naturalWidth < w || img.naturalHeight < h;
+    img.classList.toggle('ovn-thumb-fit', isSmaller);
+  }
+
+  function bindThumbFits(root) {
+    var scope = root || document;
+    if (!scope.querySelectorAll) return;
+    scope.querySelectorAll('.ovn-thumb').forEach(function(img) {
+      if (!img.dataset.ovnFitBound) {
+        img.dataset.ovnFitBound = '1';
+        img.addEventListener('load', function() { fitThumb(img); });
+      }
+      fitThumb(img);
+    });
+  }
+
+  window.addEventListener('resize', function() { bindThumbFits(document); });
+  window.addEventListener('load', function() { bindThumbFits(document); });
 
   /* ---------- Shared Utilities ---------- */
   function escapeHtml(str) {
@@ -1973,6 +1999,8 @@
         listEl.innerHTML = homeSlice.map(buildCardHtml).join('');
       }
 
+      bindThumbFits(listEl);
+
       listEl.querySelectorAll('.ovn-card').forEach(function(card) {
         card.addEventListener('click', function() {
           window.location.hash = encodeURIComponent(hashPrefix + this.getAttribute('data-id'));
@@ -2538,7 +2566,7 @@
           return '<div class="ovn-card" data-gs-key="' + escapeHtml(key) + '">' +
                    thumbHtml +
                    '<div class="ovn-summary">' +
-                     '<div><span class="ovn-gs-sec-badge">' + escapeHtml(m.badge) + '</span></div>' +
+                     '<span class="ovn-gs-sec-badge">' + escapeHtml(m.badge) + '</span>' +
                      '<h2 class="ovn-title">' + highlightTermsHtml(m.title, terms) + fbBadge + '</h2>' +
                      lifespanHtml +
                      '<div class="ovn-meta">' + highlightTermsHtml(m.meta, terms) + '</div>' +
@@ -2559,6 +2587,8 @@
         '</div>' +
         pillsHtml +
         '<div class="ovn-results">' + bodyHtml + '</div>';
+
+      bindThumbFits(container);
 
       container.querySelectorAll('.ovn-gs-pill').forEach(function(btn) {
         btn.addEventListener('click', function() {
