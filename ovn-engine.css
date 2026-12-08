@@ -1,8 +1,9 @@
 /* ==========================================================================
-   ovn-engine.css — Unified Ogden Valley News Feed, Reader, Flipbook & Events
-   Host via GitHub Pages: https://apollux57.github.io/ovn-content/ovn-engine.css
+   ovn-engine.css (v14) — Unified Ogden Valley News Feed, Reader, Flipbook & Events
+   Host via GitHub Pages: https://ogdenvalleynews.github.io/ovn-content/ovn-engine.css
    Updated for OVN Publisher v22 (Unified Photo Galleries, Paragraph Spacing,
-   Alignment, Fonts, Colors, Sup/Sub, 8 Bullet Styles, and 0.25in Tab Indentation)
+   Alignment, Fonts, Colors, Sup/Sub, 8 Bullet Styles, 0.25in Tab Indentation,
+   Smart 150x112 Desktop Thumbs, and Mobile Square-Left Card Grid)
    ========================================================================== */
 
 /* Weebly Editor Placeholders — hidden immediately on live site before first paint */
@@ -89,12 +90,17 @@
 .ovn-feed .ovn-thumb {
   width: 150px;
   height: 112px;
-  object-fit: contain;
-  object-position: center;
+  aspect-ratio: 4 / 3;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
   border-radius: 4px;
   border: none;
   flex-shrink: 0;
   background: #fff;
+}
+.ovn-feed .ovn-thumb.ovn-thumb-fit {
+  object-fit: scale-down;
 }
 .ovn-feed .ovn-summary { flex: 1; min-width: 0; }
 .ovn-feed .ovn-title {
@@ -698,7 +704,6 @@
   line-height: 1.3 !important;
 }
 
-
 /* Unified Global Site Search (/apps/search) */
 .ovn-feed.ovn-global-search {
   margin: 0 auto 24px auto;
@@ -1074,9 +1079,71 @@
 }
 
 /* Mobile Responsive */
-@media (max-width: 600px) {
-  .ovn-feed .ovn-card { flex-direction: column; gap: 8px; }
-  .ovn-feed .ovn-thumb { width: 150px; height: 112px; }
+@media (max-width: 767px) {
+  .ovn-feed .ovn-card {
+    --ovn-mobile-thumb: 105px;
+    display: grid !important;
+    grid-template-columns: var(--ovn-mobile-thumb) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto 1fr !important;
+    column-gap: 12px !important;
+    row-gap: 0 !important;
+    align-items: start !important;
+  }
+  .ovn-feed .ovn-summary {
+    display: contents !important;
+  }
+  .ovn-feed .ovn-thumb {
+    grid-column: 1 !important;
+    grid-row: 1 / 5 !important;
+    width: var(--ovn-mobile-thumb) !important;
+    height: var(--ovn-mobile-thumb) !important;
+    min-width: var(--ovn-mobile-thumb) !important;
+    max-width: var(--ovn-mobile-thumb) !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 !important;
+  }
+  .ovn-feed .ovn-gs-sec-badge {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+  }
+  .ovn-feed .ovn-title {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+  .ovn-feed .ovn-lifespan {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+  }
+  .ovn-feed .ovn-meta {
+    grid-column: 1 / -1 !important;
+    grid-row: 5 !important;
+    margin: 8px 0 3px 0 !important;
+  }
+  .ovn-feed .ovn-meta:empty {
+    display: none !important;
+  }
+  .ovn-feed .ovn-excerpt {
+    grid-column: 1 / -1 !important;
+    grid-row: 6 !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+  }
+  .ovn-feed .ovn-meta:empty + .ovn-excerpt {
+    margin-top: 8px !important;
+  }
+  .ovn-feed .ovn-card:not(:has(.ovn-thumb)) {
+    display: block !important;
+  }
+  .ovn-feed .ovn-card:not(:has(.ovn-thumb)) .ovn-meta {
+    margin: 3px 0 4px 0 !important;
+  }
+  .ovn-feed .ovn-card:not(:has(.ovn-thumb)) .ovn-excerpt {
+    margin: 0 !important;
+  }
+
   .ovn-feed .ovn-portrait-wrap { float: none; width: 100%; max-width: 260px; margin: 0 auto 12px auto; }
   .ovn-feed .ovn-inline-fig.ovn-align-left,
   .ovn-feed .ovn-inline-fig.ovn-align-right,
