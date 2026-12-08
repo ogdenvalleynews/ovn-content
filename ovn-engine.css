@@ -1084,7 +1084,7 @@
     --ovn-mobile-thumb: 105px;
     display: grid !important;
     grid-template-columns: var(--ovn-mobile-thumb) minmax(0, 1fr) !important;
-    grid-template-rows: auto auto auto 1fr !important;
+    grid-template-rows: auto auto auto auto 1fr !important;
     column-gap: 12px !important;
     row-gap: 0 !important;
     align-items: start !important;
@@ -1094,7 +1094,7 @@
   }
   .ovn-feed .ovn-thumb {
     grid-column: 1 !important;
-    grid-row: 1 / 5 !important;
+    grid-row: 1 / 6 !important;
     width: var(--ovn-mobile-thumb) !important;
     height: var(--ovn-mobile-thumb) !important;
     min-width: var(--ovn-mobile-thumb) !important;
@@ -1118,30 +1118,21 @@
     grid-row: 3 !important;
   }
   .ovn-feed .ovn-meta {
-    grid-column: 1 / -1 !important;
-    grid-row: 5 !important;
-    margin: 8px 0 3px 0 !important;
-  }
-  .ovn-feed .ovn-meta:empty {
-    display: none !important;
+    grid-column: 2 !important;
+    grid-row: 4 !important;
+    margin: 2px 0 0 0 !important;
   }
   .ovn-feed .ovn-excerpt {
     grid-column: 1 / -1 !important;
     grid-row: 6 !important;
-    margin: 0 !important;
+    margin: 8px 0 0 0 !important;
     font-size: 15px !important;
-  }
-  .ovn-feed .ovn-meta:empty + .ovn-excerpt {
-    margin-top: 8px !important;
   }
   .ovn-feed .ovn-card:not(:has(.ovn-thumb)) {
     display: block !important;
   }
-  .ovn-feed .ovn-card:not(:has(.ovn-thumb)) .ovn-meta {
-    margin: 3px 0 4px 0 !important;
-  }
   .ovn-feed .ovn-card:not(:has(.ovn-thumb)) .ovn-excerpt {
-    margin: 0 !important;
+    margin: 4px 0 0 0 !important;
   }
 
   .ovn-feed .ovn-portrait-wrap { float: none; width: 100%; max-width: 260px; margin: 0 auto 12px auto; }
