@@ -86,17 +86,8 @@
       "url": "https://www.ogdenvalleynews.com/photo-galleries.html"
     },
     {
-      "title": "Historical",
-      "subItems": [
-        {
-          "title": "Stories",
-          "url": "https://www.ogdenvalleynews.com/stories.html"
-        },
-        {
-          "title": "Photos",
-          "url": "https://www.ogdenvalleynews.com/photos.html"
-        }
-      ]
+      "title": "Historical Stories",
+      "url": "https://www.ogdenvalleynews.com/historical-stories.html"
     },
     {
       "title": "OVN Print Archive",
