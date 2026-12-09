@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-09",
   "items": [
     {
       "title": "❄️ Ski Ogden Valley",
@@ -99,17 +99,8 @@
       ]
     },
     {
-      "title": "News Print Archives",
-      "subItems": [
-        {
-          "title": "1998 - 2025",
-          "url": "https://newspapers.lib.utah.edu/search?q=ogden+valley+news&sort=date_tdt+desc%2Cparent_i+asc%2Cpage_i+asc&facet_paper=%22Ogden+Valley+News%22"
-        },
-        {
-          "title": "2026",
-          "url": "https://www.ogdenvalleynews.com/ovn-print-archive-2026.html"
-        }
-      ]
+      "title": "OVN Print Archive",
+      "url": "https://www.ogdenvalleynews.com/ovn-print-archive-2026.html"
     },
     {
       "title": "Games",
