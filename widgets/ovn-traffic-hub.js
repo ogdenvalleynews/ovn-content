@@ -1,0 +1,569 @@
+/*
+ * OVN Live Traffic & Canyon Conditions Hub
+ * Copyright (c) 2026 S R Communications, Corp. / The Ogden Valley News.
+ * All rights reserved. Unauthorized copying or redistribution is prohibited.
+ */
+(function () {
+  function injectStylesheet(id, href) {
+    if (document.getElementById(id)) return;
+    const link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
+  function ensureLeaflet(callback) {
+    if (typeof window.L !== "undefined") {
+      callback();
+      return;
+    }
+    const existing = document.getElementById("ovn-leaflet-js");
+    if (existing) {
+      existing.addEventListener("load", callback, { once: true });
+      return;
+    }
+    const script = document.createElement("script");
+    script.id = "ovn-leaflet-js";
+    script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    script.onload = callback;
+    document.head.appendChild(script);
+  }
+
+  function initTrafficHub() {
+    const container = document.getElementById("ovn-traffic-hub");
+    if (!container) return;
+
+    // Load Google Fonts & Leaflet CSS if not already present
+    injectStylesheet(
+      "ovn-traffic-fonts",
+      "https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap"
+    );
+    injectStylesheet(
+      "ovn-leaflet-css",
+      "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    );
+
+    // Prevent duplicate style injection
+    if (!document.getElementById("ovn-traffic-hub-styles")) {
+      const style = document.createElement("style");
+      style.id = "ovn-traffic-hub-styles";
+      style.textContent = `
+        #ovn-traffic-hub {
+          --ovn-black: #0a0a0a;
+          --ovn-ink: #1f2937;
+          --ovn-muted: #525252;
+          --ovn-bg: #f5f5f5;
+          --ovn-card: #ffffff;
+          --ovn-border: #d4d4d4;
+          --ovn-surface: #f4f4f5;
+          --ovn-green: #16a34a;
+          --ovn-green-bg: #bbf7d0;
+          --ovn-amber: #d97706;
+          --ovn-amber-bg: #fde68a;
+          --ovn-red: #dc2626;
+          --ovn-red-bg: #fecaca;
+          font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+          color: var(--ovn-ink);
+          background: var(--ovn-bg);
+          border: 1px solid var(--ovn-border);
+          border-radius: 10px;
+          overflow: hidden;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+          max-width: 1140px;
+          margin: 0 auto 24px auto;
+          line-height: 1.45;
+        }
+        #ovn-traffic-hub * { box-sizing: border-box; }
+        #ovn-traffic-hub h1, #ovn-traffic-hub h2 { font-family: 'Merriweather', Georgia, serif; margin: 0; }
+
+        /* Alert Banner */
+        #ovn-traffic-hub .ovn-t-alert {
+          padding: 10px 18px; font-size: 14px; font-weight: 700;
+          display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+          background: var(--ovn-green-bg); color: #15803d; border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+        #ovn-traffic-hub .ovn-t-alert.warn { background: var(--ovn-amber-bg); color: #92400e; }
+        #ovn-traffic-hub .ovn-t-alert.danger { background: var(--ovn-red-bg); color: #b91c1c; }
+
+        /* Header */
+        #ovn-traffic-hub .ovn-t-header {
+          background: #111111; color: #ffffff; padding: 18px 22px; border-bottom: 4px solid #404040;
+          display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+        }
+        #ovn-traffic-hub .ovn-t-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #d4d4d4; font-weight: 700; margin-bottom: 3px; }
+        #ovn-traffic-hub .ovn-t-header h1 { color: #ffffff; font-size: 22px; line-height: 1.2; }
+        #ovn-traffic-hub .ovn-t-sub { color: #d4d4d4; font-size: 13px; margin-top: 4px; }
+        #ovn-traffic-hub .ovn-t-meta { font-size: 12px; color: #e5e5e5; white-space: nowrap; }
+
+        /* Body */
+        #ovn-traffic-hub .ovn-t-body { padding: 16px 20px 20px 20px; }
+
+        /* Map */
+        #ovn-traffic-hub .ovn-t-map {
+          width: 100%; height: 480px; border: 1px solid var(--ovn-border); border-radius: 8px;
+          background: #e5e5e5; z-index: 1; margin-bottom: 12px;
+        }
+
+        /* Toolbar Grid */
+        #ovn-traffic-hub .ovn-t-btn-grid {
+          display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 12px;
+        }
+        #ovn-traffic-hub .ovn-t-btn {
+          padding: 7px 8px; min-height: 38px; border-radius: 6px; border: 1px solid var(--ovn-border);
+          background: #ffffff; font-family: inherit; font-size: 12px; font-weight: 700; color: var(--ovn-ink);
+          cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2;
+          transition: background 0.15s, color 0.15s;
+        }
+        #ovn-traffic-hub .ovn-t-btn:hover { background: #f4f4f5; }
+        #ovn-traffic-hub .ovn-t-btn.reset-btn { background: var(--ovn-black); color: #ffffff; border-color: var(--ovn-black); }
+        #ovn-traffic-hub .ovn-t-btn.reset-btn:hover { background: #262626; }
+        #ovn-traffic-hub #ovn-t-toggle-flow { border: 2px solid #16a34a; }
+        #ovn-traffic-hub #ovn-t-toggle-flow.on { background: #16a34a; color: #ffffff; }
+        #ovn-traffic-hub #ovn-t-toggle-events { border: 2px solid #dc2626; }
+        #ovn-traffic-hub #ovn-t-toggle-events.on { background: #dc2626; color: #ffffff; }
+        #ovn-traffic-hub #ovn-t-toggle-cams { border: 2px solid #0a0a0a; }
+        #ovn-traffic-hub #ovn-t-toggle-cams.on { background: #0a0a0a; color: #ffffff; }
+        #ovn-traffic-hub #ovn-t-toggle-rwis { border: 2px solid #0284c7; }
+        #ovn-traffic-hub #ovn-t-toggle-rwis.on { background: #0284c7; color: #ffffff; }
+        #ovn-traffic-hub #ovn-t-toggle-plows { border: 2px solid #ea580c; }
+        #ovn-traffic-hub #ovn-t-toggle-plows.on { background: #ea580c; color: #ffffff; }
+
+        /* Legend */
+        #ovn-traffic-hub .ovn-t-legend {
+          display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+          background: #ffffff; border: 1px solid var(--ovn-border); border-radius: 8px;
+          padding: 8px 12px; margin-bottom: 14px; font-size: 12px; font-weight: 600;
+        }
+        #ovn-traffic-hub .ovn-t-swatch { display: inline-block; width: 16px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+
+        /* Corridor Speed Cards */
+        #ovn-traffic-hub .ovn-t-section-title {
+          font-size: 16px; margin: 16px 0 10px 0; padding-bottom: 6px;
+          border-bottom: 2px solid var(--ovn-black); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+        }
+        #ovn-traffic-hub .ovn-t-section-note { font-family: 'Source Sans 3', sans-serif; font-size: 12px; font-weight: 400; color: var(--ovn-muted); }
+        #ovn-traffic-hub .ovn-t-corridors {
+          display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+        }
+        #ovn-traffic-hub .ovn-t-corr-card {
+          background: #ffffff; border: 1px solid var(--ovn-border); border-left: 5px solid #16a34a;
+          border-radius: 6px; padding: 10px 12px; cursor: pointer; transition: box-shadow 0.15s;
+        }
+        #ovn-traffic-hub .ovn-t-corr-card:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+        #ovn-traffic-hub .ovn-t-corr-name { font-size: 13px; font-weight: 700; color: var(--ovn-black); margin-bottom: 4px; }
+        #ovn-traffic-hub .ovn-t-corr-speed { font-size: 18px; font-weight: 700; color: var(--ovn-black); line-height: 1.2; }
+        #ovn-traffic-hub .ovn-t-corr-meta { font-size: 11px; color: var(--ovn-muted); margin-top: 2px; }
+
+        /* Incidents List */
+        #ovn-traffic-hub .ovn-t-events-list { display: flex; flex-direction: column; gap: 8px; }
+        #ovn-traffic-hub .ovn-t-event-item {
+          background: #ffffff; border: 1px solid var(--ovn-border); border-left: 5px solid #d97706;
+          border-radius: 6px; padding: 10px 12px; font-size: 13px;
+        }
+        #ovn-traffic-hub .ovn-t-event-item.closure { border-left-color: #dc2626; }
+        #ovn-traffic-hub .ovn-t-event-head { font-weight: 700; color: var(--ovn-black); margin-bottom: 2px; }
+
+        /* Pins */
+        #ovn-traffic-hub .ovn-pin { display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); cursor: pointer; }
+
+        /* Lightbox */
+        #ovn-traffic-hub .ovn-t-lb {
+          display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.88);
+          align-items: center; justify-content: center; padding: 20px;
+        }
+        #ovn-traffic-hub .ovn-t-lb.open { display: flex; }
+        #ovn-traffic-hub .ovn-t-lb-inner {
+          background: #ffffff; border-radius: 8px; max-width: 820px; width: 100%; overflow: hidden; display: flex; flex-direction: column;
+        }
+        #ovn-traffic-hub .ovn-t-lb.card-mode .ovn-t-lb-inner { max-width: 460px; }
+        #ovn-traffic-hub .ovn-t-lb-stage { background: #000000; text-align: center; }
+        #ovn-traffic-hub .ovn-t-lb.card-mode .ovn-t-lb-stage { background: var(--ovn-bg); padding: 16px; text-align: left; }
+        #ovn-traffic-hub .ovn-t-lb-stage img { width: 100%; max-height: 70vh; object-fit: contain; display: block; margin: 0 auto; }
+        #ovn-traffic-hub .ovn-t-lb-bar {
+          padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+          background: #ffffff; border-top: 1px solid var(--ovn-border);
+        }
+        #ovn-traffic-hub .ovn-t-close { background: var(--ovn-black); color: #ffffff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+
+        @media (max-width: 900px) {
+          #ovn-traffic-hub .ovn-t-btn-grid { grid-template-columns: repeat(3, 1fr); }
+          #ovn-traffic-hub .ovn-t-corridors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+          #ovn-traffic-hub .ovn-t-body { padding: 12px; }
+          #ovn-traffic-hub .ovn-t-map { height: 360px; }
+          #ovn-traffic-hub .ovn-t-btn-grid { grid-template-columns: repeat(2, 1fr); }
+          #ovn-traffic-hub .ovn-t-corridors { grid-template-columns: 1fr; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Inject Widget HTML
+    container.innerHTML = `
+      <div id="ovn-t-alert" class="ovn-t-alert">
+        <span id="ovn-t-alert-text">Loading live Ogden Valley traffic &amp; canyon conditions...</span>
+      </div>
+
+      <div class="ovn-t-header">
+        <div>
+          <div class="ovn-t-kicker">The Ogden Valley News &bull; Live Traffic Center</div>
+          <h1>Ogden Valley Live Traffic &amp; Canyon Cams</h1>
+          <div class="ovn-t-sub">Live Corridor Speeds &bull; UDOT Incidents, Cameras, Road Weather &amp; Snowplows</div>
+        </div>
+        <div class="ovn-t-meta" id="ovn-t-updated">Updating...</div>
+      </div>
+
+      <div class="ovn-t-body">
+        <div id="ovn-t-map" class="ovn-t-map"></div>
+
+        <div class="ovn-t-btn-grid">
+          <button type="button" class="ovn-t-btn reset-btn" id="ovn-t-reset">Reset View</button>
+          <button type="button" class="ovn-t-btn on" id="ovn-t-toggle-flow">Hide Traffic Flow</button>
+          <button type="button" class="ovn-t-btn on" id="ovn-t-toggle-events">Hide Incidents</button>
+          <button type="button" class="ovn-t-btn on" id="ovn-t-toggle-cams">Hide Cameras</button>
+          <button type="button" class="ovn-t-btn" id="ovn-t-toggle-rwis">Show RWIS</button>
+          <button type="button" class="ovn-t-btn" id="ovn-t-toggle-plows">No Active Plows</button>
+        </div>
+
+        <div class="ovn-t-legend">
+          <span><strong>Traffic Flow:</strong></span>
+          <span><span class="ovn-t-swatch" style="background:#16a34a;"></span>Normal (&ge;80%)</span>
+          <span><span class="ovn-t-swatch" style="background:#eab308;"></span>Moderate (55–79%)</span>
+          <span><span class="ovn-t-swatch" style="background:#ea580c;"></span>Slow (35–54%)</span>
+          <span><span class="ovn-t-swatch" style="background:#dc2626;"></span>Congested / Closed</span>
+        </div>
+
+        <h2 class="ovn-t-section-title">
+          Live Corridor Speeds
+          <span class="ovn-t-section-note">Click any corridor to zoom on the map &bull; Powered by TomTom</span>
+        </h2>
+        <div id="ovn-t-corridors" class="ovn-t-corridors"></div>
+
+        <h2 class="ovn-t-section-title">
+          Active UDOT Incidents &amp; Closures
+          <span class="ovn-t-section-note">Ogden Valley, Ogden Canyon, Weber Canyon &amp; I-15 approaches</span>
+        </h2>
+        <div id="ovn-t-events" class="ovn-t-events-list"></div>
+      </div>
+
+      <!-- Lightbox -->
+      <div id="ovn-t-lb" class="ovn-t-lb" role="dialog" aria-modal="true">
+        <div class="ovn-t-lb-inner">
+          <div id="ovn-t-lb-stage" class="ovn-t-lb-stage"></div>
+          <div class="ovn-t-lb-bar">
+            <strong id="ovn-t-lb-title" style="font-size:14px;"></strong>
+            <button type="button" class="ovn-t-close" id="ovn-t-lb-close">Close</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-data.json";
+    const DEFAULT_CENTER = [41.289146, -111.787485];
+    const DEFAULT_ZOOM = 11.5;
+    const $ = (id) => document.getElementById(id);
+
+    let map = null;
+    let flowLayer = null, eventLayer = null, camLayer = null, rwisLayer = null, plowLayer = null;
+    let showFlow = true, showEvents = true, showCams = true, showRwis = false, showPlows = true;
+    let liveData = null;
+
+    function flowColor(seg) {
+      if (seg.road_closure) return "#dc2626";
+      const cur = Number(seg.current_speed), free = Number(seg.free_flow_speed);
+      if (!free || isNaN(cur) || isNaN(free)) return "#16a34a";
+      const ratio = cur / free;
+      if (ratio >= 0.8) return "#16a34a";
+      if (ratio >= 0.55) return "#eab308";
+      if (ratio >= 0.35) return "#ea580c";
+      return "#dc2626";
+    }
+
+    function flowStatusText(seg) {
+      if (seg.road_closure) return "Road Closed";
+      const cur = Number(seg.current_speed), free = Number(seg.free_flow_speed);
+      if (!free || isNaN(cur) || isNaN(free)) return "Normal";
+      const ratio = cur / free;
+      if (ratio >= 0.8) return "Normal Flow";
+      if (ratio >= 0.55) return "Moderate Slowdown";
+      if (ratio >= 0.35) return "Slow Traffic";
+      return "Heavy Congestion";
+    }
+
+    function openLightboxImg(src, title) {
+      const lb = $("ovn-t-lb"), stage = $("ovn-t-lb-stage");
+      lb.classList.remove("card-mode");
+      $("ovn-t-lb-title").textContent = title;
+      stage.innerHTML = `<img src="${String(src).replace(/^http:\/\//i, "https://")}" alt="${title}" referrerpolicy="no-referrer">`;
+      lb.classList.add("open");
+    }
+
+    function openLightboxCard(html, title) {
+      const lb = $("ovn-t-lb"), stage = $("ovn-t-lb-stage");
+      lb.classList.add("card-mode");
+      $("ovn-t-lb-title").textContent = title;
+      stage.innerHTML = html;
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      $("ovn-t-lb").classList.remove("open", "card-mode");
+      $("ovn-t-lb-stage").innerHTML = "";
+    }
+
+    $("ovn-t-lb-close").addEventListener("click", closeLightbox);
+    $("ovn-t-lb").addEventListener("click", (e) => { if (e.target.id === "ovn-t-lb") closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    function initMap() {
+      if (map || typeof window.L === "undefined") return;
+      map = window.L.map("ovn-t-map", { scrollWheelZoom: false }).setView(DEFAULT_CENTER, DEFAULT_ZOOM);
+      window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+      flowLayer = window.L.layerGroup().addTo(map);
+      eventLayer = window.L.layerGroup().addTo(map);
+      camLayer = window.L.layerGroup().addTo(map);
+      rwisLayer = window.L.layerGroup();
+      plowLayer = window.L.layerGroup().addTo(map);
+    }
+
+    $("ovn-t-reset").addEventListener("click", () => { if (map) map.setView(DEFAULT_CENTER, DEFAULT_ZOOM); });
+
+    $("ovn-t-toggle-flow").addEventListener("click", () => {
+      showFlow = !showFlow;
+      const b = $("ovn-t-toggle-flow");
+      b.textContent = showFlow ? "Hide Traffic Flow" : "Show Traffic Flow";
+      b.classList.toggle("on", showFlow);
+      if (map && flowLayer) showFlow ? flowLayer.addTo(map) : map.removeLayer(flowLayer);
+    });
+
+    $("ovn-t-toggle-events").addEventListener("click", () => {
+      showEvents = !showEvents;
+      const b = $("ovn-t-toggle-events");
+      b.textContent = showEvents ? "Hide Incidents" : "Show Incidents";
+      b.classList.toggle("on", showEvents);
+      if (map && eventLayer) showEvents ? eventLayer.addTo(map) : map.removeLayer(eventLayer);
+    });
+
+    $("ovn-t-toggle-cams").addEventListener("click", () => {
+      showCams = !showCams;
+      const b = $("ovn-t-toggle-cams");
+      b.textContent = showCams ? "Hide Cameras" : "Show Cameras";
+      b.classList.toggle("on", showCams);
+      if (map && camLayer) showCams ? camLayer.addTo(map) : map.removeLayer(camLayer);
+    });
+
+    $("ovn-t-toggle-rwis").addEventListener("click", () => {
+      showRwis = !showRwis;
+      const b = $("ovn-t-toggle-rwis");
+      b.textContent = showRwis ? "Hide RWIS" : "Show RWIS";
+      b.classList.toggle("on", showRwis);
+      if (map && rwisLayer) showRwis ? rwisLayer.addTo(map) : map.removeLayer(rwisLayer);
+    });
+
+    $("ovn-t-toggle-plows").addEventListener("click", () => {
+      const count = ((liveData && liveData.udot && liveData.udot.plows) || []).length;
+      if (!count) return;
+      showPlows = !showPlows;
+      const b = $("ovn-t-toggle-plows");
+      b.textContent = `${showPlows ? "Hide" : "Show"} Plows (${count})`;
+      b.classList.toggle("on", showPlows);
+      if (map && plowLayer) showPlows ? plowLayer.addTo(map) : map.removeLayer(plowLayer);
+    });
+
+    function renderTraffic() {
+      if (!liveData) return;
+      initMap();
+      if (!map) return;
+
+      flowLayer.clearLayers();
+      eventLayer.clearLayers();
+      camLayer.clearLayers();
+      rwisLayer.clearLayers();
+      plowLayer.clearLayers();
+
+      const udot = liveData.udot || {};
+      const flow = liveData.traffic_flow || [];
+      const events = udot.events || [];
+      const alerts = udot.alerts || [];
+      const cams = udot.cameras || [];
+      const rwis = udot.rwis || [];
+      const plows = udot.plows || [];
+
+      // Alert Banner
+      const alertBox = $("ovn-t-alert"), alertTxt = $("ovn-t-alert-text");
+      alertBox.className = "ovn-t-alert";
+      const closures = events.filter((e) => e.is_full_closure);
+      if (closures.length) {
+        alertBox.classList.add("danger");
+        alertTxt.textContent = `ROAD CLOSURE (${closures[0].roadway || "Corridor"}): ${closures[0].description || closures[0].type}`;
+      } else if (alerts.length) {
+        alertBox.classList.add("warn");
+        alertTxt.textContent = `UDOT ALERT: ${alerts[0].message}`;
+      } else if (events.length) {
+        alertBox.classList.add("warn");
+        alertTxt.textContent = `${events.length} active UDOT traffic incident${events.length > 1 ? "s" : ""} reported in the Ogden Valley area.`;
+      } else {
+        alertTxt.textContent = "No active closures or major UDOT incidents reported on Ogden Valley corridors.";
+      }
+
+      // Plow button
+      const plowBtn = $("ovn-t-toggle-plows");
+      if (!plows.length) {
+        plowBtn.textContent = "No Active Plows";
+        plowBtn.classList.remove("on");
+      } else {
+        plowBtn.textContent = `${showPlows ? "Hide" : "Show"} Plows (${plows.length})`;
+        plowBtn.classList.toggle("on", showPlows);
+      }
+
+      // 1. TomTom Traffic Flow Polylines & Corridor Cards
+      const corrEl = $("ovn-t-corridors");
+      if (!flow.length) {
+        corrEl.innerHTML = '<div style="grid-column:1/-1;font-size:13px;color:#525252;">Live corridor speeds will appear after the next GitHub Action run with TOMTOM_API_KEY configured.</div>';
+      } else {
+        corrEl.innerHTML = flow.map((seg, idx) => {
+          const color = flowColor(seg);
+          const speedStr = seg.road_closure ? "CLOSED" : (seg.current_speed != null ? `${Math.round(seg.current_speed)} mph` : "--");
+          const freeStr = seg.free_flow_speed != null ? `Normal: ${Math.round(seg.free_flow_speed)} mph` : "";
+          return `<div class="ovn-t-corr-card" style="border-left-color:${color};" data-corr-idx="${idx}">
+            <div class="ovn-t-corr-name">${seg.name}</div>
+            <div class="ovn-t-corr-speed" style="color:${color};">${speedStr}</div>
+            <div class="ovn-t-corr-meta">${flowStatusText(seg)}${freeStr ? " &bull; " + freeStr : ""}</div>
+          </div>`;
+        }).join("");
+
+        flow.forEach((seg) => {
+          if (!seg.coordinates || seg.coordinates.length < 2) return;
+          const color = flowColor(seg);
+          const tip = `<strong>${seg.name}</strong><br>${flowStatusText(seg)} — ${seg.current_speed != null ? Math.round(seg.current_speed) + " mph" : "--"} (Normal ${seg.free_flow_speed != null ? Math.round(seg.free_flow_speed) + " mph" : "--"})`;
+          window.L.polyline(seg.coordinates, { color, weight: 7, opacity: 0.9, lineCap: "round", lineJoin: "round" })
+            .addTo(flowLayer)
+            .bindTooltip(tip, { sticky: true });
+        });
+
+        corrEl.querySelectorAll(".ovn-t-corr-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const seg = flow[Number(card.dataset.corrIdx)];
+            if (seg && seg.coordinates && seg.coordinates.length && map) {
+              map.fitBounds(window.L.latLngBounds(seg.coordinates), { padding: [50, 50], maxZoom: 13 });
+            }
+          });
+        });
+      }
+
+      // 2. UDOT Traffic Events (Pins & List)
+      const evEl = $("ovn-t-events");
+      if (!events.length) {
+        evEl.innerHTML = '<div style="font-size:13px;color:#525252;background:#fff;border:1px solid #d4d4d4;border-radius:6px;padding:12px;">No active UDOT incidents or closures reported right now.</div>';
+      } else {
+        evEl.innerHTML = events.map((ev) => `
+          <div class="ovn-t-event-item ${ev.is_full_closure ? "closure" : ""}">
+            <div class="ovn-t-event-head">${ev.is_full_closure ? "CLOSURE: " : ""}${ev.roadway || "Highway"} ${ev.direction ? "(" + ev.direction + ")" : ""} &mdash; ${ev.type}${ev.subtype ? " / " + ev.subtype : ""}</div>
+            <div>${ev.description || "Details unavailable."}</div>
+          </div>
+        `).join("");
+
+        events.forEach((ev) => {
+          if (ev.lat == null || ev.lon == null) return;
+          const bg = ev.is_full_closure ? "#dc2626" : "#d97706";
+          const icon = window.L.divIcon({
+            className: "",
+            html: `<div class="ovn-pin"><svg viewBox="0 0 28 28" width="28" height="28"><polygon points="14,2 26,24 2,24" fill="${bg}" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="14" y="21" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">!</text></svg></div>`,
+            iconSize: [28, 28], iconAnchor: [14, 14]
+          });
+          const marker = window.L.marker([ev.lat, ev.lon], { icon }).addTo(eventLayer);
+          marker.bindTooltip(`${ev.roadway || "Incident"}: ${ev.type}`, { direction: "top" });
+          marker.on("click", () => openLightboxCard(
+            `<div style="background:#fff;border:1px solid #d4d4d4;border-radius:6px;padding:14px;">
+              <div style="font-weight:700;font-size:15px;margin-bottom:6px;color:${bg};">${ev.is_full_closure ? "ROAD CLOSURE" : ev.type}</div>
+              <div style="font-size:14px;margin-bottom:6px;"><strong>${ev.roadway || ""} ${ev.direction || ""}</strong></div>
+              <div style="font-size:13px;color:#333;">${ev.description || "No additional details."}</div>
+            </div>`,
+            `${ev.roadway || "UDOT"} Traffic Incident`
+          ));
+        });
+      }
+
+      // 3. UDOT Cameras
+      cams.forEach((c) => {
+        if (c.lat == null || c.lon == null || !c.url) return;
+        const icon = window.L.divIcon({
+          className: "",
+          html: `<div class="ovn-pin"><svg viewBox="0 0 28 22" width="26" height="20"><path d="M4 5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#0a0a0a" stroke="#ffffff" stroke-width="1.8"/><circle cx="14" cy="12" r="3.5" fill="#ffffff"/></svg></div>`,
+          iconSize: [26, 20], iconAnchor: [13, 10]
+        });
+        const marker = window.L.marker([Number(c.lat), Number(c.lon)], { icon }).addTo(camLayer);
+        marker.bindTooltip(c.name || "UDOT Camera", { direction: "top" });
+        marker.on("click", () => openLightboxImg(c.url + (c.url.includes("?") ? "&" : "?") + "t=" + Date.now(), c.name || "UDOT Camera"));
+      });
+
+      // 4. UDOT RWIS Stations
+      rwis.forEach((w) => {
+        if (w.lat == null || w.lon == null) return;
+        const cold = w.surface_temp != null && Number(w.surface_temp) <= 32;
+        const color = cold ? "#0284c7" : "#16a34a";
+        const icon = window.L.divIcon({
+          className: "",
+          html: `<div class="ovn-pin"><svg viewBox="0 0 24 32" width="22" height="30"><path d="M9 4a3 3 0 0 1 6 0v11.5a7.5 7.5 0 1 1-6 0V4z" fill="${color}" stroke="#ffffff" stroke-width="2"/></svg></div>`,
+          iconSize: [22, 30], iconAnchor: [11, 28]
+        });
+        const marker = window.L.marker([Number(w.lat), Number(w.lon)], { icon }).addTo(rwisLayer);
+        marker.bindTooltip(`${w.station || "RWIS"} — Air ${w.air_temp ?? "--"}°F • Road ${w.surface_temp ?? "--"}°F`, { direction: "top" });
+        marker.on("click", () => openLightboxCard(
+          `<div style="background:#fff;border:1px solid #d4d4d4;border-radius:6px;padding:14px;font-size:14px;">
+            <div style="font-weight:700;margin-bottom:8px;">${w.station || "RWIS Station"}</div>
+            <div>Air Temp: <strong>${w.air_temp ?? "--"}°F</strong></div>
+            <div>Road Temp: <strong>${w.surface_temp ?? "--"}°F</strong></div>
+            <div>Surface: <strong>${w.surface_status || "--"}</strong></div>
+            <div>Wind: <strong>${w.wind_speed != null ? w.wind_speed + " mph" : "--"}</strong></div>
+          </div>`,
+          w.station || "Road Weather Station"
+        ));
+      });
+
+      // 5. UDOT Snowplows
+      plows.forEach((p) => {
+        if (p.lat == null || p.lon == null) return;
+        const icon = window.L.divIcon({
+          className: "",
+          html: `<div class="ovn-pin"><svg viewBox="0 0 32 32" width="34" height="34"><path d="M4 20h15v-6h-4l-3-4H4v10zm16-3l6 3v3h-6v-6z" fill="#ea580c" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="22" r="2.2" fill="#111111" stroke="#ffffff" stroke-width="1"/><circle cx="15.5" cy="22" r="2.2" fill="#111111" stroke="#ffffff" stroke-width="1"/></svg></div>`,
+          iconSize: [34, 34], iconAnchor: [17, 17]
+        });
+        window.L.marker([Number(p.lat), Number(p.lon)], { icon })
+          .addTo(plowLayer)
+          .bindTooltip(`UDOT Snowplow: ${p.name || "Active Plow"}`, { direction: "top" });
+      });
+    }
+
+    async function loadData() {
+      try {
+        const resp = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        liveData = await resp.json();
+        if (liveData.updated_utc) {
+          $("ovn-t-updated").textContent = "Updated " + new Date(liveData.updated_utc).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        }
+        renderTraffic();
+      } catch {
+        $("ovn-t-updated").textContent = "Feed unavailable";
+        $("ovn-t-alert").className = "ovn-t-alert warn";
+        $("ovn-t-alert-text").textContent = "Unable to load live traffic data right now.";
+      }
+    }
+
+    ensureLeaflet(() => {
+      loadData();
+      setInterval(() => { if (!document.hidden) loadData(); }, 5 * 60 * 1000);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTrafficHub);
+  } else {
+    initTrafficHub();
+  }
+})();
