@@ -1,0 +1,939 @@
+/*
+ * OVN Complete Weather Suite
+ * Copyright (c) 2026 S R Communications, Corp. / The Ogden Valley News.
+ * All rights reserved. Unauthorized copying or redistribution is prohibited.
+ */
+(function () {
+  function initWeatherSuite() {
+    const container = document.getElementById("ovn-full-weather-container");
+    if (!container) return;
+
+    // Prevent duplicate style injection
+    if (!document.getElementById("ovn-weather-suite-styles")) {
+      const style = document.createElement("style");
+      style.id = "ovn-weather-suite-styles";
+      style.textContent = `
+        /* Container Styling */
+        #ovn-full-weather-container {
+          max-width: 1100px;
+          margin: 0 auto;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          color: #222;
+        }
+
+        /* Personal Weather Station Section (Green Border) */
+        .ovn-station-section {
+          background: #f4f7f9;
+          padding: 18px 20px;
+          border-radius: 4px;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+          margin-bottom: 25px;
+          border-left: 5px solid #28a745;
+        }
+
+        .ovn-station-header {
+          margin-bottom: 14px;
+        }
+
+        /* Station Tabs - Equal-Width Responsive Grid */
+        .ovn-station-tabs {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+          gap: 8px;
+          margin-top: 12px;
+        }
+
+        .ovn-station-tab {
+          width: 100%;
+          box-sizing: border-box;
+          padding: 8px 6px;
+          font-size: 13px;
+          font-weight: 600;
+          font-family: inherit;
+          text-align: center;
+          white-space: nowrap;
+          background: #ffffff;
+          color: #111111;
+          border: 1px solid #cccccc;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .ovn-station-tab:hover {
+          background: #e9ecef;
+        }
+
+        .ovn-station-tab.active {
+          background: #111111;
+          color: #ffffff;
+          border-color: #111111;
+        }
+
+        /* Telemetry Data Cards Grid */
+        .ovn-telemetry-grid {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+          gap: 10px;
+        }
+
+        .ovn-tele-card {
+          background: #fff;
+          border: 1px solid #e0e0e0;
+          border-radius: 5px;
+          padding: 10px 5px;
+          text-align: center;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .ovn-tele-label {
+          font-size: 11px;
+          font-weight: 700;
+          text-transform: uppercase;
+          color: #666;
+          margin-bottom: 4px;
+        }
+
+        .ovn-tele-value {
+          font-size: 18px;
+          font-weight: 700;
+          color: #111;
+        }
+
+        .ovn-telemetry-loading {
+          grid-column: 1 / -1;
+          text-align: center;
+          padding: 15px;
+          color: #666;
+          font-style: italic;
+          background: #fff;
+          border-radius: 5px;
+        }
+
+        /* Discussion Box Styling (Blue Border) */
+        .ovn-discussion-box {
+          background-color: #f4f7f9;
+          padding: 18px 20px 14px 20px;
+          margin-bottom: 25px;
+          border-radius: 4px;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+          border-left: 5px solid #5b72dc;
+        }
+
+        .ovn-discussion-box h3 {
+          margin: 0 0 10px 0;
+          font-family: 'Merriweather', Georgia, serif;
+          font-size: 19px;
+          color: #111;
+        }
+
+        #ovn-discussion-text {
+          margin: 0 0 10px 0;
+          font-size: 14px;
+          line-height: 1.55;
+          color: #333;
+        }
+
+        /* 7-Day Forecast Container (Purple Border) */
+        .ovn-forecast-section {
+          background-color: #f4f7f9;
+          padding: 18px 20px 14px 20px;
+          margin-bottom: 25px;
+          border-radius: 4px;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+          border-left: 5px solid #8e44ad;
+        }
+
+        .ovn-forecast-title {
+          font-family: 'Merriweather', Georgia, serif;
+          font-size: 22px;
+          margin-top: 0;
+          margin-bottom: 8px;
+          text-align: center;
+          border-bottom: 2px solid #eaeaea;
+          padding-bottom: 8px;
+        }
+
+        .ovn-forecast-hint {
+          text-align: center;
+          font-size: 12px;
+          color: #666;
+          margin: 0 0 12px 0;
+        }
+
+        /* Horizontal Scroll Wrapper */
+        .ovn-forecast-scroll-wrapper {
+          width: 100%;
+          overflow-x: auto;
+          padding-bottom: 8px;
+          margin-bottom: 15px;
+        }
+
+        /* 7-Day Grid Layout */
+        .ovn-forecast-grid {
+          display: grid;
+          grid-template-columns: repeat(7, 1fr);
+          gap: 8px;
+          min-width: 550px;
+        }
+
+        /* Slim, Narrow Day Cards */
+        .ovn-day-card {
+          background: #fff;
+          border: 1px solid #e2e2e2;
+          border-radius: 5px;
+          padding: 10px 4px;
+          text-align: center;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: space-between;
+          cursor: pointer;
+          transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .ovn-day-card:hover,
+        .ovn-day-card:focus-visible {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+          border-color: #8e44ad;
+          outline: none;
+        }
+
+        .ovn-day-name {
+          font-size: 12px;
+          font-weight: 700;
+          text-transform: uppercase;
+          color: #222;
+          line-height: 1.1;
+        }
+
+        .ovn-date-num {
+          font-size: 10px;
+          color: #666;
+          margin-bottom: 6px;
+          line-height: 1.1;
+        }
+
+        .ovn-icon {
+          font-size: 24px;
+          margin: 4px 0;
+          line-height: 1;
+        }
+
+        .ovn-desc {
+          font-size: 11px;
+          font-weight: 600;
+          color: #444;
+          min-height: 28px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1.2;
+          padding: 0 2px;
+        }
+
+        .ovn-temps {
+          margin-top: 6px;
+          font-size: 13px;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .ovn-temps .high {
+          font-weight: 700;
+          color: #b22222;
+        }
+
+        .ovn-temps .low {
+          font-weight: 600;
+          color: #0056b3;
+        }
+
+        .ovn-precip {
+          margin-top: 6px;
+          font-size: 11px;
+          color: #0066cc;
+          font-weight: 700;
+          background: #e6f2ff;
+          padding: 2px 6px;
+          border-radius: 8px;
+          display: inline-block;
+          white-space: nowrap;
+        }
+
+        .ovn-precip.zero {
+          visibility: hidden;
+        }
+
+        .ovn-loading {
+          grid-column: 1 / -1;
+          text-align: center;
+          padding: 30px;
+          color: #666;
+          font-style: italic;
+        }
+
+        /* 24-Hour Detailed Forecast Modal */
+        .ovn-modal-backdrop {
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.58);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 16px;
+          z-index: 99999;
+          box-sizing: border-box;
+        }
+
+        .ovn-modal-backdrop[hidden] {
+          display: none;
+        }
+
+        .ovn-modal-card {
+          background: #ffffff;
+          width: 100%;
+          max-width: 560px;
+          max-height: 85vh;
+          overflow-y: auto;
+          border-radius: 6px;
+          border-top: 5px solid #8e44ad;
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+          padding: 18px 20px 14px 20px;
+          box-sizing: border-box;
+          text-align: left;
+        }
+
+        .ovn-modal-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 12px;
+          padding-bottom: 10px;
+          border-bottom: 1px solid #e5e5e5;
+          margin-bottom: 14px;
+        }
+
+        .ovn-modal-title {
+          margin: 0 0 3px 0;
+          font-family: 'Merriweather', Georgia, serif;
+          font-size: 20px;
+          color: #111;
+        }
+
+        .ovn-modal-subtitle {
+          font-size: 12px;
+          color: #666;
+        }
+
+        .ovn-modal-close {
+          background: #f0f0f0;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          color: #222;
+          font-size: 22px;
+          line-height: 1;
+          width: 32px;
+          height: 32px;
+          cursor: pointer;
+          flex-shrink: 0;
+        }
+
+        .ovn-modal-close:hover {
+          background: #e0e0e0;
+        }
+
+        .ovn-modal-period {
+          background: #f7f9fb;
+          border: 1px solid #e2e6ea;
+          border-radius: 5px;
+          padding: 12px 14px;
+          margin-bottom: 12px;
+        }
+
+        .ovn-modal-period:last-child {
+          margin-bottom: 0;
+        }
+
+        .ovn-modal-period-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 6px;
+        }
+
+        .ovn-modal-period-name {
+          font-size: 15px;
+          font-weight: 700;
+          color: #111;
+        }
+
+        .ovn-modal-period-stats {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          font-size: 12px;
+          font-weight: 600;
+        }
+
+        .ovn-modal-pill {
+          background: #fff;
+          border: 1px solid #dcdcdc;
+          border-radius: 12px;
+          padding: 2px 8px;
+          color: #333;
+        }
+
+        .ovn-modal-pill.high { color: #b22222; border-color: #f0c2c2; background: #fff6f6; }
+        .ovn-modal-pill.low { color: #0056b3; border-color: #c2daf0; background: #f4f9ff; }
+        .ovn-modal-pill.precip { color: #0066cc; border-color: #b8dcff; background: #e6f2ff; }
+
+        .ovn-modal-period-text {
+          margin: 0;
+          font-size: 14px;
+          line-height: 1.5;
+          color: #333;
+        }
+
+        .ovn-modal-footer {
+          margin-top: 12px;
+          padding-top: 8px;
+          border-top: 1px solid #eee;
+          font-size: 11px;
+          color: #666;
+          text-align: right;
+        }
+
+        .ovn-modal-footer a {
+          color: #5b72dc;
+          text-decoration: none;
+          font-weight: 600;
+        }
+
+        .ovn-modal-footer a:hover {
+          text-decoration: underline;
+        }
+
+        /* Live Radar Section Styling (Pink Border) */
+        .ovn-radar-section {
+          background: #f4f7f9;
+          padding: 18px 20px 14px 20px;
+          border-radius: 4px;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+          margin-bottom: 25px;
+          border-left: 5px solid #e91e63;
+        }
+
+        .ovn-radar-subtitle {
+          text-align: center;
+          font-size: 13px;
+          color: #555;
+          margin-top: 8px;
+          margin-bottom: 15px;
+        }
+
+        .ovn-radar-frame-wrapper {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background: #111;
+          border-radius: 4px;
+          overflow: hidden;
+          max-width: 600px;
+          margin: 0 auto;
+          box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .ovn-radar-img {
+          width: 100%;
+          height: auto;
+          display: block;
+          object-fit: contain;
+        }
+
+        /* Citation Styling */
+        .ovn-citation {
+          font-size: 11px;
+          color: #666;
+          text-align: right;
+        }
+
+        .ovn-citation a {
+          color: #5b72dc;
+          text-decoration: none;
+          font-weight: 600;
+        }
+
+        .ovn-citation a:hover {
+          text-decoration: underline;
+        }
+
+        /* Responsive Grids for Tablet & Mobile */
+        @media (max-width: 900px) {
+          .ovn-telemetry-grid {
+            grid-template-columns: repeat(3, 1fr);
+          }
+          .ovn-station-tabs {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+        @media (max-width: 480px) {
+          .ovn-telemetry-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .ovn-station-tabs {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+          }
+          .ovn-station-tab {
+            padding: 8px 6px;
+            font-size: 12px;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Inject Widget HTML
+    container.innerHTML = `
+      <!-- CUSTOM EMBEDDED TELEMETRY PANEL (MULTI-STATION TABS) -->
+      <div class="ovn-station-section">
+        <div class="ovn-station-header">
+          <div class="ovn-station-title-row">
+            <div>
+              <h3 style="margin: 0 0 4px 0; font-family: 'Merriweather', Georgia, serif; font-size: 19px; color: #111;">Current Weather Conditions</h3>
+              <p id="ovn-station-subtitle" style="margin: 0; font-size: 13px; color: #555;">Eden, UT</p>
+            </div>
+          </div>
+
+          <!-- Station Tabs (Alphabetical) -->
+          <div class="ovn-station-tabs" id="ovn-station-tabs" role="tablist">
+            <button type="button" class="ovn-station-tab active" data-station="eden" role="tab" aria-selected="true">Eden</button>
+            <button type="button" class="ovn-station-tab" data-station="huntsville" role="tab" aria-selected="false">Huntsville</button>
+            <button type="button" class="ovn-station-tab" data-station="liberty" role="tab" aria-selected="false">Liberty</button>
+            <button type="button" class="ovn-station-tab" data-station="nordic_valley" role="tab" aria-selected="false">Nordic Valley</button>
+            <button type="button" class="ovn-station-tab" data-station="north_fork" role="tab" aria-selected="false">North Fork</button>
+            <button type="button" class="ovn-station-tab" data-station="ogden_canyon" role="tab" aria-selected="false">Ogden Canyon</button>
+          </div>
+        </div>
+
+        <!-- Live Data Grid -->
+        <div class="ovn-telemetry-grid" id="ovn-telemetry-grid">
+          <div class="ovn-telemetry-loading">Connecting to KUTEDEN87 sensors...</div>
+        </div>
+
+        <!-- Station Source Citation -->
+        <div class="ovn-citation" id="ovn-station-citation" style="border-top: none; padding-top: 0; margin-top: 14px;">
+          Source: <a href="https://www.wunderground.com/dashboard/pws/KUTEDEN87" target="_blank" rel="noopener noreferrer">Weather Underground (Station KUTEDEN87)</a>
+        </div>
+      </div>
+
+      <!-- THE LIVE NARRATIVE FORECAST SECTION -->
+      <div class="ovn-discussion-box">
+        <h3>Local Weather Update</h3>
+        <div id="ovn-discussion-text"><em>Fetching latest forecast narrative from the National Weather Service...</em></div>
+        <div class="ovn-citation">
+          Source: <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a>
+        </div>
+      </div>
+
+      <!-- 7-DAY FORECAST SECTION (Purple Border) -->
+      <div class="ovn-forecast-section">
+        <h2 class="ovn-forecast-title">7-Day Forecast for Ogden Valley</h2>
+        <p class="ovn-forecast-hint">Click any day for the detailed 24-hour forecast</p>
+
+        <!-- Single-line container wrapper -->
+        <div class="ovn-forecast-scroll-wrapper">
+          <div class="ovn-forecast-grid" id="ovn-forecast-grid">
+            <div class="ovn-loading">Loading NOAA forecast data...</div>
+          </div>
+        </div>
+
+        <!-- Forecast Source Citation -->
+        <div class="ovn-citation">
+          Source: <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a>
+        </div>
+      </div>
+
+      <!-- LIVE RADAR SECTION (Pink Border) -->
+      <div class="ovn-radar-section">
+        <h2 class="ovn-forecast-title" style="border-bottom: none; margin-bottom: 0;">Live Northern Utah Radar</h2>
+        <p class="ovn-radar-subtitle">Direct feed from the Salt Lake City NWS Doppler Radar (KMTX)</p>
+        <div class="ovn-radar-frame-wrapper">
+          <img src="https://radar.weather.gov/ridge/standard/KMTX_loop.gif" alt="Live Utah Weather Radar Loop" class="ovn-radar-img" />
+        </div>
+        <div class="ovn-citation" style="margin-top: 12px;">
+          Radar Feed: <a href="https://radar.weather.gov/station/kmtx/standard" target="_blank" rel="noopener noreferrer">NOAA / NWS Radar Center</a>
+        </div>
+      </div>
+
+      <!-- 24-HOUR DETAILED FORECAST MODAL -->
+      <div id="ovn-forecast-modal" class="ovn-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ovn-modal-title" hidden>
+        <div class="ovn-modal-card">
+          <div class="ovn-modal-header">
+            <div>
+              <h3 id="ovn-modal-title" class="ovn-modal-title"></h3>
+              <div id="ovn-modal-subtitle" class="ovn-modal-subtitle">24-Hour Detailed Forecast — Ogden Valley, UT</div>
+            </div>
+            <button type="button" id="ovn-modal-close" class="ovn-modal-close" aria-label="Close forecast details">&times;</button>
+          </div>
+          <div id="ovn-modal-body" class="ovn-modal-body"></div>
+          <div class="ovn-modal-footer">
+            Source: <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // ---------------------------------------------------------
+    // PART 0: MULTI-STATION TELEMETRY (OVN GITHUB JSON / PWS)
+    // ---------------------------------------------------------
+    const OVN_SKI_DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-data.json";
+
+    const STATIONS = {
+      eden: {
+        name: "Eden",
+        subtitle: "Eden, Ogden Valley, UT",
+        stationId: "KUTEDEN87",
+        sourceName: "Weather Underground (Station KUTEDEN87)",
+        sourceUrl: "https://www.wunderground.com/dashboard/pws/KUTEDEN87"
+      },
+      huntsville: {
+        name: "Huntsville",
+        subtitle: "Huntsville, Ogden Valley, UT",
+        stationId: "KUTHUNTS42",
+        sourceName: "Weather Underground (Station KUTHUNTS42)",
+        sourceUrl: "https://www.wunderground.com/dashboard/pws/KUTHUNTS42"
+      },
+      liberty: {
+        name: "Liberty",
+        subtitle: "Liberty, Ogden Valley, UT",
+        stationId: "KUTLIBER12",
+        sourceName: "Weather Underground (Station KUTLIBER12)",
+        sourceUrl: "https://www.wunderground.com/dashboard/pws/KUTLIBER12"
+      },
+      nordic_valley: {
+        name: "Nordic Valley",
+        subtitle: "Nordic Valley, Ogden Valley, UT",
+        stationId: "KUTEDEN88",
+        sourceName: "Weather Underground (Station KUTEDEN88)",
+        sourceUrl: "https://www.wunderground.com/dashboard/pws/KUTEDEN88"
+      },
+      north_fork: {
+        name: "North Fork",
+        subtitle: "North Fork, Ogden Valley, UT",
+        stationId: "KUTEDEN21",
+        sourceName: "Weather Underground (Station KUTEDEN21)",
+        sourceUrl: "https://www.wunderground.com/dashboard/pws/KUTEDEN21"
+      },
+      ogden_canyon: {
+        name: "Ogden Canyon",
+        subtitle: "Ogden Canyon, UT",
+        stationId: "KUTOGDEN335",
+        sourceName: "Weather Underground (Station KUTOGDEN335)",
+        sourceUrl: "https://www.wunderground.com/dashboard/pws/KUTOGDEN335"
+      }
+    };
+
+    const stationCache = {};
+    let ovnPwsPromise = null;
+    let activeStationKey = "eden";
+
+    function getWindDirection(degree) {
+      if (degree === undefined || degree === null || isNaN(degree)) return "N/A";
+      const sectors = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+      const index = Math.round(Number(degree) / 22.5) % 16;
+      return sectors[index];
+    }
+
+    function renderTelemetryCards(metrics) {
+      const teleGrid = document.getElementById("ovn-telemetry-grid");
+      teleGrid.innerHTML = `
+        <div class="ovn-tele-card">
+          <div class="ovn-tele-label">Temperature</div>
+          <div class="ovn-tele-value" style="color: #b22222;">${metrics.temp}</div>
+        </div>
+        <div class="ovn-tele-card">
+          <div class="ovn-tele-label">Humidity</div>
+          <div class="ovn-tele-value" style="color: #0056b3;">${metrics.humidity}</div>
+        </div>
+        <div class="ovn-tele-card">
+          <div class="ovn-tele-label">Wind Speed</div>
+          <div class="ovn-tele-value">${metrics.wind}</div>
+        </div>
+        <div class="ovn-tele-card">
+          <div class="ovn-tele-label">Wind Dir</div>
+          <div class="ovn-tele-value">${metrics.windDir}</div>
+        </div>
+        <div class="ovn-tele-card">
+          <div class="ovn-tele-label">Pressure</div>
+          <div class="ovn-tele-value">${metrics.pressure}</div>
+        </div>
+        <div class="ovn-tele-card">
+          <div class="ovn-tele-label">Today's Rain</div>
+          <div class="ovn-tele-value" style="color: #0066cc;">${metrics.rain}</div>
+        </div>
+      `;
+    }
+
+    function parseOvnPwsData(obs) {
+      if (!obs) return null;
+      return {
+        temp: obs.temp_f != null ? Math.round(obs.temp_f) + "°F" : "N/A",
+        humidity: obs.humidity != null ? Math.round(obs.humidity) + "%" : "N/A",
+        wind: obs.wind_mph != null ? Math.round(obs.wind_mph) + " mph" : "N/A",
+        windDir: getWindDirection(obs.winddir),
+        pressure: obs.pressure_in != null ? Number(obs.pressure_in).toFixed(2) + " inHg" : "N/A",
+        rain: obs.precip_total_in != null ? Number(obs.precip_total_in).toFixed(2) + " in" : "0 in"
+      };
+    }
+
+    function getOvnPwsFeed() {
+      if (!ovnPwsPromise) {
+        ovnPwsPromise = fetch(OVN_SKI_DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
+          .then(res => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(json => (json && json.pws) || {});
+      }
+      return ovnPwsPromise;
+    }
+
+    function loadStation(stationKey) {
+      const cfg = STATIONS[stationKey];
+      if (!cfg) return;
+      activeStationKey = stationKey;
+
+      document.getElementById("ovn-station-subtitle").textContent = cfg.subtitle;
+      document.getElementById("ovn-station-citation").innerHTML =
+        `Source: <a href="${cfg.sourceUrl}" target="_blank" rel="noopener noreferrer">${cfg.sourceName}</a>`;
+
+      const teleGrid = document.getElementById("ovn-telemetry-grid");
+
+      if (stationCache[stationKey]) {
+        renderTelemetryCards(stationCache[stationKey]);
+        return;
+      }
+
+      teleGrid.innerHTML = `<div class="ovn-telemetry-loading">Connecting to ${cfg.stationId} sensors...</div>`;
+
+      getOvnPwsFeed()
+        .then(pwsMap => {
+          const metrics = parseOvnPwsData(pwsMap[cfg.stationId]);
+          if (!metrics) throw new Error("Station not in feed yet");
+          stationCache[stationKey] = metrics;
+          if (activeStationKey === stationKey) renderTelemetryCards(metrics);
+        })
+        .catch(() => {
+          if (activeStationKey === stationKey) {
+            teleGrid.innerHTML = `<div class="ovn-telemetry-loading">Unable to load ${cfg.stationId} telemetry right now.</div>`;
+          }
+        });
+    }
+
+    document.querySelectorAll("#ovn-station-tabs .ovn-station-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ovn-station-tabs .ovn-station-tab").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        loadStation(btn.dataset.station);
+      });
+    });
+
+    // Load default station (Eden)
+    loadStation("eden");
+
+    // ---------------------------------------------------------
+    // PART 1 & 2: FETCH LIVE NOAA FORECAST (NARRATIVE + GRID + 24H MODAL)
+    // ---------------------------------------------------------
+    const modal = document.getElementById("ovn-forecast-modal");
+    const modalTitle = document.getElementById("ovn-modal-title");
+    const modalBody = document.getElementById("ovn-modal-body");
+    const modalClose = document.getElementById("ovn-modal-close");
+
+    function closeForecastModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    modalClose.addEventListener("click", closeForecastModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeForecastModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closeForecastModal();
+    });
+
+    function getEmoji(shortForecast) {
+      const lower = (shortForecast || "").toLowerCase();
+      if (lower.includes("snow") || lower.includes("flurries")) return "❄️";
+      if (lower.includes("thunder") || lower.includes("storm")) return "⚡";
+      if (lower.includes("rain") || lower.includes("showers") || lower.includes("drizzle")) return "☔";
+      if (lower.includes("fog")) return "☁️";
+      if (lower.includes("mostly cloudy") || lower.includes("overcast")) return "☁️";
+      if (lower.includes("partly cloudy") || lower.includes("partly sunny")) return "⛅";
+      return "☀️";
+    }
+
+    function openForecastModal(day) {
+      const fullDate = day.dateObj.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+      });
+      modalTitle.textContent = fullDate;
+
+      const periodHtml = day.periods.map(p => {
+        const emoji = getEmoji(p.shortForecast);
+        const tempClass = p.isDaytime ? "high" : "low";
+        const tempPrefix = p.isDaytime ? "High" : "Low";
+        const windText = p.windSpeed ? `${p.windDirection ? p.windDirection + " " : ""}${p.windSpeed}` : "";
+        const precipVal = p.probabilityOfPrecipitation?.value;
+
+        return `
+          <div class="ovn-modal-period">
+            <div class="ovn-modal-period-head">
+              <div class="ovn-modal-period-name">${emoji} ${p.name}</div>
+              <div class="ovn-modal-period-stats">
+                <span class="ovn-modal-pill ${tempClass}">${tempPrefix}: ${p.temperature}°${p.temperatureUnit || "F"}</span>
+                ${windText ? `<span class="ovn-modal-pill">Wind: ${windText}</span>` : ""}
+                ${precipVal > 0 ? `<span class="ovn-modal-pill precip">Precip: ${precipVal}%</span>` : ""}
+              </div>
+            </div>
+            <p class="ovn-modal-period-text">${p.detailedForecast}</p>
+          </div>
+        `;
+      }).join("");
+
+      modalBody.innerHTML = periodHtml || `<p class="ovn-modal-period-text">Detailed forecast not available for this day.</p>`;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      modalClose.focus();
+    }
+
+    const lat = 41.31;
+    const lon = -111.86;
+
+    fetch(`https://api.weather.gov/points/${lat},${lon}`, {
+      headers: { "Accept": "application/geo+json" }
+    })
+      .then(response => response.json())
+      .then(data => fetch(data.properties.forecast))
+      .then(response => response.json())
+      .then(data => {
+        const periods = data.properties.periods;
+
+        // --- 1. Populate the Narrative Box ---
+        const finalHTML = `
+          <strong>${periods[0].name}:</strong> ${periods[0].detailedForecast}
+          <br><br>
+          <strong>${periods[1].name}:</strong> ${periods[1].detailedForecast}
+        `;
+        document.getElementById("ovn-discussion-text").innerHTML = finalHTML;
+
+        // --- 2. Populate the 7-Day Grid ---
+        const grid = document.getElementById("ovn-forecast-grid");
+        grid.innerHTML = "";
+
+        const daysMap = {};
+        periods.forEach(p => {
+          const dateStr = p.startTime.substring(0, 10);
+
+          if (!daysMap[dateStr]) {
+            daysMap[dateStr] = {
+              dateObj: new Date(p.startTime),
+              dayName: p.name.split(" ")[0],
+              high: "--",
+              low: "--",
+              desc: "",
+              precip: 0,
+              periods: []
+            };
+          }
+          const dayData = daysMap[dateStr];
+          dayData.periods.push(p);
+
+          if (p.isDaytime) {
+            dayData.high = p.temperature;
+            dayData.desc = p.shortForecast;
+            dayData.precip = p.probabilityOfPrecipitation?.value || 0;
+          } else {
+            dayData.low = p.temperature;
+            if (!dayData.desc) {
+              dayData.desc = p.shortForecast;
+              dayData.precip = p.probabilityOfPrecipitation?.value || 0;
+              dayData.dayName = "Tonight";
+            }
+          }
+        });
+
+        const dailyArray = Object.values(daysMap).slice(0, 7);
+
+        dailyArray.forEach(day => {
+          const shortDayName = day.dateObj.toLocaleDateString("en-US", { weekday: "short" });
+          const dateNum = day.dateObj.toLocaleDateString("en-US", { month: "numeric", day: "numeric" });
+
+          const displayName = day.dayName === "Tonight" ? "Tonight" : shortDayName;
+          const emoji = getEmoji(day.desc);
+          const displayDesc = day.desc.length > 18 ? day.desc.substring(0, 16) + "..." : day.desc;
+
+          const precipClass = day.precip > 0 ? "ovn-precip" : "ovn-precip zero";
+          const precipText = day.precip > 0 ? `${day.precip}%` : `0%`;
+
+          const card = document.createElement("div");
+          card.className = "ovn-day-card";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("title", "Click for detailed 24-hour forecast");
+
+          card.innerHTML = `
+            <div class="ovn-day-name">${displayName}</div>
+            <div class="ovn-date-num">${dateNum}</div>
+            <div class="ovn-icon">${emoji}</div>
+            <div class="ovn-desc">${displayDesc}</div>
+            <div class="ovn-temps">
+              <span class="high">H: ${day.high === "--" ? "--" : day.high + "°"}</span>
+              <span class="low">L: ${day.low === "--" ? "--" : day.low + "°"}</span>
+            </div>
+            <div class="${precipClass}">
+              <svg width="10" height="13" viewBox="0 0 24 24" fill="#0066cc" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-top: -2px; margin-right: 2px;">
+                <path d="M12 21.5C7.58172 21.5 4 17.9183 4 13.5C4 9.38716 9.6917 3.32768 11.2982 1.55403C11.6661 1.14725 12.3339 1.14725 12.7018 1.55403C14.3083 3.32768 20 9.38716 20 13.5C20 17.9183 16.4183 21.5 12 21.5Z"/>
+              </svg>
+              ${precipText}
+            </div>
+          `;
+
+          card.addEventListener("click", () => openForecastModal(day));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openForecastModal(day);
+            }
+          });
+
+          grid.appendChild(card);
+        });
+      })
+      .catch(() => {
+        document.getElementById("ovn-discussion-text").innerHTML =
+          "Local forecast summary currently unavailable. Please check back later.";
+        document.getElementById("ovn-forecast-grid").innerHTML =
+          "<p style='color:red;'>Unable to load weather grid at this time. Please check your connection.</p>";
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initWeatherSuite);
+  } else {
+    initWeatherSuite();
+  }
+})();
