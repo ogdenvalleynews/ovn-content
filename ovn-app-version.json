@@ -4,7 +4,9 @@
     "TIMING: Only bump version numbers AFTER Google Play and Apple App Store mark the new release live.",
     "OPTIONAL UPDATE (dismissible + 24h snooze): Raise latestVersionCode (Android) and latestVersion (iOS) while keeping min versions lower.",
     "REQUIRED UPDATE (non-dismissible + overrides 24h snooze): Raise minVersionCode (Android) and minVersion (iOS).",
-    "ANNOUNCEMENTS: Set enabled to true and assign a NEW unique id (e.g., 2026-12-new-feature) each time you post a new message. Set enabled to false when done. Leave actionUrl blank for a simple Got It button, or add a URL for a link button."
+    "ANNOUNCEMENTS: Set enabled to true and assign a NEW unique id (e.g., 2026-12-new-feature) each time you post a new message. Set enabled to false when done.",
+    "ANNOUNCEMENT PLATFORMS: Use [\"android\", \"ios\"], [\"android\"], [\"ios\"], or [] (empty shows on both).",
+    "ANNOUNCEMENT EXPIRATION: Use YYYY-MM-DD (active through the end of that day) or YYYY-MM-DDTHH:MM:SSZ, or leave blank for no expiration."
   ],
   "android": {
     "latestVersionCode": 12,
@@ -19,8 +21,10 @@
   },
   "message": "A new version of The Ogden Valley News is available with faster archive loading and improved Events search.",
   "announcement": {
-    "enabled": true,
-    "id": "2026-12-test",
+    "enabled": false,
+    "id": "2026-12-events-search",
+    "platforms": ["android", "ios"],
+    "expiresAt": "2026-12-31",
     "title": "New Feature: Events Search",
     "message": "You can now search upcoming Ogden Valley community events right from the Events tab.",
     "actionLabel": "",
