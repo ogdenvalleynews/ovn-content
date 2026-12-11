@@ -21,8 +21,8 @@
   },
   "message": "A new version of The Ogden Valley News is available with faster archive loading and improved Events search.",
   "announcement": {
-    "enabled": false,
-    "id": "2026-12-today",
+    "enabled": true,
+    "id": "test1",
     "platforms": ["android", "ios"],
     "expiresAt": "",
     "title": "New Feature: Events Search",
