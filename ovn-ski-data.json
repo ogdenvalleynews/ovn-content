@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-11T00:00:45.308235+00:00",
+  "updated_utc": "2026-12-11T00:20:32.170251+00:00",
   "udot": {
     "cameras": [
       {
@@ -8213,11 +8213,11 @@
     {
       "id": "ogden_canyon",
       "name": "Ogden Canyon (SR-39)",
-      "current_speed": 34,
-      "free_flow_speed": 39,
-      "current_travel_time": 531,
-      "free_flow_travel_time": 455,
-      "confidence": 0.957507,
+      "current_speed": 40,
+      "free_flow_speed": 40,
+      "current_travel_time": 448,
+      "free_flow_travel_time": 448,
+      "confidence": 1,
       "road_closure": false,
       "coordinates": [
         [
@@ -13741,11 +13741,11 @@
     {
       "id": "i15_12th_st",
       "name": "I-15 Ogden (12th St)",
-      "current_speed": 23,
-      "free_flow_speed": 35,
-      "current_travel_time": 363,
-      "free_flow_travel_time": 240,
-      "confidence": 0.998171,
+      "current_speed": 27,
+      "free_flow_speed": 36,
+      "current_travel_time": 306,
+      "free_flow_travel_time": 232,
+      "confidence": 0.99816,
       "road_closure": false,
       "coordinates": [
         [
@@ -14273,9 +14273,9 @@
     {
       "id": "i15_2700_n",
       "name": "I-15 Pleasant View (2700 N)",
-      "current_speed": 23,
+      "current_speed": 24,
       "free_flow_speed": 36,
-      "current_travel_time": 164,
+      "current_travel_time": 160,
       "free_flow_travel_time": 105,
       "confidence": 1,
       "road_closure": false,
@@ -14806,7 +14806,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-10T13:00:00-07:00",
+          "startTime": "2026-12-10T17:00:00-07:00",
           "endTime": "2026-12-10T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 41,
@@ -14818,7 +14818,7 @@
           },
           "windSpeed": "6 mph",
           "windDirection": "SW",
-          "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+          "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
           "shortForecast": "Sunny",
           "detailedForecast": "Sunny. High near 41, with temperatures falling to around 36 in the afternoon. Southwest wind around 6 mph."
         },
@@ -15146,19 +15146,19 @@
     "powder_mountain": {
       "temp_f": 32,
       "condition": null,
-      "wind": "14.42",
+      "wind": "14.67",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
       "temp_f": 36,
-      "condition": "Sunny",
+      "condition": "Clear",
       "wind": "SSW 5 MPH",
       "source_url": "https://www.nordicvalley.ski/wp-content/uploads/sites/10/m-json/weather.json"
     },
     "snowbasin": {
       "temp_f": 35,
-      "condition": "Mostly Sunny",
-      "wind": "3 mph SE",
+      "condition": "Sunny",
+      "wind": "1 mph SE",
       "source_url": "https://www.snowbasin.com/the-mountain/mountain-report/"
     }
   },
@@ -15166,57 +15166,57 @@
     "KUTEDEN87": {
       "station_id": "KUTEDEN87",
       "temp_f": 33,
-      "wind_mph": 2,
-      "wind_gust_mph": 2,
-      "winddir": 168,
-      "humidity": 85,
+      "wind_mph": 0,
+      "wind_gust_mph": 0,
+      "winddir": 58,
+      "humidity": 87,
       "pressure_in": 30.16,
       "precip_total_in": 0.02,
-      "obs_time_local": "2026-12-10 17:00:40"
+      "obs_time_local": "2026-12-10 17:20:28"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
-      "temp_f": 37,
-      "wind_mph": 0,
-      "wind_gust_mph": 1,
-      "winddir": 203,
-      "humidity": 82,
+      "temp_f": 34,
+      "wind_mph": 2,
+      "wind_gust_mph": 2,
+      "winddir": 113,
+      "humidity": 85,
       "pressure_in": 30.0,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 17:00:33"
+      "obs_time_local": "2026-12-10 17:19:27"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
       "temp_f": 28,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 226,
-      "humidity": 93,
-      "pressure_in": 29.79,
+      "winddir": 233,
+      "humidity": 95,
+      "pressure_in": 29.78,
       "precip_total_in": 0.13,
-      "obs_time_local": "2026-12-10 16:59:00"
+      "obs_time_local": "2026-12-10 17:19:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
-      "temp_f": 33,
-      "wind_mph": 2,
+      "temp_f": 34,
+      "wind_mph": 3,
       "wind_gust_mph": 3,
-      "winddir": 190,
-      "humidity": 83,
-      "pressure_in": 30.34,
+      "winddir": 192,
+      "humidity": 81,
+      "pressure_in": 30.32,
       "precip_total_in": 0.01,
-      "obs_time_local": "2026-12-10 16:59:00"
+      "obs_time_local": "2026-12-10 17:19:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
       "temp_f": 36,
-      "wind_mph": 3,
-      "wind_gust_mph": 3,
-      "winddir": 15,
-      "humidity": 75,
+      "wind_mph": 2,
+      "wind_gust_mph": 4,
+      "winddir": 32,
+      "humidity": 77,
       "pressure_in": 30.36,
       "precip_total_in": 0.05,
-      "obs_time_local": "2026-12-10 17:00:04"
+      "obs_time_local": "2026-12-10 17:15:06"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
@@ -15224,10 +15224,10 @@
       "wind_mph": 0,
       "wind_gust_mph": 0,
       "winddir": 0,
-      "humidity": 93,
-      "pressure_in": 30.16,
+      "humidity": 94,
+      "pressure_in": 30.14,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 16:55:00"
+      "obs_time_local": "2026-12-10 17:15:00"
     }
   }
 }
