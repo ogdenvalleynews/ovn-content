@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-11T01:00:53.456436+00:00",
+  "updated_utc": "2026-12-11T01:20:35.594137+00:00",
   "udot": {
     "cameras": [
       {
@@ -8217,7 +8217,7 @@
       "free_flow_speed": 39,
       "current_travel_time": 552,
       "free_flow_travel_time": 455,
-      "confidence": 0.961263,
+      "confidence": 0.948824,
       "road_closure": false,
       "coordinates": [
         [
@@ -13741,10 +13741,10 @@
     {
       "id": "i15_12th_st",
       "name": "I-15 Ogden (12th St)",
-      "current_speed": 29,
-      "free_flow_speed": 36,
-      "current_travel_time": 286,
-      "free_flow_travel_time": 232,
+      "current_speed": 35,
+      "free_flow_speed": 35,
+      "current_travel_time": 240,
+      "free_flow_travel_time": 240,
       "confidence": 1,
       "road_closure": false,
       "coordinates": [
@@ -14273,9 +14273,9 @@
     {
       "id": "i15_2700_n",
       "name": "I-15 Pleasant View (2700 N)",
-      "current_speed": 21,
+      "current_speed": 26,
       "free_flow_speed": 36,
-      "current_travel_time": 179,
+      "current_travel_time": 145,
       "free_flow_travel_time": 105,
       "confidence": 1,
       "road_closure": false,
@@ -14805,32 +14805,24 @@
         "name": "Nordic Valley",
         "current_period": {
           "number": 1,
-          "name": "This Afternoon",
-          "startTime": "2026-12-10T17:00:00-07:00",
-          "endTime": "2026-12-10T18:00:00-07:00",
-          "isDaytime": true,
-          "temperature": 41,
+          "name": "Tonight",
+          "startTime": "2026-12-10T18:00:00-07:00",
+          "endTime": "2026-12-11T06:00:00-07:00",
+          "isDaytime": false,
+          "temperature": 26,
           "temperatureUnit": "F",
           "temperatureTrend": null,
           "probabilityOfPrecipitation": {
             "unitCode": "wmoUnit:percent",
-            "value": 0
+            "value": 6
           },
-          "windSpeed": "6 mph",
-          "windDirection": "SW",
-          "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
-          "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 41, with temperatures falling to around 36 in the afternoon. Southwest wind around 6 mph."
+          "windSpeed": "8 mph",
+          "windDirection": "WSW",
+          "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
+          "shortForecast": "Mostly Clear",
+          "detailedForecast": "Mostly clear. Low around 26, with temperatures rising to around 28 overnight. West southwest wind around 8 mph. Little or no snow accumulation expected."
         },
         "upcoming": [
-          {
-            "name": "This Afternoon",
-            "temp": 41,
-            "unit": "F",
-            "wind": "6 mph",
-            "short": "Sunny",
-            "detail": "Sunny. High near 41, with temperatures falling to around 36 in the afternoon. Southwest wind around 6 mph."
-          },
           {
             "name": "Tonight",
             "temp": 26,
@@ -14869,7 +14861,7 @@
             "unit": "F",
             "wind": "0 to 3 mph",
             "short": "Partly Cloudy",
-            "detail": "Partly cloudy, with a low around 14. New snow accumulation of less than half an inch possible."
+            "detail": "Partly cloudy, with a low around 14. Northeast wind 0 to 3 mph. New snow accumulation of less than half an inch possible."
           },
           {
             "name": "Sunday",
@@ -14877,7 +14869,7 @@
             "unit": "F",
             "wind": "5 mph",
             "short": "Partly Sunny then Slight Chance Light Snow",
-            "detail": "A slight chance of snow after 5pm. Partly sunny, with a high near 23."
+            "detail": "A slight chance of snow after 5pm. Partly sunny, with a high near 23. Chance of precipitation is 20%."
           },
           {
             "name": "Sunday Night",
@@ -14934,6 +14926,14 @@
             "wind": "2 mph",
             "short": "Partly Cloudy then Slight Chance Light Snow",
             "detail": "A slight chance of snow after 5am. Partly cloudy, with a low around 21."
+          },
+          {
+            "name": "Thursday",
+            "temp": 34,
+            "unit": "F",
+            "wind": "2 mph",
+            "short": "Slight Chance Light Snow",
+            "detail": "A slight chance of snow before 5pm. Partly sunny, with a high near 34."
           }
         ]
       },
@@ -15146,7 +15146,7 @@
     "powder_mountain": {
       "temp_f": 32,
       "condition": null,
-      "wind": "15.36",
+      "wind": "15.68",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
@@ -15156,67 +15156,67 @@
       "source_url": "https://www.nordicvalley.ski/wp-content/uploads/sites/10/m-json/weather.json"
     },
     "snowbasin": {
-      "temp_f": 35,
+      "temp_f": 36,
       "condition": "Sunny",
-      "wind": "3 mph E",
+      "wind": "4 mph SE",
       "source_url": "https://www.snowbasin.com/the-mountain/mountain-report/"
     }
   },
   "pws": {
     "KUTEDEN87": {
       "station_id": "KUTEDEN87",
-      "temp_f": 31,
-      "wind_mph": 0,
-      "wind_gust_mph": 0,
-      "winddir": 354,
+      "temp_f": 30,
+      "wind_mph": 2,
+      "wind_gust_mph": 2,
+      "winddir": 312,
       "humidity": 89,
-      "pressure_in": 30.14,
+      "pressure_in": 30.13,
       "precip_total_in": 0.02,
-      "obs_time_local": "2026-12-10 18:00:40"
+      "obs_time_local": "2026-12-10 18:20:28"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
-      "temp_f": 32,
+      "temp_f": 31,
       "wind_mph": 0,
       "wind_gust_mph": 2,
-      "winddir": 270,
-      "humidity": 87,
-      "pressure_in": 29.97,
+      "winddir": 315,
+      "humidity": 88,
+      "pressure_in": 29.96,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 18:00:34"
+      "obs_time_local": "2026-12-10 18:20:23"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
       "temp_f": 26,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 219,
-      "humidity": 95,
-      "pressure_in": 29.77,
+      "winddir": 243,
+      "humidity": 96,
+      "pressure_in": 29.75,
       "precip_total_in": 0.13,
-      "obs_time_local": "2026-12-10 17:59:00"
+      "obs_time_local": "2026-12-10 18:19:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
-      "temp_f": 34,
-      "wind_mph": 1,
+      "temp_f": 32,
+      "wind_mph": 2,
       "wind_gust_mph": 2,
-      "winddir": 185,
-      "humidity": 78,
+      "winddir": 197,
+      "humidity": 84,
       "pressure_in": 30.29,
       "precip_total_in": 0.01,
-      "obs_time_local": "2026-12-10 17:59:00"
+      "obs_time_local": "2026-12-10 18:19:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
-      "temp_f": 35,
-      "wind_mph": 4,
-      "wind_gust_mph": 4,
-      "winddir": 55,
-      "humidity": 78,
-      "pressure_in": 30.33,
+      "temp_f": 34,
+      "wind_mph": 3,
+      "wind_gust_mph": 7,
+      "winddir": 35,
+      "humidity": 81,
+      "pressure_in": 30.32,
       "precip_total_in": 0.05,
-      "obs_time_local": "2026-12-10 18:00:12"
+      "obs_time_local": "2026-12-10 18:15:14"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
@@ -15224,10 +15224,10 @@
       "wind_mph": 0,
       "wind_gust_mph": 0,
       "winddir": 0,
-      "humidity": 94,
-      "pressure_in": 30.12,
+      "humidity": 95,
+      "pressure_in": 30.11,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 17:55:00"
+      "obs_time_local": "2026-12-10 18:15:00"
     }
   }
 }
