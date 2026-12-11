@@ -9,21 +9,24 @@
     "ANNOUNCEMENT EXPIRATION: Use YYYY-MM-DD (active through the end of that day) or YYYY-MM-DDTHH:MM:SSZ, or leave blank for no expiration."
   ],
   "android": {
-    "latestVersionCode": 12,
-    "minVersionCode": 12,
-    "latestVersionName": "1.3.4",
+    "latestVersionCode": 11,
+    "minVersionCode": 11,
+    "latestVersionName": "1.3.3",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.ogdenvalleynews.ovn"
   },
   "ios": {
-    "latestVersion": "1.3.4",
-    "minVersion": "1.3.4",
+    "latestVersion": "1.3.3",
+    "minVersion": "1.3.3",
     "storeUrl": "https://apps.apple.com/app/id6830200125"
   },
   "message": "A new version of The Ogden Valley News is available with faster archive loading and improved Events search.",
   "announcement": {
     "enabled": false,
     "id": "test1",
-    "platforms": ["android", "ios"],
+    "platforms": [
+      "android",
+      "ios"
+    ],
     "expiresAt": "",
     "title": "New Feature: Events Search",
     "message": "You can now search upcoming Ogden Valley community events right from the Events tab.",
