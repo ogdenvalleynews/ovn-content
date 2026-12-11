@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-11T00:20:32.170251+00:00",
+  "updated_utc": "2026-12-11T00:40:44.079809+00:00",
   "udot": {
     "cameras": [
       {
@@ -8213,11 +8213,11 @@
     {
       "id": "ogden_canyon",
       "name": "Ogden Canyon (SR-39)",
-      "current_speed": 40,
-      "free_flow_speed": 40,
-      "current_travel_time": 448,
-      "free_flow_travel_time": 448,
-      "confidence": 1,
+      "current_speed": 33,
+      "free_flow_speed": 39,
+      "current_travel_time": 542,
+      "free_flow_travel_time": 455,
+      "confidence": 0.960723,
       "road_closure": false,
       "coordinates": [
         [
@@ -13741,11 +13741,11 @@
     {
       "id": "i15_12th_st",
       "name": "I-15 Ogden (12th St)",
-      "current_speed": 27,
-      "free_flow_speed": 36,
-      "current_travel_time": 306,
-      "free_flow_travel_time": 232,
-      "confidence": 0.99816,
+      "current_speed": 24,
+      "free_flow_speed": 35,
+      "current_travel_time": 354,
+      "free_flow_travel_time": 240,
+      "confidence": 0.998166,
       "road_closure": false,
       "coordinates": [
         [
@@ -14273,9 +14273,9 @@
     {
       "id": "i15_2700_n",
       "name": "I-15 Pleasant View (2700 N)",
-      "current_speed": 24,
+      "current_speed": 28,
       "free_flow_speed": 36,
-      "current_travel_time": 160,
+      "current_travel_time": 135,
       "free_flow_travel_time": 105,
       "confidence": 1,
       "road_closure": false,
@@ -14534,7 +14534,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-10T15:00:00-07:00",
+          "startTime": "2026-12-10T12:00:00-07:00",
           "endTime": "2026-12-10T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 37,
@@ -14545,10 +14545,10 @@
             "value": 0
           },
           "windSpeed": "5 mph",
-          "windDirection": "S",
-          "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
+          "windDirection": "SSE",
+          "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
           "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 37, with temperatures falling to around 33 in the afternoon. South wind around 5 mph."
+          "detailedForecast": "Sunny. High near 37, with temperatures falling to around 33 in the afternoon. South southeast wind around 5 mph."
         },
         "upcoming": [
           {
@@ -14557,7 +14557,7 @@
             "unit": "F",
             "wind": "5 mph",
             "short": "Sunny",
-            "detail": "Sunny. High near 37, with temperatures falling to around 33 in the afternoon. South wind around 5 mph."
+            "detail": "Sunny. High near 37, with temperatures falling to around 33 in the afternoon. South southeast wind around 5 mph."
           },
           {
             "name": "Tonight",
@@ -14670,7 +14670,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-10T12:00:00-07:00",
+          "startTime": "2026-12-10T17:00:00-07:00",
           "endTime": "2026-12-10T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 29,
@@ -14680,20 +14680,20 @@
             "unitCode": "wmoUnit:percent",
             "value": 0
           },
-          "windSpeed": "15 to 20 mph",
+          "windSpeed": "20 mph",
           "windDirection": "WSW",
           "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
           "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 29, with temperatures falling to around 27 in the afternoon. West southwest wind 15 to 20 mph."
+          "detailedForecast": "Sunny. High near 29, with temperatures falling to around 27 in the afternoon. West southwest wind around 20 mph."
         },
         "upcoming": [
           {
             "name": "This Afternoon",
             "temp": 29,
             "unit": "F",
-            "wind": "15 to 20 mph",
+            "wind": "20 mph",
             "short": "Sunny",
-            "detail": "Sunny. High near 29, with temperatures falling to around 27 in the afternoon. West southwest wind 15 to 20 mph."
+            "detail": "Sunny. High near 29, with temperatures falling to around 27 in the afternoon. West southwest wind around 20 mph."
           },
           {
             "name": "Tonight",
@@ -14806,7 +14806,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-10T17:00:00-07:00",
+          "startTime": "2026-12-10T13:00:00-07:00",
           "endTime": "2026-12-10T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 41,
@@ -14818,7 +14818,7 @@
           },
           "windSpeed": "6 mph",
           "windDirection": "SW",
-          "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
+          "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
           "shortForecast": "Sunny",
           "detailedForecast": "Sunny. High near 41, with temperatures falling to around 36 in the afternoon. Southwest wind around 6 mph."
         },
@@ -14942,7 +14942,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-10T15:00:00-07:00",
+          "startTime": "2026-12-10T16:00:00-07:00",
           "endTime": "2026-12-10T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 41,
@@ -15085,8 +15085,8 @@
       "snow_depth_in": 18,
       "snow_24h_in": 0,
       "swe_in": 5.8,
-      "temp_f": 33.3,
-      "observed_at": "2026-12-10 15:00"
+      "temp_f": 34.5,
+      "observed_at": "2026-12-10 16:00"
     },
     "monte_cristo": {
       "name": "Monte Cristo",
@@ -15096,8 +15096,8 @@
       "snow_depth_in": 25,
       "snow_24h_in": 0,
       "swe_in": 5.8,
-      "temp_f": 32.7,
-      "observed_at": "2026-12-10 15:00"
+      "temp_f": 31.8,
+      "observed_at": "2026-12-10 16:00"
     }
   },
   "snow_reports": {
@@ -15146,88 +15146,88 @@
     "powder_mountain": {
       "temp_f": 32,
       "condition": null,
-      "wind": "14.67",
+      "wind": "15.02",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
       "temp_f": 36,
       "condition": "Clear",
-      "wind": "SSW 5 MPH",
+      "wind": "SSW 6 MPH",
       "source_url": "https://www.nordicvalley.ski/wp-content/uploads/sites/10/m-json/weather.json"
     },
     "snowbasin": {
       "temp_f": 35,
       "condition": "Sunny",
-      "wind": "1 mph SE",
+      "wind": "3 mph E",
       "source_url": "https://www.snowbasin.com/the-mountain/mountain-report/"
     }
   },
   "pws": {
     "KUTEDEN87": {
       "station_id": "KUTEDEN87",
-      "temp_f": 33,
-      "wind_mph": 0,
-      "wind_gust_mph": 0,
-      "winddir": 58,
-      "humidity": 87,
+      "temp_f": 31,
+      "wind_mph": 2,
+      "wind_gust_mph": 2,
+      "winddir": 0,
+      "humidity": 88,
       "pressure_in": 30.16,
       "precip_total_in": 0.02,
-      "obs_time_local": "2026-12-10 17:20:28"
+      "obs_time_local": "2026-12-10 17:40:40"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
-      "temp_f": 34,
-      "wind_mph": 2,
+      "temp_f": 33,
+      "wind_mph": 0,
       "wind_gust_mph": 2,
-      "winddir": 113,
-      "humidity": 85,
-      "pressure_in": 30.0,
+      "winddir": 203,
+      "humidity": 87,
+      "pressure_in": 29.98,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 17:19:27"
+      "obs_time_local": "2026-12-10 17:40:28"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
-      "temp_f": 28,
+      "temp_f": 26,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 233,
+      "winddir": 225,
       "humidity": 95,
-      "pressure_in": 29.78,
+      "pressure_in": 29.77,
       "precip_total_in": 0.13,
-      "obs_time_local": "2026-12-10 17:19:00"
+      "obs_time_local": "2026-12-10 17:39:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
-      "temp_f": 34,
-      "wind_mph": 3,
+      "temp_f": 33,
+      "wind_mph": 2,
       "wind_gust_mph": 3,
-      "winddir": 192,
-      "humidity": 81,
+      "winddir": 179,
+      "humidity": 83,
       "pressure_in": 30.32,
       "precip_total_in": 0.01,
-      "obs_time_local": "2026-12-10 17:19:00"
+      "obs_time_local": "2026-12-10 17:39:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
       "temp_f": 36,
       "wind_mph": 2,
-      "wind_gust_mph": 4,
-      "winddir": 32,
+      "wind_gust_mph": 5,
+      "winddir": 57,
       "humidity": 77,
-      "pressure_in": 30.36,
+      "pressure_in": 30.35,
       "precip_total_in": 0.05,
-      "obs_time_local": "2026-12-10 17:15:06"
+      "obs_time_local": "2026-12-10 17:30:08"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
-      "temp_f": 31,
+      "temp_f": 30,
       "wind_mph": 0,
       "wind_gust_mph": 0,
       "winddir": 0,
       "humidity": 94,
-      "pressure_in": 30.14,
+      "pressure_in": 30.13,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 17:15:00"
+      "obs_time_local": "2026-12-10 17:35:00"
     }
   }
 }
