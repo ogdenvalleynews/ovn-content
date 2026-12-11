@@ -10,7 +10,7 @@
   ],
   "android": {
     "latestVersionCode": 99,
-    "minVersionCode": 12,
+    "minVersionCode": 99,
     "latestVersionName": "1.3.4",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.ogdenvalleynews.ovn"
   },
