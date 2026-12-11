@@ -1,13 +1,22 @@
 {
+  "_instructions": [
+    "DO NOT use // or /* */ comments in this file—standard JSON does not support them and iOS JSONDecoder will reject the file.",
+    "TIMING: Only bump version numbers AFTER Google Play and Apple App Store mark the new release live.",
+    "OPTIONAL UPDATE (dismissible + 24h snooze): Raise latestVersionCode (Android) and latestVersion (iOS) to the new release, while keeping minVersionCode and minVersion at the older version.",
+    "REQUIRED UPDATE (non-dismissible + overrides 24h snooze): Raise minVersionCode (Android) and minVersion (iOS) to the minimum version readers must run.",
+    "ANDROID: latestVersionCode and minVersionCode must match the integer versionCode in app/build.gradle.kts (v1.3.3 = 10).",
+    "IOS: latestVersion and minVersion must match CFBundleShortVersionString in Xcode (e.g., 1.3.3). Replace YOUR_APPLE_APP_ID with your 10-digit App Store Connect Apple ID.",
+    "LOCAL TESTING: Temporarily set latestVersionCode to 99 and latestVersion to 9.9.9 (or raise min versions to test required mode), then reset when done."
+  ],
   "android": {
     "latestVersionCode": 99,
     "minVersionCode": 12,
-    "latestVersionName": "9.9.9",
+    "latestVersionName": "1.3.4",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.ogdenvalleynews.ovn"
   },
   "ios": {
-    "latestVersion": "1.3.3",
-    "minVersion": "1.3.3",
+    "latestVersion": "1.3.4",
+    "minVersion": "1.3.4",
     "storeUrl": "https://apps.apple.com/app/id6830200125"
   },
   "message": "A new version of The Ogden Valley News is available with faster archive loading and improved Events search."
