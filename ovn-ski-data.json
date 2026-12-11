@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-11T01:20:35.594137+00:00",
+  "updated_utc": "2026-12-11T01:40:35.420158+00:00",
   "udot": {
     "cameras": [
       {
@@ -8213,11 +8213,11 @@
     {
       "id": "ogden_canyon",
       "name": "Ogden Canyon (SR-39)",
-      "current_speed": 32,
-      "free_flow_speed": 39,
-      "current_travel_time": 552,
-      "free_flow_travel_time": 455,
-      "confidence": 0.948824,
+      "current_speed": 40,
+      "free_flow_speed": 40,
+      "current_travel_time": 448,
+      "free_flow_travel_time": 448,
+      "confidence": 1,
       "road_closure": false,
       "coordinates": [
         [
@@ -13741,10 +13741,10 @@
     {
       "id": "i15_12th_st",
       "name": "I-15 Ogden (12th St)",
-      "current_speed": 35,
+      "current_speed": 26,
       "free_flow_speed": 35,
-      "current_travel_time": 240,
-      "free_flow_travel_time": 240,
+      "current_travel_time": 320,
+      "free_flow_travel_time": 236,
       "confidence": 1,
       "road_closure": false,
       "coordinates": [
@@ -14273,9 +14273,9 @@
     {
       "id": "i15_2700_n",
       "name": "I-15 Pleasant View (2700 N)",
-      "current_speed": 26,
+      "current_speed": 36,
       "free_flow_speed": 36,
-      "current_travel_time": 145,
+      "current_travel_time": 105,
       "free_flow_travel_time": 105,
       "confidence": 1,
       "road_closure": false,
@@ -15082,22 +15082,22 @@
       "triplet": "332:UT:SNTL",
       "elevation_ft": 7690,
       "reference_for": "Snowbasin / Nordic Valley",
-      "snow_depth_in": 18,
+      "snow_depth_in": 19,
       "snow_24h_in": 0,
       "swe_in": 5.8,
-      "temp_f": 34.5,
-      "observed_at": "2026-12-10 16:00"
+      "temp_f": 35.4,
+      "observed_at": "2026-12-10 17:00"
     },
     "monte_cristo": {
       "name": "Monte Cristo",
       "triplet": "634:UT:SNTL",
       "elevation_ft": 8960,
       "reference_for": "Powder Mountain / Upper Valley",
-      "snow_depth_in": 25,
+      "snow_depth_in": 26,
       "snow_24h_in": 0,
       "swe_in": 5.8,
-      "temp_f": 31.8,
-      "observed_at": "2026-12-10 16:00"
+      "temp_f": 32.2,
+      "observed_at": "2026-12-10 17:00"
     }
   },
   "snow_reports": {
@@ -15146,7 +15146,7 @@
     "powder_mountain": {
       "temp_f": 32,
       "condition": null,
-      "wind": "15.68",
+      "wind": "15.97",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
@@ -15156,9 +15156,9 @@
       "source_url": "https://www.nordicvalley.ski/wp-content/uploads/sites/10/m-json/weather.json"
     },
     "snowbasin": {
-      "temp_f": 36,
+      "temp_f": 37,
       "condition": "Sunny",
-      "wind": "4 mph SE",
+      "wind": "9 mph E",
       "source_url": "https://www.snowbasin.com/the-mountain/mountain-report/"
     }
   },
@@ -15166,68 +15166,68 @@
     "KUTEDEN87": {
       "station_id": "KUTEDEN87",
       "temp_f": 30,
-      "wind_mph": 2,
-      "wind_gust_mph": 2,
-      "winddir": 312,
-      "humidity": 89,
+      "wind_mph": 0,
+      "wind_gust_mph": 0,
+      "winddir": 318,
+      "humidity": 90,
       "pressure_in": 30.13,
       "precip_total_in": 0.02,
-      "obs_time_local": "2026-12-10 18:20:28"
+      "obs_time_local": "2026-12-10 18:40:28"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
-      "temp_f": 31,
+      "temp_f": 30,
       "wind_mph": 0,
       "wind_gust_mph": 2,
-      "winddir": 315,
-      "humidity": 88,
-      "pressure_in": 29.96,
+      "winddir": 158,
+      "humidity": 91,
+      "pressure_in": 29.95,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 18:20:23"
+      "obs_time_local": "2026-12-10 18:40:31"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
-      "temp_f": 26,
+      "temp_f": 24,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 243,
+      "winddir": 216,
       "humidity": 96,
       "pressure_in": 29.75,
       "precip_total_in": 0.13,
-      "obs_time_local": "2026-12-10 18:19:00"
+      "obs_time_local": "2026-12-10 18:39:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
       "temp_f": 32,
-      "wind_mph": 2,
+      "wind_mph": 1,
       "wind_gust_mph": 2,
       "winddir": 197,
-      "humidity": 84,
+      "humidity": 85,
       "pressure_in": 30.29,
       "precip_total_in": 0.01,
-      "obs_time_local": "2026-12-10 18:19:00"
+      "obs_time_local": "2026-12-10 18:39:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
       "temp_f": 34,
-      "wind_mph": 3,
-      "wind_gust_mph": 7,
-      "winddir": 35,
-      "humidity": 81,
+      "wind_mph": 2,
+      "wind_gust_mph": 6,
+      "winddir": 56,
+      "humidity": 82,
       "pressure_in": 30.32,
       "precip_total_in": 0.05,
-      "obs_time_local": "2026-12-10 18:15:14"
+      "obs_time_local": "2026-12-10 18:30:15"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
       "temp_f": 30,
-      "wind_mph": 0,
-      "wind_gust_mph": 0,
-      "winddir": 0,
+      "wind_mph": 1,
+      "wind_gust_mph": 1,
+      "winddir": 55,
       "humidity": 95,
-      "pressure_in": 30.11,
+      "pressure_in": 30.1,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 18:15:00"
+      "obs_time_local": "2026-12-10 18:35:00"
     }
   }
 }
