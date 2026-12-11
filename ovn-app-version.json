@@ -9,8 +9,8 @@
     "LOCAL TESTING: Temporarily set latestVersionCode to 99 and latestVersion to 9.9.9 (or raise min versions to test required mode), then reset when done."
   ],
   "android": {
-    "latestVersionCode": 99,
-    "minVersionCode": 99,
+    "latestVersionCode": 12,
+    "minVersionCode": 12,
     "latestVersionName": "1.3.4",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.ogdenvalleynews.ovn"
   },
