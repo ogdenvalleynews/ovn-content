@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-11T00:40:44.079809+00:00",
+  "updated_utc": "2026-12-11T01:00:53.456436+00:00",
   "udot": {
     "cameras": [
       {
@@ -8213,11 +8213,11 @@
     {
       "id": "ogden_canyon",
       "name": "Ogden Canyon (SR-39)",
-      "current_speed": 33,
+      "current_speed": 32,
       "free_flow_speed": 39,
-      "current_travel_time": 542,
+      "current_travel_time": 552,
       "free_flow_travel_time": 455,
-      "confidence": 0.960723,
+      "confidence": 0.961263,
       "road_closure": false,
       "coordinates": [
         [
@@ -13741,11 +13741,11 @@
     {
       "id": "i15_12th_st",
       "name": "I-15 Ogden (12th St)",
-      "current_speed": 24,
-      "free_flow_speed": 35,
-      "current_travel_time": 354,
-      "free_flow_travel_time": 240,
-      "confidence": 0.998166,
+      "current_speed": 29,
+      "free_flow_speed": 36,
+      "current_travel_time": 286,
+      "free_flow_travel_time": 232,
+      "confidence": 1,
       "road_closure": false,
       "coordinates": [
         [
@@ -14273,9 +14273,9 @@
     {
       "id": "i15_2700_n",
       "name": "I-15 Pleasant View (2700 N)",
-      "current_speed": 28,
+      "current_speed": 21,
       "free_flow_speed": 36,
-      "current_travel_time": 135,
+      "current_travel_time": 179,
       "free_flow_travel_time": 105,
       "confidence": 1,
       "road_closure": false,
@@ -14533,32 +14533,24 @@
         "name": "Snowbasin",
         "current_period": {
           "number": 1,
-          "name": "This Afternoon",
-          "startTime": "2026-12-10T12:00:00-07:00",
-          "endTime": "2026-12-10T18:00:00-07:00",
-          "isDaytime": true,
-          "temperature": 37,
+          "name": "Tonight",
+          "startTime": "2026-12-10T18:00:00-07:00",
+          "endTime": "2026-12-11T06:00:00-07:00",
+          "isDaytime": false,
+          "temperature": 23,
           "temperatureUnit": "F",
           "temperatureTrend": null,
           "probabilityOfPrecipitation": {
             "unitCode": "wmoUnit:percent",
-            "value": 0
+            "value": 5
           },
-          "windSpeed": "5 mph",
-          "windDirection": "SSE",
-          "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
-          "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 37, with temperatures falling to around 33 in the afternoon. South southeast wind around 5 mph."
+          "windSpeed": "1 to 6 mph",
+          "windDirection": "S",
+          "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
+          "shortForecast": "Mostly Clear",
+          "detailedForecast": "Mostly clear. Low around 23, with temperatures rising to around 26 overnight. South wind 1 to 6 mph. Little or no snow accumulation expected."
         },
         "upcoming": [
-          {
-            "name": "This Afternoon",
-            "temp": 37,
-            "unit": "F",
-            "wind": "5 mph",
-            "short": "Sunny",
-            "detail": "Sunny. High near 37, with temperatures falling to around 33 in the afternoon. South southeast wind around 5 mph."
-          },
           {
             "name": "Tonight",
             "temp": 23,
@@ -14589,7 +14581,7 @@
             "unit": "F",
             "wind": "1 to 5 mph",
             "short": "Chance Light Snow",
-            "detail": "A chance of snow before 5pm. Partly sunny, with a high near 19. Northwest wind 1 to 5 mph. Chance of precipitation is 40%. New snow accumulation of 1 to 2 inches possible."
+            "detail": "A chance of snow before 5pm. Partly sunny, with a high near 19. Wind chill values as low as 10. Northwest wind 1 to 5 mph. Chance of precipitation is 40%. New snow accumulation of 1 to 2 inches possible."
           },
           {
             "name": "Saturday Night",
@@ -14597,7 +14589,7 @@
             "unit": "F",
             "wind": "3 mph",
             "short": "Partly Cloudy",
-            "detail": "Partly cloudy, with a low around 11. New snow accumulation of less than half an inch possible."
+            "detail": "Partly cloudy, with a low around 11. East northeast wind around 3 mph. New snow accumulation of less than half an inch possible."
           },
           {
             "name": "Sunday",
@@ -14605,7 +14597,7 @@
             "unit": "F",
             "wind": "3 mph",
             "short": "Partly Sunny then Slight Chance Light Snow",
-            "detail": "A slight chance of snow after 5pm. Partly sunny, with a high near 19."
+            "detail": "A slight chance of snow after 5pm. Partly sunny, with a high near 19. Chance of precipitation is 20%."
           },
           {
             "name": "Sunday Night",
@@ -14662,6 +14654,14 @@
             "wind": "3 mph",
             "short": "Partly Cloudy then Slight Chance Light Snow",
             "detail": "A slight chance of snow after 5am. Partly cloudy, with a low around 18."
+          },
+          {
+            "name": "Thursday",
+            "temp": 30,
+            "unit": "F",
+            "wind": "3 mph",
+            "short": "Slight Chance Light Snow",
+            "detail": "A slight chance of snow before 5pm. Partly sunny, with a high near 30."
           }
         ]
       },
@@ -14669,32 +14669,24 @@
         "name": "Powder Mountain",
         "current_period": {
           "number": 1,
-          "name": "This Afternoon",
-          "startTime": "2026-12-10T17:00:00-07:00",
-          "endTime": "2026-12-10T18:00:00-07:00",
-          "isDaytime": true,
-          "temperature": 29,
+          "name": "Tonight",
+          "startTime": "2026-12-10T18:00:00-07:00",
+          "endTime": "2026-12-11T06:00:00-07:00",
+          "isDaytime": false,
+          "temperature": 17,
           "temperatureUnit": "F",
           "temperatureTrend": null,
           "probabilityOfPrecipitation": {
             "unitCode": "wmoUnit:percent",
-            "value": 0
+            "value": 5
           },
-          "windSpeed": "20 mph",
+          "windSpeed": "18 to 25 mph",
           "windDirection": "WSW",
-          "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
-          "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 29, with temperatures falling to around 27 in the afternoon. West southwest wind around 20 mph."
+          "icon": "https://api.weather.gov/icons/land/night/wind_sct?size=medium",
+          "shortForecast": "Partly Cloudy",
+          "detailedForecast": "Partly cloudy. Low around 17, with temperatures rising to around 23 overnight. Wind chill values as low as 7. West southwest wind 18 to 25 mph, with gusts as high as 40 mph. New snow accumulation of less than half an inch possible."
         },
         "upcoming": [
-          {
-            "name": "This Afternoon",
-            "temp": 29,
-            "unit": "F",
-            "wind": "20 mph",
-            "short": "Sunny",
-            "detail": "Sunny. High near 29, with temperatures falling to around 27 in the afternoon. West southwest wind around 20 mph."
-          },
           {
             "name": "Tonight",
             "temp": 17,
@@ -14725,7 +14717,7 @@
             "unit": "F",
             "wind": "3 to 9 mph",
             "short": "Chance Light Snow",
-            "detail": "A chance of snow before 5pm. Mostly cloudy, with a high near 12. West wind 3 to 9 mph. Chance of precipitation is 40%. New snow accumulation of 1 to 3 inches possible."
+            "detail": "A chance of snow before 5pm. Mostly cloudy, with a high near 12. Wind chill values as low as -3. West wind 3 to 9 mph. Chance of precipitation is 40%. New snow accumulation of 1 to 3 inches possible."
           },
           {
             "name": "Saturday Night",
@@ -14733,7 +14725,7 @@
             "unit": "F",
             "wind": "6 mph",
             "short": "Mostly Cloudy",
-            "detail": "Mostly cloudy, with a low around 7. New snow accumulation of less than half an inch possible."
+            "detail": "Mostly cloudy, with a low around 7. Southwest wind around 6 mph. New snow accumulation of less than half an inch possible."
           },
           {
             "name": "Sunday",
@@ -14741,7 +14733,7 @@
             "unit": "F",
             "wind": "5 to 9 mph",
             "short": "Partly Sunny then Chance Light Snow",
-            "detail": "A chance of snow after 5pm. Partly sunny, with a high near 15. New snow accumulation of less than half an inch possible."
+            "detail": "A chance of snow after 5pm. Partly sunny, with a high near 15. Chance of precipitation is 30%. New snow accumulation of less than half an inch possible."
           },
           {
             "name": "Sunday Night",
@@ -14798,6 +14790,14 @@
             "wind": "6 mph",
             "short": "Partly Cloudy then Slight Chance Light Snow",
             "detail": "A slight chance of snow after 5am. Partly cloudy, with a low around 18."
+          },
+          {
+            "name": "Thursday",
+            "temp": 25,
+            "unit": "F",
+            "wind": "5 mph",
+            "short": "Slight Chance Light Snow",
+            "detail": "A slight chance of snow before 5pm. Partly sunny, with a high near 25."
           }
         ]
       },
@@ -14806,7 +14806,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-10T13:00:00-07:00",
+          "startTime": "2026-12-10T17:00:00-07:00",
           "endTime": "2026-12-10T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 41,
@@ -14818,7 +14818,7 @@
           },
           "windSpeed": "6 mph",
           "windDirection": "SW",
-          "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+          "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
           "shortForecast": "Sunny",
           "detailedForecast": "Sunny. High near 41, with temperatures falling to around 36 in the afternoon. Southwest wind around 6 mph."
         },
@@ -14941,32 +14941,24 @@
         "name": "Ogden Nordic",
         "current_period": {
           "number": 1,
-          "name": "This Afternoon",
-          "startTime": "2026-12-10T16:00:00-07:00",
-          "endTime": "2026-12-10T18:00:00-07:00",
-          "isDaytime": true,
-          "temperature": 41,
+          "name": "Tonight",
+          "startTime": "2026-12-10T18:00:00-07:00",
+          "endTime": "2026-12-11T06:00:00-07:00",
+          "isDaytime": false,
+          "temperature": 26,
           "temperatureUnit": "F",
           "temperatureTrend": null,
           "probabilityOfPrecipitation": {
             "unitCode": "wmoUnit:percent",
-            "value": 0
+            "value": 6
           },
           "windSpeed": "6 mph",
           "windDirection": "SW",
-          "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
-          "shortForecast": "Sunny",
-          "detailedForecast": "Sunny. High near 41, with temperatures falling to around 36 in the afternoon. Southwest wind around 6 mph."
+          "icon": "https://api.weather.gov/icons/land/night/sct?size=medium",
+          "shortForecast": "Partly Cloudy",
+          "detailedForecast": "Partly cloudy. Low around 26, with temperatures rising to around 28 overnight. Southwest wind around 6 mph. Little or no snow accumulation expected."
         },
         "upcoming": [
-          {
-            "name": "This Afternoon",
-            "temp": 41,
-            "unit": "F",
-            "wind": "6 mph",
-            "short": "Sunny",
-            "detail": "Sunny. High near 41, with temperatures falling to around 36 in the afternoon. Southwest wind around 6 mph."
-          },
           {
             "name": "Tonight",
             "temp": 26,
@@ -15005,7 +14997,7 @@
             "unit": "F",
             "wind": "0 to 3 mph",
             "short": "Partly Cloudy",
-            "detail": "Partly cloudy, with a low around 12. New snow accumulation of less than half an inch possible."
+            "detail": "Partly cloudy, with a low around 12. Northeast wind 0 to 3 mph. New snow accumulation of less than half an inch possible."
           },
           {
             "name": "Sunday",
@@ -15013,7 +15005,7 @@
             "unit": "F",
             "wind": "2 to 6 mph",
             "short": "Partly Sunny then Slight Chance Light Snow",
-            "detail": "A slight chance of snow after 5pm. Partly sunny, with a high near 24. New snow accumulation of less than half an inch possible."
+            "detail": "A slight chance of snow after 5pm. Partly sunny, with a high near 24. Chance of precipitation is 20%. New snow accumulation of less than half an inch possible."
           },
           {
             "name": "Sunday Night",
@@ -15070,6 +15062,14 @@
             "wind": "2 mph",
             "short": "Partly Cloudy then Slight Chance Light Snow",
             "detail": "A slight chance of snow after 5am. Partly cloudy, with a low around 21."
+          },
+          {
+            "name": "Thursday",
+            "temp": 35,
+            "unit": "F",
+            "wind": "2 mph",
+            "short": "Slight Chance Light Snow",
+            "detail": "A slight chance of snow before 5pm. Partly sunny, with a high near 35."
           }
         ]
       }
@@ -15146,7 +15146,7 @@
     "powder_mountain": {
       "temp_f": 32,
       "condition": null,
-      "wind": "15.02",
+      "wind": "15.36",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
@@ -15166,57 +15166,57 @@
     "KUTEDEN87": {
       "station_id": "KUTEDEN87",
       "temp_f": 31,
-      "wind_mph": 2,
-      "wind_gust_mph": 2,
-      "winddir": 0,
-      "humidity": 88,
-      "pressure_in": 30.16,
+      "wind_mph": 0,
+      "wind_gust_mph": 0,
+      "winddir": 354,
+      "humidity": 89,
+      "pressure_in": 30.14,
       "precip_total_in": 0.02,
-      "obs_time_local": "2026-12-10 17:40:40"
+      "obs_time_local": "2026-12-10 18:00:40"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
-      "temp_f": 33,
+      "temp_f": 32,
       "wind_mph": 0,
       "wind_gust_mph": 2,
-      "winddir": 203,
+      "winddir": 270,
       "humidity": 87,
-      "pressure_in": 29.98,
+      "pressure_in": 29.97,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 17:40:28"
+      "obs_time_local": "2026-12-10 18:00:34"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
       "temp_f": 26,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 225,
+      "winddir": 219,
       "humidity": 95,
       "pressure_in": 29.77,
       "precip_total_in": 0.13,
-      "obs_time_local": "2026-12-10 17:39:00"
+      "obs_time_local": "2026-12-10 17:59:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
-      "temp_f": 33,
-      "wind_mph": 2,
-      "wind_gust_mph": 3,
-      "winddir": 179,
-      "humidity": 83,
-      "pressure_in": 30.32,
+      "temp_f": 34,
+      "wind_mph": 1,
+      "wind_gust_mph": 2,
+      "winddir": 185,
+      "humidity": 78,
+      "pressure_in": 30.29,
       "precip_total_in": 0.01,
-      "obs_time_local": "2026-12-10 17:39:00"
+      "obs_time_local": "2026-12-10 17:59:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
-      "temp_f": 36,
-      "wind_mph": 2,
-      "wind_gust_mph": 5,
-      "winddir": 57,
-      "humidity": 77,
-      "pressure_in": 30.35,
+      "temp_f": 35,
+      "wind_mph": 4,
+      "wind_gust_mph": 4,
+      "winddir": 55,
+      "humidity": 78,
+      "pressure_in": 30.33,
       "precip_total_in": 0.05,
-      "obs_time_local": "2026-12-10 17:30:08"
+      "obs_time_local": "2026-12-10 18:00:12"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
@@ -15225,9 +15225,9 @@
       "wind_gust_mph": 0,
       "winddir": 0,
       "humidity": 94,
-      "pressure_in": 30.13,
+      "pressure_in": 30.12,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-10 17:35:00"
+      "obs_time_local": "2026-12-10 17:55:00"
     }
   }
 }
