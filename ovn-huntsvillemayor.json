@@ -1,11 +1,33 @@
 [
   {
+    "id": "news-from-huntsville-town-december-mayors-message-2026",
+    "title": "News from Huntsville Town: December Mayors Message",
+    "author": "Mayor Richard L. Sorensen",
+    "location": "Huntsville Town",
+    "date": "12 December 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/huntsville/20261129-124934-richard-l--sorensen-mayor-of-huntsville.jpg",
+    "caption": "",
+    "paragraphs": [
+      "**Mayor’s Message — December 2026**",
+      "As we enter the holiday season, I hope you and your families are enjoying this special time of year. We had very little snow last year, so I’m hoping this winter brings the moisture we need for a strong water year. I’m optimistic that by May, Pineview’s spillway will be overflowing and the Ogden River will be running near the top of its banks.",
+      "**Town Updates**",
+      "Earlier this month, I shared a special update by email and on social media about progress on our water system improvements. Nearly 4,000 feet of new PVC water line has been installed, and two water samples have passed. For the full details and project updates, please visit the Town website.",
+      "**Remembering Friends and Neighbors**",
+      "This year, our community has said goodbye to Bill Wangsgard, Paul Newey, and Jim Poulter. We extend our heartfelt condolences to their families and friends, and we will remember each of them with gratitude.",
+      "**Christmas Parade**",
+      "By the time you receive this message, the Christmas parade will have taken place. Thank you to Chandlyr Shupe, Hillary Evans, and the other members of the Entertainment Committee for organizing such a special event. Thank you as well to everyone who participated and helped make the parade a wonderful celebration for our community.",
+      "**Happy Holidays**",
+      "Thank you for being such great neighbors and friends. On behalf of the Town Council, I wish you and your families a very Merry Christmas and a happy and prosperous New Year."
+    ],
+    "footer": "This update was provided by Huntsville Town as a community service and is independent of The Ogden Valley News."
+  },
+  {
     "id": "2026-11-29-thanksgiving-message-from-huntsville-may",
     "title": "Thanksgiving Message from Huntsville Mayor Sorensen",
     "author": "Richard L. Sorensen - Mayor, Huntsville Town",
     "location": "Huntsville Town",
     "date": "November 29, 2026",
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/huntsville/20261129-124934-richard-l--sorensen-mayor-of-huntsville.jpg",
+    "image": "",
     "caption": "",
     "paragraphs": [
       "As Thanksgiving approaches, I wanted to share a few thoughts, remember some special members of our community, and let you know about an exciting upcoming event.",
