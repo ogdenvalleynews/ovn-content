@@ -133,162 +133,6 @@
   ],
   "flex": [
     {
-      "id": "flex-2026-11-29-christmas-carol",
-      "date_label": "Nov. 20 - 29",
-      "end_date": "2026-11-29",
-      "text": "Ogden Musical Theatre presents A Christmas Carol. For more information visit ogdenpet.com or call 801-689-8700."
-    },
-    {
-      "id": "flex-2026-11-29-nutcracker",
-      "date_label": "Nov. 27 - 29",
-      "end_date": "2026-11-29",
-      "text": "Onstage presents Ballet West's The Nutcracker, Friday, November 27 (2:00 p.m. and 7:00 p.m.); Saturday, November 28 (2:00 p.m. and 7:00 p.m.); Sunday, November 29 (12:00 p.m.), at the Val A. Browning Center at Weber State University. For more information or to purchase tickets visit www.onstageogden.org."
-    },
-    {
-      "id": "flex-2026-11-30-pokemon-club",
-      "date_label": "Nov. 30",
-      "end_date": "2026-11-30",
-      "text": "Pokémon Club at the Ogden Valley Branch Library at 4:00 p.m. Celebrate all things Pokémon. Recommended for grades 1-6."
-    },
-    {
-      "id": "flex-2026-11-30-wsu-guitar",
-      "date_label": "Nov. 30",
-      "end_date": "2026-11-30",
-      "text": "WSU's Lindquist College of Arts & Humanities presents \"WSU Guitar Ensembles Concert,\" 7:00 p.m. in the Garrison Choral Room, free and open to the public. Join the community guitar orchestra and ensembles for an evening of music performed on both nylon and steel-string guitars. More information is available on the Lindquist College of Arts & Humanities events website."
-    },
-    {
-      "id": "flex-2026-11-30-02-pok-mon-club-at-the-ogde",
-      "date_label": "Nov. 30",
-      "end_date": "2026-11-30",
-      "text": "Pokémon Club at the Ogden Valley Library at 4:00 p.m. Celebrate all things Pokémon. Recommended for grades 1-6."
-    },
-    {
-      "id": "flex-2026-12-01-04-huntsville-parade-food-a",
-      "date_label": "Dec. 1",
-      "end_date": "2026-12-01",
-      "text": "Huntsville Parade Food and Toy Drive. Visit HuntsvilleTown.com. See page 1 for article."
-    },
-    {
-      "id": "flex-2026-12-01-06-book-discussion-at-the-o",
-      "date_label": "Dec. 1",
-      "end_date": "2026-12-01",
-      "text": "Book Discussion at the Ogden Valley Library - The Bullet Swallower by Elizabeth Gonzalez James. 7:00 p.m. Limited free copies of the book will be available.\nThe Bullet Swallower follows a Mexican bandido as he sets off for Texas to save his family, only to encounter a mysterious figure who has come, finally, to collect a cosmic debt, generations in the making."
-    },
-    {
-      "id": "flex-2026-12-02-07-steam-discovery-bridges-",
-      "date_label": "Dec. 2",
-      "end_date": "2026-12-02",
-      "text": "STEAM Discovery: Bridges at the Ogden Valley Library –6:00 p.m. Start STEAM exploration early with stories, experiments, and activities to learn about bridges. Recommended for ages 3-7."
-    },
-    {
-      "id": "flex-2026-12-03-08-dungeons-and-dragons-at-",
-      "date_label": "Dec. 3",
-      "end_date": "2026-12-03",
-      "text": "Dungeons and Dragons at the Ogden Valley Library–6:00 – 8:00 p.m. All skill levels are invited to play this classic tabletop role-playing game."
-    },
-    {
-      "id": "flex-2026-12-04-09-powder-mountain-opens-de",
-      "date_label": "Dec. 4",
-      "end_date": "2026-12-04",
-      "text": "Powder Mountain opens depending on weather conditions."
-    },
-    {
-      "id": "flex-2026-12-04-10-open-studio-night-and-pi",
-      "date_label": "Dec. 4",
-      "end_date": "2026-12-04",
-      "text": "Open Studio Night and Pictures with Santa at the Monarch from 6:00 to 9:00 p.m. The Monarch is located at 455 25th Street in Ogden."
-    },
-    {
-      "id": "flex-2026-12-05-food-toy-drive",
-      "date_label": "Nov. 9 - Dec. 5",
-      "end_date": "2026-12-05",
-      "text": "Huntsville Community Food & Toy Drive. We invite residents throughout the valley to help us make the holidays a little brighter for those in need by donating new toys and nonperishable food items. Toys collected during the drive will be donated to the Christmas Box House, while nonperishable food donations will be distributed between local food pantries and homeless shelters. Donations may be dropped off at Huntsville Town Hall from November 9th through December 5th. They must be nonperishable food items or brand-new \"in the box\" toys."
-    },
-    {
-      "id": "flex-2026-12-05-11-winter-market-photos-wit",
-      "date_label": "Dec. 5",
-      "end_date": "2026-12-05",
-      "text": "Winter Market & Photos with Santa 11:00 a.m. to 2:00 p.m. at 3632 N Wolf Creek Drive in Eden."
-    },
-    {
-      "id": "flex-2026-12-05-12-harry-potter-holiday-par",
-      "date_label": "Dec. 5",
-      "end_date": "2026-12-05",
-      "text": "Harry Potter Holiday Party at the Ogden Valley Library–2:00 p.m. Join us for a Harry Potter-themed party with crafts and activities. Costumes welcome!"
-    },
-    {
-      "id": "flex-2026-12-07-13-chess-club-at-the-ogden-",
-      "date_label": "Dec. 7",
-      "end_date": "2026-12-07",
-      "text": "Chess Club at the Ogden Valley Library –6:30 p.m. Join the chess club at the Ogden Valley Library and enhance your skills in this timeless game. Meet fellow players, enjoy friendly competition, and improve your strategic thinking!"
-    },
-    {
-      "id": "flex-2026-12-07-14-wsu-s-lindquist-college-",
-      "date_label": "Dec. 7",
-      "end_date": "2026-12-07",
-      "text": "WSU’s Lindquist College of Arts & Humanities hosts the 40th annual holiday choir concert “Tidings of Joy,” 5:30 p.m. and 8:00 p.m. at St. Joseph Catholic Church, 514 24th St., admission starting at $5. Enjoy performances from WSU choirs and symphony orchestra. Purchase tickets on the Weber State Ticket Office website."
-    },
-    {
-      "id": "flex-2026-12-08-15-great-reads-for-kids-boo",
-      "date_label": "Dec. 8",
-      "end_date": "2026-12-08",
-      "text": "Great Reads for Kids Book Club at the Ogden Valley Library - The Iron Trial by Holly Black and Cassandra Clare. 7:00 p.m. Register: 801-337-2660 or online. Join us for a fun discussion and activities. Recommended for grades 3-6."
-    },
-    {
-      "id": "flex-2026-12-08-16-onstage-presents-christm",
-      "date_label": "Dec. 8",
-      "end_date": "2026-12-08",
-      "text": "Onstage presents Christmas with BYU Vocal Point and Noteworthy, at 7:30 PM, at the Val A. Browning Center at Weber State University. For more information or to purchase tickets visit www.onstageogden.org."
-    },
-    {
-      "id": "flex-2026-12-08-17-wsu-s-school-of-performi",
-      "date_label": "Dec. 8",
-      "end_date": "2026-12-08",
-      "text": "WSU’s School of Performing Arts presents the Guitar Ensembles Concert, 7:00 p.m.  in Val A. Browning Center Room 136, free. The concert will feature a variety of folk tunes. More information available on the Lindquist College of Arts & Humanities website."
-    },
-    {
-      "id": "flex-2026-12-09-18-wsu-women-s-basketball-v",
-      "date_label": "Dec. 9",
-      "end_date": "2026-12-09",
-      "text": "WSU women’s basketball vs. Montana Western, 11 a.m., Dee Events Center, free for WSU students, admission starting at $5. Purchase tickets on the Weber State Ticket Office website."
-    },
-    {
-      "id": "flex-2026-12-09-19-cfov-s-biggest-give-miss",
-      "date_label": "Dec. 9",
-      "end_date": "2026-12-09",
-      "text": "CFOV’s Biggest Give-Mission Accomplished For more information visit cfov.net."
-    },
-    {
-      "id": "flex-2026-12-09-20-creepy-clay-crafting-at-",
-      "date_label": "Dec. 9",
-      "end_date": "2026-12-09",
-      "text": "Creepy Clay Crafting at the Ogden Valley Library –6:30 p.m. Get creative with clay and other odds and ends to make your own creepy, quirky creations!"
-    },
-    {
-      "id": "flex-2026-12-10-21-valley-gals-cookie-excha",
-      "date_label": "Dec. 10",
-      "end_date": "2026-12-10",
-      "text": "Valley Gals Cookie Exchange Holiday Social from 6:30-9:00 p.m. at 400 S 7700 E. in Huntsville. Bring 20 of the same cookies. Leave with 12 different ones. Bring a friend. Make more! Soup, warm bread and hot drinks at Esther Hansen's (@green_acres_cottage), all decked out in a magical Christmas escape. Drop in anytime! Check your calendar & mark yourself going on Facebook @valleygals - Ladies of Ogden Valley"
-    },
-    {
-      "id": "flex-2026-12-10-22-district-5-council-membe",
-      "date_label": "Dec. 10",
-      "end_date": "2026-12-10",
-      "text": "District 5 Council Member Don Hickman will host District 5 Town Hall at 6:00 -7:00 p.m. at Ogden Valley Branch Library Auditorium. Council Member Hickman will present an update from City Council and field questions and comments from District 5 residents.  These informal Town Halls are intended to be a two-way conversation with direct access to Council Member Hickman by the public. The Town Hall is not recorded or live-streamed.” For more information email dhickman@ogdenvalley.gov."
-    },
-    {
-      "id": "flex-2026-12-10-23-ogden-valley-city-agricu",
-      "date_label": "Dec. 10",
-      "end_date": "2026-12-10",
-      "text": "Ogden Valley City Agricultural Advisory Committee will meet at 7:15 -9:00 p.m. at the Ogden Valley Branch Library Auditorium.  For more information email agriculture@ogdenvalley.gov."
-    },
-    {
-      "id": "flex-2026-12-10-24-who-voted-in-ogden-7-00-",
-      "date_label": "Dec. 10",
-      "end_date": "2026-12-10",
-      "text": "Who Voted in Ogden? 7:00-8:30 p.m. | Museums at Union Station: Historians and members from NAACP and the League of Women Voters highlight stories of historical figures who used their voices to shape Ogden’s history."
-    },
-    {
       "id": "flex-2026-12-12-25-high-life-ranch-producti",
       "date_label": "Dec. 12",
       "end_date": "2026-12-12",
@@ -311,6 +155,11 @@
       "date_label": "Dec. 13",
       "end_date": "2026-12-13",
       "text": "Live Nativity Farm Walk Through from 5:00-7:00 p.m. at 4672 N. 2900 E. in Liberty."
+    },
+    {
+      "date_label": "December 13",
+      "end_date": "2026-12-13",
+      "text": "& 14: Chordettes Christmas Concerts – Dec. 13 at 5:00 p.m. and 7:00 p.m.; Dec. 14 at 7:00 p.m. at the Hearthside Reception Center located at 5612 E. 2200 N. in Eden. As always, admission is free. But donations are welcome! Contact Kay Kilgore with any questions at 801-458-7058."
     },
     {
       "id": "flex-2026-12-14-29-chordettes-christmas-con",
@@ -361,10 +210,25 @@
       "text": "Onstage presents Holiday Pops Extravaganza, at 7:30 PM, at the Val A. Browning Center at Weber State University. For more information or to purchase tickets visit www.onstageogden.org."
     },
     {
+      "date_label": "Dec. 17",
+      "end_date": "2026-12-17",
+      "text": "WSU hosts the “12th Annual Seasonal Sing-Along,” 10:00 a.m. in the Wildcat Theater, free. Sing seasonal tunes, enjoy hot drinks and treats, and honor the winners of the Deck the Doors contest. More information is available on the WSU Announcements website."
+    },
+    {
+      "date_label": "Dec. 18",
+      "end_date": "2026-12-18",
+      "text": "Dec. 15: Join classical crossover soprano Alicia Blickfeldt for a community Christmas concert at Moose Hollow clubhouse, 8:00 p.m. This is a free event. Seating is limited. If you are able to contribute, holiday treats are suggested to share, making the evening a truly a community event. The Moose Hollow Clubhouse is located at 3605 N. Huntsman Path in Eden, below Wolf Creek Resort."
+    },
+    {
       "id": "flex-2026-12-19-37-teen-movie-lounge-at-the",
       "date_label": "Dec 19",
       "end_date": "2026-12-19",
       "text": "Teen Movie Lounge at the Ogden Valley Library - Saturdays, 2:00 p.m. Bring your friends and join us for teen-only showings of movies. If (PG) (2024)"
+    },
+    {
+      "date_label": "Dec. 19",
+      "end_date": "2026-12-19",
+      "text": "WSU women’s basketball vs. La Sierra, 6:00 p.m. at the Dee Events Center, admission starting at $5. Purchase tickets on the Weber State ticket website."
     },
     {
       "id": "flex-2026-12-20-38-ogden-contemporary-arts-",
@@ -403,10 +267,25 @@
       "text": "The WSU Alumni Association sponsoring Muppet Christmas Carol sing-along hosted by Ogden Christmas Village at 10:00 a.m. and 5:30 p.m. at Peery's Egyptian Theater, 2415 Washington Blvd, Ogden. Price: $10 per ticket. Ages 3+ require a ticket. Peery's Egyptian Theater Official Tickets | Ogden, UT All proceeds support Ogden City's Christmas Village."
     },
     {
+      "date_label": "Dec. 23",
+      "end_date": "2026-12-23",
+      "text": "Christmas Eve Eve Service at Ogden Valley Community Church from 6:30 to 7:30 p.m. in Huntsville."
+    },
+    {
       "id": "flex-2026-12-24-44-snowbasin-s-annual-chris",
       "date_label": "Dec. 24",
       "end_date": "2026-12-24",
       "text": "Snowbasin’s annual Christmas Eve Celebration – Santa, torchlight parade and fireworks. Visit snowbasin.com for more details."
+    },
+    {
+      "date_label": "Dec. 24",
+      "end_date": "2026-12-24",
+      "text": "Christmas Eve Masses at St. Florence Catholic Church will be at 6:00 p.m. & 8:00 p.m. in Huntsville. Fr Joshua will be available for reconciliation between the Masses."
+    },
+    {
+      "date_label": "Dec. 24",
+      "end_date": "2026-12-24",
+      "text": "Candlelight Christmas Eve Mass at Fellowship Bible Church in Liberty at 6:00 p.m."
     },
     {
       "id": "flex-2026-12-25-45-christmas",
@@ -415,10 +294,20 @@
       "text": "Christmas"
     },
     {
+      "date_label": "Dec. 25",
+      "end_date": "2026-12-25",
+      "text": "Christmas Day Mass at St. Florence Catholic Church at 9:00 a.m. in Huntsville. It will be Live Streamed."
+    },
+    {
       "id": "flex-2026-12-26-46-ogden-valley-christmas-b",
       "date_label": "Dec. 26",
       "end_date": "2026-12-26",
       "text": "Ogden Valley Christmas Bird Count.  Meet people and practice your birding skills by joining a team to count birds around the Valley. Contact Leslie Loeffel (leslieloeffel@gmail.com) to sign up and for more info."
+    },
+    {
+      "date_label": "Dec. 26",
+      "end_date": "2026-12-26",
+      "text": "Ogden Nordic Moonlight Glide (if open). 6:00 p.m. We'll supply the hot chocolate, treats, and a fire pit to warm up by. You bring your equipment, a headlamp and the fun. Season Pass OR Daily Trail Pass required. No walking, tours, special courses, or rentals available. Visit ogdennordic.com for more information."
     },
     {
       "id": "flex-2026-12-28-47-pok-mon-club-at-the-ogde",
@@ -457,6 +346,11 @@
       "text": "New Year’s Party at the Ogden Valley Library–11:00 a.m. Start New Year celebrations early at the Library! Create New Year’s crafts until noon and then help us welcome the new year!"
     },
     {
+      "date_label": "Dec. 31",
+      "end_date": "2026-12-31",
+      "text": "WSU men’s basketball vs. Northern Arizona, 2:00 p.m. at the Dee Events Center, free for WSU students and employees, general admission starts at $11. Purchase tickets on the Weber State ticket website."
+    },
+    {
       "id": "flex-2027-01-01-christmas-village",
       "date_label": "Nov. 28 – Jan. 1",
       "end_date": "2027-01-01",
@@ -467,6 +361,61 @@
       "date_label": "Dec. 21 - Jan. 1",
       "end_date": "2027-01-01",
       "text": "Winter Break for Weber School District students. No school."
+    },
+    {
+      "date_label": "Jan. 1",
+      "end_date": "2027-01-01",
+      "text": "New Years Day"
+    },
+    {
+      "date_label": "Jan. 8",
+      "end_date": "2027-01-08",
+      "text": "No school. (professional development day)"
+    },
+    {
+      "date_label": "Jan. 10",
+      "end_date": "2027-01-10",
+      "text": "Ogden Nordic Learn-to- Ski Day Classes. An opportunity for those wanting to try Nordic skiing. Visit ogdennordic.com for more information."
+    },
+    {
+      "date_label": "Jan. 14",
+      "end_date": "2027-01-14",
+      "text": "District 5 Council Member Don Hickman will host District 5 Town Hall at 6:00 -7:00 p.m. at Ogden Valley Branch Library Auditorium. Council Member Hickman will present an update from City Council and field questions and comments from District 5 residents. These informal Town Halls are intended to be a two-way conversation with direct access to Council Member Hickman by the public. The Town Hall is not recorded or live-streamed.” For more information email dhickman@ogdenvalley.gov."
+    },
+    {
+      "date_label": "Jan. 14",
+      "end_date": "2027-01-14",
+      "text": "Ogden Valley City Agricultural Advisory Committee will meet at 7:15 -9:00 p.m. at the Ogden Valley Branch Library Auditorium. For more information email agriculture@ogdenvalley.gov."
+    },
+    {
+      "date_label": "Jan. 15-16",
+      "end_date": "2027-01-16",
+      "text": "Sneddon Hof Germanfest at the Ogden Eccles Conference Center."
+    },
+    {
+      "date_label": "Jan. 18",
+      "end_date": "2027-01-18",
+      "text": "Martin Luther King Jr. Day"
+    },
+    {
+      "date_label": "Jan. 23",
+      "end_date": "2027-01-23",
+      "text": "Ogden Nordic Moonlight Glide 6:00 p.m. We'll supply the hot chocolate, treats, and a fire pit to warm up by. You bring your equipment, a headlamp and the fun. Season Pass OR Daily Trail Pass required. No walking, tours, special courses, or rentals available. Visit ogdennordic.com for more information."
+    },
+    {
+      "date_label": "Jan. 30",
+      "end_date": "2027-01-30",
+      "text": "Ogden Nordic Fat Bike Clinics. 9:00 and 11:00 a.m. Visit ogdennordic.com for more information."
+    },
+    {
+      "date_label": "Jan. 23-Feb. 27",
+      "end_date": "2027-02-27",
+      "text": "Winter Farmer’s Market Ogden"
+    },
+    {
+      "date_label": "",
+      "end_date": "",
+      "text": "Community Book Club Group. For location, date, time, or more info, call Kathy at 801-745-4115 or Shanna at 801-745-2688. Everyone is welcome!\nMondays: Discovery Time @ the Ogden Valley Branch library, at 10:30 a.m. & again at 11:30 a.m. For infants & children to 5 years of age & their parents. Help your child get ready to read at\nour Discovery Time programs featuring stories, music & learning activities.\nMondays: City Council Work Sessions will be held from 2:00–5:00 p.m. at the Huntsville Town Hall located at 7474 E 200 S, in Huntsville. For more information visit ogdenvalley.gov.\nMondays: Yin Yoga at the Ogden Valley Library @ 7:30 p.m. A quiet, meditative space for deep stretching & relaxation. Session focuses on long-held seated poses to target ligaments & tendons. To maintain a peaceful environment, class is best suited for adults.\nSecond Mondays: Ogden Valley Parks Service Area, 6:00 p.m. @ Meetings have changed location to be held at the Huntsville Community Center, with a Zoom option available for those who wish to attend remotely. Agendas and meeting materials can be accessed through the state’s public notice website. https://www.utah.gov/pmn/ly. For more info please email Emily Phillips at chair@utahvalleyparks.ut.gov.\nTuesdays @ Ogden Valley Library – Youth Game Club, 4:00 p.m. For youth ages 8 - 18. Players are invited to learn & play a variety of board & video games. Games promote collaboration, inquiry & critical thinking & are just plain fun! For more info call 801-337-2660.\nTuesdays: Weber County Commission meeting, 10:00 a.m. @ Weber County Bldg., 2380 Washington Blvd., 6:00 p.m. as needed. Meeting minutes & agendas at co.weber.ut.us. Live streaming may be available.\nFirst and Third Tuesdays: City Council Meetings will be held from 6:00–8:00 p.m. at the Huntsville Town Hall located at 7474 E 200 S, in Huntsville. For more information visit ogdenvalley.gov.\nFourth Tuesdays or Third Thursdays: La Leche League meetings, Tuesday @ 10:00 a.m., Good Shepard Episcopal Church nursery, 2374 Grant Ave., Ogden; or Thursday @ 6:30 p.m. at Arrival Birth Services, 1190 E. 5425 S., S. Ogden. Free, friendly mother-to-mother support for breastfeeding & pregnant mothers. More info at 801-686-8012 or visit lllutah.org.\nSecond & Fourth Tuesday: Ogden Valley Planning Commission Meetings, 6:00 -8:00 p.m., located at 7474 E 200 S, in Huntsville. May also be streamed live thru ZOOM. For more information, visit ogdenvalley.gov.\nWednesdays: Senior Lunch @ Ogden Valley Branch library, 12:00 p.m. $4 suggested donation for seniors; $6 for patrons & those 59 & younger. For more info call 801-337-2660.\nWednesdays: STEAM Club after-school program @ Ogden Valley Branch Library, 2:30 p.m.\nActivities explore STEAM (science, technology, engineering, the arts & mathematics) for grades K-6 during the school year. Younger siblings must be supervised by caregiver.\nWednesdays: Dinner at American Legion Post 129 at 6:00 p.m. Open to general public. 604 S. 7800 E., Huntsville. Beef & chicken tacos & salads. Chile Verde Burritos. More info at 801-745-3802.\nFirst and Third Wednesdays: Ogden Valley Watershed Action Group (OVWAG) meeting held 6:00 -7:00 p.m. at the Ogden Valley Library. Public invited. For more information visit Facebook page Ogden Valley Watershed Action Group and a website ovwag.com.\n2nd Wednesdays: Ogden Valley Recreation/Transmission Special Service District Board Meeting, Ogden Valley Library, 7:00 - 9:00 p.m. Public invited. For more information ??\n2nd Wednesdays: Ogden Valley Land Trust board meetings, 6:00 p.m., Ogden Valley Library. Call Ruby Raccasi @ 801-651-5521 for more info.\nFirst & Third Thursdays: Huntsville Town Council meeting, 7:00 p.m., Huntsville Town Hall, 7309 E. 200 S. Visit www.huntsvilletown.com for more info.\nFirst Thursday: Nordic Mt. Water Board meeting, 6:00 p.m. at Peterson Builders Bldg., 4793 E. 2300 N., Eden. Meetings are open to shareholders. Non-shareholders need to call a week in advance for placement on agenda. More info at 801-745-2605.\nSecond Thursday: Piece of Mind Quilt Guild, 6:30 p.m. at My Heritage Fabrics. Participants share quilts they’ve made & learn new techniques. Also produce quilts for charity. Guild is part of the Utah State Quilt Guild. All welcome—beginner to advanced quilters. For more info, email Roxanne Luther at roxluther@gmail.com or call 925-216-4848.\nThursdays: Alcoholics Anonymous meetings. Held weekly at 6:30 p.m. at the Ogden Valley Branch Library, 131 S. 7400 E., Huntsville. There are no dues or fees. The only requirement for membership is a desire to stop drinking. For more info, call Keri, 435-760-7559.\nFridays: Teen Scene: Gamers’ Lounge at the Ogden Valley Library, 3:30 p.m. Recommended for teens 12-18. Gamers are invited to meet & play video games on a big screen.\nSaturdays: Zumba at the Ogden Valley Library, calming yoga or high-energy Zumba classes! Join us for Zumba at 9:30 a.m.\nSaturdays: Yoga at the Ogden Valley Library at 10:30 a.m. A family-friendly yoga session where some wiggles and giggles are welcome. This slow vinyasa flow is accessible for beginners while still offering depth for experienced yogis.\nSaturdays: American Legion “Cutterzone Karaoke” with Kent Cutler & over 100,000 songs to choose from, 8:00 p.m. Come show off your talent or just for the party. Also, come in for Pool Player’s Challenges. Huntsville.\nSundays: Alcoholics Anonymous meetings. Held weekly at 6:00 p.m. at the Huntsville Town Hall. There are no dues or fees. The only requirement for membership is a desire to stop drinking. For more info, call Keri, 435-760-7559.\nSundays: Breakfast @ American Legion Post 129, 11:00 a.m. - 2:00 p.m. Open to the general public, 604 S. 7800 E., Huntsville."
     }
   ]
 }
