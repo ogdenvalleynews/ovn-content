@@ -1415,13 +1415,20 @@
     "author": "By The Ogden Valley News Staff",
     "location": "",
     "date": "25 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260925-thumb-bull-moose-amy-love-martin-400x340.webp",
+    "caption": "",
     "paragraphs": [
+      "[IMAGE: left 75% cap-left | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260925-thumb-bull-moose-amy-love-martin-400x340.webp | Pictured above is the distressed bull moose near Pineview Dam September 13 taken by Amy Love Martin.]",
       "A warning message circulated across Facebook on the morning of Sunday, September 13, advising the community to “Drive carefully and be aware. There is a bull moose at the Narrows near the dam keeper’s house.” Spectators maintained their distance while observing the animal cross Highway 158. The moose made several unsuccessful attempts to ascend the steep mountainside, visibly struggling with mobility and appearing to have trouble with its vision.",
       "Utah Highway Patrol troopers and Weber County Sheriff’s deputies arrived near the dam around 12:30 p.m. to monitor the situation, followed by Department of Wildlife Resources game wardens who arrived at 2:00 p.m. Observers noted the ailing animal repeatedly stepping into the active traffic lanes, creating a hazardous environment for both the moose and passing motorists.",
       "Witness Amy Love Martin described the scene in a post, stating, “He had just tried climbing up the steep mountainside and couldn’t make it. He seemed really thirsty and tired. He went to this side of the road to rest up. He was stressed.”",
-      "After assessing the animal's deteriorating condition and dangerous proximity to the roadway, authorities decided to euthanize the moose. The action prompted debate among observers and the community, leading people to ask the question, “Why didn’t you tranquilize it and move it?” Faith Jolley of the Department of Wildlife Resources addressed the public's concerns, explaining that scenarios to relocate an animal are based on its health and ability to be moved to a new habitat. Because the bull moose really did not seem to be doing well and continued to walk into traffic, relocation proved unviable due to the condition of the animal. Following the euthanasia, officials removed the animal's head for testing and donated the meat. With moose entering their rutting season, wildlife officials urge the public to exercise intense caution. Physical warning signs that a moose may become aggressive include lowering their head, hair standing up on the neck, licking their snout, and pinning their ears back. If residents encounter a moose, authorities advise always giving the animal ample space and monitoring its behavior. People should never try to approach or feed a moose. Furthermore, owners must keep dogs always leashed and under control, as it is against Utah law to allow dogs to chase or harass protected hoofed wildlife, like moose. If confronted by a moose, individuals should stay calm and do not run away. Experts advise people to talk, make their presence known, and slowly back away in the direction they came. If a moose charges or chases someone, they should hide behind something solid, like a tree, or try to get inside a vehicle or building. If a moose knocks a person down, the victim should curl into a ball, protect their head, and lie still until the moose retreats. For more moose safety tips, residents can visit https://www.wildawareutah.org/wildlife/moose/?utm_source=gemini. Officials extended a thank you to all who submitted photos of the bull moose to assist in monitoring the situation."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260925-thumb-bull-moose-amy-love-martin-400x340.webp"
+      "After assessing the animal's deteriorating condition and dangerous proximity to the roadway, authorities decided to euthanize the moose. The action prompted debate among observers and the community, leading people to ask the question, “Why didn’t you tranquilize it and move it?”",
+      "Faith Jolley of the Department of Wildlife Resources addressed the public's concerns, explaining that scenarios to relocate an animal are based on its health and ability to be moved to a new habitat. Because the bull moose really did not seem to be doing well and continued to walk into traffic, relocation proved unviable due to the condition of the animal. Following the euthanasia, officials removed the animal's head for testing and donated the meat.",
+      "With moose entering their rutting season, wildlife officials urge the public to exercise intense caution. Physical warning signs that a moose may become aggressive include lowering their head, hair standing up on the neck, licking their snout, and pinning their ears back.",
+      "If residents encounter a moose, authorities advise always giving the animal ample space and monitoring its behavior. People should never try to approach or feed a moose. Furthermore, owners must keep dogs always leashed and under control, as it is against Utah law to allow dogs to chase or harass protected hoofed wildlife, like moose.",
+      "If confronted by a moose, individuals should stay calm and do not run away. Experts advise people to talk, make their presence known, and slowly back away in the direction they came. If a moose charges or chases someone, they should hide behind something solid, like a tree, or try to get inside a vehicle or building. If a moose knocks a person down, the victim should curl into a ball, protect their head, and lie still until the moose retreats.",
+      "For more moose safety tips, residents can visit https://www.wildawareutah.org/wildlife/moose/?utm_source=gemini. Officials extended a thank you to all who submitted photos of the bull moose to assist in monitoring the situation."
+    ]
   },
   {
     "id": "2026-09-23-fire-restrictions-lifted-for-ogden-valley",
@@ -1429,12 +1436,13 @@
     "author": "By The Ogden Valley News Staff",
     "location": "",
     "date": "23 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/UT_DNR_ForestryFireandStateLands.webp",
+    "caption": "",
     "paragraphs": [
       "The State of Utah Department of Natural Resources, Division of Forestry, Fire and State Lands has announced the lifting of Stage 1 fire restrictions across parts of Northern Utah. The rescindment took effect at 12:01 a.m. on September 20, 2026.",
       "The removal of these Stage 1 restrictions is the result of moderated fire danger indices and improved weather conditions that have reduced the wildfire hazard in the region. The lifted restrictions apply to all unincorporated private lands and all state lands located within Box Elder, Cache, Rich, Weber, and Salt Lake Counties.",
       "In alignment with this decision, Weber County and the Weber Fire District have also lifted their temporary fire restrictions. Because Ogden Valley City adopts the fire policies of the state and county, the city has removed its temporary restrictions as well."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-12-02-the-weber-fire-district-and-utah-division-of",
