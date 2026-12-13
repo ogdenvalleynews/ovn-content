@@ -1668,7 +1668,10 @@
     "author": "By Angela Dean",
     "location": "",
     "date": "13 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/angela-planning-banner-graphic-1_orig%20300x400.webp",
+    "caption": "",
     "paragraphs": [
+      "[IMAGE: left 75% cap-left | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260913-thumb-what-birds-see-from-outside-400x267.webp | On the left: What birds see from the outside, on the right: what we see from the inside.]",
       "We live in a place with immense natural beauty, which means many buildings incorporate large areas of glass to take in the views. While we are appreciating our natural surroundings, we may be inadvertently causing harm. You may have experienced that sinking feeling of hearing a thud against a window, only to find a motionless bird on the other side. It is estimated that window strikes on homes in Utah account for millions of bird fatalities each year. Fortunately, there are simple ways to avoid this with mindful strategies that create bird-safe buildings.",
       "From the outside, our windows can act like mirrors, reflecting the sky and surrounding vegetation. Birds do not distinguish the invisible pane of glass and may fly directly into it.",
       "Here are a few methods to consider, from lowest cost to highest cost:",
@@ -1685,7 +1688,8 @@
       "Building with durable materials such as metal, stone, and brick can be impenetrable to even the toughest of beaks. Alternatively, you could install a nest box in the area where they are attempting to create a cavity, giving them what they are looking for.",
       "**Preserving Dark Skies.** Approximately 80% of birds migrate at night, using the stars and Earth's magnetic field to guide them. As such, artificial lighting can disrupt this process, with bright lights leading to confusion that may steer them off course. Large expanses of glass lit from within may also attract birds and increase the likelihood of window strikes.",
       "Some methods to mitigate the impact of artificial light include:",
-      "Turning off non-essential outdoor lighting from 10:00 p.m. to 6:00 a.m.Installing shielded downlight fixtures that are dark-sky compliant.Turning off interior lighting when it is not in use, particularly in commercial buildings with large glass areas. **Avoiding toxins:** While not directly building related, how we treat our landscapes and manage pests directly impacts the survival of birds who come into contact with them. Poison intended for rodents can end up in the systems of birds who consume them, causing mortality through bioaccumulation. In addition, many pesticides and herbicides used in our yards and for agricultural purposes affect the food birds depend on, including insects and seeds.",
+      "- Turning off non-essential outdoor lighting from 10:00 p.m. to 6:00 a.m.\n- Installing shielded downlight fixtures that are dark-sky compliant.\n- Turning off interior lighting when it is not in use, particularly in commercial buildings with large glass areas.",
+      "**Avoiding toxins:** While not directly building related, how we treat our landscapes and manage pests directly impacts the survival of birds who come into contact with them. Poison intended for rodents can end up in the systems of birds who consume them, causing mortality through bioaccumulation. In addition, many pesticides and herbicides used in our yards and for agricultural purposes affect the food birds depend on, including insects and seeds.",
       "Read labels carefully and avoid products containing **neonicotinoids**,** neurotoxic chemicals found in many common garden and agricultural insecticides. Unfortunately, EPA regulation and labeling of these chemicals can be limited, making them difficult to identify in some products. When pest control is necessary, choosing natural or less-toxic treatments is ideal.",
       "**Ordinances.** On a larger scale, many cities across the U.S. have adopted bird-safe building ordinances. These generally apply to non-residential structures and typically address building size, location, amount of reflective surfaces, threat-factor thresholds, and artificial lighting. Here is a list of current bird-friendly building ordinances: https://bird-friendly.yale.edu/usa-policy-database",
       "The next time you take a walk around you home, you may now see things from a bird’s eye view and find opportunities to admire our avian neighbors while keeping them safe.",
@@ -1693,8 +1697,7 @@
       "https://tracyaviary.org/conservation/",
       "https://abcbirds.org/wp-content/uploads/2025/10/ABC-Bird-Friendly-Building-Policy-Toolkit.pdf",
       "*Angela Dean is Principal of AMD Architecture, was a member of the volunteer City Startup Transition Team and currently serves as Ogden Valley Planning Commission’s Vice Chair.*"
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260913-thumb-what-birds-see-from-outside-400x267.webp"
+    ]
   },
   {
     "id": "2026-09-13-chordettes-announce-dates-for-annual",
