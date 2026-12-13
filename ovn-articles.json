@@ -1329,22 +1329,27 @@
     "author": "",
     "location": "",
     "date": "25 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/weber-logo-blue-240x400.webp",
+    "caption": "",
     "paragraphs": [
       "Notice is hereby given that applications are being accepted by the Weber County Commission to fill (1) vacant midterm position on the Ogden Valley Park District Board of Trustees. Applicants shall be residents and registered voters within the District boundaries.",
       "Applications can be requested by contacting the Weber County Commission Office, 2380 Washington Blvd., Suite 360, Ogden, Utah 84401, 801-399-8403. Applications will be accepted at the Weber County Commission Office until October 5, 2026.",
       "Board appointment will be made subsequent to the deadline at a public meeting of the Weber County Commission.",
       "**Notice of Special Accommodations (ADA)**",
       "In compliance with the Americans with Disabilities Act, persons needing auxiliary services for these meetings should call the Weber County Commission Office at 801-399-8406 at least 24 hours prior to the meeting."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
-    "id": "2026-09-25-justin-anderson-director-of-public-services",
-    "title": "Justin Anderson, Director of Public Services for the city of Ogden, stated the goal is to complete this section of the project",
-    "author": "by January 1.",
+    "id": "pineview-update-ogden-city-pipeline-project-moving-2026",
+    "title": "Pineview Update: Ogden City Pipeline Project Moving Ahead of Schedule",
+    "author": "By The Ogden Valley News Staff",
     "location": "",
     "date": "25 September 2026",
+    "image": "",
+    "caption": "",
     "paragraphs": [
+      "Construction on the replacement pipeline began Monday, September 14, ahead of the scheduled October 1 start date. Assets will still be delivered on the Port Ramp side with minimal traffic interruptions.",
+      "Justin Anderson, Director of Public Services for the city of Ogden, stated the goal is to complete this section of the project by January 1.",
       "Crews completing the platform bridge roadway marks the first step in putting the new pipeline section in place. The work is one element of a $100 million project to replace 6.4 miles of aging pipeline—which was losing nearly one million gallons of water daily—from a well field adjacent to Pineview west through Ogden Canyon to Ogden.",
       "\"We expect to be completed and out of here so that the reservoir will be able to begin filling up,\" Anderson said. The overall project is expected to finish in early 2029.",
       "A temporary pipeline will be placed atop the bed of Pineview, which will be visible from the surface. The existing pipeline's location is currently marked by rocks down the middle. The temporary pipeline will keep water flowing to Ogden as the existing section is rehabilitated and the new segment is installed. Going forward, this will create system redundancy alongside the new pipeline.",
@@ -1353,8 +1358,7 @@
       "“We understand that the drawdown of the reservoir can affect fish populations, so we’ve worked with the Utah Division of Wildlife Resources to be able to provide money to them to install over 1,000 new habitat structures in the reservoir for fish populations to help fish rebound,” Anderson explained.",
       "In addition to the DWR, Anderson noted the city has collaborated with multiple partner agencies on the project, including the U.S. Bureau of Reclamation, Weber Basin Water, Ogden River Water Users Association, and the U.S. Forest Service.",
       "With the drawdown, Pineview Reservoir is exposing amazing finds. Visit our [gallery page](https://www.ogdenvalleynews.com/pineview-drawdown-2026.html) to view items revealed by the receding water."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-09-25-i-wanted-to-provide-a-follow-up-to-my-july-8",
