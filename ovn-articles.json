@@ -1345,7 +1345,7 @@
     "author": "By The Ogden Valley News Staff",
     "location": "",
     "date": "25 September 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/pipeline-work-300x400.webp",
     "caption": "",
     "paragraphs": [
       "Construction on the replacement pipeline began Monday, September 14, ahead of the scheduled October 1 start date. Assets will still be delivered on the Port Ramp side with minimal traffic interruptions.",
@@ -1361,13 +1361,16 @@
     ]
   },
   {
-    "id": "2026-09-25-i-wanted-to-provide-a-follow-up-to-my-july-8",
-    "title": "I wanted to provide a follow up to my July 8, 2026, letter regarding the Powder Landing rezone request. In that letter, I stressed that we were tabling the issue indefinitely so we could continue looking into the concerns raised",
-    "author": "by our residents.",
+    "id": "huntsville-mayor-s-message-powder-landing-follow-u-2026",
+    "title": "Huntsville Mayor’s Message: Powder Landing Follow Up and Legal Review",
+    "author": "By Richard L. Sorensen Mayor of Huntsville",
     "location": "",
     "date": "25 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/huntsville/20261129-124934-richard-l--sorensen-mayor-of-huntsville.jpg",
+    "caption": "",
     "paragraphs": [
       "Huntsville Residents,",
+      "I wanted to provide a follow up to my July 8, 2026, letter regarding the Powder Landing rezone request. In that letter, I stressed that we were tabling the issue indefinitely so we could continue looking into the concerns raised by our residents.",
       "My apologies in advance for the length of this message. There is a lot of information to share, but I believe our residents deserve to understand the background, the questions that have been raised, and the information the Town has gathered as we consider this request.",
       "First, some background.",
       "Powder Mountain became a property owner in Huntsville a few years ago. Since that time, Town officials have had discussions with Powder representatives regarding possible options that recognize their rights as property owners while also protecting neighboring residents and, hopefully, providing some benefit to the Town and our residents.",
@@ -1404,8 +1407,7 @@
       "We will get through this.",
       "Respectfully,",
       "*Richard L. Sorensen Mayor Town of Huntsville*"
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260925-thumb-richard-l-sorensen-mayor-of-hunt-400x399.webp"
+    ]
   },
   {
     "id": "2026-09-25-department-of-wildlife-resources-euthanizes",
