@@ -1630,7 +1630,10 @@
     "author": "By Ogden Valley Watershed Action Group",
     "location": "",
     "date": "13 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/ovwag-carl-adams-300x400.webp",
+    "caption": "",
     "paragraphs": [
+      "[IMAGE: left 75% cap-left | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/soil1and2.webp | Photos above show how recent storms on exposed soil at a construction site can carry sediment off the site and into roadside gutters, ditches, culverts, irrigation conveyances, and natural drainages and eventually into our streams and Pineview Reservoir.]",
       "On Wednesday, September 16, join Carl Adams, Storm Water Specialist with the Utah Division of Water Quality at the Ogden Valley Branch Library at 6:30 p.m. to discuss construction stormwater expectations, erosion and sediment controls, and the public's appropriate stewardship role.",
       "During a summer storm, water can move quickly across Ogden Valley. It runs from rooftops, roads, driveways and disturbed ground into ditches, irrigation channels, culverts and natural drainages. From there, it may reach a local stream, the Ogden River or Pineview Reservoir.",
       "When water flows across exposed soil, it can carry sediment with it. Sediment is a natural part of our landscape, but accelerated erosion can move more soil, and move it more quickly, than would occur naturally.",
@@ -1657,8 +1660,7 @@
       "OVWAG's role is education, outreach and public involvement. It does not conduct inspections or enforce stormwater requirements. OVWAG helps community members understand how water and sediment move, how activities on the land can affect water quality, and what people can do to protect local waterways. The September 16 presentation offers residents, contractors, developers and City officials an opportunity to hear directly from a state stormwater specialist and ask questions. To learn more, visit https://www.ovwag.com/.",
       "Keeping soil on the site protects the streams, rivers and reservoirs that connect our community. It is a shared goal that works best when everyone understands their part. Contractors, developers, City representatives and community members are encouraged to attend.",
       "Photos above show how recent storms on exposed soil at a construction site can carry sediment off the site and into roadside gutters, ditches, culverts, irrigation conveyances, and natural drainages and eventually into our streams and Pineview Reservoir."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260913-thumb-soil1and2-400x267.webp"
+    ]
   },
   {
     "id": "2026-09-13-creating-bird-safe-buildings",
