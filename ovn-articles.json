@@ -976,7 +976,7 @@
     "author": "",
     "location": "",
     "date": "24 October 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/eac-photo-trees-300x400.webp",
     "caption": "",
     "paragraphs": [
       "If you follow the Ogden arts community closely, much of this story may already be familiar. The Eccles Art Center, housed in the stately red brick Victorian mansion at the corner of Jefferson Avenue and 26th Street, was once the home of Bertha Jensen Eccles, her lum - ber tycoon husband David Eccles (yes, that Eccles), and their twelve children. Bertha, one of early Utah’s most influential women, left a lasting mark on Ogden’s history and civic life. But what many people may not realize is just how deeply her life — and her home — became woven into the cultural fabric of Ogden itself.",
@@ -1011,6 +1011,8 @@
     "author": "By Ogden Valley Watershed Action Group",
     "location": "",
     "date": "11 October 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/OVWAG%2BLogo%2BHigh%2BRes.webp",
+    "caption": "",
     "paragraphs": [
       "Agriculture and working lands are an important part of Ogden Valley. Pastures, hay fields, livestock operations and small farms help define the landscape and preserve much of the open space we value.",
       "They are also part of the watershed.",
@@ -1046,8 +1048,8 @@
       "**Is assistance available for an improvement I have been considering?**",
       "Every operation is different, and the best conservation solutions are those that work for the landowner as well as the land. Local conservation specialists can help producers explore practical options that fit their goals and their property.",
       "**For landowners in Weber County, local help is available.**",
-      "For questions about runoff, water quality, erosion or potential watershed projects, contact Emily Bishop-Valles, Watershed Coordinator with the Utah Department of Agriculture and Food, at [ebishop@utah.gov](mailto:ebishop@utah.gov).",
-      "For broader agricultural conservation questions, programs and resources, contact Parker Wayment, UDAF Zone 2 Resource Coordinator, at [pwayment@utah.gov](mailto:pwayment@utah.gov).",
+      "For questions about runoff, water quality, erosion or potential watershed projects, contact Emily Bishop-Valles, Watershed Coordinator with the Utah Department of Agriculture and Food, at ebishop@utah.gov.",
+      "For broader agricultural conservation questions, programs and resources, contact Parker Wayment, UDAF Zone 2 Resource Coordinator, at pwayment@utah.gov.",
       "Either can help landowners identify appropriate technical or financial resources.",
       "**Upcoming Opportunity: Headwaters Restoration Workshop**",
       "Landowners and agricultural producers interested in learning more may also want to attend the 2026 Headwaters Restoration Workshop on Friday, October 16, from 9:00 AM–3:30 PM at the Bowery at G&E Ranch near Coalville.",
@@ -1055,9 +1057,8 @@
       "**Learn more and register:** https://sagelandcollaborative.org/2026-headwaters-restoration-workshop",
       "The Ogden Valley Watershed Action Group can also help residents and landowners find watershed information and connect with the right local resources.",
       "Protecting water quality does not always begin with a large project. Sometimes it begins by watching where the water goes—and asking a question.",
-      "Learn more about the Ogden Valley Watershed Action Group at ovwag.comhttps://www.ovwag.com/"
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+      "Learn more about the Ogden Valley Watershed Action Group at https://www.ovwag.com/"
+    ]
   },
   {
     "id": "2026-10-11-treasure-in-the-drawdown-camp-host-collects",
@@ -1081,6 +1082,8 @@
     "author": "",
     "location": "",
     "date": "11 October 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/utah-wildlife-resources-300x400.webp",
+    "caption": "",
     "paragraphs": [
       "Several projects aimed at improving boater access in Utah were recently approved for funding and should begin construction later this year and next year.",
       "The Utah Division of Wildlife Resources administers the Boating Access Grant Program for Utah, which funds projects like boat ramps, marina parking areas, marina restrooms, docks and other improvements at boating areas. Through a partnership with the Utah Division of Outdoor Recreation and the U.S. Fish and Wildlife Service — through the [Wildlife and Sport Fish Restoration Program](https://www.fws.gov/program/wildlife-and-sport-fish-restoration) — approximately $1.5 million in funding was made available for 11 new boating access improvement projects planned for 2027. An additional $300,000 will help fund the completion of projects previously approved in 2025-26.",
@@ -1088,9 +1091,8 @@
       "\"Our lakes and reservoirs offer precious opportunities for families and visitors to connect with and recreate on the water,\" Ty Hunter, Utah Division of Outdoor Recreation Boating Program Manager, said. \"By investing in these grants, we are proactively keeping our boating infrastructure sustainable — it’s responsible stewardship. We are committed to improving access and safety for future generations of boaters.\"",
       "Here’s a look at the 11 projects that were funded for 2027:",
       "A new ramp at Causey Reservoir The replacement of a dock at Wide Hollow Reservoir Flaming Gorge boating infrastructure operations and maintenance Boating improvements at Utah Lake State Park The replacement of a dock at the American Fork City boat harbor Westwater Canyon ramp extensionReconstruction of a boat ramp at Recapture ReservoirInstalling stream gauges at the San Rafael River Strawberry Reservoir Soldier Creek ramp constructionGreen River Bridgeport ramp engineeringEfforts to control and remove invasive Eurasian watermilfoil at Pelican Lake Another ongoing project being funded through this program is the continued development and testing of a new mobile boater trip-planning app. (The app and associated database will allow boaters to plan trips that meet their expectations and to rate boating access at waterbodies in Utah.)",
-      "To suggest potential boating access improvement project ideas, boaters can reach out to the local agency that manages the waterbody or email Walker at [craigwalker@utah.gov](mailto:craigwalker@utah.gov). [Visit the Utah Division of Outdoor Recreation website](https://recreation.utah.gov/grants-and-planning/boating-access/) to learn more about the boating access grants."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20261011-thumb-utah-wildlife-resources1-291x400.webp"
+      "To suggest potential boating access improvement project ideas, boaters can reach out to the local agency that manages the waterbody or email Walker at craigwalker@utah.gov. [Visit the Utah Division of Outdoor Recreation website](https://recreation.utah.gov/grants-and-planning/boating-access/) to learn more about the boating access grants."
+    ]
   },
   {
     "id": "2026-10-11-repair-work-on-the-north-ogden-divide",
