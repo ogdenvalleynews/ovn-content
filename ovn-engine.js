@@ -1,8 +1,8 @@
 /* ==========================================================================
-   ovn-engine.js (v14) — Unified Ogden Valley News Feed, Reader, Flipbook, Events
+   ovn-engine.js (v24) — Unified Ogden Valley News Feed, Reader, Flipbook, Events
                          & Unified Site-Wide Search (/apps/search)
    Host via GitHub Pages: https://ogdenvalleynews.github.io/ovn-content/ovn-engine.js
-   Updated for OVN Publisher v22 (Unified Photo Galleries, Paragraph Spacing,
+   Updated for OVN Publisher v24 (Unified Photo Galleries, Paragraph Spacing,
    Alignment, Fonts, Size, Color, Sup/Sub, 8 Bullet Styles, 0.25in Tabs,
    and Smart Cover/Scale-Down Card Thumbnails)
    ========================================================================== */
@@ -16,7 +16,7 @@
   var DEFAULT_PAGE_SIZE = 10;
   var GLOBAL_SEARCH_PAGE_SIZE = 15;
   var EVENTS_SCROLL_OFFSET = 190;
-  var SEARCH_CACHE_KEY = 'ovn_global_search_cache_v1';
+  var SEARCH_CACHE_KEY = 'ovn_global_search_cache_v24';
   var SEARCH_CACHE_TTL_MS = 5 * 60 * 1000;
   var GLOBAL_HASH_PREFIX = 'ovn:';
 
@@ -77,6 +77,52 @@
       searchPlaceholder: 'Search featured articles by headline, author, or keyword...',
       emailSubjectPrefix: '',
       emailIntro: 'shared a featured article with you from The Ogden Valley News:'
+    },
+    'business-highlights': {
+      file: 'ovn-business-highlights.json',
+      displayName: 'Business Highlights',
+      group: 'Business',
+      hashPrefix: 'bizhighlight:',
+      defaultHomeMax: 3,
+      legacyMaxVar: 'OVN_BIZ_HIGHLIGHTS_MAX_ITEMS',
+      portrait: false,
+      signoff: false,
+      flipbook: false,
+      isObituary: false,
+      trackArchive: 'Business Highlights Archive Page',
+      trackHome: 'Business Highlights Home Page',
+      loading: 'Loading Business Highlights...',
+      empty: 'No Business Highlights available at this time.',
+      error: 'No Business Highlights available right now.',
+      nounPlural: 'business highlights',
+      nounSingular: 'Business Highlight',
+      backArchive: 'Back to All Business Highlights',
+      searchPlaceholder: 'Search business highlights by title, business, or keyword...',
+      emailSubjectPrefix: 'Business Highlight: ',
+      emailIntro: 'shared a Business Highlight with you from The Ogden Valley News:'
+    },
+    'business-news': {
+      file: 'ovn-business-news.json',
+      displayName: 'Business News',
+      group: 'Business',
+      hashPrefix: 'biznews:',
+      defaultHomeMax: 3,
+      legacyMaxVar: 'OVN_BIZ_NEWS_MAX_ITEMS',
+      portrait: false,
+      signoff: false,
+      flipbook: false,
+      isObituary: false,
+      trackArchive: 'Business News Archive Page',
+      trackHome: 'Business News Home Page',
+      loading: 'Loading Business News...',
+      empty: 'No Business News available at this time.',
+      error: 'No Business News available right now.',
+      nounPlural: 'business news articles',
+      nounSingular: 'Business News Article',
+      backArchive: 'Back to All Business News',
+      searchPlaceholder: 'Search business news by headline, author, or keyword...',
+      emailSubjectPrefix: 'Business News: ',
+      emailIntro: 'shared a Business News article with you from The Ogden Valley News:'
     },
     council: {
       file: 'ovn-councilcorner.json',
@@ -2528,7 +2574,7 @@
         : (allMatches.length + (allMatches.length === 1 ? ' match' : ' matches') + ' for "' + query + '"');
 
       // Group counts for filter pills
-      var groupOrder = ['Articles', 'City', 'County', 'State', 'Nation', 'Opinion', 'History', 'Obituaries', 'Events', 'Galleries'];
+      var groupOrder = ['Articles', 'Business', 'City', 'County', 'State', 'Nation', 'Opinion', 'History', 'Obituaries', 'Events', 'Galleries'];
       var groupCounts = {};
       allMatches.forEach(function(m) {
         groupCounts[m.group] = (groupCounts[m.group] || 0) + 1;
