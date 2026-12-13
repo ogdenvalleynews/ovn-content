@@ -1531,7 +1531,7 @@
     "author": "",
     "location": "",
     "date": "13 September 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/weber-blood-drive-300x400.webp",
     "caption": "",
     "paragraphs": [
       "The tradition continues as Weber State University hosts the 23rd annual American Red Cross Blood Battle on its Ogden campus Sept. 14–17.",
@@ -1548,20 +1548,22 @@
     ]
   },
   {
-    "id": "2026-09-13-the-valley-community-closed-out-summer-2026",
-    "title": "The Valley Community closed out summer 2026 and welcomed in the fall season with some downhome farm fun! Valley residents and visitors enjoyed a beautiful evening of music, food, games, and camaraderie in a verdant field shadowed",
-    "author": "by the historic Sunnyfield Farm barn.",
+    "id": "the-fifth-annual-cfov-farm-festival-enjoyed-by-man-2026",
+    "title": "The Fifth Annual CFOV Farm Festival Enjoyed by Many",
+    "author": "",
     "location": "",
     "date": "13 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260913-thumb-farm-fest-2026-sam-crump-400x267.webp",
+    "caption": "",
     "paragraphs": [
+      "The Valley Community closed out summer 2026 and welcomed in the fall season with some downhome farm fun! Valley residents and visitors enjoyed a beautiful evening of music, food, games, and camaraderie in a verdant field shadowed by the historic Sunnyfield Farm barn.",
       "Sponsored by Community Foundation of Ogden Valley, the event was created in 2021 to celebrate the amazing work done by our local nonprofit organizations. It has since grown into one of the “must do” calendar events of the year. The Proper Way set the tone with their unique Americana sound, and friends and neighbors enjoyed food from Lucky Slice, Los Churros del Norte, I’ll Be Dipped and Bad Bevs. It was a true celebration of our local charm.",
       "Everyone enjoyed watching the kids play games and participate in activities like archery, potato sack races, ring toss and painting. New this year, kids visited the nonprofit booths to collect stickers and complete a prize “passport”. One passport was drawn to win a day pass from our friends at Thrashin’ - a new, local Ogden Valley business offering an indoor climbing wall and integrated skate park. Tanner Cozzens was the lucky winner!",
       "The highlight of the evening was the Opportunity Drawing! Diane Gardiner walked away with a prize package worth over $2,500! We’d like to thank everyone who bought tickets for the drawing and participated in the silent auction. In all, over $7,800 was raised to help the CFOV support 17 local nonprofit organizations.",
       "A very special thanks to the following local businesses who generously donated items for the Opportunity Drawing and Silent Auction:Free Spirit Mountain SpaClub RecPowder mountainSnowbasinNew World DistilleryWolf Creek Resort Golf ClubOgden NordicValley PilatesValley CopyHEL FitnessMountain Arts & MusicPowder PupsTimeless Wellness and AestheticsOgden Valley PizzaPeddler’s Cafe The Volunteer Board of the CFOV is grateful to our community for their continued support!",
       "Community Foundation of Ogden Valley would like to thank everyone who came out to enjoy the 4th Annual CFOV Farm Festival. It was a truly magical evening.",
       "CFOV is an all-volunteer organization that raises awareness and support for nonprofit organizations that help make Ogden Valley such a wonderful place to live. For more information or to make a donation, please call Beth Mannino at 773-425-6306 or visit [cfov.net](https://cfovoverdrive.org/)."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260913-thumb-farm-fest-2026-sam-crump-400x267.webp"
+    ]
   },
   {
     "id": "2026-09-13-open-house-slated-for-back-country-horsemen",
