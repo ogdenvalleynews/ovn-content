@@ -2603,6 +2603,8 @@
     "author": "",
     "location": "",
     "date": "24 July 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/Weber%20County%20FairFC_sign%20dates.webp",
+    "caption": "",
     "paragraphs": [
       "The Weber County Fair is back and bigger than ever, bringing four days of entertainment, community traditions and family fun to the Weber County Fairgrounds from Aug. 5 – 8, 2026. This year, fairgoers can enjoy free admission until 2:00 p.m. Wednesday through Friday, along with daily food vendor specials designed to help families save while making memories together. From rodeos and monster trucks to foam parties and Ice Age encounters, the 2026 fair offers something for every age and interest. “The Weber County Fair has always been about bringing our community together,” said Fair Director Ashton Wilson. “This year, we’re introducing exciting new attractions while making the fair more affordable than ever with free daytime admission and daily food specials. We want every family to have the opportunity to enjoy the fair, regardless of budget.”",
       "**Major Entertainment Lineup**",
@@ -2626,11 +2628,12 @@
       "Fair food vendors will also offer daily food specials throughout the event, providing affordable options for families looking to enjoy classic fair favorites while supporting local vendors.",
       "Additionally, WIC recipients may purchase a discounted Family Pass for $25, which includes admission for either four adults or two adults and up to four children, helping make the fair more affordable for local families.",
       "**Tickets & Admission**",
-      "General admission includes access to nearly all attractions, shows and events:Day Family Pass (2 Adults + 4 Kids OR 4 Adults): $30Adults (Ages 18–61): $10Students & Seniors (Ages 13–17 and 62+): $8Children (Ages 6–12): $6Ages 5 & Under: Free Tickets are available at the gate or online. All-day passes purchased at the gate are an additional$3. Some specialty events, attractions and rides may require additional tickets.",
+      "General admission includes access to nearly all attractions, shows and events:",
+      "- Day Family Pass (2 Adults + 4 Kids OR 4 Adults): $30\n- Adults (Ages 18–61): $10\n- Students & Seniors (Ages 13–17 and 62+): $8\n- Children (Ages 6–12): $6\n- Ages 5 & Under: Free",
+      "Tickets are available at the gate or online. All-day passes purchased at the gate are an additional$3. Some specialty events, attractions and rides may require additional tickets.",
       "Whether visitors come for the rodeo, monster trucks, horse shows, livestock exhibits, family activities or fair food, the Weber County Fair offers four days of entertainment, community spirit and summer memories.",
       "For schedules, tickets and event updates, visit https://www.webercountyfair.org/."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260724-thumb-weber-county-fairfc-sign-dates-400x307.webp"
+    ]
   },
   {
     "id": "2026-07-24-community-dig-days-invite-volunteers-to-help",
