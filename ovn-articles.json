@@ -2641,8 +2641,10 @@
     "author": "",
     "location": "",
     "date": "24 July 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/Ogden%20Valley%20Parks%20Service%20Area.webp",
+    "caption": "",
     "paragraphs": [
-      "[IMAGE: right | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260724-img01-bike-track-project-flyer-518x800.webp | (click to enlarge)]",
+      "[IMAGE: right 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260724-img01-bike-track-project-flyer-518x800.webp]",
       "The Ogden Valley Parks Service Area (OVPSA) invites residents to roll up their sleeves and help build a new community bike track at Liberty Park during our final Community Dig Days on Saturday, July 25.",
       "Volunteers of all ages are welcome to participate beginning at 7:00 a.m., with opportunities to help throughout the day. Community members will assist with shaping and compacting the dirt features that will become the new bike track.",
       "The project was approved by the OVPSA Board during its June 29, 2026, public meeting after discussion about improving underutilized areas of Liberty Park, expanding recreation opportunities for residents and in-kind donation offer from Mitchell Benjamin at Flatworx Contracting to help move dirt. The pump track will transform an unused area of the park into a community asset through volunteer efforts and donations.",
@@ -2653,13 +2655,12 @@
       "**Building More Than a Pump Track**",
       "Parks are more than open space—they are gathering places where neighbors connect, families spend time together, and our community grows stronger. By creating a variety of recreational opportunities for residents of all ages and interests, we continue building parks that truly offer something for everyone.",
       "Whether you're grabbing a shovel, making a donation, or simply cheering on the volunteers, every contribution helps create a more active, connected Ogden Valley.",
-      "For more information or to inquire on donations, visit [Clerk@OgdenValleyParks.utah.gov](mailto:Clerk@OgdenValleyParks.utah.gov).",
+      "For more information or to inquire on donations, visit Clerk@OgdenValleyParks.utah.gov.",
       "**Stay Involved**",
       "The next Ogden Valley Parks Service Area Board Meeting will be held Monday, August 10, at 7:00 p.m. at Huntsville Town Hall located at 7474 East 200 South in Huntsville.",
       "Interested in shaping the future of our parks? There is an open board position on the Weber County Website through July 23, and applications are now open for the OVPSA Park Volunteer Committees. Learn more about current projects, agendas, and how to apply to join the committees at: https://ogdenvalleyparks.utah.gov/.",
       "Subscribe to official public meeting notices at: https://www.utah.gov/pmn/index.html"
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260724-thumb-bike-park-ground-breaking-crew-l-400x300.webp"
+    ]
   },
   {
     "id": "2026-07-15-road-closure-1900-north",
