@@ -2735,6 +2735,8 @@
     "author": "",
     "location": "",
     "date": "12 July 2026",
+    "image": "",
+    "caption": "",
     "paragraphs": [
       "*Part of an educational series presented by the Ogden Valley Watershed Action Group (OVWAG).*",
       "Whether you're fishing at sunrise, paddling on a calm summer morning, pulling kids behind a boat, or simply enjoying the view from the shoreline, Pineview Reservoir is part of what makes Ogden Valley special. It is where families gather, memories are made, and one of our community's most important natural resources is enjoyed year-round.",
@@ -2758,10 +2760,9 @@
       "**Get Involved**",
       "The Ogden Valley Watershed Action Group (OVWAG) is a volunteer-led community organization working to preserve, protect, and restore Ogden Valley's water resources through education, outreach, and community involvement.",
       "Residents interested in becoming more involved are encouraged to attend an upcoming community meeting, volunteer at educational events, or participate in citizen science through Utah Water Watch. Volunteers can help monitor local streams and lakes, including learning how to recognize and report potential harmful algal blooms.",
-      "Protecting Pineview Reservoir doesn't depend on a single project or organization. It depends on an informed community working together over time. Whether you attend a presentation, volunteer with OVWAG, maintain your septic system, reduce runoff around your home, or participate in citizen science, every action helps protect the water that connects us all. To learn more, visit www.ovwag.com or email [info@ovwag.com](mailto:info@ovwag.com).",
+      "Protecting Pineview Reservoir doesn't depend on a single project or organization. It depends on an informed community working together over time. Whether you attend a presentation, volunteer with OVWAG, maintain your septic system, reduce runoff around your home, or participate in citizen science, every action helps protect the water that connects us all. To learn more, visit www.ovwag.com or email info@ovwag.com.",
       "Preserve. Protect. Restore."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-07-12-low-snowpack-enables-quicker-fix-for-aging",
