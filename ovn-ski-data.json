@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-14T13:01:00.588548+00:00",
+  "updated_utc": "2026-12-14T13:20:31.234376+00:00",
   "udot": {
     "cameras": [
       {
@@ -5588,7 +5588,7 @@
         "name": "I-15 SB @ 350 N / MP 308.92, SLC",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nAIRPORT\t6min\n7200 S\t10min"
+          "TIME TO\nAIRPORT\t5min\n7200 S\t10min"
         ],
         "lat": 40.776706,
         "lon": -111.910922
@@ -5696,7 +5696,7 @@
         "name": "I-15 NB @ 1900 N / MP 311.16, SLC",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nSR-177\t9min\nLAYTON\t17min"
+          "RAMP TO US-89\nCLOSED\nUSE ALT"
         ],
         "lat": 40.807085,
         "lon": -111.922854
@@ -5705,7 +5705,7 @@
         "name": "I-15 NB @ 2700 S / MP 54.1, RN",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBEAVER CITY     \t46min\nFILLMORE CTY \t1hr 25min"
+          "TIME TO\nBEAVER CITY     \t45min\nFILLMORE CTY \t1hr 25min"
         ],
         "lat": 37.627782,
         "lon": -113.119951
@@ -5940,7 +5940,7 @@
         "name": "I-80 WB @ Milepost 138.6, SL",
         "roadway": "I-80",
         "messages": [
-          "65"
+          "60"
         ],
         "lat": 40.752899,
         "lon": -111.629709
@@ -5949,7 +5949,7 @@
         "name": "I-15 NB @ Milepost 14.02, WAS",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t36min\nZION PARK\t42min"
+          "TIME TO\nCEDAR CITY\t35min\nZION PARK\t42min"
         ],
         "lat": 37.153049,
         "lon": -113.479415
@@ -5958,7 +5958,7 @@
         "name": "I-15 SB @ I-70 / Cove Fort / MP 135.25, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t58min\nST GEORGE\t1hr 35min"
+          "TIME TO\nCEDAR CITY\t58min\nST GEORGE\t1hr 36min"
         ],
         "lat": 38.600974,
         "lon": -112.608983
@@ -6087,7 +6087,7 @@
         "name": "I-15 NB @ Milepost 90.05, RN",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBEAVER\t17min\nRICHFIELD\t1hr 2min"
+          "TIME TO\nBEAVER\t17min\nRICHFIELD\t1hr 3min"
         ],
         "lat": 38.017388,
         "lon": -112.717684
@@ -6114,7 +6114,7 @@
         "name": "I-15 NB @ 9800 S / MP 294.59, SND",
         "roadway": "I-15",
         "messages": [
-          "AIRPORT\nVIA I-215\t17min\nVIA I-15\t18min"
+          "AIRPORT\nVIA I-215\t16min\nVIA I-15\t18min"
         ],
         "lat": 40.571166,
         "lon": -111.899561
@@ -6186,7 +6186,7 @@
         "name": "I-15 NB @ 5000 S / MP 300.98, MUR",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\n600 S\t6min\nAIRPORT\t10min"
+          "TIME TO\n600 S\t6min\nAIRPORT\t11min"
         ],
         "lat": 40.662215,
         "lon": -111.898744
@@ -6285,7 +6285,7 @@
         "name": "I-80 WB @ Mountain Dell / MP 134.54, SL",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nI-215\t6min\nAIRPORT\t18min"
+          "TIME TO\nI-215\t6min\nAIRPORT\t19min"
         ],
         "lat": 40.748347,
         "lon": -111.696844
@@ -6385,7 +6385,7 @@
         "name": "I-80 EB @ Milepost 136.6, SL",
         "roadway": "I-80",
         "messages": [
-          "65"
+          "60"
         ],
         "lat": 40.7405,
         "lon": -111.664342
@@ -6431,7 +6431,7 @@
         "name": "I-80 WB @ Echo Canyon / Rest Stop / MP 170.44, SU",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nPARK CITY\t24min\nOGDEN\t41min"
+          "TIME TO\nPARK CITY\t24min\nOGDEN\t43min"
         ],
         "lat": 41.004062,
         "lon": -111.385188
@@ -6468,7 +6468,7 @@
         "name": "I-15 NB @ Milepost 0.28, STG",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nZION PARK\t54min\nCEDAR CITY\t47min"
+          "TIME TO\nZION PARK\t54min\nCEDAR CITY\t46min"
         ],
         "lat": 37.004178,
         "lon": -113.618146
@@ -6531,7 +6531,7 @@
         "name": "I-15 NB @ 200 S / MP 356.43, WIL",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nLOGAN\t33min\nBEAR LAKE\t1hr 20min"
+          "TIME TO\nLOGAN\t34min\nBEAR LAKE\t1hr 21min"
         ],
         "lat": 41.405993,
         "lon": -112.048637
@@ -6568,7 +6568,7 @@
         "name": "I-15 NB @ 11450 S / MP 292.46, DPR",
         "roadway": "I-15",
         "messages": [
-          "AIRPORT\nVIA I-215\t19min\nVIA I-15\t18min"
+          "AIRPORT\nVIA I-215\t18min\nVIA I-15\t18min"
         ],
         "lat": 40.542126,
         "lon": -111.893833
@@ -6589,33 +6589,33 @@
         "roadway": "",
         "lat": 40.6371,
         "lon": -111.905,
-        "air_temp": "29.26",
-        "surface_temp": "30.9",
+        "air_temp": "29.33",
+        "surface_temp": "31.5",
         "surface_status": "Dry",
-        "wind_speed": "5.41",
-        "wind_gust": "7.67"
+        "wind_speed": "1.83",
+        "wind_gust": "8.33"
       },
       {
         "station": "I-15 @ Alpine Pt of Mtn",
         "roadway": "",
         "lat": 40.4497,
         "lon": -111.9116,
-        "air_temp": "26.16",
-        "surface_temp": "28",
+        "air_temp": "26.06",
+        "surface_temp": "28.2",
         "surface_status": "Dry",
-        "wind_speed": "6.64",
-        "wind_gust": "8.33"
+        "wind_speed": "5.22",
+        "wind_gust": "7.23"
       },
       {
         "station": "I-15 @ Dog Valley SB",
         "roadway": "",
         "lat": 38.6358,
         "lon": -112.6101,
-        "air_temp": "26.83",
+        "air_temp": "26.56",
         "surface_temp": "27.7",
         "surface_status": "Dry",
-        "wind_speed": "0.50",
-        "wind_gust": "0.88"
+        "wind_speed": "1.91",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-80 @ Grassy",
@@ -6633,33 +6633,33 @@
         "roadway": "",
         "lat": 40.6924,
         "lon": -112.2644,
-        "air_temp": "29.78",
-        "surface_temp": "31.1",
+        "air_temp": "30.16",
+        "surface_temp": "31.3",
         "surface_status": "Dry",
-        "wind_speed": "1.90",
-        "wind_gust": "3.51"
+        "wind_speed": "1.72",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-15 @ Centerville",
         "roadway": "",
         "lat": 40.9497,
         "lon": -111.8916,
-        "air_temp": "32.38",
-        "surface_temp": "31.8",
+        "air_temp": "32.23",
+        "surface_temp": "31.6",
         "surface_status": "Dry",
-        "wind_speed": "4.04",
-        "wind_gust": "6.80"
+        "wind_speed": "3.85",
+        "wind_gust": "6.36"
       },
       {
         "station": "I-15 @ MP 200 Sevier River",
         "roadway": "",
         "lat": 39.4097,
         "lon": -112.0517,
-        "air_temp": "25.27",
-        "surface_temp": "27.7",
+        "air_temp": "25.20",
+        "surface_temp": "27.9",
         "surface_status": "Dry",
-        "wind_speed": "2.07",
-        "wind_gust": "3.29"
+        "wind_speed": "2.66",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-15 @ Plymouth",
@@ -6667,32 +6667,32 @@
         "lat": 41.8861,
         "lon": -112.1692,
         "air_temp": "25.34",
-        "surface_temp": "26.1",
+        "surface_temp": "26.2",
         "surface_status": "Wet",
-        "wind_speed": "3.32",
-        "wind_gust": "5.92"
+        "wind_speed": "6.44",
+        "wind_gust": "7.67"
       },
       {
         "station": "I-15 @ Tremonton",
         "roadway": "",
         "lat": 41.6904,
         "lon": -112.1629,
-        "air_temp": "25.98",
-        "surface_temp": "25.7",
+        "air_temp": "26.03",
+        "surface_temp": "25.9",
         "surface_status": "Damp",
-        "wind_speed": "3.15",
-        "wind_gust": "5.04"
+        "wind_speed": "2.28",
+        "wind_gust": "4.38"
       },
       {
         "station": "I-15 @ Willard POE",
         "roadway": "",
         "lat": 41.4402,
         "lon": -112.0564,
-        "air_temp": "27.90",
+        "air_temp": "28.02",
         "surface_temp": "30.2",
         "surface_status": "Dry",
-        "wind_speed": "3.53",
-        "wind_gust": "5.92"
+        "wind_speed": "4.43",
+        "wind_gust": "6.14"
       },
       {
         "station": "I-15 @ Bluffdale",
@@ -6710,21 +6710,21 @@
         "roadway": "",
         "lat": 37.4821,
         "lon": -113.22,
-        "air_temp": "22.98",
-        "surface_temp": "22.3",
+        "air_temp": "23.66",
+        "surface_temp": "22.6",
         "surface_status": "Dry",
-        "wind_speed": "13.47",
-        "wind_gust": "21.92"
+        "wind_speed": "15.06",
+        "wind_gust": "24.11"
       },
       {
         "station": "I-15 @ Scipio Summit",
         "roadway": "",
         "lat": 39.2033,
         "lon": -112.1734,
-        "air_temp": "22.55",
-        "surface_temp": "26.6",
+        "air_temp": "23.35",
+        "surface_temp": "27",
         "surface_status": "Dry",
-        "wind_speed": "7.73",
+        "wind_speed": "7.79",
         "wind_gust": "8.99"
       },
       {
@@ -6732,242 +6732,242 @@
         "roadway": "",
         "lat": 40.746,
         "lon": -113.9908,
-        "air_temp": "39.24",
+        "air_temp": "38.18",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "13.36",
-        "wind_gust": "21.48"
+        "wind_speed": "4.27",
+        "wind_gust": "9.43"
       },
       {
         "station": "I-80 @ Parleys Summit",
         "roadway": "",
         "lat": 40.7528,
         "lon": -111.6248,
-        "air_temp": "18.89",
+        "air_temp": "19.20",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "6.80",
-        "wind_gust": "8.94"
+        "wind_speed": "5.23",
+        "wind_gust": "7.45"
       },
       {
         "station": "I-80 @ Kimball Jct",
         "roadway": "",
         "lat": 40.7275,
         "lon": -111.5426,
-        "air_temp": "19.36",
-        "surface_temp": "18.5",
+        "air_temp": "19.95",
+        "surface_temp": "19",
         "surface_status": "Snow",
-        "wind_speed": "5.40",
-        "wind_gust": "7.01"
+        "wind_speed": "2.33",
+        "wind_gust": "3.29"
       },
       {
         "station": "I-84 @ MP 14 Chaulk Hill",
         "roadway": "",
         "lat": 41.9113,
         "lon": -112.6052,
-        "air_temp": "23.99",
-        "surface_temp": "24.8",
-        "surface_status": "Damp",
-        "wind_speed": "5.90",
-        "wind_gust": "6.80"
+        "air_temp": "23.91",
+        "surface_temp": "25",
+        "surface_status": "Dry",
+        "wind_speed": "2.47",
+        "wind_gust": "6.58"
       },
       {
         "station": "I-84 @ Weber Canyon",
         "roadway": "",
         "lat": 41.1379,
         "lon": -111.8868,
-        "air_temp": "21.63",
-        "surface_temp": "24.3",
+        "air_temp": "21.42",
+        "surface_temp": "24.1",
         "surface_status": "Damp",
-        "wind_speed": "5.71",
-        "wind_gust": "8.55"
+        "wind_speed": "3.06",
+        "wind_gust": "5.26"
       },
       {
         "station": "I-80 @ mp 78",
         "roadway": "",
         "lat": 40.7404,
         "lon": -112.624,
-        "air_temp": "30.18",
+        "air_temp": "30.29",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "3.18",
-        "wind_gust": "4.16"
+        "wind_speed": "1.55",
+        "wind_gust": "2.41"
       },
       {
         "station": "I-84 @ MP 112 Devils Slide",
         "roadway": "",
         "lat": 41.06194,
         "lon": -111.5477,
-        "air_temp": "22.46",
-        "surface_temp": "23.7",
-        "surface_status": "Wet",
-        "wind_speed": "0.09",
-        "wind_gust": "2.19"
+        "air_temp": "22.73",
+        "surface_temp": "23.9",
+        "surface_status": "Damp",
+        "wind_speed": "0.42",
+        "wind_gust": "1.75"
       },
       {
         "station": "I-15 @ Beaver Ridge",
         "roadway": "",
         "lat": 38.14989,
         "lon": -112.61045,
-        "air_temp": "24.19",
-        "surface_temp": "25.3",
+        "air_temp": "24.68",
+        "surface_temp": "25.2",
         "surface_status": "Dry",
-        "wind_speed": "0.84",
-        "wind_gust": "2.41"
+        "wind_speed": "0.28",
+        "wind_gust": "1.97"
       },
       {
         "station": "Riverdale Rd",
         "roadway": "",
         "lat": 41.1748,
         "lon": -112.0092,
-        "air_temp": "29.14",
-        "surface_temp": "27.7",
+        "air_temp": "29.02",
+        "surface_temp": "27.3",
         "surface_status": "Damp",
-        "wind_speed": "0.22",
-        "wind_gust": "2.19"
+        "wind_speed": "0.90",
+        "wind_gust": "2.85"
       },
       {
         "station": "I-15 @ Wildcat Ridge",
         "roadway": "",
         "lat": 38.4212,
         "lon": -112.6492,
-        "air_temp": "22.68",
+        "air_temp": "23.16",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "1.10",
-        "wind_gust": "2.19"
+        "wind_speed": "1.11",
+        "wind_gust": "3.29"
       },
       {
         "station": "I-70 @ I-15",
         "roadway": "",
         "lat": 38.5771,
         "lon": -112.6038,
-        "air_temp": "25.99",
+        "air_temp": "26.40",
         "surface_temp": "22.6",
         "surface_status": "Dry",
-        "wind_speed": "0.83",
-        "wind_gust": "2.63"
+        "wind_speed": "0.87",
+        "wind_gust": "1.75"
       },
       {
         "station": "I-15 @ MP 169",
         "roadway": "",
         "lat": 39.0202,
         "lon": -112.3047,
-        "air_temp": "27.22",
-        "surface_temp": "28.4",
+        "air_temp": "27.32",
+        "surface_temp": "28.9",
         "surface_status": "Dry",
-        "wind_speed": "0.00",
-        "wind_gust": "2.41"
+        "wind_speed": "2.62",
+        "wind_gust": "4.16"
       },
       {
         "station": "I-15 @ Paragonah",
         "roadway": "",
         "lat": 37.9292,
         "lon": -112.7657,
-        "air_temp": "22.10",
-        "surface_temp": "23",
+        "air_temp": "19.94",
+        "surface_temp": "22.1",
         "surface_status": "Dry",
-        "wind_speed": "1.54",
-        "wind_gust": "4.38"
+        "wind_speed": "2.64",
+        "wind_gust": "5.48"
       },
       {
         "station": "I-80 @ MP 68 West Delle",
         "roadway": "",
         "lat": 40.7729,
         "lon": -112.801,
-        "air_temp": "29.97",
+        "air_temp": "29.61",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "0.03",
-        "wind_gust": "1.97"
+        "wind_speed": "2.04",
+        "wind_gust": "2.85"
       },
       {
         "station": "I-80 @ MP 136 Lambs Canyon WB",
         "roadway": "",
         "lat": 40.7397,
         "lon": -111.673,
-        "air_temp": "20.30",
-        "surface_temp": "21.2",
-        "surface_status": "Wet",
-        "wind_speed": "3.03",
-        "wind_gust": "4.38"
+        "air_temp": "21.20",
+        "surface_temp": "21.9",
+        "surface_status": "Damp",
+        "wind_speed": "2.74",
+        "wind_gust": "5.04"
       },
       {
         "station": "I-15 @ MP 398 Portage",
         "roadway": "",
         "lat": 41.9675,
         "lon": -112.1808,
-        "air_temp": "25.76",
-        "surface_temp": "26.4",
+        "air_temp": "25.66",
+        "surface_temp": "26.2",
         "surface_status": "Wet",
-        "wind_speed": "3.77",
-        "wind_gust": "4.60"
+        "wind_speed": "0.42",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-15 @ MP 62.5 North Cedar City",
         "roadway": "",
         "lat": 37.7275,
         "lon": -113.0511,
-        "air_temp": "21.23",
+        "air_temp": "20.72",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "0.40",
-        "wind_gust": "4.16"
+        "wind_speed": "2.62",
+        "wind_gust": "4.82"
       },
       {
         "station": "I-84 @ MP 108 Taggarts WB",
         "roadway": "",
         "lat": 41.0534,
         "lon": -111.599,
-        "air_temp": "21.95",
-        "surface_temp": "23.7",
+        "air_temp": "22.36",
+        "surface_temp": "24.1",
         "surface_status": "Damp",
-        "wind_speed": "4.07",
-        "wind_gust": "5.92"
+        "wind_speed": "0.00",
+        "wind_gust": "2.19"
       },
       {
         "station": "I-15 @ MP 37 Ash Creek",
         "roadway": "",
         "lat": 37.4116,
         "lon": -113.2348,
-        "air_temp": "30.31",
-        "surface_temp": "26.1",
+        "air_temp": "33.83",
+        "surface_temp": "27.9",
         "surface_status": "Dry",
-        "wind_speed": "14.34",
-        "wind_gust": "23.89"
+        "wind_speed": "16.46",
+        "wind_gust": "25.65"
       },
       {
         "station": "I-15 @ MP 333 Antelope Drive",
         "roadway": "",
         "lat": 41.09,
         "lon": -111.9906,
-        "air_temp": "28.45",
-        "surface_temp": "30.4",
+        "air_temp": "28.63",
+        "surface_temp": "30.7",
         "surface_status": "Dry",
-        "wind_speed": "0.75",
-        "wind_gust": "1.32"
+        "wind_speed": "0.00",
+        "wind_gust": "1.75"
       },
       {
         "station": "I-15 @ MP 140 Baker Canyon NB",
         "roadway": "",
         "lat": 38.682,
         "lon": -112.597,
-        "air_temp": "26.86",
-        "surface_temp": "27.3",
+        "air_temp": "27.12",
+        "surface_temp": "27.5",
         "surface_status": "Dry",
-        "wind_speed": "1.15",
-        "wind_gust": "2.63"
+        "wind_speed": "1.52",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-80 @ MP 134 East Canyon WB",
         "roadway": "",
         "lat": 40.75182,
         "lon": -111.71386,
-        "air_temp": "23.19",
-        "surface_temp": "23",
+        "air_temp": "24.21",
+        "surface_temp": "23.4",
         "surface_status": "Wet",
-        "wind_speed": "5.66",
-        "wind_gust": "6.80"
+        "wind_speed": "5.81",
+        "wind_gust": "7.67"
       },
       {
         "station": "I-80 @ MP 142 Jeremy Ranch",
@@ -6975,8 +6975,8 @@
         "lat": 40.75317,
         "lon": -111.5718,
         "air_temp": null,
-        "surface_temp": "22.5",
-        "surface_status": "Damp",
+        "surface_temp": "23",
+        "surface_status": "Wet",
         "wind_speed": null,
         "wind_gust": null
       },
@@ -6985,11 +6985,11 @@
         "roadway": "",
         "lat": 40.739,
         "lon": -111.6725,
-        "air_temp": "20.30",
-        "surface_temp": "22.1",
-        "surface_status": "Wet",
-        "wind_speed": "3.03",
-        "wind_gust": "4.38"
+        "air_temp": "21.20",
+        "surface_temp": "23",
+        "surface_status": "Damp",
+        "wind_speed": "2.74",
+        "wind_gust": "5.04"
       },
       {
         "station": "I-80 @ MP 132 Mt. Aire EB",
@@ -6997,7 +6997,7 @@
         "lat": 40.7422,
         "lon": -111.7361,
         "air_temp": null,
-        "surface_temp": "24.1",
+        "surface_temp": "24.8",
         "surface_status": "Damp",
         "wind_speed": null,
         "wind_gust": null
@@ -7007,21 +7007,21 @@
         "roadway": "",
         "lat": 40.72,
         "lon": -111.8526,
-        "air_temp": "29.06",
+        "air_temp": "29.20",
         "surface_temp": "30.2",
         "surface_status": "Dry",
-        "wind_speed": "0.66",
-        "wind_gust": "2.19"
+        "wind_speed": "1.62",
+        "wind_gust": "2.63"
       },
       {
         "station": "SR-39 @ MP 14 Pineview Dam",
         "roadway": "",
         "lat": 41.2537,
         "lon": -111.8413,
-        "air_temp": "23.92",
-        "surface_temp": "24.6",
-        "surface_status": "Snow",
-        "wind_speed": "4.58",
+        "air_temp": "24.02",
+        "surface_temp": "22.6",
+        "surface_status": "Wet",
+        "wind_speed": "3.80",
         "wind_gust": "5.70"
       },
       {
@@ -7030,7 +7030,7 @@
         "lat": 40.7465,
         "lon": -111.6444,
         "air_temp": null,
-        "surface_temp": "23",
+        "surface_temp": "23.7",
         "surface_status": "Wet",
         "wind_speed": null,
         "wind_gust": null
@@ -7041,54 +7041,54 @@
         "lat": 40.7583,
         "lon": -111.9121,
         "air_temp": "29.50",
-        "surface_temp": "32.2",
+        "surface_temp": "32.4",
         "surface_status": "Dry",
-        "wind_speed": "3.99",
-        "wind_gust": "6.58"
+        "wind_speed": "1.33",
+        "wind_gust": "2.85"
       },
       {
         "station": "I-15 @ 2400 S",
         "roadway": "",
         "lat": 40.7152,
         "lon": -111.90485,
-        "air_temp": "29.41",
-        "surface_temp": "31.3",
+        "air_temp": "29.74",
+        "surface_temp": "31.5",
         "surface_status": "Dry",
-        "wind_speed": "5.22",
-        "wind_gust": "6.58"
+        "wind_speed": "4.32",
+        "wind_gust": "6.80"
       },
       {
         "station": "I-80 @ MP 128 Mouth of Parleys",
         "roadway": "",
         "lat": 40.712,
         "lon": -111.802,
-        "air_temp": "26.98",
-        "surface_temp": "29.1",
+        "air_temp": "26.95",
+        "surface_temp": "29.5",
         "surface_status": "Dry",
-        "wind_speed": "1.06",
-        "wind_gust": "2.41"
+        "wind_speed": "1.60",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-80 @ Parleys Canyon Quarry EB",
         "roadway": "",
         "lat": 40.7281,
         "lon": -111.7656,
-        "air_temp": "25.38",
-        "surface_temp": "26.1",
+        "air_temp": "25.87",
+        "surface_temp": "26.6",
         "surface_status": "Dry",
-        "wind_speed": "3.07",
-        "wind_gust": "4.60"
+        "wind_speed": "1.07",
+        "wind_gust": "2.41"
       },
       {
         "station": "I-80 @ Silver Ck Jct",
         "roadway": "",
         "lat": 40.732,
         "lon": -111.4983,
-        "air_temp": "20.96",
+        "air_temp": "21.90",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "3.33",
-        "wind_gust": "5.48"
+        "wind_speed": "3.84",
+        "wind_gust": "6.14"
       },
       {
         "station": "I-80 @ Wahsatch",
@@ -7106,66 +7106,66 @@
         "roadway": "",
         "lat": 41.2058,
         "lon": -111.8166,
-        "air_temp": "18.38",
-        "surface_temp": "21.9",
-        "surface_status": "Wet",
-        "wind_speed": "3.52",
-        "wind_gust": "5.04"
+        "air_temp": "18.50",
+        "surface_temp": "22.1",
+        "surface_status": "Slushy",
+        "wind_speed": "2.83",
+        "wind_gust": "4.60"
       },
       {
         "station": "I-80 @ mp 29",
         "roadway": "",
         "lat": 40.7313,
         "lon": -113.4992,
-        "air_temp": "29.13",
+        "air_temp": "29.20",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "8.07",
-        "wind_gust": "10.52"
+        "wind_speed": "8.59",
+        "wind_gust": "10.08"
       },
       {
         "station": "I-80 @ MP 155.5 Wanship",
         "roadway": "",
         "lat": 40.81295,
         "lon": -111.40141,
-        "air_temp": "21.05",
+        "air_temp": "21.00",
         "surface_temp": "21.6",
-        "surface_status": "Dry",
-        "wind_speed": "4.27",
-        "wind_gust": "5.04"
+        "surface_status": "Damp",
+        "wind_speed": "3.52",
+        "wind_gust": "6.80"
       },
       {
         "station": "I-15 @ MP 252.5 Beer Creek",
         "roadway": "",
         "lat": 40.073,
         "lon": -111.7151,
-        "air_temp": "27.57",
-        "surface_temp": "28.8",
+        "air_temp": "27.78",
+        "surface_temp": "28.9",
         "surface_status": "Dry",
-        "wind_speed": "1.97",
-        "wind_gust": "2.63"
+        "wind_speed": "0.24",
+        "wind_gust": "7.89"
       },
       {
         "station": "I-15 @ Beaver",
         "roadway": "",
         "lat": 38.2934,
         "lon": -112.651,
-        "air_temp": "22.08",
-        "surface_temp": "25.3",
+        "air_temp": "23.10",
+        "surface_temp": "25.5",
         "surface_status": "Dry",
         "wind_speed": "0.00",
-        "wind_gust": "1.32"
+        "wind_gust": "0.22"
       },
       {
         "station": "SR-201 @ I-80",
         "roadway": "",
         "lat": 40.72255,
         "lon": -112.22569,
-        "air_temp": "29.87",
-        "surface_temp": "30.9",
+        "air_temp": "30.42",
+        "surface_temp": "31.3",
         "surface_status": "Dry",
-        "wind_speed": "5.09",
-        "wind_gust": "6.14"
+        "wind_speed": "1.61",
+        "wind_gust": "2.63"
       },
       {
         "station": "I-80 @ MP 71 East Delle",
@@ -7175,19 +7175,19 @@
         "air_temp": "-148.00",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "2.01",
-        "wind_gust": "4.38"
+        "wind_speed": "1.70",
+        "wind_gust": "3.29"
       },
       {
         "station": "I-80 @ MP 79 Timpie",
         "roadway": "",
         "lat": 40.7335,
         "lon": -112.6018,
-        "air_temp": "29.90",
+        "air_temp": "29.87",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "1.57",
-        "wind_gust": "3.07"
+        "wind_speed": "1.64",
+        "wind_gust": "2.19"
       },
       {
         "station": "I-80 @ MP 172 Echo Canyon",
@@ -7219,8 +7219,8 @@
         "air_temp": "23.36",
         "surface_temp": "27",
         "surface_status": "Dry",
-        "wind_speed": "4.59",
-        "wind_gust": "5.48"
+        "wind_speed": "6.94",
+        "wind_gust": "7.89"
       },
       {
         "station": "I-80 @ MP 151 Tollgate Canyon",
@@ -7238,66 +7238,66 @@
         "roadway": "",
         "lat": 41.0531,
         "lon": -111.5987,
-        "air_temp": "21.95",
-        "surface_temp": "20.5",
+        "air_temp": "22.36",
+        "surface_temp": "21.2",
         "surface_status": "Wet",
-        "wind_speed": "4.07",
-        "wind_gust": "5.92"
+        "wind_speed": "0.00",
+        "wind_gust": "2.19"
       },
       {
         "station": "I-15 @ MP 29 Browse SB",
         "roadway": "",
         "lat": 37.309,
         "lon": -113.2971,
-        "air_temp": "30.39",
-        "surface_temp": "28.8",
+        "air_temp": "30.72",
+        "surface_temp": "28.9",
         "surface_status": "Dry",
-        "wind_speed": "11.68",
-        "wind_gust": "19.51"
+        "wind_speed": "8.51",
+        "wind_gust": "12.71"
       },
       {
         "station": "I-15 @ MP 144",
         "roadway": "",
         "lat": 38.7379,
         "lon": -112.5844,
-        "air_temp": "23.67",
+        "air_temp": "23.60",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "0.00",
-        "wind_gust": "0.88"
+        "wind_speed": "1.21",
+        "wind_gust": "1.97"
       },
       {
         "station": "US-89 @ MP 406 Weber River",
         "roadway": "",
         "lat": 41.1351,
         "lon": -111.91205,
-        "air_temp": "26.59",
-        "surface_temp": "27.9",
+        "air_temp": "26.36",
+        "surface_temp": "27.7",
         "surface_status": "Damp",
-        "wind_speed": "6.61",
-        "wind_gust": "12.71"
+        "wind_speed": "5.54",
+        "wind_gust": "9.64"
       },
       {
         "station": "SR-39 @ MP 17.5 Huntsville",
         "roadway": "",
         "lat": 41.24793,
         "lon": -111.77576,
-        "air_temp": "22.71",
+        "air_temp": "22.73",
         "surface_temp": "23.9",
         "surface_status": "Wet",
-        "wind_speed": "2.68",
-        "wind_gust": "3.73"
+        "wind_speed": "1.47",
+        "wind_gust": "2.85"
       },
       {
         "station": "I-80 @ Parleys Canyon Quarry WB",
         "roadway": "",
         "lat": 40.72865,
         "lon": -111.76525,
-        "air_temp": "25.38",
-        "surface_temp": "25.5",
+        "air_temp": "25.87",
+        "surface_temp": "25.9",
         "surface_status": "Wet",
-        "wind_speed": "3.07",
-        "wind_gust": "4.60"
+        "wind_speed": "1.07",
+        "wind_gust": "2.41"
       },
       {
         "station": "I-80 @ MP 139.5 Parleys Lane Bridge WB",
@@ -7326,21 +7326,21 @@
         "roadway": "",
         "lat": 38.6727,
         "lon": -112.5891,
-        "air_temp": "26.43",
+        "air_temp": "26.39",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "2.29",
-        "wind_gust": "4.82"
+        "wind_speed": "2.06",
+        "wind_gust": "4.60"
       },
       {
         "station": "I-84 @ MP 30.5 Whites Valley",
         "roadway": "",
         "lat": 41.8101,
         "lon": -112.3394,
-        "air_temp": "22.35",
-        "surface_temp": "24.3",
+        "air_temp": "22.30",
+        "surface_temp": "24.6",
         "surface_status": "Wet",
-        "wind_speed": "5.49",
+        "wind_speed": "5.51",
         "wind_gust": "8.33"
       },
       {
@@ -7370,22 +7370,22 @@
         "roadway": "",
         "lat": 40.31918,
         "lon": -111.72648,
-        "air_temp": "30.08",
+        "air_temp": "30.11",
         "surface_temp": "30",
         "surface_status": "Dry",
-        "wind_speed": "1.91",
-        "wind_gust": "5.04"
+        "wind_speed": "1.83",
+        "wind_gust": "5.92"
       },
       {
         "station": "I-15 @ Provo",
         "roadway": "",
         "lat": 40.20438,
         "lon": -111.65569,
-        "air_temp": "29.22",
-        "surface_temp": "29.7",
+        "air_temp": "29.04",
+        "surface_temp": "29.5",
         "surface_status": "Dry",
-        "wind_speed": "5.70",
-        "wind_gust": "10.74"
+        "wind_speed": "1.83",
+        "wind_gust": "7.89"
       },
       {
         "station": "I-80 @ MP 163 Coalville",
@@ -7403,77 +7403,77 @@
         "roadway": "",
         "lat": 38.4809,
         "lon": -112.6166,
-        "air_temp": "25.19",
-        "surface_temp": "25.5",
+        "air_temp": "24.81",
+        "surface_temp": "25.7",
         "surface_status": "Dry",
-        "wind_speed": "5.15",
-        "wind_gust": "7.23"
+        "wind_speed": "7.49",
+        "wind_gust": "10.30"
       },
       {
         "station": "I-215 @ I-80",
         "roadway": "",
         "lat": 40.76605,
         "lon": -111.9499,
-        "air_temp": "29.40",
+        "air_temp": "29.73",
         "surface_temp": "34.7",
         "surface_status": "Dry",
-        "wind_speed": "7.90",
-        "wind_gust": "12.93"
+        "wind_speed": "3.89",
+        "wind_gust": "9.21"
       },
       {
         "station": "I-80 @ MP 81 Dolomite",
         "roadway": "",
         "lat": 40.722,
         "lon": -112.564,
-        "air_temp": "25.77",
+        "air_temp": "25.82",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "1.75",
-        "wind_gust": "2.19"
+        "wind_speed": "0.00",
+        "wind_gust": "0.00"
       },
       {
         "station": "I-15 @ MP 57 Cedar City",
         "roadway": "",
         "lat": 37.655,
         "lon": -113.0829,
-        "air_temp": "23.16",
-        "surface_temp": "25.2",
+        "air_temp": "23.99",
+        "surface_temp": "25.5",
         "surface_status": "Dry",
-        "wind_speed": "3.68",
-        "wind_gust": "5.48"
+        "wind_speed": "4.11",
+        "wind_gust": "5.04"
       },
       {
         "station": "I-80 @ MP 2 Tripod",
         "roadway": "",
         "lat": 40.748,
         "lon": -114.009,
-        "air_temp": "38.55",
+        "air_temp": "39.13",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "8.33",
-        "wind_gust": "16.44"
+        "wind_speed": "7.38",
+        "wind_gust": "10.96"
       },
       {
         "station": "I-15 @ MP 350 Farr West",
         "roadway": "",
         "lat": 41.3204,
         "lon": -112.0267,
-        "air_temp": "28.78",
+        "air_temp": "28.91",
         "surface_temp": "30.2",
         "surface_status": "Damp",
-        "wind_speed": "6.28",
-        "wind_gust": "8.33"
+        "wind_speed": "5.83",
+        "wind_gust": "7.89"
       },
       {
         "station": "I-15 @ MP 54 Hamiltons Fort",
         "roadway": "",
         "lat": 37.62836,
         "lon": -113.12063,
-        "air_temp": "24.04",
+        "air_temp": "24.54",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "1.62",
-        "wind_gust": "3.51"
+        "wind_speed": "1.01",
+        "wind_gust": "4.16"
       },
       {
         "station": "I-84 @ MP 91 Devils Gate",
@@ -7481,7 +7481,7 @@
         "lat": 41.1397,
         "lon": -111.8539,
         "air_temp": null,
-        "surface_temp": "24.8",
+        "surface_temp": "24.4",
         "surface_status": "Dry",
         "wind_speed": null,
         "wind_gust": null
@@ -7491,88 +7491,88 @@
         "roadway": "",
         "lat": 38.6357,
         "lon": -112.6093,
-        "air_temp": "26.83",
-        "surface_temp": "27.1",
+        "air_temp": "26.56",
+        "surface_temp": "27.3",
         "surface_status": "Dry",
-        "wind_speed": "0.50",
-        "wind_gust": "0.88"
+        "wind_speed": "1.91",
+        "wind_gust": "3.07"
       },
       {
         "station": "SR-39 @ MP 46 Monte Cristo",
         "roadway": "",
         "lat": 41.4446,
         "lon": -111.5056,
-        "air_temp": "12.44",
+        "air_temp": "12.51",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "10.45",
-        "wind_gust": "15.65"
+        "wind_speed": "8.64",
+        "wind_gust": "14.16"
       },
       {
         "station": "I-80 @ MP 40 Knolls",
         "roadway": "",
         "lat": 40.7269,
         "lon": -113.2803,
-        "air_temp": "29.83",
+        "air_temp": "30.74",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "7.41",
-        "wind_gust": "10.74"
+        "wind_speed": "7.95",
+        "wind_gust": "10.52"
       },
       {
         "station": "I-15 @ MP 29 Browse NB",
         "roadway": "",
         "lat": 37.3087,
         "lon": -113.2969,
-        "air_temp": "30.39",
+        "air_temp": "30.72",
         "surface_temp": "28.9",
         "surface_status": "Dry",
-        "wind_speed": "11.68",
-        "wind_gust": "19.51"
+        "wind_speed": "8.51",
+        "wind_gust": "12.71"
       },
       {
         "station": "I-80 @ MP 107",
         "roadway": "",
         "lat": 40.7701,
         "lon": -112.1508,
-        "air_temp": "30.71",
+        "air_temp": "30.66",
         "surface_temp": "31.5",
         "surface_status": "Dry",
-        "wind_speed": "5.25",
-        "wind_gust": "8.99"
+        "wind_speed": "6.70",
+        "wind_gust": "8.77"
       },
       {
         "station": "I-15 @ MP 140 Baker Canyon SB",
         "roadway": "",
         "lat": 38.68175,
         "lon": -112.5975,
-        "air_temp": "26.86",
-        "surface_temp": "28.2",
+        "air_temp": "27.12",
+        "surface_temp": "28.6",
         "surface_status": "Dry",
-        "wind_speed": "1.15",
-        "wind_gust": "2.63"
+        "wind_speed": "1.52",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-80 @ MP 134 East Canyon EB",
         "roadway": "",
         "lat": 40.7509,
         "lon": -111.7138,
-        "air_temp": "23.19",
-        "surface_temp": "22.8",
+        "air_temp": "24.21",
+        "surface_temp": "23.2",
         "surface_status": "Wet",
-        "wind_speed": "5.66",
-        "wind_gust": "6.80"
+        "wind_speed": "5.81",
+        "wind_gust": "7.67"
       },
       {
         "station": "SR-158 @ MP 11.5 Powder Mountain",
         "roadway": "",
         "lat": 41.37884,
         "lon": -111.7841,
-        "air_temp": "17.81",
-        "surface_temp": "18.1",
+        "air_temp": "18.02",
+        "surface_temp": "18.3",
         "surface_status": "Wet",
-        "wind_speed": "5.19",
-        "wind_gust": "11.18"
+        "wind_speed": "7.67",
+        "wind_gust": "17.14"
       },
       {
         "station": "I-80 @ MP 132 Mt. Aire WB",
@@ -7580,7 +7580,7 @@
         "lat": 40.74214,
         "lon": -111.7398,
         "air_temp": null,
-        "surface_temp": "24.6",
+        "surface_temp": "25.3",
         "surface_status": "Damp",
         "wind_speed": null,
         "wind_gust": null
@@ -7602,7 +7602,7 @@
         "lat": 40.74726,
         "lon": -111.6428,
         "air_temp": null,
-        "surface_temp": "20.7",
+        "surface_temp": "21.2",
         "surface_status": "Wet",
         "wind_speed": null,
         "wind_gust": null
@@ -7614,9 +7614,9 @@
         "lon": -111.7631,
         "air_temp": "22.76",
         "surface_temp": "24.3",
-        "surface_status": "Wet",
-        "wind_speed": "0.00",
-        "wind_gust": "0.88"
+        "surface_status": "Slushy",
+        "wind_speed": "1.02",
+        "wind_gust": "1.97"
       }
     ],
     "roads": [
@@ -7664,7 +7664,7 @@
       },
       {
         "roadway": "SR-39 Ogden to Jct. SR-167 Trappers Loop",
-        "condition": "wet",
+        "condition": "slushy",
         "weather": "snow",
         "restriction": "none",
         "polyline": "kfuzF~edjTzKqNsEs[eDul@oAyLy@mVwHwMkGkh@sMeUw@_PwLmI}Pw_@kBgTeO{PsEkVuHqJrCoVkJwMhEaOkF}OtGqWkBcRdE}]_@_`@rCkTkKsl@oF}`@oNee@aDy]pKuh@hUyXnLwYrN_~@Nqh@P_`@`F__@"
@@ -7678,7 +7678,7 @@
       },
       {
         "roadway": "SR-167 Trappers Loop I-84 to Huntsville",
-        "condition": "wet",
+        "condition": "icy spots",
         "weather": "snow",
         "restriction": "none",
         "polyline": "a|azFjppiTAmA?cBCmDEyAKeCq@gHe@{GQyAYgB[uA{E{QuB_I{AoFq@{DMeBIiCAmAKmGa@c[EsEMoJOsIK_IEaEuCHsAK}Aa@eBs@cByAqAcBsAwC_A}B_BqDgAyAmAkAqAk@mAUgAAaBN{EbAgHnAgFhAyHnAwC\\uCLyCT}CRmFZsDb@yAT{B`@eCh@yCx@oCdAmCdA{An@gAd@wDjBuDtBaD|BgDnCaD~CgAbAy@`Au@xAm@vB]zBBnDh@pCd@bB`AbDv@jCb@rBB|B_@zCe@rAs@rAw@x@gAr@oAPkAGgCk@kHaBuImBuW{JoNeG{Do@iDFmCd@uB`AmCdCsGdKkArAeBfAcBn@mSpCoBh@aBlAgAzAc@vAcC|KoBxHq@bBm@hA}AxA_Bp@wCf@}Er@_BDuAU}MgFcR_HqEsBiDmAkI{E]S_DgC_KyIsCeDcBkCgAkCcB{E{B}F{F{LqFyKuGoMyAuDu@oCc@_DS_DCkD^mPHqDI_BOwA]{@i@{@o@g@gAi@iAQmJY_AKq@Uk@]i@e@o@w@mDqFmAmAaAk@iAGkALcBd@{MtG}Af@wAHmAO_A]q@g@s@oAuC{HkEcMwAsDeBcCsAiA}BeAyHoBeAc@cA}@_AeBcBoF{GaToAsDuAmCcAmA{AkAkBy@sBYyBA_BP{Bz@_LnFyDpByAh@qANoA@_BQoAa@qCwAtEwRnDsO`AmHDyG]wGs@qE_AgDmBqD}BmD{AoAmAaAwAw@_A_@mAYs@Kk@IuBIcE@}CBoQLk^b@kIVeAF"
@@ -7699,14 +7699,14 @@
       },
       {
         "roadway": "I-84 Uintah Jct to Jct SR-167 at Mountain Green",
-        "condition": "wet",
+        "condition": "icy spots",
         "weather": "snow",
         "restriction": "none",
         "polyline": "wsazFjeajT_@yIIcDEkCAQ?}BNyDlBaYr@kKn@wKl@qJJkBDkCEcBEkB[aC_BiK}AgJWeBgAsIW}AQgBMkAEcA?{@BeAB]Ag@PcALw@\\kAX{@`@iA`@uA\\{ANiABwBCmBOwCMoBa@{FGoBAkA@cAPyGDuAKkBg@uDgAmGUmBEgAAiAD{@FaAXqEDkB@iBGoF?wAAiB?_BD}ALiBRcBj@qDZ{BJ_BJwABsBBuCAgDI}BKqAe@sCm@oC_AuEi@{COoBQiAOkA_@mAeBsE[cAIe@Im@QqAIeA?SAi@?eAFwBPuBLiBH_B@cBEqAM{BGs@Iy@g@yHaAkNM{BCiA?qABsBTgB\\_CVgBr@{ER_BHo@F_ALoBJcDXkIXgE`@mFb@}E"
       },
       {
         "roadway": "I-84 Morgan to Henefer",
-        "condition": "wet",
+        "condition": "icy spots",
         "weather": "snow",
         "restriction": "none",
         "polyline": "e}oyFrlrhT`Mu[n@cBj@{AbEwKtCuHdBuEb@oBXiBPqBAoAA_@Di@?m@OqCQaBUyAU}@[eAi@qA_CiFiE_J{BaF}@_CgAyC}@sCs@kCo@mCk@sCUmA]wBa@mC[_Ca@aDeC_SwAsL_AsGo@gFu@_Gu@wGaBeLc@qCe@gC{DsS_@gDMkBE_B?MCy@@}CEiK?{J?mEA}W?{A@gBBqAHcBRuCTkBXoB`@wBVkA\\qAfEeN^{A^eBNyAHsB?{AE_BUkCa@{Bc@sAs@}A_AyAaBaBmA_AcAu@cAo@iAy@}@{@w@aAo@mAw@mB[kAMs@UuAI_BCoABwAFoAFkAZ}CR}CByBEkBUoB]wAg@sAaA{Aw@u@s@m@m@[a@Oi@UeCk@iEk@sDe@{@OGA}@WyBqAoAwAk@cAe@kAi@cCCi@KoACaBD{ALcA\\mBVsAdAaDbA_DTcATcBRkCBuBG}BMwB]{Ba@cBcFmWoD}PmC}Mc@eD_@sDS}DEsCI{DAqFIeBMwA]yBm@_DoDwPmGiYq@wDc@yDIiBOaE?_CD{BJ}BLeB\\mCb@yB`AsDx@eCp@gB`AgB~AuChGoKbDoFh@{@xFsJ~BiELWlBaDx@kBf@kB`@_CZoCN_CNgF@e@TwB\\wBj@iBl@}Ar@uAv@gAv@}@x@u@t@i@`Ag@vAc@vBo@zCaAfBm@`FyBzCqAfCeArGiDfD_CrCuBdAaA\\[`BcB|BkCrCsDzA_B"
@@ -7980,52 +7980,36 @@
     ],
     "plows": [
       {
-        "id": 273153,
-        "name": "1M2AX07C8JM039750",
-        "lat": 41.310912,
-        "lon": -111.825298,
-        "bearing": "0",
-        "last_updated": 1797253153
-      },
-      {
-        "id": 273155,
-        "name": "1M2GR4GCXNM029027",
-        "lat": 40.980939,
-        "lon": -111.678077,
-        "bearing": "333",
-        "last_updated": 1797253176
-      },
-      {
         "id": 273157,
         "name": "1M2AX07CXJM039667",
-        "lat": 41.1379,
-        "lon": -111.889338,
-        "bearing": "74",
-        "last_updated": 1797253170
+        "lat": 41.0853,
+        "lon": -111.732201,
+        "bearing": "141",
+        "last_updated": 1797254070
       },
       {
         "id": 273161,
         "name": "3HTPAAPT0SN162645",
-        "lat": 41.137793,
-        "lon": -111.886544,
-        "bearing": "114",
-        "last_updated": 1797253182
-      },
-      {
-        "id": 273176,
-        "name": "1M2GR4GC8NM029009",
-        "lat": 41.262046,
-        "lon": -111.739108,
-        "bearing": "92",
-        "last_updated": 1797253155
+        "lat": 41.083622,
+        "lon": -111.730279,
+        "bearing": "141",
+        "last_updated": 1797254082
       },
       {
         "id": 273177,
         "name": "1M2GR4GC2KM010029",
-        "lat": 41.236043,
-        "lon": -111.926536,
-        "bearing": "273",
-        "last_updated": 1797253171
+        "lat": 41.253854,
+        "lon": -111.849098,
+        "bearing": "87",
+        "last_updated": 1797254073
+      },
+      {
+        "id": 273196,
+        "name": "1M2AX07C8JM039750",
+        "lat": 41.263881,
+        "lon": -111.825399,
+        "bearing": "195",
+        "last_updated": 1797254074
       }
     ],
     "events": [
@@ -8040,7 +8024,7 @@
         "is_full_closure": false,
         "lat": 41.1398811340332,
         "lon": -112.061683654785,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 37264,
@@ -8053,7 +8037,7 @@
         "is_full_closure": false,
         "lat": 40.7536087036133,
         "lon": -111.57202911377,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 37356,
@@ -8066,7 +8050,7 @@
         "is_full_closure": false,
         "lat": 41.1846084594727,
         "lon": -112.011108398438,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 37551,
@@ -8079,7 +8063,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 37552,
@@ -8092,7 +8076,7 @@
         "is_full_closure": false,
         "lat": 40.9654884338379,
         "lon": -111.890907287598,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 38315,
@@ -8105,7 +8089,7 @@
         "is_full_closure": false,
         "lat": 41.0032272338867,
         "lon": -111.92830657959,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 38319,
@@ -8118,7 +8102,7 @@
         "is_full_closure": false,
         "lat": 40.9887390136719,
         "lon": -111.901420593262,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 38320,
@@ -8131,7 +8115,7 @@
         "is_full_closure": false,
         "lat": 40.9921798706055,
         "lon": -111.903396606445,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 38332,
@@ -8144,7 +8128,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 39014,
@@ -8157,7 +8141,7 @@
         "is_full_closure": false,
         "lat": 41.2544212341309,
         "lon": -111.85994720459,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 39113,
@@ -8170,7 +8154,7 @@
         "is_full_closure": false,
         "lat": 41.1372184753418,
         "lon": -111.862312316895,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 39247,
@@ -8183,7 +8167,7 @@
         "is_full_closure": false,
         "lat": 41.1396598815918,
         "lon": -111.853317260742,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 39534,
@@ -8196,7 +8180,7 @@
         "is_full_closure": false,
         "lat": 40.9892196655273,
         "lon": -111.905921936035,
-        "last_updated": 1797253115
+        "last_updated": 1797254375
       },
       {
         "id": 40879,
@@ -8204,12 +8188,25 @@
         "subtype": "traffic incident",
         "roadway": "I-80",
         "direction": "WB",
-        "description": "Crash, WB I-80 at MP 116 ( North Temple, Salt Lake). Right Lane (of 3 Lanes) Blocked, Right Shoulder Blocked.",
+        "description": "Crash, WB I-80 at MP 116 ( North Temple, Salt Lake). Right Shoulder Blocked.",
         "severity": "Minor",
         "is_full_closure": false,
         "lat": 40.7645034790039,
         "lon": -111.972007751465,
-        "last_updated": 1797252661
+        "last_updated": 1797254059
+      },
+      {
+        "id": 40881,
+        "type": "accidentsAndIncidents",
+        "subtype": "traffic incident",
+        "roadway": "US 89",
+        "direction": "Unknown",
+        "description": "Crash, NB I-15 at MP 312 (OFR to US-89, Salt Lake City). Exit Ramp Blocked, Left Shoulder Open, Right Shoulder Blocked.",
+        "severity": "Major",
+        "is_full_closure": false,
+        "lat": 40.8217964172363,
+        "lon": -111.915924072266,
+        "last_updated": 1797253885
       }
     ],
     "alerts": []
@@ -14810,26 +14807,34 @@
         "name": "Nordic Valley",
         "current_period": {
           "number": 1,
-          "name": "Today",
-          "startTime": "2026-12-14T06:00:00-07:00",
-          "endTime": "2026-12-14T18:00:00-07:00",
-          "isDaytime": true,
-          "temperature": 31,
+          "name": "Overnight",
+          "startTime": "2026-12-14T01:00:00-07:00",
+          "endTime": "2026-12-14T06:00:00-07:00",
+          "isDaytime": false,
+          "temperature": 21,
           "temperatureUnit": "F",
           "temperatureTrend": null,
           "probabilityOfPrecipitation": {
             "unitCode": "wmoUnit:percent",
             "value": 36
           },
-          "windSpeed": "5 mph",
+          "windSpeed": "6 mph",
           "windDirection": "WNW",
-          "icon": "https://api.weather.gov/icons/land/day/snow,40?size=medium",
+          "icon": "https://api.weather.gov/icons/land/night/snow,40?size=medium",
           "shortForecast": "Chance Light Snow",
-          "detailedForecast": "A chance of snow before 5pm. Cloudy, with a high near 31. West northwest wind around 5 mph. Chance of precipitation is 40%. New snow accumulation of less than half an inch possible."
+          "detailedForecast": "A chance of snow. Cloudy. Low around 21, with temperatures rising to around 24 overnight. West northwest wind around 6 mph. Chance of precipitation is 40%. New snow accumulation of less than one inch possible."
         },
         "upcoming": [
           {
-            "name": "Today",
+            "name": "Overnight",
+            "temp": 21,
+            "unit": "F",
+            "wind": "6 mph",
+            "short": "Chance Light Snow",
+            "detail": "A chance of snow. Cloudy. Low around 21, with temperatures rising to around 24 overnight. West northwest wind around 6 mph. Chance of precipitation is 40%. New snow accumulation of less than one inch possible."
+          },
+          {
+            "name": "Monday",
             "temp": 31,
             "unit": "F",
             "wind": "5 mph",
@@ -14837,7 +14842,7 @@
             "detail": "A chance of snow before 5pm. Cloudy, with a high near 31. West northwest wind around 5 mph. Chance of precipitation is 40%. New snow accumulation of less than half an inch possible."
           },
           {
-            "name": "Tonight",
+            "name": "Monday Night",
             "temp": 27,
             "unit": "F",
             "wind": "3 mph",
@@ -14850,7 +14855,7 @@
             "unit": "F",
             "wind": "2 to 9 mph",
             "short": "Light Snow Likely",
-            "detail": "Snow likely after 11am. Partly sunny. High near 35, with temperatures falling to around 29 in the afternoon. West southwest wind 2 to 9 mph. Chance of precipitation is 60%. New snow accumulation of less than one inch possible."
+            "detail": "Snow likely after 11am. Partly sunny, with a high near 35. West southwest wind 2 to 9 mph. Chance of precipitation is 60%. New snow accumulation of less than one inch possible."
           },
           {
             "name": "Tuesday Night",
@@ -14866,7 +14871,7 @@
             "unit": "F",
             "wind": "0 to 3 mph",
             "short": "Sunny",
-            "detail": "Sunny, with a high near 30. Southeast wind 0 to 3 mph."
+            "detail": "Sunny, with a high near 30."
           },
           {
             "name": "Wednesday Night",
@@ -14931,14 +14936,6 @@
             "wind": "5 mph",
             "short": "Mostly Cloudy then Chance Light Snow",
             "detail": "A chance of snow after 5pm. Mostly cloudy, with a high near 43."
-          },
-          {
-            "name": "Sunday Night",
-            "temp": 26,
-            "unit": "F",
-            "wind": "6 mph",
-            "short": "Chance Light Snow",
-            "detail": "A chance of snow. Mostly cloudy, with a low around 26. New snow accumulation of less than half an inch possible."
           }
         ]
       },
@@ -15129,9 +15126,9 @@
     "nordic_valley": {
       "status": "Closed",
       "projected_opening": "December 18, 2026",
-      "snow_24h": "0",
+      "snow_24h": "1",
       "base_depth": "4.9",
-      "season_total": "16.95",
+      "season_total": "17.95",
       "lifts_open": null,
       "runs_open": "0/17",
       "source_url": "https://www.nordicvalley.ski/nordic-valley-weather-conditions-webcams/"
@@ -15151,7 +15148,7 @@
     "powder_mountain": {
       "temp_f": 16,
       "condition": null,
-      "wind": "13.93",
+      "wind": "13.82",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
@@ -15163,7 +15160,7 @@
     "snowbasin": {
       "temp_f": 18,
       "condition": "Cloudy",
-      "wind": "5 mph NW",
+      "wind": "2 mph NW",
       "source_url": "https://www.snowbasin.com/the-mountain/mountain-report/"
     }
   },
@@ -15177,62 +15174,62 @@
       "humidity": 92,
       "pressure_in": 30.22,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 06:00:53"
+      "obs_time_local": "2026-12-14 06:20:17"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
       "temp_f": 22,
       "wind_mph": 0,
-      "wind_gust_mph": 4,
-      "winddir": 338,
-      "humidity": 93,
+      "wind_gust_mph": 3,
+      "winddir": 248,
+      "humidity": 94,
       "pressure_in": 30.06,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 06:00:42"
+      "obs_time_local": "2026-12-14 06:20:12"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
       "temp_f": 22,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 219,
+      "winddir": 222,
       "humidity": 97,
       "pressure_in": 29.84,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 05:59:00"
+      "obs_time_local": "2026-12-14 06:19:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
       "temp_f": 20,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 180,
+      "winddir": 151,
       "humidity": 92,
-      "pressure_in": 30.51,
+      "pressure_in": 30.5,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 05:59:00"
+      "obs_time_local": "2026-12-14 06:19:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
       "temp_f": 20,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 216,
+      "winddir": 158,
       "humidity": 92,
       "pressure_in": 30.58,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 06:00:15"
+      "obs_time_local": "2026-12-14 06:15:16"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
       "temp_f": 24,
-      "wind_mph": 0,
-      "wind_gust_mph": 0,
-      "winddir": 6,
-      "humidity": 89,
+      "wind_mph": 1,
+      "wind_gust_mph": 1,
+      "winddir": 49,
+      "humidity": 90,
       "pressure_in": 30.21,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 05:55:00"
+      "obs_time_local": "2026-12-14 06:15:00"
     }
   }
 }
