@@ -86,6 +86,9 @@
   padding: 10px 0 !important;
   cursor: pointer;
 }
+.ovn-feed .ovn-card:last-of-type {
+  border-bottom: none;
+}
 .ovn-feed .ovn-card:hover .ovn-title { color: #0056b3; text-decoration: underline; }
 .ovn-feed .ovn-thumb {
   width: 150px;
@@ -660,6 +663,9 @@
 }
 .ovn-feed.ovn-mode-home .ovn-event-item {
   border-bottom: 1px solid #000;
+}
+.ovn-feed .ovn-event-item:last-of-type {
+  border-bottom: none;
 }
 .ovn-feed .ovn-event-label {
   font-weight: 700;
