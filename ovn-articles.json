@@ -1684,9 +1684,12 @@
     "id": "2026-09-13-alfa-romeo-car-show-coming-to-huntsville",
     "title": "Alfa Romeo Car Show Coming to Huntsville",
     "author": "",
-    "location": "",
+    "location": "Huntsville",
     "date": "13 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/alpha-car-show-300x400.webp",
+    "caption": "",
     "paragraphs": [
+      "[IMAGE: left 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20261130-thumb-alpha-car-show-309x400.webp]",
       "Huntsville Town is pleased to announce that it will host the Concorso d’ Eleganza Alfa Romeo Car Show on Saturday, September 26, from 10:00 a.m. to 2:00 p.m.",
       "More than 120 exceptional automobiles are expected to be on display, offering visitors a rare opportunity to experience some of the most beautiful and historically significant Alfa Romeos ever assembled in one location.",
       "The Concorso d’ Eleganza is more than a traditional car show—it is part competition and part living museum. Owners will present their meticulously restored or carefully preserved Alfa Romeos to a panel of judges, who will evaluate each vehicle based on originality, condition, historical significance, and visual harmony.",
@@ -1695,8 +1698,7 @@
       "Whether you are a dedicated Alfa Romeo enthusiast or simply appreciate beautiful automobiles, exceptional engineering, and automotive heritage, you belong here.",
       "Guests can also enjoy food trucks and a selection of vendors throughout the event. Bring your family and friends and join us for an unforgettable day in Huntsville Park featuring more than 100 of the most beautiful cars you may ever see.",
       "More than 100 Alfa Romeos, judged competition, food trucks, vendors, and automotive history Come experience the artistry, heritage, and unmistakable spirit of Alfa Romeo in the beautiful surroundings of Huntsville."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260913-thumb-alpha-car-show-309x400.webp"
+    ]
   },
   {
     "id": "2026-09-13-adult-softball-is-underway-here-in-ogden",
