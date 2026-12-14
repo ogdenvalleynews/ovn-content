@@ -2228,6 +2228,8 @@
     "author": "",
     "location": "",
     "date": "16 August 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/wm-logo%20300x400.webp",
+    "caption": "",
     "paragraphs": [
       "WM (Waste Management) of Utah will implement collection route changes throughout Ogden Valley beginning Monday, August 24, 2026, to improve service efficiency and comply with Ogden Valley City's 7:00 a.m. collection start requirement.",
       "Approximately 787 residents will receive a new collection day.",
@@ -2236,8 +2238,7 @@
       "Your WM service, billing, and weekly collection frequency will remain unchanged.",
       "WM appreciates the cooperation of Ogden Valley residents as we make these improvements to provide reliable, efficient service for the community. Have questions about your WM service or invoice? Check your online account at https://www.wm.com/.",
       "You can also chat with a live agent online or call WM Customer Service at 888-796-9696 during regular business hours. For more information or questions, visit wm.com to check customer service details."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-08-16-this-july-three-valley-girls-from-liberty",
