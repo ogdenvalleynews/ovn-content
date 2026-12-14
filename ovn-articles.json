@@ -1706,6 +1706,8 @@
     "author": "",
     "location": "",
     "date": "13 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/OgdenValleyNewLogo2.webp",
+    "caption": "",
     "paragraphs": [
       "Adult softball has officially started in Ogden Valley!",
       "This is the first year Ogden Valley Rec has put together an adult co-ed softball league. We weren’t really sure what to expect when we first started talking about it, but after our first night of games, I think it’s safe to say it was a hit.",
@@ -1718,8 +1720,7 @@
       "Like anything new, we’re still figuring out some things as we go. But the first games were fun, competitive, and well organized, and everyone seemed to have a great time. That’s a pretty good start.",
       "Hopefully this is something we can continue to build and grow through Ogden Valley Rec for years to come.",
       "Thanks to the team captains, players, volunteers, and everyone else who helped us get this first season off the ground. And thanks to everyone who came out to play. If you want to join us, there’s still time! Reach out to me or visit https://www.ogdenvalleyrec.org/ for more information."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-09-12-pineview-reservoir-clean-up-national-public",
