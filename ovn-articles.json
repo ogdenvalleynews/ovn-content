@@ -1748,6 +1748,8 @@
     "author": "By The Ogden Valley News Staff",
     "location": "",
     "date": "12 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/Ogden%20Valley%20offices%2C%20on%20the%20Huntsville%20Town%20campus%20300x400.webp",
+    "caption": "",
     "paragraphs": [
       "The Ogden Valley City Council convened for its regularly scheduled meeting—held on the first and third Tuesdays of each month—on Tuesday, September 1, at the Huntsville Town Hall chambers. Mayor Janet Wampler called the meeting to order alongside council members Don Hickman, Chad Booth, Hoogland, and Tia Shaw, with Peggy Dooling Baker excused.",
       "During public comment, resident Ron Gleason praised recent asphalt patching and North Fork Park's dustless trails before advocating for Ordinance 2026-53 to restore a 35-foot building height limit.",
@@ -1766,8 +1768,7 @@
       "The council also discussed safety hazards caused by side-dump trucks crossing the centerline at the Pineview dam's 90-degree turn while hauling riprap. Following the discussion, the council directed staff to investigate the process for reducing school zone speed limits on Highway 166 and to create a communication protocol to ensure commercial contractors observe speed and braking rules.",
       "Finally, the council formally announced a $200,000 project to update the Ogden Valley General Plan and Transportation Master Plan, heavily funded by a $175,000 grant from the Wasatch Front Regional Council (WFRC) and a $25,000 city match from accrued impact fees. With the city's incorporation allowing direct control over the previously outdated plan, a selection team composed of members from WFRC, Mayor Wampler, Councilman Hickman, and planning commission members Angela Dean and Fred Blickle selected Colorado-based firm Design Workshop to lead the 18-month initiative.",
       "The project will officially kick off on September 18. It will eventually present the public with three growth scenarios—Conservation Focused, Balanced Village, and Economic Development, to gather community input before finalizing a preferred zoning and transportation roadmap."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-09-12-from-the-valley-to-real-salt-lake-the-booth",
@@ -1775,7 +1776,10 @@
     "author": "",
     "location": "",
     "date": "12 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/booth-boys-20261214-061402.webp",
+    "caption": "",
     "paragraphs": [
+      "[IMAGE: left 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/booth-boys-20261214-061402.webp | Taylor (left) and Zach Booth.]",
       "Taylor and Zach Booth grew up kicking a soccer ball around Eden. They have played against each other in Europe and now, the brothers find themselves wearing the same jersey for the first time in their careers for Real Salt Lake.",
       "There are certain things brothers never outgrow. Competition. Brotherly teasing and for Taylor and Zach Booth playing soccer in Utah.",
       "Soccer has taken the brothers across the country, across the Atlantic and onto some of the biggest stages in the sport in Europe. And now this season, the Booth brothers find themselves doing something they probably imagined hundreds of times growing up: playing professionally for their hometown club; Real Salt Lake.",
@@ -1813,8 +1817,7 @@
       "Real Salt Lake (RSL) acquired 25-year-old midfielder Taylor Booth via loan from FC Twente (Dutch Eredivisie) for the remainder of the 2026 Major League Soccer season and the 2027 MLS Sprint Season, with an option to purchase.",
       "Booth’s return also reunites him with his younger brother, Zach Booth, currently an attacker for RSL. The two Eden natives grew up playing for La Roca FC, represented the U.S. Under‑17 and Under‑19 national teams.",
       "Taylor and Zach are the sons of Chad and Kelli Booth of Eden and grandsons of Dave and Linda Carver of Eden and Greg and Rita Booth of Huntsville."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260912-thumb-booth-boys-400x331.webp"
+    ]
   },
   {
     "id": "2026-09-12-a-simple-idea-and-a-bit-of-local-creativity",
