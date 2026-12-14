@@ -2667,17 +2667,17 @@
   },
   {
     "id": "2026-07-15-road-closure-1900-north",
-    "title": "Road Closure 1900 North",
+    "title": "Temporary Road Closure",
     "author": "By The Ogden Valley News Staff",
     "location": "",
     "date": "15 July 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/Road%20Closed.webp",
+    "caption": "",
     "paragraphs": [
-      "**Temporary Road Closure**",
       "Nate Smith of JUB Engineering reports construction crews are working on a waterline project along 1900 North in Eden at the intersection of 1900 North and 5700 East.",
       "Construction began Monday, July 13 and is expected to be completed by July 24.",
       "A temporary road closure is in effect from July 14 to July 15 and traffic is currently being detoured along 5700 East and 2100 North."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260715-thumb-thom-summers-sons-5700-e-2100-n--400x259.webp"
+    ]
   },
   {
     "id": "2026-07-14-city-cant-levy-taxes-this-year",
