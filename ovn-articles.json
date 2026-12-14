@@ -2770,7 +2770,10 @@
     "author": "By The Ogden Valley News Staff",
     "location": "",
     "date": "12 July 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260712-thumb-pineview-400x284.webp",
+    "caption": "",
     "paragraphs": [
+      "[IMAGE: left 75% cap-left | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/pineview.webp | The section of pipeline (in red) under Pineview Reservoir that will be replaced.]",
       "A record-low snowpack and inconsistent rains across Northern Utah have prompted statewide fireworks bans for the Fourth of July and contributed to numerous local fires. However, these challenging drought conditions are unexpectedly presenting a distinct advantage for a major upcoming infrastructure project at Pineview Reservoir.",
       "Ogden City recently announced updates regarding the Ogden Canyon 36-inch Water Transmission Pipeline Replacement Project, a multi-year, $100 million effort that has been underway throughout 2025.",
       "Prepared by Sunrise Engineering, the project update highlights the impending construction on the Pineview Reservoir crossing. This segment is considered one of the most complex and visible portions of the entire endeavor. The pipeline serves as a critical link, connecting the wellfield north of Pineview Reservoir directly to the transmission system at Port Ramp Marina. Ultimately, this infrastructure is responsible for delivering water to over 120,000 customers in the greater Ogden area, supplying homes, businesses, schools, and hospitals.",
@@ -2782,8 +2785,7 @@
       "“The other alternatives would’ve added about a month to a month and a half on the front-end and the back end,” Putzke explained. “They were going to do a berm or a coffer dam to try to save some of the water in the main part of the reservoir and hold it and pump it from the north arm. It also would’ve included time to get that material back out. … We would’ve probably been pushing into February or even March.”",
       "“By avoiding the construction and subsequent removal of a coffer dam, crews anticipate starting this section of the project by late September or early October 2026. Equipment and personnel are expected to be entirely off the lakebed by February 2027, just as winter precipitation begins refilling the reservoir.”",
       "Further details regarding the pipeline project and the scheduled drawdown can be found at https://ogdencitypipeline.com/."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260712-thumb-pineview-400x284.webp"
+    ]
   },
   {
     "id": "2026-07-12-league-of-women-voters-to-host-voter",
