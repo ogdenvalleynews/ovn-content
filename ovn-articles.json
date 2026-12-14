@@ -2522,13 +2522,15 @@
     "author": "",
     "location": "",
     "date": "25 July 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/Ogden%20Valley%20Land%20Trust.webp",
+    "caption": "",
     "paragraphs": [
       "[IMAGE: right | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260725-img01-in-a-landcape-800x800.webp | IN A LANDSCAPE performance at the Huntsville Monastery in 2022. (click to enlarge)]",
       "Back by popular demand, IN A LANDSCAPE: Classical Music in the Wild(TM) returns to the Huntsville Monastery September 19 for its 11th season. IN A LANDSCAPE is an interactive concert series that travels the country, playing in iconic outdoor settings such as Yosemite and Joshua Tree. The fundraising concert at Huntsville Monastery will benefit OVLT’s mission of preserving Ogden Valley’s unique complexion of pristine natural resources, farms, ranches and expansive open lands.",
       "Founded in 2016, by classical pianist Hunter Noack, IN A LANDSCAPE is an outdoor concert series where America’s most stunning landscapes replace the traditional concert hall. A 9-foot Steinway grand piano travels on a flatbed trailer to national parks, urban greenspaces, working ranches, farms, and historical sites for classical music concerts that connect people with each landscape. To meet the acoustical challenges of performing in the wild, the music reaches listeners via wireless headphones. Unconfined to seats, Huntsville concertgoers will be able to explore the landscape, lie in sunny meadows, and commune with the sacred grounds where the monks once plowed and prayed.",
       "Ogden Valley Land Trust is a local non-profit organization that holds conservation easements for landowners who wish to protect and preserve their property while retaining ownership. The Ogden Valley Land Trust can advise landowners regarding the advantages and benefits of conservation easements as the land remains in private ownership. Currently, the Ogden Valley Land Trust has worked with landowners to protect, preserve, and steward ~8,000 acres of land in Ogden Valley. OVLT needs the help and support of our community. Please consider donating. Be part of protecting and preserving quality open lands for our community today, for our children tomorrow, and for future generations in perpetuity.",
-      "The September 19 fundraising event will begin at 4:00 p.m. with a silent auction. The iconic In A Landscape concert follows. The Monastery is located at 1250 South 9500 East in Huntsville. Help OVLT save farms, ranches and open lands in Ogden Valley. To become an event sponsor or to donate to the silent auction, please contact [ogdenvalleylandtrust@gmail.com](mailto:ogdenvalleylandtrust@gmail.com).",
-      "If you or your business would like to sponsor this event or donate to the silent auction, please contact OVLT Board Member Lisa Karam at [lisa@lisakaram.com](mailto:lisa@lisakaram.com) or at 801.791.8801.",
+      "The September 19 fundraising event will begin at 4:00 p.m. with a silent auction. The iconic In A Landscape concert follows. The Monastery is located at 1250 South 9500 East in Huntsville. Help OVLT save farms, ranches and open lands in Ogden Valley. To become an event sponsor or to donate to the silent auction, please contact ogdenvalleylandtrust@gmail.com.",
+      "If you or your business would like to sponsor this event or donate to the silent auction, please contact OVLT Board Member Lisa Karam at lisa@lisakaram.com or at 801.791.8801.",
       "For ticket and event details, and to make donations visit https://ogdenvalleylandtrust.org/events/.",
       "**About the event location -** Huntsville Monastery is a crown jewel of Ogden Valley. 1,050 acres are permanently protected and preserved in perpetuity with a conservation easement.",
       "The monastery was founded by 32 monks who were mostly veterans of World War II. It served 84 monks and novices at the height of its operation in the 1960s. The monks were active farmers, ranchers, and beekeepers who used agricultural production as a form of prayer and devotion. In August 2017 the monastery officially closed due to the remaining monks’ advanced ages.",
@@ -2538,8 +2540,7 @@
       "**Food & Beverages:** Bring your picnic, food and beverages.",
       "**No Dogs:** Dogs are not permitted on the monastery grounds.",
       "**No Smoking:** Huntsville Monastery has a no smoking restriction on its land."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260725-thumb-ogden-valley-land-trust-400x89.webp"
+    ]
   },
   {
     "id": "2026-07-25-eden-valley-trails-awarded-183-250-state",
