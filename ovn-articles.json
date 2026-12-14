@@ -2164,6 +2164,8 @@
     "author": "By the Ogden Valley News Staff",
     "location": "",
     "date": "21 August 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/Pie%20Chart1.webp",
+    "caption": "",
     "paragraphs": [
       "Residents and officials engaged in a heated discussion regarding the financial future of the newly incorporated Ogden Valley City during a city council meeting held at the Huntsville Town Hall on Tuesday evening, August 18, 2026. The primary focus of the meeting centered on community growth, infrastructure maintenance, and the looming prospect of steep property tax increases.",
       "During the public comment period, residents voiced their frustrations over the rapid degradation of newly paved roads, the disruptive noise from construction lasting into the evening, and the severe financial strain that rising property taxes would place on citizens living on fixed incomes. One resident suggested implementing toll roads for non-residents and levying higher taxes on short-term rentals to shift the financial burden away from local homeowners. Another attendee questioned the city's current branding, pointing out that 83 percent of respondents in a recent poll had requested a name other than Ogden Valley City.",
@@ -2173,8 +2175,7 @@
       "The debate over the alternative budget deeply divided the council members. Two council members expressed firm opposition to the significant tax hike, arguing that the city should adopt a leaner operational approach and potentially borrow funds to demonstrate fiscal restraint to the community. Conversely, the council majority argued that the tax increase is absolutely necessary to prevent the city from failing to maintain essential infrastructure. One councilmember warned that rejecting the resolution would eliminate funding for crucial road repairs like asphalt and chip seal, leading to exponential degradation of the valley's streets. He further emphasized that the city is already relying on a municipal energy tax and a forthcoming transportation utility fee just to maintain basic operations.",
       "Ultimately, the council cast its official vote on the tax hike resolution, passing the measure by a narrow 3-to-2 margin. Councilmembers Kay Hoogland, Don Hickman, and Tia Shaw supported the alternative budget. Conversely, Councilmembers Peggy Dooling Baker and Chad Booth voted in opposition. Despite his dissenting vote, Booth acknowledged the necessity of a tax increase but advocated for a more moderate hike rather than the full amount proposed.",
       "The fate of the 512 percent property tax increase now hinges entirely on the forthcoming decision from the state Supreme Court."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-08-18-sam-crump-more-than-meets-the-eye",
