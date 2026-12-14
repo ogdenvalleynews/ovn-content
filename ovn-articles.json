@@ -2436,6 +2436,8 @@
     "author": "By The Ogden Valley News Staff",
     "location": "",
     "date": "25 July 2026",
+    "image": "",
+    "caption": "",
     "paragraphs": [
       "During the summer of 2026, the Utah Division of Water Rights convened a series of public hearings at the Ogden Valley Branch Library to review significant and highly contested water applications. Presided over by Assistant State Engineer Eric Jones, alongside Regional Engineer Ryan Broadbent, the hearings addressed proposals that could potentially impact the region's aquifers and surface water. The applications—filed by Nordic Village Venture LLC, Ogden Valley Mutual Water Company, and the Wolf Creek Water and Sewer Improvement District—drew formal protests from local water suppliers, irrigation companies, and Ogden Valley residents concerned about potential impairment to existing water rights, infrastructure, and ecological health.",
       "**State Hears Contested Nordic Village Application to Shift Irrigation Water to Groundwater Well**",
@@ -2462,8 +2464,7 @@
       "Menzies and Schutz explained that including Patio Springs and adding storage serves as a protective measure to ensure the district can continue meeting its long-standing delivery obligations to the Wolf Creek Irrigation Company under a 1983 agreement, particularly amidst ongoing litigation and forfeiture attempts by neighboring developers. Additionally, Menzies noted that including storage was a direct response to a 2024 state enforcement action requiring formal storage rights for exchange water passing through the district's 10-AC Lake reservoir.",
       "Speaking on behalf of protestant Ogden Valley Mutual Water Company, Jensen argued that the application raises serious interference concerns regarding pending water rights in the valley and could undermine the beneficial use of Patio Springs. Jensen expressed concern over the contract restrictions with the Weber Basin Water Conservancy District regarding surface water exchanges and questioned whether unmetered evaporative losses from the reservoirs had been adequately calculated. Furthermore, Jensen criticized the inclusion of 16 underground points of diversion, asserting that listed wells have remained undeveloped for decades and suggesting the expansive application attempts to box out other local users from accessing the aquifer rather than establishing genuine flexibility.",
       "Representing the Wolf Creek Irrigation Company, Bramhall voiced support for the district's efforts to shore up its water supply and maintain its historical delivery obligations under the 1983 contract. However, Bramhall cautioned that approval should not interfere with the irrigation company's pending change application for the same spring sources or create a conflict over the physical control of the 122 acre-foot reservoir, which the irrigation company has historically utilized to store its water right. The 122-AC reservoir facility is shared between Wolf Creek Irrigation Company and Wolf Creek District but is owned by the District. In response, Schutz and King clarified that the application operates strictly within the state's priority system, cannot block prior applications, and simply provides the public utility with redundant backup sources to reliably serve its community. Jones concluded the proceeding without an immediate ruling, taking the matter under advisement for future determination by the State Engineer's office, with the same 20-day filing period for supplemental information."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-07-25-red-cross-announces-emergency-blood-shortage",
