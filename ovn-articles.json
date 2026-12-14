@@ -2568,14 +2568,16 @@
     "author": "",
     "location": "",
     "date": "25 July 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/webercountycombinedad-final400px.webp",
+    "caption": "",
     "paragraphs": [
-      "[IMAGE: right | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260725-img01-webercountycombinedad-final-1065x800.webp | Weber County Combined Advertisement: This is the County Auditor's countywide list of every taxing entity proposing a property tax increase this year, including Ogden Valley City. It shows each entity's hearing date, time, and location. The city is publishing this combined list so that residents can see all the proposed tax increases in one place. (click to enlarge)]",
+      "[IMAGE: left 75% cap-left | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/ogdenvalleycityentityad-final.webp | Ogden Valley City Entity Advertisement: This is the notice generated pursuant to the Truth in Taxation process described in Utah Code §59-2-919. It shows: The proposed dollar and percentage increase The impact on a typical home and a typical business The details for the City's public hearing: August 11, 2026, at 6:00 PM Huntsville Town Hall Council Chambers 7474 East 200 South Huntsville, Utah]",
+      "[IMAGE: right 75% cap-left | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/webercountycombinedad-final.webp | Weber County Combined Advertisement: This is the County Auditor's countywide list of every taxing entity proposing a property tax increase this year, including Ogden Valley City. It shows each entity's hearing date, time, and location. The city is publishing this combined list so that residents can see all the proposed tax increases in one place.]",
       "Ogden Valley City is publishing two Truth in Taxation (TNT) notices in this issue of *The Ogden Valley News*. These notices were generated while a court order was in place temporarily allowing the City to participate in the TNT system. That order has since been vacated. The City has appealed the district court's decision to the Utah Supreme Court and has requested expedited review and interim relief. The City has also requested that the Supreme Court retain the appeal because it presents an important statewide question regarding the authority of administrative agencies to impose requirements not enacted by the Legislature. The City is publishing the notices to preserve the record of its compliance efforts pending review by the Utah Supreme Court.",
       "Property owners will shortly receive the County’s 2026 Notice of Property Valuation and Tax Changes, one line of which pertains to taxes for municipal services, called “Uninicorp Services Fund (OVC).” This presupposes that Ogden Valley City will receive this line item as a revenue share from Weber County instead of assessing its own tax. If the City is successful on its appeal, this line will not be collected by Weber County, and the tax will be assessed through Ogden Valley City through participation in TNT.",
       "Instructions for virtual participation, including the virtual meeting link and procedures for submitting written comments before and during the hearing, will be available at http://ogdenvalley.gov/ at least 24 hours before the hearing.",
       "Publication of these notices is not intended to waive any position asserted by the City in the pending appeal or to concede the validity of the district court's order."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260725-thumb-ogdenvalleycityentityad-final-312x400.webp"
+    ]
   },
   {
     "id": "2026-07-25-annual-america-the-beautiful-photo-contest",
