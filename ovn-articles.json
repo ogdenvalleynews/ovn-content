@@ -1995,6 +1995,8 @@
     "author": "",
     "location": "",
     "date": "30 August 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/CERT%20300x400.webp",
+    "caption": "",
     "paragraphs": [
       "Weber County is offering another round of Community Emergency Response Team (CERT) training. This course provides excellent training for all community members. There is much information that is shared that can benefit the individual, families, and the greater community. The more people trained in emergency response, the better off we will be as communities in an emergency situation—a personal emergency or a national, state, regional, or local emergency.",
       "When you register, there will be a link for the online classes which need to be completed before the in-person classes begin. The in-person classes will be held Thursday evenings October 1, 8, 22, and 29; and November 5 from 6:00 to 9:00 p.m. Classes will be held at the Sheriff Warehouse and Training Building located at 1387 Depot Drive in Ogden.",
@@ -2008,9 +2010,8 @@
       "Be Ready. Be Trained. Be a Neighbor Who Can Help",
       "Sign up for CERT training today at https://webercountyutah.gov/emergency-management/cert_reg.php",
       "Don’t wait until disaster strikes to learn what to do.",
-      "For more information email. [ovcert@gmail.com](mailto:ovcert@gmail.com)."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+      "For more information email. ovcert@gmail.com."
+    ]
   },
   {
     "id": "2026-08-30-beware-of-senior-property-tax-freeze-scam",
