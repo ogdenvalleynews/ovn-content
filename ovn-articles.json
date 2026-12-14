@@ -2918,6 +2918,8 @@
     "author": "",
     "location": "",
     "date": "28 June 2026",
+    "image": "",
+    "caption": "",
     "paragraphs": [
       "A new local policy regarding fire safety has immediately been put to the test following recent orders from regional fire authorities. Ogden Valley has officially implemented a mechanism for the automatic adoption of fire restrictions, closing a jurisdictional gap and putting Stage 2 restrictions into immediate effect within city limits.",
       "**Automatic Adoption Policy Closes Loophole**",
@@ -2936,8 +2938,7 @@
       "Please note: Fireworks are already prohibited on all unincorporated Weber County lands, State Lands, and Federal Lands. This executive order specifically expands firework restrictions to incorporated cities and municipalities.",
       "Based on the information currently available, a statewide restriction on firework discharges through July 5 will be implemented, with two exceptions:",
       "Licensed permitted public fireworks displays.Fireworks discharged within a designated area approved by each individual city. Cities may or may not designate approved areas. Residents should check their local city website, social media, or normal channels of correspondence for updates regarding these designations."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260628-thumb-stage2_01-283x400.webp"
+    ]
   },
   {
     "id": "2026-12-02-byu-history-professor-makes-case-for",
