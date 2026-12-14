@@ -1725,9 +1725,11 @@
   {
     "id": "2026-09-12-pineview-reservoir-clean-up-national-public",
     "title": "Pineview Reservoir Clean-Up — National Public Lands Day",
-    "author": "",
+    "author": "By Ogden Valley Watershed Action Group (OVWAG)",
     "location": "",
     "date": "12 September 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260826-092614-300x400.webp",
+    "caption": "",
     "paragraphs": [
       "The U.S. Forest Service’s Ogden Ranger District is hosting a volunteer clean-up at Pineview Reservoir on Saturday, September 26, from 9:00 a.m. to noon, in celebration of National Public Lands Day.",
       "With reservoir levels drawn down, areas of shoreline that are normally underwater are now accessible, creating a unique opportunity to remove trash and debris. Volunteers will meet at the Pelican Beach parking lot, where they can check in, pick up cleanup gear and receive directions before spreading out to planned cleanup areas around the reservoir.",
@@ -1737,10 +1739,8 @@
       "**Meet:** Pelican Beach Parking Lot, Pineview Reservoir, 816 N. 7100 E., Huntsville",
       "**Hosted by:** U.S. Forest Service, Ogden Ranger District, Uinta-Wasatch-Cache National Forest",
       "**With volunteer & outreach support from:** Ogden Valley Watershed Action Group (OVWAG)",
-      "**Event details & directions:** https://www.ovwag.com/events/pineview-reservoir-clean-up-event",
-      "**Submitted by:** Ogden Valley Watershed Action Group (OVWAG)"
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+      "**Event details & directions:** https://www.ovwag.com/events/pineview-reservoir-clean-up-event"
+    ]
   },
   {
     "id": "2026-09-12-invasive-weeds-traffic-safety-and-future",
