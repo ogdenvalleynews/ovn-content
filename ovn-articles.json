@@ -2548,8 +2548,10 @@
     "author": "",
     "location": "",
     "date": "25 July 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/Eden%20Valley%20Trails%20300x400.webp",
+    "caption": "",
     "paragraphs": [
-      "[IMAGE: right | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260725-img01-eden-valley-trails-winters-grove-300x375.webp | Location of Winters Grove Bridge project (click to enlarge)]",
+      "[IMAGE: right 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260725-img01-eden-valley-trails-winters-grove-300x375.webp | Location of Winters Grove Bridge project]",
       "Eden Valley Trails has been awarded a $183,250 Utah Outdoor Recreation Grant from the Utah Division of Outdoor Recreation to fund engineering and feasibility work on the Pineview Loop Pathway, the long-envisioned shared-use path circling Pineview Reservoir.",
       "The grant will fund two key pieces of the project. First, it will pay for complete engineering of a permanent bridge at Winters Grove, where the previous crossing was washed out by flooding in 2023. The U.S. Forest Service's temporary bridge has kept the route open in the meantime, but a permanent structure is essential to connecting the pathway for the long haul. Second, the grant funds a feasibility and cost study for completing the remaining miles of the loop.",
       "Roughly nine miles of the pathway are already built. The study will give Eden Valley Trails, Ogden Valley City, and other partners a clear picture of what it will take — in dollars, alignments, and engineering — to finish the remaining seven to eight miles and allow for safe travel of pedestrians and cyclists along the highways surrounding Pineview Reservoir.",
@@ -2557,8 +2559,7 @@
       "The state grant is matched by $55,500 in combined support from Weber County, Ogden Valley City, and Huntsville City, bringing total project funding to $283,250 — a show of local commitment that helped make the application competitive. Once complete, the engineering and feasibility work will position the project to pursue construction funding.",
       "When finished, the Pineview Loop Pathway will offer walkers, runners, cyclists, families, and adaptive riders a safe, non-motorized route around one of Ogden Valley's most beloved landmarks — connecting communities, trailheads, and beaches along the way.",
       "Eden Valley Trails is a local 501(c)(3) nonprofit that builds and maintains trails across Ogden Valley. To learn more or support the project, visit https://www.edenvalleytrails.com/."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260725-thumb-eden-valley-trails-working-on-pa-320x400.webp"
+    ]
   },
   {
     "id": "2026-07-25-attention-truth-in-taxation-noticespublished",
