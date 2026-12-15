@@ -61,7 +61,7 @@
     "author": "By Mayor Janet Wampler",
     "location": "Ogden Valley City",
     "date": "14 November 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/mayor/janet-wampler-200x200.webp",
     "caption": "",
     "paragraphs": [
       "Last week, I had the opportunity to attend the Utah League of Cities and Towns (ULCT) Annual Conference in Salt Lake City. In keeping with my commitment to fiscal responsibility, I applied for and received a ULCT scholarship that covered both the conference registration and related travel expenses. That means our city received valuable training, education, and networking opportunities at no additional cost to local taxpayers.",
@@ -77,6 +77,7 @@
       "Most importantly, thanks to the scholarship provided by ULCT, our city was able to benefit from these educational opportunities without adding any cost to taxpayers. I appreciate the investment that organizations like ULCT make in local government leaders, and I look forward to sharing what I learned with both Council and the residents we serve.",
       "As always, thank you for your continued engagement, your feedback, and your commitment to making Ogden Valley an exceptional place to call home."
     ],
+    "thumb_width": 100,
     "footer": "Note: This update was provided by Ogden Valley City as a community service and is independent of The Ogden Valley News."
   },
   {
