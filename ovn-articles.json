@@ -3204,12 +3204,14 @@
     "author": "",
     "location": "",
     "date": "23 June 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260623-thumb-fire_01-400x267.webp",
+    "caption": "",
     "paragraphs": [
+      "[SLIDESHOW left 75%: https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/fire-01.webp :: Middle Fork Fire (image courtesy of Sam Crump) || https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/fire-02.webp :: Middle Fork Fire (image courtesy of Sam Crump) || https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/fire-03.webp :: Middle Fork Fire (image courtesy of Sam Crump) || https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/fire-04.webp :: Middle Fork Fire (image courtesy of Sam Crump) || https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/fire-05.webp :: Middle Fork Fire (image courtesy of Sam Crump) || https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/fire-06.webp :: Middle Fork Fire from Liberty, 21 June 2026 at 1:40 p.m. || https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/fire-07.webp :: Middle Fork Fire from Liberty, 21 June 2026 at 3:20 p.m. || https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/fire-08.webp :: Middle Fork Fire from Liberty 75% contained, 21 June 2026 at 4:12 p.m.]",
       "The Middle Fork fire is now 100% contained. The fire has been mapped at 393.9 acres by the National Interagency Fire Center (NIFC). Their perimeter is visible on the [Watch Duty map under the Active Fire Perimeters map layer](https://app.watchduty.org/).",
       "Monitoring and patrol operations will continue for the next five days.",
       "Although the fire is now 100% contained, firefighters will remain in the area conducting daily monitoring and patrols to identify and extinguish any remaining hot spots and ensure the fire remains secure. Please help keep firefighters safe by avoiding the area and allowing crews to continue their work without interruption."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260623-thumb-fire_01-400x267.webp"
+    ]
   },
   {
     "id": "2026-06-16-whats-going-on-with-all-the-parking-along",
