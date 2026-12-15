@@ -1060,8 +1060,14 @@
       lb.querySelector('.ovn-lb-close').addEventListener('click', close);
       lb.addEventListener('click', function(e) { if (e.target === lb) close(); });
       if (gallery.length > 1) {
-        lb.querySelector('.ovn-lb-prev').addEventListener('click', function() { show(idx - 1); });
-        lb.querySelector('.ovn-lb-next').addEventListener('click', function() { show(idx + 1); });
+        var prevBtn = lb.querySelector('.ovn-lb-prev');
+        var nextBtn = lb.querySelector('.ovn-lb-next');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); show(idx - 1); });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); show(idx + 1); });
+        }
       }
       document.addEventListener('keydown', onKey);
     }
