@@ -815,6 +815,16 @@
     return text.length > 200 ? text.substring(0, 200).trim() + '...' : text;
   }
 
+  function getThumbStyleAttr(item, feedThumbWidth) {
+    var raw = (item && item.thumb_width != null && item.thumb_width !== '') ? item.thumb_width : feedThumbWidth;
+    if (raw == null || raw === '') return '';
+    var w = parseInt(raw, 10);
+    if (isNaN(w) || w <= 0 || w === 150) return '';
+    w = Math.max(60, Math.min(480, w));
+    var h = Math.max(45, Math.round(w * 112 / 150));
+    return ' style="--ovn-thumb-w:' + w + 'px;--ovn-thumb-h:' + h + 'px;"';
+  }
+
   function getItemTitle(cfg, item) {
     if (cfg.kind === 'events') return item._evTitle || item.date_label || item.label || 'Community Event';
     if (cfg.kind === 'galleries') return item.title || 'Photo Gallery';
@@ -1973,7 +1983,7 @@
   }
 
   /* ---------- Standard / Obituary / History Feed Mount ---------- */
-  function mountFeed(container, sectionKey, cfg, mode, maxItems, pageSize, hasSearch) {
+  function mountFeed(container, sectionKey, cfg, mode, maxItems, pageSize, hasSearch, feedThumbWidth) {
     var isHome = (mode === 'home');
     var usePagination = (!isHome) || hasSearch;
     var hashPrefix = isHome ? (cfg.hashPrefix || '') : '';
@@ -2000,7 +2010,8 @@
 
     function buildCardHtml(item) {
       var title = getItemTitle(cfg, item);
-      var thumbHtml = item.image ? '<img class="ovn-thumb" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(title) + '" loading="lazy" />' : '';
+      var thumbStyle = getThumbStyleAttr(item, feedThumbWidth);
+      var thumbHtml = item.image ? '<img class="ovn-thumb"' + thumbStyle + ' src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(title) + '" loading="lazy" />' : '';
       var fbBadge = (cfg.flipbook && item.flipbook_pages && item.flipbook_pages.length) ? '<span class="ovn-fb-badge">Flipbook</span>' : '';
       var lifespanHtml = (cfg.isObituary && item.lifespan) ? '<div class="ovn-lifespan">' + escapeHtml(item.lifespan) + '</div>' : '';
       var excerptText = getExcerpt(item.paragraphs);
@@ -2605,8 +2616,9 @@
         var remaining = filtered.length - visible.length;
         bodyHtml = visible.map(function(m) {
           var key = m.secKey + ':' + m.item.id;
+          var gsThumbStyle = getThumbStyleAttr(m.item, null);
           var thumbHtml = m.item.image
-            ? '<img class="ovn-thumb" src="' + escapeHtml(m.item.image) + '" alt="' + escapeHtml(m.title) + '" loading="lazy" />'
+            ? '<img class="ovn-thumb"' + gsThumbStyle + ' src="' + escapeHtml(m.item.image) + '" alt="' + escapeHtml(m.title) + '" loading="lazy" />'
             : '';
           var fbBadge = (m.cfg.flipbook && m.item.flipbook_pages && m.item.flipbook_pages.length)
             ? '<span class="ovn-fb-badge">Flipbook</span>'
@@ -2741,7 +2753,10 @@
       ? pageSizeAttr
       : ((mode === 'home' && !isNaN(maxAttr) && maxAttr > 0) ? maxAttr : DEFAULT_PAGE_SIZE);
 
-    mountFeed(el, sectionKey, cfg, mode, maxItems, pageSize, hasSearch);
+    var thumbWAttr = parseInt(el.getAttribute('data-thumb-width'), 10);
+    var feedThumbWidth = (!isNaN(thumbWAttr) && thumbWAttr > 0) ? thumbWAttr : null;
+
+    mountFeed(el, sectionKey, cfg, mode, maxItems, pageSize, hasSearch, feedThumbWidth);
   }
 
   function initAll() {
