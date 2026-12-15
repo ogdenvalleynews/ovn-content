@@ -22,7 +22,8 @@
       "By the time you read this newsletter, our winners will have been announced. Congratulations to those selected, and a heartfelt thank you to everyone who participated. Whether your hydrant received an award or not, each one has helped make Huntsville a little more colorful, a little more patriotic, and a lot more fun.",
       "I hope your summer is off to a wonderful start. Thank you for everything you do to make Huntsville such an incredible place to live.",
       "*Warm regards, Richard L. Sorensen Mayor of Huntsville*"
-    ]
+    ],
+    "thumb_width": 100
   },
   {
     "id": "2026-08-16-news-from-huntsville-town-august-mayors",
@@ -49,7 +50,8 @@
       "We continue to explore additional ideas and hope to collaborate with the U.S. Forest Service, the Weber County Sheriff’s Office, and the Weber Fire District to improve safety while reducing congestion.",
       "The good news is that, with Pineview Reservoir continuing to drop, boat launching at Cemetery Point will likely no longer be possible by mid-August. Looking ahead to next summer, we are optimistic that the improvements at Port Ramp will help return traffic patterns to something much closer to normal.",
       "We recognize the growing impact this has had on our residents. Since Pineview Dam was raised in the early 1960s, the west end of town has become an increasingly popular recreation destination. While living in such a beautiful place comes with challenges, please know we are committed to doing everything we reasonably can to lessen the impact on our community."
-    ]
+    ],
+    "thumb_width": 100
   },
   {
     "id": "2026-10-11-huntsville-mayors-message-water-lines",
@@ -83,7 +85,8 @@
       "Have a wonderful fall.",
       "Respectfully,",
       "*Richard L. Sorensen, Mayor, Town of Huntsville*"
-    ]
+    ],
+    "thumb_width": 100
   },
   {
     "id": "news-from-huntsville-town-december-mayors-message-2026",
@@ -105,6 +108,7 @@
       "**Happy Holidays**",
       "Thank you for being such great neighbors and friends. On behalf of the Town Council, I wish you and your families a very Merry Christmas and a happy and prosperous New Year."
     ],
+    "thumb_width": 100,
     "footer": "This update was provided by Huntsville Town as a community service and is independent of The Ogden Valley News."
   },
   {
@@ -113,7 +117,7 @@
     "author": "Richard L. Sorensen - Mayor, Huntsville Town",
     "location": "Huntsville Town",
     "date": "November 29, 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/huntsville/20261129-124934-richard-l--sorensen-mayor-of-huntsville.jpg",
     "caption": "",
     "paragraphs": [
       "As Thanksgiving approaches, I wanted to share a few thoughts, remember some special members of our community, and let you know about an exciting upcoming event.",
@@ -144,6 +148,7 @@
       "As we approach Thanksgiving, I am grateful for this wonderful community, our rich history, and the many people who give their time and talents to make Huntsville a better place.",
       "I wish each of you and your families a very Happy Thanksgiving!"
     ],
+    "thumb_width": 100,
     "footer": "This update was provided by Huntsville Town as a community service and is independent of The Ogden Valley News."
   }
 ]
