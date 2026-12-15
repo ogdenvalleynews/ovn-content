@@ -33,7 +33,7 @@
     "author": "By Mayor Janet Wampler",
     "location": "Ogden Valley City",
     "date": "November 28, 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/mayor/janet-wampler-200x200.webp",
     "caption": "",
     "paragraphs": [
       "Recent news coverage regarding Ogden Valley City's budget has generated understandable questions from residents. In particular, a headline suggesting that city officials have \"abandoned plans\" for a tax increase may have left some readers with an incomplete picture of the situation. I would like to take this opportunity to provide clarity and explain where we are today.",
@@ -52,6 +52,7 @@
       "My commitment to the residents of Ogden Valley remains unchanged: transparency, fiscal responsibility, and public involvement. A headline may capture attention, but it cannot tell the entire story. The challenge before us has always been straightforward: if revenues do not cover the cost of services and obligations, we must either increase revenue or reduce services.",
       "I encourage you to stay engaged, attend City meetings, and share your priorities with the City Council. Together, we can make informed decisions that protect the long-term future of Ogden Valley."
     ],
+    "thumb_width": 100,
     "footer": "Note: This update was provided by Ogden Valley City as a community service and is independent of The Ogden Valley News."
   },
   {
