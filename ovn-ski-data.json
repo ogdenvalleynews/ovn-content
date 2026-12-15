@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T00:00:47.394831+00:00",
+  "updated_utc": "2026-12-15T00:20:33.019202+00:00",
   "udot": {
     "cameras": [
       {
@@ -102,15 +102,6 @@
         "lon": -111.47101
       },
       {
-        "id": 177130,
-        "cctv_id": "177130",
-        "name": "I-15 SB @ 11000 S / MP 293, SJO",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/177130",
-        "lat": 40.55017,
-        "lon": -111.89676
-      },
-      {
         "id": 177131,
         "cctv_id": "177131",
         "name": "I-15 SB @ Brigham Rd / MP 4.65, STG",
@@ -127,15 +118,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/177133",
         "lat": 40.6835,
         "lon": -112.43963
-      },
-      {
-        "id": 177135,
-        "cctv_id": "177135",
-        "name": "Wall Ave / SR-204 @ 12th St / SR-39, OGD",
-        "roadway": "SR 204",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/177135",
-        "lat": 41.24417,
-        "lon": -111.97832
       },
       {
         "id": 177146,
@@ -226,15 +208,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/177270",
         "lat": 41.38815,
         "lon": -112.04105
-      },
-      {
-        "id": 177296,
-        "cctv_id": "177296",
-        "name": "I-15 NB @ 200 S / MP 356.35, WIL",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/177296",
-        "lat": 41.40512,
-        "lon": -112.04756
       },
       {
         "id": 177304,
@@ -624,15 +597,6 @@
         "lon": -111.97916
       },
       {
-        "id": 177499,
-        "cctv_id": "177499",
-        "name": "I-15 @ 10000 N / MP 377.93, TRE",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/177499",
-        "lat": 41.69023,
-        "lon": -112.16188
-      },
-      {
         "id": 177500,
         "cctv_id": "177500",
         "name": "State St / US-89 @ 1200 N, ORM",
@@ -766,15 +730,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/177565",
         "lat": 37.13026,
         "lon": -113.50496
-      },
-      {
-        "id": 177569,
-        "cctv_id": "177569",
-        "name": "500 W / State St / US-89 @ Cougar Blvd / Columbia Ln / 1230 N, PVO",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/177569",
-        "lat": 40.25103,
-        "lon": -111.66764
       },
       {
         "id": 177573,
@@ -1362,15 +1317,6 @@
         "lon": -113.62226
       },
       {
-        "id": 177975,
-        "cctv_id": "177975",
-        "name": "State St / US-89 @ 1600 S, ORM",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/177975",
-        "lat": 40.26785,
-        "lon": -111.68246
-      },
-      {
         "id": 177979,
         "cctv_id": "177979",
         "name": "I-80 EB @ SR-138 / MP 83.58, TE",
@@ -1378,15 +1324,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/177979",
         "lat": 40.70782,
         "lon": -112.5266
-      },
-      {
-        "id": 177984,
-        "cctv_id": "177984",
-        "name": "Washington Blvd / US-89 @ 24th St / SR-53, OGD",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/177984",
-        "lat": 41.22276,
-        "lon": -111.97038
       },
       {
         "id": 177988,
@@ -1785,15 +1722,6 @@
         "lon": -111.5056
       },
       {
-        "id": 178284,
-        "cctv_id": "178284",
-        "name": "I-15 SB @ 650 S / MP 269.87, ORM",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/178284",
-        "lat": 40.28539,
-        "lon": -111.72604
-      },
-      {
         "id": 178287,
         "cctv_id": "178287",
         "name": "I-15 NB @ Beck St / US-89 / MP 312.06, SLC",
@@ -1855,15 +1783,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/178300",
         "lat": 37.176297,
         "lon": -113.314383
-      },
-      {
-        "id": 178312,
-        "cctv_id": "178312",
-        "name": "I-15 NB @ 500 S / MP 273.04, LDN",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/178312",
-        "lat": 40.32887,
-        "lon": -111.73539
       },
       {
         "id": 178317,
@@ -2208,15 +2127,6 @@
         "lon": -112.17379
       },
       {
-        "id": 178528,
-        "cctv_id": "178528",
-        "name": "I-15 SB @ Summit Exit / MP 70.76, RN",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/178528",
-        "lat": 37.80568,
-        "lon": -112.94198
-      },
-      {
         "id": 178532,
         "cctv_id": "178532",
         "name": "I-15 SB @ 800 N / MP 364.92, BRC",
@@ -2512,15 +2422,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/178796",
         "lat": 39.28321,
         "lon": -112.09385
-      },
-      {
-        "id": 178808,
-        "cctv_id": "178808",
-        "name": "Washington Blvd / US-89 @ 12th St / SR-39, OGD",
-        "roadway": "US 89",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/178808",
-        "lat": 41.24422,
-        "lon": -111.96995
       },
       {
         "id": 178810,
@@ -2847,33 +2748,6 @@
         "lon": -111.97096
       },
       {
-        "id": 179164,
-        "cctv_id": "179164",
-        "name": "State St / US-89 @ Winchester St / 6400 S, MUR",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179164",
-        "lat": 40.63334,
-        "lon": -111.88937
-      },
-      {
-        "id": 179171,
-        "cctv_id": "179171",
-        "name": "I-80 EB @ 2800 E / MP 127.39, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179171",
-        "lat": 40.71418,
-        "lon": -111.81214
-      },
-      {
-        "id": 179173,
-        "cctv_id": "179173",
-        "name": "I-80 EB @ 3600 W / MP 115.9, SLC",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179173",
-        "lat": 40.76381,
-        "lon": -111.97688
-      },
-      {
         "id": 179175,
         "cctv_id": "179175",
         "name": "State St / US-89 @ University Pkwy / SR-265, ORM",
@@ -2881,15 +2755,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179175",
         "lat": 40.27342,
         "lon": -111.68482
-      },
-      {
-        "id": 179180,
-        "cctv_id": "179180",
-        "name": "Riverdale Rd / SR-26 @ 900 W, RDL",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179180",
-        "lat": 41.178,
-        "lon": -112.00116
       },
       {
         "id": 179181,
@@ -2910,105 +2775,6 @@
         "lon": -111.71794
       },
       {
-        "id": 179185,
-        "cctv_id": "179185",
-        "name": "I-15 SB @ 2300 N / Warm Springs Rd / MP 311.34, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179185",
-        "lat": 40.80965,
-        "lon": -111.92456
-      },
-      {
-        "id": 179186,
-        "cctv_id": "179186",
-        "name": "I-15 SB @ Center St / MP 313.73, NSL",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179186",
-        "lat": 40.84219,
-        "lon": -111.91578
-      },
-      {
-        "id": 179188,
-        "cctv_id": "179188",
-        "name": "I-15 NB @ University Ave / US-189 / 1860 S / MP 263.4, PVO",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179188",
-        "lat": 40.20852,
-        "lon": -111.65896
-      },
-      {
-        "id": 179189,
-        "cctv_id": "179189",
-        "name": "I-80 WB @ Parleys Summit / MP 138.9, SL",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179189",
-        "lat": 40.75389,
-        "lon": -111.62432
-      },
-      {
-        "id": 179190,
-        "cctv_id": "179190",
-        "name": "I-80 EB @ View Area / MP 142.75, SU",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179190",
-        "lat": 40.743162,
-        "lon": -111.561881
-      },
-      {
-        "id": 179191,
-        "cctv_id": "179191",
-        "name": "I-15 SB @ 200 N / SR-273 / MP 328.65, KAY",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179191",
-        "lat": 41.03768,
-        "lon": -111.94884
-      },
-      {
-        "id": 179192,
-        "cctv_id": "179192",
-        "name": "I-15 SB @ 700 S / MP 307.29, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179192",
-        "lat": 40.7536,
-        "lon": -111.91161
-      },
-      {
-        "id": 179193,
-        "cctv_id": "179193",
-        "name": "State St / US-89 @ 1600 N, ORM",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179193",
-        "lat": 40.32648,
-        "lon": -111.70785
-      },
-      {
-        "id": 179194,
-        "cctv_id": "179194",
-        "name": "I-80 / Parleys Canyon EB @ Milepost 136.95, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179194",
-        "lat": 40.7433,
-        "lon": -111.65681
-      },
-      {
-        "id": 179197,
-        "cctv_id": "179197",
-        "name": "I-80 WB @ Kimball Jct / SR-224 / MP 144.22, SU",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179197",
-        "lat": 40.7273,
-        "lon": -111.54285
-      },
-      {
-        "id": 179200,
-        "cctv_id": "179200",
-        "name": "I-15 NB @ 2800 N / MP 283.26, LHI",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179200",
-        "lat": 40.42329,
-        "lon": -111.88099
-      },
-      {
         "id": 179201,
         "cctv_id": "179201",
         "name": "I-15 NB @ North Temple St / MP 308.59, SLC",
@@ -3016,15 +2782,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179201",
         "lat": 40.7718,
         "lon": -111.91016
-      },
-      {
-        "id": 179202,
-        "cctv_id": "179202",
-        "name": "I-15 SB @ 400 S / MP 307.74, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179202",
-        "lat": 40.75997,
-        "lon": -111.91483
       },
       {
         "id": 179206,
@@ -3124,24 +2881,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179243",
         "lat": 40.60803,
         "lon": -111.90479
-      },
-      {
-        "id": 179246,
-        "cctv_id": "179246",
-        "name": "I-15 NB @ 3300 S / SR-171 / MP 303.49, SSL",
-        "roadway": "SR 171",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179246",
-        "lat": 40.7001,
-        "lon": -111.90182
-      },
-      {
-        "id": 179249,
-        "cctv_id": "179249",
-        "name": "I-80 / Parleys Canyon WB @ Lambs Canyon Rd Off-ramp / MP 136.45, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179249",
-        "lat": 40.74016,
-        "lon": -111.66792
       },
       {
         "id": 179250,
@@ -3270,15 +3009,6 @@
         "lon": -112.02484
       },
       {
-        "id": 179296,
-        "cctv_id": "179296",
-        "name": "State St / US-89 @ 4500 S / SR-266, MUR",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179296",
-        "lat": 40.6743,
-        "lon": -111.88826
-      },
-      {
         "id": 179300,
         "cctv_id": "179300",
         "name": "I-15 NB @ Milepost 114.35, BV",
@@ -3295,15 +3025,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179304",
         "lat": 41.20493,
         "lon": -112.00675
-      },
-      {
-        "id": 179309,
-        "cctv_id": "179309",
-        "name": "I-15 NB @ 1400 N / SR-75 / MP 261.83, SPV",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179309",
-        "lat": 40.18842,
-        "lon": -111.64493
       },
       {
         "id": 179310,
@@ -3378,33 +3099,6 @@
         "lon": -111.90347
       },
       {
-        "id": 179342,
-        "cctv_id": "179342",
-        "name": "I-15 NB @ 400 S / MP 307.79, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179342",
-        "lat": 40.76096,
-        "lon": -111.9126
-      },
-      {
-        "id": 179343,
-        "cctv_id": "179343",
-        "name": "I-15 SB @ 2900 S / MP 304, SSL",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179343",
-        "lat": 40.70819,
-        "lon": -111.90432
-      },
-      {
-        "id": 179344,
-        "cctv_id": "179344",
-        "name": "I-15 NB @ 600 S Exit / MP 307.36, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179344",
-        "lat": 40.75601,
-        "lon": -111.90858
-      },
-      {
         "id": 179348,
         "cctv_id": "179348",
         "name": "I-15 NB @ 9050 S / MP 295.55, SND",
@@ -3421,24 +3115,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179349",
         "lat": 38.31482,
         "lon": -112.65549
-      },
-      {
-        "id": 179351,
-        "cctv_id": "179351",
-        "name": "I-15 SB @ 1000 N / MP 310.2, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179351",
-        "lat": 40.7938,
-        "lon": -111.91761
-      },
-      {
-        "id": 179354,
-        "cctv_id": "179354",
-        "name": "I-80 WB @ 5600 W / SR-172 / MP 113.2, SLC",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179354",
-        "lat": 40.77237,
-        "lon": -112.02489
       },
       {
         "id": 179355,
@@ -3711,150 +3387,6 @@
         "lon": -111.71685
       },
       {
-        "id": 179504,
-        "cctv_id": "179504",
-        "name": "I-15 NB @ 9800 S / MP 294.6, SND",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179504",
-        "lat": 40.57294,
-        "lon": -111.89978
-      },
-      {
-        "id": 179505,
-        "cctv_id": "179505",
-        "name": "I-15 SB @ 7400 S / MP 297.6, MDV",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179505",
-        "lat": 40.61589,
-        "lon": -111.90592
-      },
-      {
-        "id": 179509,
-        "cctv_id": "179509",
-        "name": "I-15 SB @ 1500 S / MP 306.11, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179509",
-        "lat": 40.73834,
-        "lon": -111.90497
-      },
-      {
-        "id": 179510,
-        "cctv_id": "179510",
-        "name": "State St / US-89 @ 5300 S / SR-173, MUR",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179510",
-        "lat": 40.6564,
-        "lon": -111.88798
-      },
-      {
-        "id": 179511,
-        "cctv_id": "179511",
-        "name": "I-80 WB @ State St / US-89 / MP 123.28, SSL",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179511",
-        "lat": 40.71863,
-        "lon": -111.88858
-      },
-      {
-        "id": 179513,
-        "cctv_id": "179513",
-        "name": "I-15 NB @ 9000 S / SR-209 / MP 295.66, SND",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179513",
-        "lat": 40.58873,
-        "lon": -111.90021
-      },
-      {
-        "id": 179514,
-        "cctv_id": "179514",
-        "name": "I-15 SB @ 8400 S / MP 296.4, MDV",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179514",
-        "lat": 40.59808,
-        "lon": -111.904
-      },
-      {
-        "id": 179515,
-        "cctv_id": "179515",
-        "name": "I-80 / Parleys Canyon EB @ Exit 130 to SB I-215 E / MP 128.5, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179515",
-        "lat": 40.71142,
-        "lon": -111.79006
-      },
-      {
-        "id": 179518,
-        "cctv_id": "179518",
-        "name": "I-15 SB @ 400 N / MP 309.03, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179518",
-        "lat": 40.77805,
-        "lon": -111.91106
-      },
-      {
-        "id": 179528,
-        "cctv_id": "179528",
-        "name": "I-15 NB @ 5550 S / MP 300, MUR",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179528",
-        "lat": 40.65053,
-        "lon": -111.90166
-      },
-      {
-        "id": 179530,
-        "cctv_id": "179530",
-        "name": "I-80 / Parleys Canyon WB @ East Quarry / MP 130.38, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179530",
-        "lat": 40.72914,
-        "lon": -111.76554
-      },
-      {
-        "id": 179532,
-        "cctv_id": "179532",
-        "name": "I-80 / Parleys Canyon EB @ Milepost 132.97, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179532",
-        "lat": 40.7463,
-        "lon": -111.72476
-      },
-      {
-        "id": 179533,
-        "cctv_id": "179533",
-        "name": "I-80 EB @ Powderwood Rd / MP 143.46, SU",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179533",
-        "lat": 40.734545,
-        "lon": -111.553893
-      },
-      {
-        "id": 179534,
-        "cctv_id": "179534",
-        "name": "State St / US-89 @ 800 S, ORM",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179534",
-        "lat": 40.28235,
-        "lon": -111.68865
-      },
-      {
-        "id": 179535,
-        "cctv_id": "179535",
-        "name": "I-15 NB @ Hill Field Rd / 750 N / SR-232 / MP 331.36, LTN",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179535",
-        "lat": 41.07096,
-        "lon": -111.97355
-      },
-      {
-        "id": 179537,
-        "cctv_id": "179537",
-        "name": "State St / US-89 @ 2100 S / SR-201, SSL",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179537",
-        "lat": 40.72559,
-        "lon": -111.88796
-      },
-      {
         "id": 179538,
         "cctv_id": "179538",
         "name": "I-15 NB @ 800 N / SR-52 / MP 271.7, ORM",
@@ -3873,33 +3405,6 @@
         "lon": -111.70524
       },
       {
-        "id": 179542,
-        "cctv_id": "179542",
-        "name": "I-80 / Parleys Canyon WB @ Mt Aire Canyon Rd / MP 132.01, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179542",
-        "lat": 40.74147,
-        "lon": -111.74178
-      },
-      {
-        "id": 179543,
-        "cctv_id": "179543",
-        "name": "I-80 / Parleys Canyon EB @ Milepost 134.47, SL",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179543",
-        "lat": 40.74778,
-        "lon": -111.69954
-      },
-      {
-        "id": 179551,
-        "cctv_id": "179551",
-        "name": "Washington Blvd / US-89 @ Riverdale Rd / SR-26, OGD",
-        "roadway": "US 89",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179551",
-        "lat": 41.2005,
-        "lon": -111.97105
-      },
-      {
         "id": 179554,
         "cctv_id": "179554",
         "name": "Wall Ave / SR-204 @ 31st St / SR-79, OGD",
@@ -3907,42 +3412,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179554",
         "lat": 41.20819,
         "lon": -111.97917
-      },
-      {
-        "id": 179557,
-        "cctv_id": "179557",
-        "name": "State St / US-89 @ Center St, ORM",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179557",
-        "lat": 40.29713,
-        "lon": -111.69435
-      },
-      {
-        "id": 179560,
-        "cctv_id": "179560",
-        "name": "I-80 EB @ 2000 E / MP 126.17, SLC",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179560",
-        "lat": 40.71622,
-        "lon": -111.83346
-      },
-      {
-        "id": 179564,
-        "cctv_id": "179564",
-        "name": "I-15 SB @ Parrish Ln / 400 N / SR-105 / MP 319.51, CVL",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179564",
-        "lat": 40.9211,
-        "lon": -111.89134
-      },
-      {
-        "id": 179567,
-        "cctv_id": "179567",
-        "name": "I-80 / Parleys Canyon EB @ Milepost 135.46, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179567",
-        "lat": 40.74199,
-        "lon": -111.68416
       },
       {
         "id": 179568,
@@ -3972,24 +3441,6 @@
         "lon": -111.91204
       },
       {
-        "id": 179576,
-        "cctv_id": "179576",
-        "name": "State St / US-89 @ 1720 N / Grandview Ln, PVO",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179576",
-        "lat": 40.256555,
-        "lon": -111.672282
-      },
-      {
-        "id": 179578,
-        "cctv_id": "179578",
-        "name": "I-80 / Parleys Canyon WB @ East Canyon / SR-65 On-ramp / MP 133.61, SL",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179578",
-        "lat": 40.75235,
-        "lon": -111.71423
-      },
-      {
         "id": 179579,
         "cctv_id": "179579",
         "name": "State St / SR-9 @ 1150 W, HRC",
@@ -4017,33 +3468,6 @@
         "lon": -111.90494
       },
       {
-        "id": 179588,
-        "cctv_id": "179588",
-        "name": "I-80 / Parleys Canyon EB @ Chain Up Area East / MP 129.5, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179588",
-        "lat": 40.720463,
-        "lon": -111.777428
-      },
-      {
-        "id": 179595,
-        "cctv_id": "179595",
-        "name": "I-15 NB @ Antelope Dr / 2000 N / SR-108 / MP 332.87, LTN",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179595",
-        "lat": 41.08944,
-        "lon": -111.99012
-      },
-      {
-        "id": 179596,
-        "cctv_id": "179596",
-        "name": "State St / US-89 / Minuteman Dr @ 12300 S / SR-71, DPR",
-        "roadway": "US 89",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179596",
-        "lat": 40.52692,
-        "lon": -111.88881
-      },
-      {
         "id": 179599,
         "cctv_id": "179599",
         "name": "I-80 EB @ Milepost 176.4, SU",
@@ -4062,15 +3486,6 @@
         "lon": -111.89215
       },
       {
-        "id": 179611,
-        "cctv_id": "179611",
-        "name": "I-15 NB @ 3750 S / MP 302.75, SSL",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179611",
-        "lat": 40.68973,
-        "lon": -111.90266
-      },
-      {
         "id": 179613,
         "cctv_id": "179613",
         "name": "I-15 NB @ 1100 S / MP 306.53, SLC",
@@ -4087,24 +3502,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179614",
         "lat": 40.85044,
         "lon": -111.91245
-      },
-      {
-        "id": 179616,
-        "cctv_id": "179616",
-        "name": "I-15 SB @ 1700 N / MP 310.93, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179616",
-        "lat": 40.80381,
-        "lon": -111.92236
-      },
-      {
-        "id": 179620,
-        "cctv_id": "179620",
-        "name": "Riverdale Rd / SR-26 @ 300 W, RDL",
-        "roadway": "SR 26",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179620",
-        "lat": 41.18869,
-        "lon": -111.98313
       },
       {
         "id": 179622,
@@ -4150,33 +3547,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179632",
         "lat": 41.17595,
         "lon": -111.94949
-      },
-      {
-        "id": 179633,
-        "cctv_id": "179633",
-        "name": "Harrison Blvd / 1200 E / SR-203 @ 24th St, OGD",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179633",
-        "lat": 41.22244,
-        "lon": -111.94817
-      },
-      {
-        "id": 179636,
-        "cctv_id": "179636",
-        "name": "I-15 SB @ 2100 N / MP 321.7, CVL",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179636",
-        "lat": 40.948425,
-        "lon": -111.891659
-      },
-      {
-        "id": 179637,
-        "cctv_id": "179637",
-        "name": "I-15 SB @ 2600 S  / SR-93 / MP 315.24, WXS",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179637",
-        "lat": 40.86144,
-        "lon": -111.90256
       },
       {
         "id": 179639,
@@ -4431,24 +3801,6 @@
         "lon": -111.809233
       },
       {
-        "id": 179763,
-        "cctv_id": "179763",
-        "name": "I-215 S EB @ State St / US-89 / MP 10.66, MUR",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179763",
-        "lat": 40.63153,
-        "lon": -111.88975
-      },
-      {
-        "id": 179765,
-        "cctv_id": "179765",
-        "name": "I-15 SB @ Glover Ln / MP 322.54, FRM",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179765",
-        "lat": 40.96529,
-        "lon": -111.8915
-      },
-      {
         "id": 179766,
         "cctv_id": "179766",
         "name": "I-15 NB @ I-215 North Interchange / MP 313.28, NSL",
@@ -4485,33 +3837,6 @@
         "lon": -111.9487
       },
       {
-        "id": 179777,
-        "cctv_id": "179777",
-        "name": "I-80 / Parleys Canyon EB @ Milepost 131.42, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179777",
-        "lat": 40.73393,
-        "lon": -111.7473
-      },
-      {
-        "id": 179778,
-        "cctv_id": "179778",
-        "name": "I-15 NB @ State St / MP 323.66, FRM",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179778",
-        "lat": 40.98089,
-        "lon": -111.89672
-      },
-      {
-        "id": 179779,
-        "cctv_id": "179779",
-        "name": "I-80 / Parleys Canyon EB @ Milepost 134.93, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179779",
-        "lat": 40.74406,
-        "lon": -111.69221
-      },
-      {
         "id": 179782,
         "cctv_id": "179782",
         "name": "State St / US-89 @ 800 N / SR-52, ORM",
@@ -4528,42 +3853,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179785",
         "lat": 40.12606,
         "lon": -111.65414
-      },
-      {
-        "id": 179786,
-        "cctv_id": "179786",
-        "name": "I-15 SB @ I-215 South Interchange / MP 299, MUR",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179786",
-        "lat": 40.63661,
-        "lon": -111.90504
-      },
-      {
-        "id": 179787,
-        "cctv_id": "179787",
-        "name": "I-15 SB @ 3300 S / SR-171 / MP 303.45, SSL",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179787",
-        "lat": 40.69945,
-        "lon": -111.90294
-      },
-      {
-        "id": 179788,
-        "cctv_id": "179788",
-        "name": "I-80 EB @ 1000 W / MP 118.85, SLC",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179788",
-        "lat": 40.7639,
-        "lon": -111.91991
-      },
-      {
-        "id": 179789,
-        "cctv_id": "179789",
-        "name": "I-80 WB @ 1200 E / Highland Dr / MP 124.9, SLC",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179789",
-        "lat": 40.72021,
-        "lon": -111.85726
       },
       {
         "id": 179794,
@@ -4584,60 +3873,6 @@
         "lon": -111.94903
       },
       {
-        "id": 179801,
-        "cctv_id": "179801",
-        "name": "I-80 / Parleys Canyon WB @ Milepost 131.1, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179801",
-        "lat": 40.73265,
-        "lon": -111.75594
-      },
-      {
-        "id": 179803,
-        "cctv_id": "179803",
-        "name": "I-80 / Parleys Canyon EB @ Milepost 132.53, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179803",
-        "lat": 40.74222,
-        "lon": -111.73273
-      },
-      {
-        "id": 179804,
-        "cctv_id": "179804",
-        "name": "I-80 / Parleys Canyon EB @ East Canyon / SR-65 / MP 133.96, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179804",
-        "lat": 40.749,
-        "lon": -111.71019
-      },
-      {
-        "id": 179807,
-        "cctv_id": "179807",
-        "name": "I-15 NB @ 4500 S / SR-266 / MP 301.71, MUR",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179807",
-        "lat": 40.67493,
-        "lon": -111.90051
-      },
-      {
-        "id": 179808,
-        "cctv_id": "179808",
-        "name": "I-15 SB @ 2550 S / MP 304.53, SSL",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179808",
-        "lat": 40.71547,
-        "lon": -111.90472
-      },
-      {
-        "id": 179809,
-        "cctv_id": "179809",
-        "name": "I-15 SB @ 650 N / SR-103 / MP 335.89, CFD",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179809",
-        "lat": 41.12438,
-        "lon": -112.02473
-      },
-      {
         "id": 179811,
         "cctv_id": "179811",
         "name": "I-15 NB @ 1800 S / MP 305.6, SLC",
@@ -4647,33 +3882,6 @@
         "lon": -111.90419
       },
       {
-        "id": 179812,
-        "cctv_id": "179812",
-        "name": "I-80 WB @ 1700 E / MP 125.74, SLC",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179812",
-        "lat": 40.71874,
-        "lon": -111.84103
-      },
-      {
-        "id": 179813,
-        "cctv_id": "179813",
-        "name": "I-80 EB @ West of US-40 / MP 145.4, SU",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179813",
-        "lat": 40.72102,
-        "lon": -111.52196
-      },
-      {
-        "id": 179814,
-        "cctv_id": "179814",
-        "name": "State St / US-89 @ 7800 S, MDV",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179814",
-        "lat": 40.60948,
-        "lon": -111.89067
-      },
-      {
         "id": 179819,
         "cctv_id": "179819",
         "name": "I-80 / Parleys Canyon WB @ Quarry / MP 129.88, SL",
@@ -4681,15 +3889,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179819",
         "lat": 40.72521,
         "lon": -111.7718
-      },
-      {
-        "id": 179820,
-        "cctv_id": "179820",
-        "name": "I-15 NB @ 5200 S / MP 300.63, MUR",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179820",
-        "lat": 40.65912,
-        "lon": -111.90085
       },
       {
         "id": 179826,
@@ -4863,15 +4062,6 @@
         "lon": -111.90085
       },
       {
-        "id": 179898,
-        "cctv_id": "179898",
-        "name": "I-80 EB @ 3200 W / North Temple St / MP 116.33, SLC",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179898",
-        "lat": 40.76394,
-        "lon": -111.97056
-      },
-      {
         "id": 179903,
         "cctv_id": "179903",
         "name": "I-15 NB @ New Harmony / MP 42.15, WN",
@@ -4971,15 +4161,6 @@
         "lon": -111.68513
       },
       {
-        "id": 179956,
-        "cctv_id": "179956",
-        "name": "I-80 / Parleys Canyon WB @ Lambs Canyon Rd On-ramp / MP 135.96, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179956",
-        "lat": 40.74167,
-        "lon": -111.6754
-      },
-      {
         "id": 179957,
         "cctv_id": "179957",
         "name": "I-15 SB @ 24th St / Pennsylvania Ave / SR-53 / MP 343.12, OGD",
@@ -4998,15 +4179,6 @@
         "lon": -111.85431
       },
       {
-        "id": 179965,
-        "cctv_id": "179965",
-        "name": "I-80 EB @ State St / US-89 / MP 123.32, SSL",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179965",
-        "lat": 40.71753,
-        "lon": -111.88783
-      },
-      {
         "id": 179970,
         "cctv_id": "179970",
         "name": "I-80 EB @ I-215 W SB / MP 117.2, SLC",
@@ -5014,33 +4186,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179970",
         "lat": 40.76477,
         "lon": -111.95267
-      },
-      {
-        "id": 179973,
-        "cctv_id": "179973",
-        "name": "I-15 SB @ 5800 S / MP 299.7, MUR",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179973",
-        "lat": 40.64556,
-        "lon": -111.90313
-      },
-      {
-        "id": 179974,
-        "cctv_id": "179974",
-        "name": "I-15 NB @ 5000 S / MP 301, MUR",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179974",
-        "lat": 40.66468,
-        "lon": -111.90082
-      },
-      {
-        "id": 179975,
-        "cctv_id": "179975",
-        "name": "I-15 NB @ 4100 S / MP 302.25, MUR",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179975",
-        "lat": 40.68283,
-        "lon": -111.90188
       },
       {
         "id": 179976,
@@ -5052,69 +4197,6 @@
         "lon": -111.90494
       },
       {
-        "id": 179982,
-        "cctv_id": "179982",
-        "name": "I-15 NB @ Timpanogos Hwy / SR-92 / MP 284, LHI",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179982",
-        "lat": 40.43226,
-        "lon": -111.89128
-      },
-      {
-        "id": 179985,
-        "cctv_id": "179985",
-        "name": "I-15 NB @ 10200 S / MP 294.2, SND",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179985",
-        "lat": 40.56689,
-        "lon": -111.89923
-      },
-      {
-        "id": 179986,
-        "cctv_id": "179986",
-        "name": "I-15 NB @ 6600 S / MP 298.5, MDV",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179986",
-        "lat": 40.62848,
-        "lon": -111.90272
-      },
-      {
-        "id": 179987,
-        "cctv_id": "179987",
-        "name": "I-80 EB @ Summit Park / MP 140.13, SU",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179987",
-        "lat": 40.74941,
-        "lon": -111.60253
-      },
-      {
-        "id": 179988,
-        "cctv_id": "179988",
-        "name": "I-80 WB @ Jeremy Ranch / MP 141.8, SU",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179988",
-        "lat": 40.7543,
-        "lon": -111.57225
-      },
-      {
-        "id": 179989,
-        "cctv_id": "179989",
-        "name": "I-80 WB @ Silver Creek Jct / US-40 / MP 146.84, SU",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179989",
-        "lat": 40.7319,
-        "lon": -111.49834
-      },
-      {
-        "id": 179992,
-        "cctv_id": "179992",
-        "name": "I-15 NB @ 600 N / SR-268 / MP 309.34, SLC",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179992",
-        "lat": 40.78305,
-        "lon": -111.91038
-      },
-      {
         "id": 179993,
         "cctv_id": "179993",
         "name": "State St / US-89 @ 3300 S / SR-171, SSL",
@@ -5122,24 +4204,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/179993",
         "lat": 40.69978,
         "lon": -111.88818
-      },
-      {
-        "id": 179997,
-        "cctv_id": "179997",
-        "name": "I-215 W NB @ 4700 S / SR-266 / MP 15.46, TAY",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179997",
-        "lat": 40.66637,
-        "lon": -111.95225
-      },
-      {
-        "id": 179999,
-        "cctv_id": "179999",
-        "name": "I-15 SB @ 4500 S / SR-266 / MP 301.65, MUR",
-        "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/179999",
-        "lat": 40.6739,
-        "lon": -111.90247
       },
       {
         "id": 180002,
@@ -5205,15 +4269,6 @@
         "lon": -111.87566
       },
       {
-        "id": 180026,
-        "cctv_id": "180026",
-        "name": "I-80 EB @ 2400 E / MP 126.82, SLC",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180026",
-        "lat": 40.71221,
-        "lon": -111.82107
-      },
-      {
         "id": 180031,
         "cctv_id": "180031",
         "name": "I-15 SB @ MP 339.05, ROY",
@@ -5257,15 +4312,6 @@
         "url": "https://www.udottraffic.utah.gov/map/Cctv/180050",
         "lat": 40.12898,
         "lon": -111.64953
-      },
-      {
-        "id": 180053,
-        "cctv_id": "180053",
-        "name": "I-80 EB @ Wendover / UT MP -1.4 / NV MP 409.25, WEN",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180053",
-        "lat": 40.7395,
-        "lon": -114.05926
       },
       {
         "id": 180059,
@@ -5439,15 +4485,6 @@
         "lon": -112.60061
       },
       {
-        "id": 180126,
-        "cctv_id": "180126",
-        "name": "I-80 WB @ 700 E / SR-71 / MP 124.1, SLC",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180126",
-        "lat": 40.71925,
-        "lon": -111.87157
-      },
-      {
         "id": 180127,
         "cctv_id": "180127",
         "name": "2100 S / SR-201 @ 400 W / I-15 NB / MP 17.46, SLC",
@@ -5466,15 +4503,6 @@
         "lon": -111.80048
       },
       {
-        "id": 180129,
-        "cctv_id": "180129",
-        "name": "I-80 EB @ 700 E / SR-71 / MP 124.15, SLC",
-        "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180129",
-        "lat": 40.71829,
-        "lon": -111.87026
-      },
-      {
         "id": 180130,
         "cctv_id": "180130",
         "name": "Bangerter Hwy / SR-154 @ SLC Airport / N of I-80  / MP 24.1, SLC",
@@ -5484,85 +4512,1057 @@
         "lon": -111.98641
       },
       {
-        "id": 180134,
-        "cctv_id": "180134",
-        "name": "I-80 / Parleys Canyon WB @ Chain Up Area West / MP 129.2, SL",
+        "id": 180163,
+        "cctv_id": "180163",
+        "name": "I-80 WB @ 1900 W / MP 117.47, SLC",
         "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180134",
-        "lat": 40.71767,
-        "lon": -111.78416
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180163",
+        "lat": 40.766573,
+        "lon": -111.946683
       },
       {
-        "id": 180135,
-        "cctv_id": "180135",
-        "name": "I-15 SB @ 10600 S / South Jordan Pkwy / SR-151 / MP 293.6, SJO",
+        "id": 180166,
+        "cctv_id": "180166",
+        "name": "I-80 WB @ Silver Creek Jct / US-40 / MP 146.84, SU",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180166",
+        "lat": 40.7319,
+        "lon": -111.49834
+      },
+      {
+        "id": 180167,
+        "cctv_id": "180167",
+        "name": "I-80 / Parleys Canyon WB @ East Quarry / MP 130.38, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180167",
+        "lat": 40.72914,
+        "lon": -111.76554
+      },
+      {
+        "id": 180168,
+        "cctv_id": "180168",
+        "name": "State St / US-89 @ Winchester St / 6400 S, MUR",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180168",
+        "lat": 40.63334,
+        "lon": -111.88937
+      },
+      {
+        "id": 180169,
+        "cctv_id": "180169",
+        "name": "I-80 WB @ Parleys Summit / MP 138.9, SL",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180169",
+        "lat": 40.75389,
+        "lon": -111.62432
+      },
+      {
+        "id": 180171,
+        "cctv_id": "180171",
+        "name": "I-80 EB @ 3200 W / North Temple St / MP 116.33, SLC",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180171",
+        "lat": 40.76394,
+        "lon": -111.97056
+      },
+      {
+        "id": 180174,
+        "cctv_id": "180174",
+        "name": "I-80 EB @ Summit Park / MP 140.13, SU",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180174",
+        "lat": 40.74941,
+        "lon": -111.60253
+      },
+      {
+        "id": 180178,
+        "cctv_id": "180178",
+        "name": "I-80 / Parleys Canyon WB @ Milepost 131.1, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180178",
+        "lat": 40.73265,
+        "lon": -111.75594
+      },
+      {
+        "id": 180179,
+        "cctv_id": "180179",
+        "name": "I-15 NB @ 2800 N / MP 283.26, LHI",
         "roadway": "I-15",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180135",
-        "lat": 40.55816,
-        "lon": -111.89932
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180179",
+        "lat": 40.42329,
+        "lon": -111.88099
       },
       {
-        "id": 180139,
-        "cctv_id": "180139",
-        "name": "I-80 EB @ I-215 E / MP 127.66, SL",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180139",
-        "lat": 40.71296,
-        "lon": -111.80676
+        "id": 180181,
+        "cctv_id": "180181",
+        "name": "I-15 NB @ 10200 S / MP 294.2, SND",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180181",
+        "lat": 40.56689,
+        "lon": -111.89923
       },
       {
-        "id": 180140,
-        "cctv_id": "180140",
-        "name": "I-215 W SB @ 450 N / MP 23.31, SLC",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180140",
-        "lat": 40.77945,
-        "lon": -111.94969
+        "id": 180182,
+        "cctv_id": "180182",
+        "name": "I-80 / Parleys Canyon EB @ Milepost 134.47, SL",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180182",
+        "lat": 40.74778,
+        "lon": -111.69954
       },
       {
-        "id": 180144,
-        "cctv_id": "180144",
+        "id": 180184,
+        "cctv_id": "180184",
         "name": "I-80 EB @ Mouth of Parleys Canyon / MP 128.23, SL",
         "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180144",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180184",
         "lat": 40.71052,
         "lon": -111.79684
       },
       {
-        "id": 180148,
-        "cctv_id": "180148",
-        "name": "I-80 EB @ 2200 E / MP 126.52, SLC",
-        "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180148",
-        "lat": 40.714082,
-        "lon": -111.827532
-      },
-      {
-        "id": 180150,
-        "cctv_id": "180150",
-        "name": "I-80 EB @ 4400 W / MP 114.75, SLC",
+        "id": 180186,
+        "cctv_id": "180186",
+        "name": "I-15 NB @ 5200 S / MP 300.63, MUR",
         "roadway": "Unknown",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180150",
-        "lat": 40.76603,
-        "lon": -111.99647
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180186",
+        "lat": 40.65912,
+        "lon": -111.90085
       },
       {
-        "id": 180159,
-        "cctv_id": "180159",
+        "id": 180191,
+        "cctv_id": "180191",
+        "name": "I-80 / Parleys Canyon WB @ Lambs Canyon Rd On-ramp / MP 135.96, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180191",
+        "lat": 40.74167,
+        "lon": -111.6754
+      },
+      {
+        "id": 180192,
+        "cctv_id": "180192",
+        "name": "I-15 SB @ 700 S / MP 307.29, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180192",
+        "lat": 40.7536,
+        "lon": -111.91161
+      },
+      {
+        "id": 180193,
+        "cctv_id": "180193",
+        "name": "I-80 EB @ View Area / MP 142.75, SU",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180193",
+        "lat": 40.743162,
+        "lon": -111.561881
+      },
+      {
+        "id": 180195,
+        "cctv_id": "180195",
+        "name": "I-15 SB @ 8400 S / MP 296.4, MDV",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180195",
+        "lat": 40.59808,
+        "lon": -111.904
+      },
+      {
+        "id": 180197,
+        "cctv_id": "180197",
+        "name": "I-80 / Parleys Canyon WB @ Lambs Canyon Rd Off-ramp / MP 136.45, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180197",
+        "lat": 40.74016,
+        "lon": -111.66792
+      },
+      {
+        "id": 180199,
+        "cctv_id": "180199",
+        "name": "I-15 SB @ 400 S / MP 307.74, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180199",
+        "lat": 40.75997,
+        "lon": -111.91483
+      },
+      {
+        "id": 180200,
+        "cctv_id": "180200",
+        "name": "State St / US-89 @ 5300 S / SR-173, MUR",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180200",
+        "lat": 40.6564,
+        "lon": -111.88798
+      },
+      {
+        "id": 180201,
+        "cctv_id": "180201",
+        "name": "I-80 / Parleys Canyon EB @ Exit 130 to SB I-215 E / MP 128.5, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180201",
+        "lat": 40.71142,
+        "lon": -111.79006
+      },
+      {
+        "id": 180204,
+        "cctv_id": "180204",
+        "name": "I-80 EB @ 700 E / SR-71 / MP 124.15, SLC",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180204",
+        "lat": 40.71829,
+        "lon": -111.87026
+      },
+      {
+        "id": 180207,
+        "cctv_id": "180207",
+        "name": "I-15 NB @ 600 S Exit / MP 307.36, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180207",
+        "lat": 40.75601,
+        "lon": -111.90858
+      },
+      {
+        "id": 180210,
+        "cctv_id": "180210",
+        "name": "I-80 / Parleys Canyon EB @ Chain Up Area East / MP 129.5, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180210",
+        "lat": 40.720463,
+        "lon": -111.777428
+      },
+      {
+        "id": 180213,
+        "cctv_id": "180213",
+        "name": "I-80 / Parleys Canyon WB @ Chain Up Area West / MP 129.2, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180213",
+        "lat": 40.71767,
+        "lon": -111.78416
+      },
+      {
+        "id": 180216,
+        "cctv_id": "180216",
+        "name": "I-80 / Parleys Canyon EB @ Milepost 132.97, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180216",
+        "lat": 40.7463,
+        "lon": -111.72476
+      },
+      {
+        "id": 180218,
+        "cctv_id": "180218",
+        "name": "I-15 SB @ 650 N / SR-103 / MP 335.89, CFD",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180218",
+        "lat": 41.12438,
+        "lon": -112.02473
+      },
+      {
+        "id": 180219,
+        "cctv_id": "180219",
+        "name": "I-15 NB @ Antelope Dr / 2000 N / SR-108 / MP 332.87, LTN",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180219",
+        "lat": 41.08944,
+        "lon": -111.99012
+      },
+      {
+        "id": 180222,
+        "cctv_id": "180222",
+        "name": "I-15 NB @ 3750 S / MP 302.75, SSL",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180222",
+        "lat": 40.68973,
+        "lon": -111.90266
+      },
+      {
+        "id": 180223,
+        "cctv_id": "180223",
+        "name": "I-80 WB @ State St / US-89 / MP 123.28, SSL",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180223",
+        "lat": 40.71863,
+        "lon": -111.88858
+      },
+      {
+        "id": 180226,
+        "cctv_id": "180226",
+        "name": "I-15 NB @ Timpanogos Hwy / SR-92 / MP 284, LHI",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180226",
+        "lat": 40.43226,
+        "lon": -111.89128
+      },
+      {
+        "id": 180227,
+        "cctv_id": "180227",
+        "name": "I-15 NB @ Hill Field Rd / 750 N / SR-232 / MP 331.36, LTN",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180227",
+        "lat": 41.07096,
+        "lon": -111.97355
+      },
+      {
+        "id": 180229,
+        "cctv_id": "180229",
+        "name": "I-80 / Parleys Canyon EB @ East Canyon / SR-65 / MP 133.96, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180229",
+        "lat": 40.749,
+        "lon": -111.71019
+      },
+      {
+        "id": 180230,
+        "cctv_id": "180230",
+        "name": "I-80 EB @ West of US-40 / MP 145.4, SU",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180230",
+        "lat": 40.72102,
+        "lon": -111.52196
+      },
+      {
+        "id": 180231,
+        "cctv_id": "180231",
+        "name": "I-80 WB @ 1700 E / MP 125.74, SLC",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180231",
+        "lat": 40.71874,
+        "lon": -111.84103
+      },
+      {
+        "id": 180232,
+        "cctv_id": "180232",
+        "name": "I-15 SB @ I-215 South Interchange / MP 299, MUR",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180232",
+        "lat": 40.63661,
+        "lon": -111.90504
+      },
+      {
+        "id": 180233,
+        "cctv_id": "180233",
+        "name": "I-80 EB @ 1000 W / MP 118.85, SLC",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180233",
+        "lat": 40.7639,
+        "lon": -111.91991
+      },
+      {
+        "id": 180234,
+        "cctv_id": "180234",
+        "name": "I-15 NB @ 600 N / SR-268 / MP 309.34, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180234",
+        "lat": 40.78305,
+        "lon": -111.91038
+      },
+      {
+        "id": 180235,
+        "cctv_id": "180235",
+        "name": "I-80 / Parleys Canyon WB @ Mt Aire Canyon Rd / MP 132.01, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180235",
+        "lat": 40.74147,
+        "lon": -111.74178
+      },
+      {
+        "id": 180238,
+        "cctv_id": "180238",
+        "name": "I-15 NB @ State St / MP 323.66, FRM",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180238",
+        "lat": 40.98089,
+        "lon": -111.89672
+      },
+      {
+        "id": 180239,
+        "cctv_id": "180239",
+        "name": "Washington Blvd / US-89 @ Riverdale Rd / SR-26, OGD",
+        "roadway": "US 89",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180239",
+        "lat": 41.2005,
+        "lon": -111.97105
+      },
+      {
+        "id": 180242,
+        "cctv_id": "180242",
+        "name": "I-15 SB @ Glover Ln / MP 322.54, FRM",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180242",
+        "lat": 40.96529,
+        "lon": -111.8915
+      },
+      {
+        "id": 180243,
+        "cctv_id": "180243",
+        "name": "I-80 WB @ 5600 W / SR-172 / MP 113.2, SLC",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180243",
+        "lat": 40.77237,
+        "lon": -112.02489
+      },
+      {
+        "id": 180245,
+        "cctv_id": "180245",
+        "name": "I-80 / Parleys Canyon WB @ East Canyon / SR-65 On-ramp / MP 133.61, SL",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180245",
+        "lat": 40.75235,
+        "lon": -111.71423
+      },
+      {
+        "id": 180246,
+        "cctv_id": "180246",
+        "name": "I-80 WB @ Kimball Jct / SR-224 / MP 144.22, SU",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180246",
+        "lat": 40.7273,
+        "lon": -111.54285
+      },
+      {
+        "id": 180247,
+        "cctv_id": "180247",
+        "name": "Riverdale Rd / SR-26 @ 900 W, RDL",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180247",
+        "lat": 41.178,
+        "lon": -112.00116
+      },
+      {
+        "id": 180248,
+        "cctv_id": "180248",
+        "name": "I-15 SB @ Summit Exit / MP 70.76, RN",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180248",
+        "lat": 37.80568,
+        "lon": -112.94198
+      },
+      {
+        "id": 180251,
+        "cctv_id": "180251",
+        "name": "I-215 W NB @ 4700 S / SR-266 / MP 15.46, TAY",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180251",
+        "lat": 40.66637,
+        "lon": -111.95225
+      },
+      {
+        "id": 180252,
+        "cctv_id": "180252",
+        "name": "I-80 EB @ 3600 W / MP 115.9, SLC",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180252",
+        "lat": 40.76381,
+        "lon": -111.97688
+      },
+      {
+        "id": 180253,
+        "cctv_id": "180253",
+        "name": "I-80 EB @ 2400 E / MP 126.82, SLC",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180253",
+        "lat": 40.71221,
+        "lon": -111.82107
+      },
+      {
+        "id": 180255,
+        "cctv_id": "180255",
+        "name": "I-80 / Parleys Canyon EB @ Milepost 132.53, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180255",
+        "lat": 40.74222,
+        "lon": -111.73273
+      },
+      {
+        "id": 180258,
+        "cctv_id": "180258",
+        "name": "I-15 SB @ 2550 S / MP 304.53, SSL",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180258",
+        "lat": 40.71547,
+        "lon": -111.90472
+      },
+      {
+        "id": 180259,
+        "cctv_id": "180259",
+        "name": "I-15 SB @ 10600 S / South Jordan Pkwy / SR-151 / MP 293.6, SJO",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180259",
+        "lat": 40.55816,
+        "lon": -111.89932
+      },
+      {
+        "id": 180260,
+        "cctv_id": "180260",
+        "name": "I-15 NB @ 4500 S / SR-266 / MP 301.71, MUR",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180260",
+        "lat": 40.67493,
+        "lon": -111.90051
+      },
+      {
+        "id": 180261,
+        "cctv_id": "180261",
+        "name": "State St / US-89 @ 1600 N, ORM",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180261",
+        "lat": 40.32648,
+        "lon": -111.70785
+      },
+      {
+        "id": 180262,
+        "cctv_id": "180262",
+        "name": "I-15 SB @ 1500 S / MP 306.11, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180262",
+        "lat": 40.73834,
+        "lon": -111.90497
+      },
+      {
+        "id": 180265,
+        "cctv_id": "180265",
+        "name": "I-15 SB @ 2900 S / MP 304, SSL",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180265",
+        "lat": 40.70819,
+        "lon": -111.90432
+      },
+      {
+        "id": 180268,
+        "cctv_id": "180268",
+        "name": "I-15 SB @ 200 N / SR-273 / MP 328.65, KAY",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180268",
+        "lat": 41.03768,
+        "lon": -111.94884
+      },
+      {
+        "id": 180269,
+        "cctv_id": "180269",
+        "name": "I-215 S EB @ State St / US-89 / MP 10.66, MUR",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180269",
+        "lat": 40.63153,
+        "lon": -111.88975
+      },
+      {
+        "id": 180270,
+        "cctv_id": "180270",
+        "name": "I-15 SB @ 3300 S / SR-171 / MP 303.45, SSL",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180270",
+        "lat": 40.69945,
+        "lon": -111.90294
+      },
+      {
+        "id": 180271,
+        "cctv_id": "180271",
+        "name": "I-15 NB @ 3300 S / SR-171 / MP 303.49, SSL",
+        "roadway": "SR 171",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180271",
+        "lat": 40.7001,
+        "lon": -111.90182
+      },
+      {
+        "id": 180273,
+        "cctv_id": "180273",
+        "name": "I-15 NB @ 5550 S / MP 300, MUR",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180273",
+        "lat": 40.65053,
+        "lon": -111.90166
+      },
+      {
+        "id": 180275,
+        "cctv_id": "180275",
+        "name": "I-80 EB @ Powderwood Rd / MP 143.46, SU",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180275",
+        "lat": 40.734545,
+        "lon": -111.553893
+      },
+      {
+        "id": 180279,
+        "cctv_id": "180279",
+        "name": "I-15 SB @ 400 N / MP 309.03, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180279",
+        "lat": 40.77805,
+        "lon": -111.91106
+      },
+      {
+        "id": 180282,
+        "cctv_id": "180282",
+        "name": "I-15 SB @ 5800 S / MP 299.7, MUR",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180282",
+        "lat": 40.64556,
+        "lon": -111.90313
+      },
+      {
+        "id": 180284,
+        "cctv_id": "180284",
+        "name": "I-80 EB @ I-215 E / MP 127.66, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180284",
+        "lat": 40.71296,
+        "lon": -111.80676
+      },
+      {
+        "id": 180287,
+        "cctv_id": "180287",
+        "name": "I-15 NB @ 4100 S / MP 302.25, MUR",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180287",
+        "lat": 40.68283,
+        "lon": -111.90188
+      },
+      {
+        "id": 180291,
+        "cctv_id": "180291",
         "name": "I-80 EB @ 300 W / MP 122.57, SSL",
         "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180159",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180291",
         "lat": 40.71721,
         "lon": -111.90048
       },
       {
-        "id": 180160,
-        "cctv_id": "180160",
-        "name": "I-80 WB @ 1900 W / MP 117.47, SLC",
+        "id": 180292,
+        "cctv_id": "180292",
+        "name": "I-80 EB @ 2000 E / MP 126.17, SLC",
         "roadway": "I-80",
-        "url": "https://www.udottraffic.utah.gov/map/Cctv/180160",
-        "lat": 40.766573,
-        "lon": -111.946683
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180292",
+        "lat": 40.71622,
+        "lon": -111.83346
+      },
+      {
+        "id": 180293,
+        "cctv_id": "180293",
+        "name": "State St / US-89 @ 2100 S / SR-201, SSL",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180293",
+        "lat": 40.72559,
+        "lon": -111.88796
+      },
+      {
+        "id": 180295,
+        "cctv_id": "180295",
+        "name": "I-80 / Parleys Canyon EB @ Milepost 135.46, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180295",
+        "lat": 40.74199,
+        "lon": -111.68416
+      },
+      {
+        "id": 180297,
+        "cctv_id": "180297",
+        "name": "I-80 EB @ State St / US-89 / MP 123.32, SSL",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180297",
+        "lat": 40.71753,
+        "lon": -111.88783
+      },
+      {
+        "id": 180298,
+        "cctv_id": "180298",
+        "name": "I-80 EB @ 2200 E / MP 126.52, SLC",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180298",
+        "lat": 40.714082,
+        "lon": -111.827532
+      },
+      {
+        "id": 180300,
+        "cctv_id": "180300",
+        "name": "I-15 NB @ 9000 S / SR-209 / MP 295.66, SND",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180300",
+        "lat": 40.58873,
+        "lon": -111.90021
+      },
+      {
+        "id": 180301,
+        "cctv_id": "180301",
+        "name": "I-15 NB @ 9800 S / MP 294.6, SND",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180301",
+        "lat": 40.57294,
+        "lon": -111.89978
+      },
+      {
+        "id": 180302,
+        "cctv_id": "180302",
+        "name": "I-15 SB @ 4500 S / SR-266 / MP 301.65, MUR",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180302",
+        "lat": 40.6739,
+        "lon": -111.90247
+      },
+      {
+        "id": 180305,
+        "cctv_id": "180305",
+        "name": "I-80 / Parleys Canyon EB @ Milepost 131.42, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180305",
+        "lat": 40.73393,
+        "lon": -111.7473
+      },
+      {
+        "id": 180306,
+        "cctv_id": "180306",
+        "name": "I-15 NB @ 5000 S / MP 301, MUR",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180306",
+        "lat": 40.66468,
+        "lon": -111.90082
+      },
+      {
+        "id": 180308,
+        "cctv_id": "180308",
+        "name": "I-80 / Parleys Canyon EB @ Milepost 136.95, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180308",
+        "lat": 40.7433,
+        "lon": -111.65681
+      },
+      {
+        "id": 180310,
+        "cctv_id": "180310",
+        "name": "I-80 / Parleys Canyon EB @ Milepost 134.93, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180310",
+        "lat": 40.74406,
+        "lon": -111.69221
+      },
+      {
+        "id": 180312,
+        "cctv_id": "180312",
+        "name": "I-15 NB @ 400 S / MP 307.79, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180312",
+        "lat": 40.76096,
+        "lon": -111.9126
+      },
+      {
+        "id": 180314,
+        "cctv_id": "180314",
+        "name": "I-80 WB @ 1200 E / Highland Dr / MP 124.9, SLC",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180314",
+        "lat": 40.72021,
+        "lon": -111.85726
+      },
+      {
+        "id": 180315,
+        "cctv_id": "180315",
+        "name": "I-15 NB @ 6600 S / MP 298.5, MDV",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180315",
+        "lat": 40.62848,
+        "lon": -111.90272
+      },
+      {
+        "id": 180317,
+        "cctv_id": "180317",
+        "name": "I-80 EB @ 4400 W / MP 114.75, SLC",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180317",
+        "lat": 40.76603,
+        "lon": -111.99647
+      },
+      {
+        "id": 180321,
+        "cctv_id": "180321",
+        "name": "I-15 SB @ 7400 S / MP 297.6, MDV",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180321",
+        "lat": 40.61589,
+        "lon": -111.90592
+      },
+      {
+        "id": 180324,
+        "cctv_id": "180324",
+        "name": "I-15 SB @ 1700 N / MP 310.93, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180324",
+        "lat": 40.80381,
+        "lon": -111.92236
+      },
+      {
+        "id": 180326,
+        "cctv_id": "180326",
+        "name": "I-80 WB @ Jeremy Ranch / MP 141.8, SU",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180326",
+        "lat": 40.7543,
+        "lon": -111.57225
+      },
+      {
+        "id": 180329,
+        "cctv_id": "180329",
+        "name": "I-80 EB @ 2800 E / MP 127.39, SL",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180329",
+        "lat": 40.71418,
+        "lon": -111.81214
+      },
+      {
+        "id": 180331,
+        "cctv_id": "180331",
+        "name": "I-215 W SB @ 450 N / MP 23.31, SLC",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180331",
+        "lat": 40.77945,
+        "lon": -111.94969
+      },
+      {
+        "id": 180333,
+        "cctv_id": "180333",
+        "name": "State St / US-89 @ 7800 S, MDV",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180333",
+        "lat": 40.60948,
+        "lon": -111.89067
+      },
+      {
+        "id": 180334,
+        "cctv_id": "180334",
+        "name": "I-80 WB @ 700 E / SR-71 / MP 124.1, SLC",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180334",
+        "lat": 40.71925,
+        "lon": -111.87157
+      },
+      {
+        "id": 180339,
+        "cctv_id": "180339",
+        "name": "I-15 SB @ 11000 S / MP 293, SJO",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180339",
+        "lat": 40.55017,
+        "lon": -111.89676
+      },
+      {
+        "id": 180341,
+        "cctv_id": "180341",
+        "name": "I-80 EB @ Wendover / UT MP -1.4 / NV MP 409.25, WEN",
+        "roadway": "I-80",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180341",
+        "lat": 40.7395,
+        "lon": -114.05926
+      },
+      {
+        "id": 180343,
+        "cctv_id": "180343",
+        "name": "State St / US-89 / Minuteman Dr @ 12300 S / SR-71, DPR",
+        "roadway": "US 89",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180343",
+        "lat": 40.52692,
+        "lon": -111.88881
+      },
+      {
+        "id": 180350,
+        "cctv_id": "180350",
+        "name": "I-15 SB @ 1000 N / MP 310.2, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180350",
+        "lat": 40.7938,
+        "lon": -111.91761
+      },
+      {
+        "id": 180352,
+        "cctv_id": "180352",
+        "name": "State St / US-89 @ 800 S, ORM",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180352",
+        "lat": 40.28235,
+        "lon": -111.68865
+      },
+      {
+        "id": 180355,
+        "cctv_id": "180355",
+        "name": "Wall Ave / SR-204 @ 12th St / SR-39, OGD",
+        "roadway": "SR 204",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180355",
+        "lat": 41.24417,
+        "lon": -111.97832
+      },
+      {
+        "id": 180356,
+        "cctv_id": "180356",
+        "name": "State St / US-89 @ Center St, ORM",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180356",
+        "lat": 40.29713,
+        "lon": -111.69435
+      },
+      {
+        "id": 180358,
+        "cctv_id": "180358",
+        "name": "I-15 SB @ Center St / MP 313.73, NSL",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180358",
+        "lat": 40.84219,
+        "lon": -111.91578
+      },
+      {
+        "id": 180360,
+        "cctv_id": "180360",
+        "name": "500 W / State St / US-89 @ Cougar Blvd / Columbia Ln / 1230 N, PVO",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180360",
+        "lat": 40.25103,
+        "lon": -111.66764
+      },
+      {
+        "id": 180365,
+        "cctv_id": "180365",
+        "name": "I-15 SB @ 650 S / MP 269.87, ORM",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180365",
+        "lat": 40.28539,
+        "lon": -111.72604
+      },
+      {
+        "id": 180368,
+        "cctv_id": "180368",
+        "name": "Riverdale Rd / SR-26 @ 300 W, RDL",
+        "roadway": "SR 26",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180368",
+        "lat": 41.18869,
+        "lon": -111.98313
+      },
+      {
+        "id": 180374,
+        "cctv_id": "180374",
+        "name": "I-15 NB @ 1400 N / SR-75 / MP 261.83, SPV",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180374",
+        "lat": 40.18842,
+        "lon": -111.64493
+      },
+      {
+        "id": 180375,
+        "cctv_id": "180375",
+        "name": "I-15 NB @ 500 S / MP 273.04, LDN",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180375",
+        "lat": 40.32887,
+        "lon": -111.73539
+      },
+      {
+        "id": 180377,
+        "cctv_id": "180377",
+        "name": "State St / US-89 @ 1720 N / Grandview Ln, PVO",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180377",
+        "lat": 40.256555,
+        "lon": -111.672282
+      },
+      {
+        "id": 180382,
+        "cctv_id": "180382",
+        "name": "State St / US-89 @ 1600 S, ORM",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180382",
+        "lat": 40.26785,
+        "lon": -111.68246
+      },
+      {
+        "id": 180385,
+        "cctv_id": "180385",
+        "name": "Harrison Blvd / 1200 E / SR-203 @ 24th St, OGD",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180385",
+        "lat": 41.22244,
+        "lon": -111.94817
+      },
+      {
+        "id": 180391,
+        "cctv_id": "180391",
+        "name": "I-15 SB @ 2100 N / MP 321.7, CVL",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180391",
+        "lat": 40.948425,
+        "lon": -111.891659
+      },
+      {
+        "id": 180395,
+        "cctv_id": "180395",
+        "name": "I-15 @ 10000 N / MP 377.93, TRE",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180395",
+        "lat": 41.69023,
+        "lon": -112.16188
+      },
+      {
+        "id": 180398,
+        "cctv_id": "180398",
+        "name": "I-15 SB @ Parrish Ln / 400 N / SR-105 / MP 319.51, CVL",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180398",
+        "lat": 40.9211,
+        "lon": -111.89134
+      },
+      {
+        "id": 180400,
+        "cctv_id": "180400",
+        "name": "I-15 SB @ 2300 N / Warm Springs Rd / MP 311.34, SLC",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180400",
+        "lat": 40.80965,
+        "lon": -111.92456
+      },
+      {
+        "id": 180401,
+        "cctv_id": "180401",
+        "name": "I-15 SB @ 2600 S  / SR-93 / MP 315.24, WXS",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180401",
+        "lat": 40.86144,
+        "lon": -111.90256
+      },
+      {
+        "id": 180405,
+        "cctv_id": "180405",
+        "name": "I-15 NB @ 200 S / MP 356.35, WIL",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180405",
+        "lat": 41.40512,
+        "lon": -112.04756
+      },
+      {
+        "id": 180406,
+        "cctv_id": "180406",
+        "name": "Washington Blvd / US-89 @ 12th St / SR-39, OGD",
+        "roadway": "US 89",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180406",
+        "lat": 41.24422,
+        "lon": -111.96995
+      },
+      {
+        "id": 180407,
+        "cctv_id": "180407",
+        "name": "Washington Blvd / US-89 @ 24th St / SR-53, OGD",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180407",
+        "lat": 41.22276,
+        "lon": -111.97038
+      },
+      {
+        "id": 180410,
+        "cctv_id": "180410",
+        "name": "State St / US-89 @ 4500 S / SR-266, MUR",
+        "roadway": "Unknown",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180410",
+        "lat": 40.6743,
+        "lon": -111.88826
+      },
+      {
+        "id": 180415,
+        "cctv_id": "180415",
+        "name": "I-15 NB @ University Ave / US-189 / 1860 S / MP 263.4, PVO",
+        "roadway": "I-15",
+        "url": "https://www.udottraffic.utah.gov/map/Cctv/180415",
+        "lat": 40.20852,
+        "lon": -111.65896
       }
     ],
     "signs": [
@@ -5570,7 +5570,7 @@
         "name": "I-15 NB @ 600 S / MP 255, SPF",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nUNIV PKWY\t13min\nSLC\t46min"
+          "TIME TO\nUNIV PKWY\t13min\nSLC\t56min"
         ],
         "lat": 40.104442,
         "lon": -111.680033
@@ -5588,7 +5588,7 @@
         "name": "I-15 SB @ 350 N / MP 308.92, SLC",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nAIRPORT\t5min\n7200 S\t10min"
+          "TIME TO\nAIRPORT\t5min\n7200 S\t11min"
         ],
         "lat": 40.776706,
         "lon": -111.910922
@@ -5615,7 +5615,7 @@
         "name": "I-80 WB @ 3400 W / MP 116.21, SLC",
         "roadway": "I-80",
         "messages": [
-          "TOOELE\nVIA I-80\t18min\nVIA SR-201\t26min"
+          "TOOELE\nVIA I-80\t18min\nVIA SR-201\t28min"
         ],
         "lat": 40.765981,
         "lon": -111.970596
@@ -5633,7 +5633,7 @@
         "name": "I-80 WB @ Lake Point / MP 100, TE",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nWENDOVER\t1hr 19min"
+          "CRASH\nSB   SR-36   AT   3100 N\nEXPECT  DELAY"
         ],
         "lat": 40.709873,
         "lon": -112.24946
@@ -5642,7 +5642,7 @@
         "name": "I-80 WB @ MP 105.5, SL",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nTOOELE\t10min\nWENDOVER\t1hr 23min"
+          "TIME TO\nTOOELE\t10min"
         ],
         "lat": 40.757853,
         "lon": -112.168192
@@ -5678,7 +5678,7 @@
         "name": "I-15 NB @ 15400 S / MP 287.23, DPR",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBANGERTER\t3min\n10600 S\t6min"
+          "TIME TO\nBANGERTER\t3min\n10600 S\t7min"
         ],
         "lat": 40.471452,
         "lon": -111.908017
@@ -5687,7 +5687,7 @@
         "name": "I-15 NB @ 1600 N / MP 267.37, PVO",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nPG BLVD\t8min\nTIMP HWY\t15min"
+          "TIME TO\nPG BLVD\t11min\nTIMP HWY\t18min"
         ],
         "lat": 40.256307,
         "lon": -111.700179
@@ -5705,7 +5705,7 @@
         "name": "I-15 NB @ 2700 S / MP 54.1, RN",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBEAVER CITY     \t45min\nFILLMORE CTY \t1hr 24min"
+          "TIME TO\nBEAVER CITY     \t46min\nFILLMORE CTY \t1hr 26min"
         ],
         "lat": 37.627782,
         "lon": -113.119951
@@ -5714,7 +5714,7 @@
         "name": "I-15 NB @ 3200 N / MP 350.3, PLV",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nTREMONTON\t23min\nBRIGHAM CY\t10min"
+          "TIME TO\nTREMONTON\t24min\nBRIGHAM CY\t10min"
         ],
         "lat": 41.320558,
         "lon": -112.026625
@@ -5732,7 +5732,7 @@
         "name": "I-15 NB @ 800 S / MP 327.4, KAY",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nANTELOPE DR\t6min\nOGDEN 31 ST\t16min"
+          "TIME TO\nANTELOPE DR\t5min\nOGDEN 31 ST\t15min"
         ],
         "lat": 41.021291,
         "lon": -111.941915
@@ -5741,7 +5741,7 @@
         "name": "I-15 NB @ I-70 / Cove Fort / MP 130.15, BV",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nRICHFIELD\t32min\nFILLMORE\t27min"
+          "TIME TO\nRICHFIELD\t33min\nFILLMORE\t27min"
         ],
         "lat": 38.560146,
         "lon": -112.60467
@@ -5750,7 +5750,7 @@
         "name": "I-15 SB @ 11200 S / MP 292.82, SJO",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBANGERTER\t3min\nTIMP HWY\t8min"
+          "TIME TO\nBANGERTER\t5min\nTIMP HWY\t11min"
         ],
         "lat": 40.548522,
         "lon": -111.896423
@@ -5786,7 +5786,7 @@
         "name": "I-15 SB @ 300 S / MP 356.28, WIL",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\n12TH ST\t10min\nANTELOPE DR\t20min"
+          "TIME TO\n12TH ST\t10min\nANTELOPE DR\t21min"
         ],
         "lat": 41.403692,
         "lon": -112.048316
@@ -5795,7 +5795,7 @@
         "name": "I-80 EB @ 400 E / MP 123.7, SSL",
         "roadway": "I-80",
         "messages": [
-          "U OF U\nVIA 700 E\t10min\nVIA FOOTHILL\t13min"
+          "U OF U\nVIA 700 E\t12min\nVIA FOOTHILL\t13min"
         ],
         "lat": 40.717777,
         "lon": -111.880924
@@ -5850,7 +5850,7 @@
         "name": "I-15 NB @ 8050 S / MP 296.85, MDV",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nI-80 EAST\t8min\nAIRPORT\t14min"
+          "TIME TO\nI-80 EAST\t8min\nAIRPORT\t18min"
         ],
         "lat": 40.603771,
         "lon": -111.904463
@@ -5868,7 +5868,7 @@
         "name": "I-15 SB @ Milepost 246.48, STQ",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nNEPHI\t17min\nST GEORGE\t3hr 8min"
+          "TIME TO\nNEPHI\t17min\nST GEORGE\t3hr 10min"
         ],
         "lat": 39.997945,
         "lon": -111.763864
@@ -5877,7 +5877,7 @@
         "name": "i-15 SB @ Milepost 39.1, WN",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nST GEORGE\t24min\nLAS VEGAS\t1hr 56min"
+          "TIME TO\nST GEORGE\t25min\nLAS VEGAS\t1hr 56min"
         ],
         "lat": 37.454147,
         "lon": -113.22853
@@ -5958,7 +5958,7 @@
         "name": "I-15 SB @ I-70 / Cove Fort / MP 135.25, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t1hr \nST GEORGE\t1hr 39min"
+          "TIME TO\nCEDAR CITY\t1hr \nST GEORGE\t1hr 38min"
         ],
         "lat": 38.600974,
         "lon": -112.608983
@@ -5976,7 +5976,7 @@
         "name": "I-15 SB @ 800 N / MP 364.92, BRC",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nOGDEN 12 ST\t16min\nSLC\t43min"
+          "TIME TO\nOGDEN 12 ST\t16min\nSLC\t45min"
         ],
         "lat": 41.520313,
         "lon": -112.065365
@@ -5985,8 +5985,8 @@
         "name": "I-15 SB @ Beaver / MP 113.3, BV",
         "roadway": "I-15",
         "messages": [
-          "CEDAR CITY\n45min",
-          "ST GEORGE\n1hr 24min"
+          "CEDAR CITY\n46min",
+          "ST GEORGE\n1hr 25min"
         ],
         "lat": 38.312656,
         "lon": -112.654862
@@ -5995,7 +5995,7 @@
         "name": "I-15 SB @ Scipio / MP 190.66, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nFILLMORE\t19min\nCEDAR CITY\t1hr 43min"
+          "TIME TO\nFILLMORE\t19min\nCEDAR CITY\t1hr 45min"
         ],
         "lat": 39.280265,
         "lon": -112.094556
@@ -6004,7 +6004,7 @@
         "name": "I-80 WB @ Jeremy Ranch / MP 142.93, SU",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nSALT LAKE CITY.  \t15min\nAIRPORT.         \t26min"
+          "TIME TO\nSALT LAKE CITY.  \t15min\nAIRPORT.         \t30min"
         ],
         "lat": 40.741126,
         "lon": -111.559056
@@ -6022,7 +6022,7 @@
         "name": "I-15 NB @ Milepost 246.48, STQ",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nPROVO\t17min\nSLC\t56min"
+          "TIME TO\nPROVO\t17min\nSLC\t1hr 4min"
         ],
         "lat": 39.997945,
         "lon": -111.762672
@@ -6031,7 +6031,7 @@
         "name": "I-15 SB @ 950 N / MP 280.8, LHI",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nPG BLVD\t5min"
+          "TIME TO\nPG BLVD\t6min"
         ],
         "lat": 40.398915,
         "lon": -111.847431
@@ -6040,7 +6040,7 @@
         "name": "I-15 NB @ Fillmore / MP 161.43, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nNEPHI\t50min\nPROVO\t1hr 21min"
+          "TIME TO\nNEPHI\t48min\nPROVO\t1hr 20min"
         ],
         "lat": 38.931807,
         "lon": -112.365068
@@ -6078,7 +6078,7 @@
         "name": "I-15 NB @ Beaver / MP 106, BV",
         "roadway": "I-15",
         "messages": [
-          "I-70\n19min"
+          "I-70\n21min"
         ],
         "lat": 38.209103,
         "lon": -112.646606
@@ -6087,7 +6087,7 @@
         "name": "I-15 NB @ Milepost 90.05, RN",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBEAVER\t18min\nRICHFIELD\t1hr 5min"
+          "TIME TO\nBEAVER\t18min\nRICHFIELD\t1hr 6min"
         ],
         "lat": 38.017388,
         "lon": -112.717684
@@ -6114,7 +6114,7 @@
         "name": "I-15 NB @ 9800 S / MP 294.59, SND",
         "roadway": "I-15",
         "messages": [
-          "AIRPORT\nVIA I-215\t16min\nVIA I-15\t18min"
+          "AIRPORT\nVIA I-215\t17min\nVIA I-15\t20min"
         ],
         "lat": 40.571166,
         "lon": -111.899561
@@ -6123,7 +6123,7 @@
         "name": "I-15 NB @ Milepos 24.35, LED",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t25min\nBEAVER\t1hr 6min"
+          "TIME TO\nCEDAR CITY\t25min\nBEAVER\t1hr 7min"
         ],
         "lat": 37.244814,
         "lon": -113.351955
@@ -6150,7 +6150,7 @@
         "name": "I-15 NB @ 4000 S / MP 340.76, RDL",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\n12TH ST\t5min\n2700 N\t9min"
+          "TIME TO\n12TH ST\t4min\n2700 N\t8min"
         ],
         "lat": 41.190539,
         "lon": -112.003726
@@ -6186,7 +6186,7 @@
         "name": "I-15 NB @ 5000 S / MP 300.98, MUR",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\n600 S\t6min\nAIRPORT\t11min"
+          "TIME TO\n600 S\t10min\nAIRPORT\t15min"
         ],
         "lat": 40.662215,
         "lon": -111.898744
@@ -6195,7 +6195,7 @@
         "name": "I-15 SB @ 4800 S / MP 301.15, MUR",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBANGERTER HWY\t13min\nTIMP HWY\t18min"
+          "TIME TO\nBANGERTER HWY\t13min\nTIMP HWY\t20min"
         ],
         "lat": 40.667325,
         "lon": -111.901867
@@ -6204,7 +6204,7 @@
         "name": "I-15 SB @ 600 S / MP 307.49, SLC",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\n9000 S\t12min\nBANGERTER\t18min"
+          "TIME TO\n9000 S\t14min\nBANGERTER\t21min"
         ],
         "lat": 40.756425,
         "lon": -111.913377
@@ -6213,7 +6213,7 @@
         "name": "I-15 SB @ 8200 S / MP 296.64, MDV",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBANGERTER\t6min\nTIMP HWY\t11min"
+          "TIME TO\nBANGERTER\t6min\nTIMP HWY\t12min"
         ],
         "lat": 40.601832,
         "lon": -111.904506
@@ -6240,7 +6240,7 @@
         "name": "I-80 EB @ 1200 W / MP 118.45, SLC",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nPARK CITY\t22min\nLAS VEGAS\t5hr 31min"
+          "TIME TO\nPARK CITY\t22min\nLAS VEGAS\t5hr 39min"
         ],
         "lat": 40.764267,
         "lon": -111.925753
@@ -6249,7 +6249,7 @@
         "name": "I-80 EB @ 3400 W / MP 116.21, SLC",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nOGDEN\t39min\nPROVO\t36min"
+          "TIME TO\nOGDEN\t38min\nPROVO\t45min"
         ],
         "lat": 40.764258,
         "lon": -111.969265
@@ -6258,7 +6258,7 @@
         "name": "I-80 EB @ Lake Point / MP 100, TE",
         "roadway": "I-80",
         "messages": [
-          "SLC\nI-80\t17min\nSR-201\t23min"
+          "SLC\nI-80\t17min\nSR-201\t24min"
         ],
         "lat": 40.708197,
         "lon": -112.248065
@@ -6276,7 +6276,7 @@
         "name": "I-80 WB @ 1700 E / MP 125.69, SLC",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nAIRPORT\t10min\nBANGERTER\t18min"
+          "TIME TO\nAIRPORT\t12min\nBANGERTER\t21min"
         ],
         "lat": 40.719355,
         "lon": -111.842494
@@ -6285,7 +6285,7 @@
         "name": "I-80 WB @ Mountain Dell / MP 134.54, SL",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nI-215\t6min\nAIRPORT\t18min"
+          "TIME TO\nI-215\t6min\nAIRPORT\t20min"
         ],
         "lat": 40.748347,
         "lon": -111.696844
@@ -6303,7 +6303,7 @@
         "name": "I-15 NB @ 1100 S / MP 333.54, CFD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\n5600 S\t5min\n31 ST\t9min"
+          "TIME TO\n5600 S\t5min\n31 ST\t8min"
         ],
         "lat": 41.097949,
         "lon": -111.998105
@@ -6339,7 +6339,7 @@
         "name": "I-80 EB @ 1900 E / MP 126, SLC",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nU OF U\t7min\nPARK CITY\t16min"
+          "TIME TO\nU OF U\t8min\nPARK CITY\t16min"
         ],
         "lat": 40.716883,
         "lon": -111.836614
@@ -6349,7 +6349,7 @@
         "roadway": "I-80",
         "messages": [
           "TO PARK CITY SR248\nVIA KIMBALL JCT\n10min",
-          "TO PARK CITY SR248\nVIA US-40\n13min"
+          "TO PARK CITY SR248\nVIA US-40\n12min"
         ],
         "lat": 40.744542,
         "lon": -111.563208
@@ -6403,7 +6403,7 @@
         "name": "I-15 NB @ 4000 S / MP 302.45, SL",
         "roadway": "I-15",
         "messages": [
-          "AIRPORT\nVIA I-80\t9min\nVIA SR-201\t11min"
+          "AIRPORT\nVIA I-80\t13min\nVIA SR-201\t13min"
         ],
         "lat": 40.685031,
         "lon": -111.902124
@@ -6431,7 +6431,7 @@
         "name": "I-80 WB @ Echo Canyon / Rest Stop / MP 170.44, SU",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nPARK CITY\t24min\nOGDEN\t47min"
+          "TIME TO\nPARK CITY\t24min\nOGDEN\t42min"
         ],
         "lat": 41.004062,
         "lon": -111.385188
@@ -6449,7 +6449,7 @@
         "name": "I-15 NB @1100 N / MP 320.42, CVL",
         "roadway": "I-15",
         "messages": [
-          "ANTELOPE DR\nVIA I-15\t27min\nVIA US-89\t11min",
+          "ANTELOPE DR\nVIA I-15\t25min\nVIA US-89\t11min",
           "ANTELOPE DR\n\nVIA SR-177\t15min"
         ],
         "lat": 40.929596,
@@ -6468,7 +6468,7 @@
         "name": "I-15 NB @ Milepost 0.28, STG",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nZION PARK\t56min\nCEDAR CITY\t46min"
+          "TIME TO\nZION PARK\t58min\nCEDAR CITY\t47min"
         ],
         "lat": 37.004178,
         "lon": -113.618146
@@ -6531,7 +6531,7 @@
         "name": "I-15 NB @ 200 S / MP 356.43, WIL",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nLOGAN\t36min\nBEAR LAKE\t1hr 32min"
+          "TIME TO\nLOGAN\t38min\nBEAR LAKE\t1hr 33min"
         ],
         "lat": 41.405993,
         "lon": -112.048637
@@ -6559,7 +6559,7 @@
         "name": "I-15 SB @ 3900 S / MP 302.57, SSL",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBANGERTER HWY\t14min\nTIMP HWY\t19min"
+          "TIME TO\nBANGERTER HWY\t16min\nTIMP HWY\t22min"
         ],
         "lat": 40.687537,
         "lon": -111.903283
@@ -6568,7 +6568,7 @@
         "name": "I-15 NB @ 11450 S / MP 292.46, DPR",
         "roadway": "I-15",
         "messages": [
-          "AIRPORT\nVIA I-215\t18min\nVIA I-15\t18min"
+          "AIRPORT\nVIA I-215\t19min\nVIA I-15\t19min"
         ],
         "lat": 40.542126,
         "lon": -111.893833
@@ -6577,7 +6577,7 @@
         "name": "I-15 NB @ 1300 S / MP 306.41, SLC",
         "roadway": "I-15",
         "messages": [
-          "LAYTON\nVIA I-15\t21min\nVIA LEGACY\t24min"
+          "LAYTON\nVIA I-15\t22min\nVIA LEGACY\t24min"
         ],
         "lat": 40.74264,
         "lon": -111.903948
@@ -6589,21 +6589,21 @@
         "roadway": "",
         "lat": 40.6371,
         "lon": -111.905,
-        "air_temp": "36.06",
-        "surface_temp": "39.7",
+        "air_temp": "35.73",
+        "surface_temp": "39.9",
         "surface_status": "Dry",
-        "wind_speed": "5.45",
-        "wind_gust": "7.89"
+        "wind_speed": "3.80",
+        "wind_gust": "6.36"
       },
       {
         "station": "I-15 @ Alpine Pt of Mtn",
         "roadway": "",
         "lat": 40.4497,
         "lon": -111.9116,
-        "air_temp": "31.36",
-        "surface_temp": "34.9",
+        "air_temp": "31.48",
+        "surface_temp": "34.5",
         "surface_status": "Dry",
-        "wind_speed": "6.86",
+        "wind_speed": "7.22",
         "wind_gust": "8.99"
       },
       {
@@ -6611,88 +6611,88 @@
         "roadway": "",
         "lat": 38.6358,
         "lon": -112.6101,
-        "air_temp": "32.10",
-        "surface_temp": "37.4",
+        "air_temp": "32.00",
+        "surface_temp": "36.7",
         "surface_status": "Dry",
-        "wind_speed": "7.31",
-        "wind_gust": "9.21"
+        "wind_speed": "4.34",
+        "wind_gust": "6.58"
       },
       {
         "station": "I-80 @ Grassy",
         "roadway": "",
         "lat": 40.7616,
         "lon": -113.0104,
-        "air_temp": "34.11",
-        "surface_temp": "39.6",
+        "air_temp": "34.75",
+        "surface_temp": "39.4",
         "surface_status": "Dry",
-        "wind_speed": "5.08",
-        "wind_gust": "5.70"
+        "wind_speed": "3.76",
+        "wind_gust": "5.26"
       },
       {
         "station": "I-80 @ Lakepoint",
         "roadway": "",
         "lat": 40.6924,
         "lon": -112.2644,
-        "air_temp": "37.07",
-        "surface_temp": "38.8",
+        "air_temp": "37.05",
+        "surface_temp": "38.7",
         "surface_status": "Dry",
-        "wind_speed": "3.58",
-        "wind_gust": "6.80"
+        "wind_speed": "4.26",
+        "wind_gust": "5.70"
       },
       {
         "station": "I-15 @ Centerville",
         "roadway": "",
         "lat": 40.9497,
         "lon": -111.8916,
-        "air_temp": "37.98",
-        "surface_temp": "38.5",
+        "air_temp": "37.32",
+        "surface_temp": "38.8",
         "surface_status": "Dry",
-        "wind_speed": "2.85",
-        "wind_gust": "7.23"
+        "wind_speed": "2.06",
+        "wind_gust": "3.95"
       },
       {
         "station": "I-15 @ MP 200 Sevier River",
         "roadway": "",
         "lat": 39.4097,
         "lon": -112.0517,
-        "air_temp": "34.71",
-        "surface_temp": "37",
+        "air_temp": "34.40",
+        "surface_temp": "36.7",
         "surface_status": "Dry",
-        "wind_speed": "3.58",
-        "wind_gust": "6.80"
+        "wind_speed": "2.66",
+        "wind_gust": "6.36"
       },
       {
         "station": "I-15 @ Plymouth",
         "roadway": "",
         "lat": 41.8861,
         "lon": -112.1692,
-        "air_temp": "30.20",
-        "surface_temp": "32",
-        "surface_status": "Dry",
-        "wind_speed": "3.35",
-        "wind_gust": "4.82"
+        "air_temp": "30.56",
+        "surface_temp": "32.2",
+        "surface_status": "Damp",
+        "wind_speed": "3.74",
+        "wind_gust": "7.45"
       },
       {
         "station": "I-15 @ Tremonton",
         "roadway": "",
         "lat": 41.6904,
         "lon": -112.1629,
-        "air_temp": "30.64",
+        "air_temp": "30.89",
         "surface_temp": "31.3",
         "surface_status": "Damp",
-        "wind_speed": "2.82",
-        "wind_gust": "5.70"
+        "wind_speed": "4.80",
+        "wind_gust": "8.33"
       },
       {
         "station": "I-15 @ Willard POE",
         "roadway": "",
         "lat": 41.4402,
         "lon": -112.0564,
-        "air_temp": "31.74",
-        "surface_temp": "34.3",
+        "air_temp": "31.94",
+        "surface_temp": "33.6",
         "surface_status": "Dry",
-        "wind_speed": "1.77",
-        "wind_gust": "6.14"
+        "wind_speed": "0.37",
+        "wind_gust": "5.04"
       },
       {
         "station": "I-15 @ Bluffdale",
@@ -6710,131 +6710,131 @@
         "roadway": "",
         "lat": 37.4821,
         "lon": -113.22,
-        "air_temp": "40.72",
-        "surface_temp": "42.1",
+        "air_temp": "40.37",
+        "surface_temp": "41.5",
         "surface_status": "Dry",
-        "wind_speed": "23.12",
-        "wind_gust": "28.50"
+        "wind_speed": "16.60",
+        "wind_gust": "25.87"
       },
       {
         "station": "I-15 @ Scipio Summit",
         "roadway": "",
         "lat": 39.2033,
         "lon": -112.1734,
-        "air_temp": "30.58",
-        "surface_temp": "35.6",
+        "air_temp": "30.18",
+        "surface_temp": "34.5",
         "surface_status": "Dry",
-        "wind_speed": "5.77",
-        "wind_gust": "8.33"
+        "wind_speed": "5.16",
+        "wind_gust": "8.11"
       },
       {
         "station": "I-80 @ Wendover POE",
         "roadway": "",
         "lat": 40.746,
         "lon": -113.9908,
-        "air_temp": "37.39",
+        "air_temp": "36.55",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "3.87",
-        "wind_gust": "5.70"
+        "wind_speed": "3.45",
+        "wind_gust": "3.95"
       },
       {
         "station": "I-80 @ Parleys Summit",
         "roadway": "",
         "lat": 40.7528,
         "lon": -111.6248,
-        "air_temp": "27.71",
+        "air_temp": "27.84",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "10.10",
-        "wind_gust": "15.65"
+        "wind_speed": "8.24",
+        "wind_gust": "12.30"
       },
       {
         "station": "I-80 @ Kimball Jct",
         "roadway": "",
         "lat": 40.7275,
         "lon": -111.5426,
-        "air_temp": "30.95",
-        "surface_temp": "33.3",
+        "air_temp": "29.94",
+        "surface_temp": "32",
         "surface_status": "Damp",
-        "wind_speed": "7.37",
-        "wind_gust": "14.91"
+        "wind_speed": "6.61",
+        "wind_gust": "12.06"
       },
       {
         "station": "I-84 @ MP 14 Chaulk Hill",
         "roadway": "",
         "lat": 41.9113,
         "lon": -112.6052,
-        "air_temp": "28.14",
-        "surface_temp": "30.7",
+        "air_temp": "28.02",
+        "surface_temp": "30.4",
         "surface_status": "Dry",
-        "wind_speed": "4.84",
-        "wind_gust": "6.58"
+        "wind_speed": "5.70",
+        "wind_gust": "9.86"
       },
       {
         "station": "I-84 @ Weber Canyon",
         "roadway": "",
         "lat": 41.1379,
         "lon": -111.8868,
-        "air_temp": "30.40",
-        "surface_temp": "33.3",
+        "air_temp": "30.21",
+        "surface_temp": "33.1",
         "surface_status": "Damp",
-        "wind_speed": "5.09",
-        "wind_gust": "8.11"
+        "wind_speed": "5.31",
+        "wind_gust": "8.55"
       },
       {
         "station": "I-80 @ mp 78",
         "roadway": "",
         "lat": 40.7404,
         "lon": -112.624,
-        "air_temp": "37.77",
+        "air_temp": "37.34",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "2.57",
-        "wind_gust": "5.26"
+        "wind_speed": "4.92",
+        "wind_gust": "7.01"
       },
       {
         "station": "I-84 @ MP 112 Devils Slide",
         "roadway": "",
         "lat": 41.06194,
         "lon": -111.5477,
-        "air_temp": "31.92",
-        "surface_temp": "33.4",
+        "air_temp": "31.62",
+        "surface_temp": "33.1",
         "surface_status": "Dry",
-        "wind_speed": "1.75",
-        "wind_gust": "2.85"
+        "wind_speed": "2.84",
+        "wind_gust": "5.48"
       },
       {
         "station": "I-15 @ Beaver Ridge",
         "roadway": "",
         "lat": 38.14989,
         "lon": -112.61045,
-        "air_temp": "32.71",
-        "surface_temp": "39.4",
+        "air_temp": "32.13",
+        "surface_temp": "37.6",
         "surface_status": "Dry",
-        "wind_speed": "10.34",
-        "wind_gust": "18.19"
+        "wind_speed": "8.31",
+        "wind_gust": "17.76"
       },
       {
         "station": "Riverdale Rd",
         "roadway": "",
         "lat": 41.1748,
         "lon": -112.0092,
-        "air_temp": "34.44",
-        "surface_temp": "35.1",
+        "air_temp": "34.64",
+        "surface_temp": "35.8",
         "surface_status": "Wet",
-        "wind_speed": "2.90",
-        "wind_gust": "4.38"
+        "wind_speed": "1.47",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-15 @ Wildcat Ridge",
         "roadway": "",
         "lat": 38.4212,
         "lon": -112.6492,
-        "air_temp": "33.12",
+        "air_temp": "33.04",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "8.46",
+        "wind_speed": "7.36",
         "wind_gust": "14.03"
       },
       {
@@ -6842,132 +6842,132 @@
         "roadway": "",
         "lat": 38.5771,
         "lon": -112.6038,
-        "air_temp": "34.19",
-        "surface_temp": "36.7",
+        "air_temp": "33.54",
+        "surface_temp": "36",
         "surface_status": "Dry",
-        "wind_speed": "5.79",
-        "wind_gust": "8.11"
+        "wind_speed": "5.21",
+        "wind_gust": "9.43"
       },
       {
         "station": "I-15 @ MP 169",
         "roadway": "",
         "lat": 39.0202,
         "lon": -112.3047,
-        "air_temp": "34.45",
-        "surface_temp": "37.6",
+        "air_temp": "34.20",
+        "surface_temp": "37.2",
         "surface_status": "Dry",
-        "wind_speed": "1.09",
-        "wind_gust": "3.07"
+        "wind_speed": "0.00",
+        "wind_gust": "0.00"
       },
       {
         "station": "I-15 @ Paragonah",
         "roadway": "",
         "lat": 37.9292,
         "lon": -112.7657,
-        "air_temp": "37.94",
-        "surface_temp": "38.3",
+        "air_temp": "37.22",
+        "surface_temp": "37.2",
         "surface_status": "Dry",
-        "wind_speed": "9.21",
-        "wind_gust": "12.71"
+        "wind_speed": "6.79",
+        "wind_gust": "10.52"
       },
       {
         "station": "I-80 @ MP 68 West Delle",
         "roadway": "",
         "lat": 40.7729,
         "lon": -112.801,
-        "air_temp": "38.29",
+        "air_temp": "37.47",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "3.18",
-        "wind_gust": "5.70"
+        "wind_speed": "8.21",
+        "wind_gust": "10.30"
       },
       {
         "station": "I-80 @ MP 136 Lambs Canyon WB",
         "roadway": "",
         "lat": 40.7397,
         "lon": -111.673,
-        "air_temp": "30.92",
-        "surface_temp": "32.5",
+        "air_temp": "30.38",
+        "surface_temp": "31.3",
         "surface_status": "Dry",
-        "wind_speed": "2.82",
-        "wind_gust": "5.92"
+        "wind_speed": "2.01",
+        "wind_gust": "3.95"
       },
       {
         "station": "I-15 @ MP 398 Portage",
         "roadway": "",
         "lat": 41.9675,
         "lon": -112.1808,
-        "air_temp": "30.67",
-        "surface_temp": "32.4",
+        "air_temp": "30.72",
+        "surface_temp": "32.2",
         "surface_status": "Dry",
-        "wind_speed": "3.82",
-        "wind_gust": "6.36"
+        "wind_speed": "3.93",
+        "wind_gust": "7.67"
       },
       {
         "station": "I-15 @ MP 62.5 North Cedar City",
         "roadway": "",
         "lat": 37.7275,
         "lon": -113.0511,
-        "air_temp": "38.03",
+        "air_temp": "37.59",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "20.56",
-        "wind_gust": "24.33"
+        "wind_speed": "13.20",
+        "wind_gust": "26.52"
       },
       {
         "station": "I-84 @ MP 108 Taggarts WB",
         "roadway": "",
         "lat": 41.0534,
         "lon": -111.599,
-        "air_temp": "30.89",
-        "surface_temp": "33.6",
+        "air_temp": "30.61",
+        "surface_temp": "33.1",
         "surface_status": "Dry",
-        "wind_speed": "5.38",
-        "wind_gust": "6.80"
+        "wind_speed": "4.73",
+        "wind_gust": "7.89"
       },
       {
         "station": "I-15 @ MP 37 Ash Creek",
         "roadway": "",
         "lat": 37.4116,
         "lon": -113.2348,
-        "air_temp": "42.88",
-        "surface_temp": "43.2",
+        "air_temp": "42.59",
+        "surface_temp": "42.6",
         "surface_status": "Dry",
-        "wind_speed": "13.73",
-        "wind_gust": "26.08"
+        "wind_speed": "13.91",
+        "wind_gust": "25.65"
       },
       {
         "station": "I-15 @ MP 333 Antelope Drive",
         "roadway": "",
         "lat": 41.09,
         "lon": -111.9906,
-        "air_temp": "35.20",
-        "surface_temp": "38.3",
+        "air_temp": "34.92",
+        "surface_temp": "37.2",
         "surface_status": "Damp",
-        "wind_speed": "1.78",
-        "wind_gust": "4.16"
+        "wind_speed": "3.15",
+        "wind_gust": "3.73"
       },
       {
         "station": "I-15 @ MP 140 Baker Canyon NB",
         "roadway": "",
         "lat": 38.682,
         "lon": -112.597,
-        "air_temp": "34.91",
-        "surface_temp": "37",
+        "air_temp": "34.44",
+        "surface_temp": "36.1",
         "surface_status": "Dry",
-        "wind_speed": "1.74",
-        "wind_gust": "4.16"
+        "wind_speed": "3.39",
+        "wind_gust": "5.04"
       },
       {
         "station": "I-80 @ MP 134 East Canyon WB",
         "roadway": "",
         "lat": 40.75182,
         "lon": -111.71386,
-        "air_temp": "33.27",
-        "surface_temp": "34.5",
+        "air_temp": "32.66",
+        "surface_temp": "33.6",
         "surface_status": "Damp",
-        "wind_speed": "4.01",
-        "wind_gust": "7.23"
+        "wind_speed": "7.19",
+        "wind_gust": "8.55"
       },
       {
         "station": "I-80 @ MP 142 Jeremy Ranch",
@@ -6975,7 +6975,7 @@
         "lat": 40.75317,
         "lon": -111.5718,
         "air_temp": null,
-        "surface_temp": "32.7",
+        "surface_temp": "32",
         "surface_status": "Dry",
         "wind_speed": null,
         "wind_gust": null
@@ -6985,11 +6985,11 @@
         "roadway": "",
         "lat": 40.739,
         "lon": -111.6725,
-        "air_temp": "30.92",
-        "surface_temp": "33.8",
+        "air_temp": "30.38",
+        "surface_temp": "32.9",
         "surface_status": "Dry",
-        "wind_speed": "2.82",
-        "wind_gust": "5.92"
+        "wind_speed": "2.01",
+        "wind_gust": "3.95"
       },
       {
         "station": "I-80 @ MP 132 Mt. Aire EB",
@@ -6997,7 +6997,7 @@
         "lat": 40.7422,
         "lon": -111.7361,
         "air_temp": null,
-        "surface_temp": "35.1",
+        "surface_temp": "34.2",
         "surface_status": "Dry",
         "wind_speed": null,
         "wind_gust": null
@@ -7007,22 +7007,22 @@
         "roadway": "",
         "lat": 40.72,
         "lon": -111.8526,
-        "air_temp": "39.08",
+        "air_temp": "37.82",
         "surface_temp": "39.4",
         "surface_status": "Dry",
-        "wind_speed": "2.61",
-        "wind_gust": "5.04"
+        "wind_speed": "3.78",
+        "wind_gust": "6.58"
       },
       {
         "station": "SR-39 @ MP 14 Pineview Dam",
         "roadway": "",
         "lat": 41.2537,
         "lon": -111.8413,
-        "air_temp": "28.96",
+        "air_temp": "28.79",
         "surface_temp": "29.3",
         "surface_status": "Wet",
-        "wind_speed": "4.11",
-        "wind_gust": "6.14"
+        "wind_speed": "2.44",
+        "wind_gust": "4.16"
       },
       {
         "station": "I-80 @ MP 138 Parleys Creek Crossing EB",
@@ -7040,55 +7040,55 @@
         "roadway": "",
         "lat": 40.7583,
         "lon": -111.9121,
-        "air_temp": "38.80",
+        "air_temp": "37.78",
         "surface_temp": "40.6",
         "surface_status": "Dry",
-        "wind_speed": "3.10",
-        "wind_gust": "5.70"
+        "wind_speed": "3.05",
+        "wind_gust": "5.48"
       },
       {
         "station": "I-15 @ 2400 S",
         "roadway": "",
         "lat": 40.7152,
         "lon": -111.90485,
-        "air_temp": "36.94",
-        "surface_temp": "39.2",
+        "air_temp": "36.29",
+        "surface_temp": "39.6",
         "surface_status": "Dry",
-        "wind_speed": "4.17",
-        "wind_gust": "8.33"
+        "wind_speed": "3.16",
+        "wind_gust": "6.14"
       },
       {
         "station": "I-80 @ MP 128 Mouth of Parleys",
         "roadway": "",
         "lat": 40.712,
         "lon": -111.802,
-        "air_temp": "36.81",
-        "surface_temp": "39.9",
+        "air_temp": "35.23",
+        "surface_temp": "38.3",
         "surface_status": "Dry",
-        "wind_speed": "3.69",
-        "wind_gust": "5.48"
+        "wind_speed": "5.49",
+        "wind_gust": "7.01"
       },
       {
         "station": "I-80 @ Parleys Canyon Quarry EB",
         "roadway": "",
         "lat": 40.7281,
         "lon": -111.7656,
-        "air_temp": "35.40",
+        "air_temp": "34.10",
         "surface_temp": "34.9",
         "surface_status": "Dry",
-        "wind_speed": "0.47",
-        "wind_gust": "3.73"
+        "wind_speed": "6.29",
+        "wind_gust": "12.06"
       },
       {
         "station": "I-80 @ Silver Ck Jct",
         "roadway": "",
         "lat": 40.732,
         "lon": -111.4983,
-        "air_temp": "30.37",
+        "air_temp": "30.38",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "10.32",
-        "wind_gust": "13.81"
+        "wind_speed": "11.60",
+        "wind_gust": "14.25"
       },
       {
         "station": "I-80 @ Wahsatch",
@@ -7106,66 +7106,66 @@
         "roadway": "",
         "lat": 41.2058,
         "lon": -111.8166,
-        "air_temp": "26.42",
-        "surface_temp": "28.8",
+        "air_temp": "26.35",
+        "surface_temp": "28.4",
         "surface_status": "Damp",
-        "wind_speed": "2.13",
-        "wind_gust": "4.60"
+        "wind_speed": "2.55",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-80 @ mp 29",
         "roadway": "",
         "lat": 40.7313,
         "lon": -113.4992,
-        "air_temp": "36.58",
+        "air_temp": "36.15",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "10.34",
-        "wind_gust": "13.37"
+        "wind_speed": "10.53",
+        "wind_gust": "15.12"
       },
       {
         "station": "I-80 @ MP 155.5 Wanship",
         "roadway": "",
         "lat": 40.81295,
         "lon": -111.40141,
-        "air_temp": "32.33",
-        "surface_temp": "32.9",
+        "air_temp": "31.90",
+        "surface_temp": "32.2",
         "surface_status": "Damp",
-        "wind_speed": "1.11",
-        "wind_gust": "6.36"
+        "wind_speed": "1.77",
+        "wind_gust": "6.14"
       },
       {
         "station": "I-15 @ MP 252.5 Beer Creek",
         "roadway": "",
         "lat": 40.073,
         "lon": -111.7151,
-        "air_temp": "34.53",
-        "surface_temp": "36.9",
+        "air_temp": "33.41",
+        "surface_temp": "35.8",
         "surface_status": "Dry",
-        "wind_speed": "0.95",
-        "wind_gust": "6.14"
+        "wind_speed": "2.42",
+        "wind_gust": "3.95"
       },
       {
         "station": "I-15 @ Beaver",
         "roadway": "",
         "lat": 38.2934,
         "lon": -112.651,
-        "air_temp": "34.26",
-        "surface_temp": "37.6",
+        "air_temp": "34.19",
+        "surface_temp": "37",
         "surface_status": "Dry",
-        "wind_speed": "10.12",
-        "wind_gust": "14.03"
+        "wind_speed": "8.82",
+        "wind_gust": "12.49"
       },
       {
         "station": "SR-201 @ I-80",
         "roadway": "",
         "lat": 40.72255,
         "lon": -112.22569,
-        "air_temp": "37.47",
-        "surface_temp": "39.6",
+        "air_temp": "37.21",
+        "surface_temp": "39.2",
         "surface_status": "Dry",
-        "wind_speed": "0.78",
-        "wind_gust": "4.60"
+        "wind_speed": "1.89",
+        "wind_gust": "5.26"
       },
       {
         "station": "I-80 @ MP 71 East Delle",
@@ -7175,30 +7175,30 @@
         "air_temp": "-148.00",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "9.67",
-        "wind_gust": "11.84"
+        "wind_speed": "9.82",
+        "wind_gust": "11.40"
       },
       {
         "station": "I-80 @ MP 79 Timpie",
         "roadway": "",
         "lat": 40.7335,
         "lon": -112.6018,
-        "air_temp": "37.79",
+        "air_temp": "37.69",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "2.38",
-        "wind_gust": "5.70"
+        "wind_speed": "3.15",
+        "wind_gust": "5.04"
       },
       {
         "station": "I-80 @ MP 172 Echo Canyon",
         "roadway": "",
         "lat": 41.01025,
         "lon": -111.37445,
-        "air_temp": "32.72",
-        "surface_temp": "33.8",
+        "air_temp": "31.82",
+        "surface_temp": "33.4",
         "surface_status": "Dry",
-        "wind_speed": "1.89",
-        "wind_gust": "5.04"
+        "wind_speed": "1.09",
+        "wind_gust": "3.51"
       },
       {
         "station": "I-15 @ MP 369 North Brigham City",
@@ -7216,11 +7216,11 @@
         "roadway": "",
         "lat": 39.5944,
         "lon": -111.9161,
-        "air_temp": "32.00",
-        "surface_temp": "35.6",
+        "air_temp": "31.64",
+        "surface_temp": "34.9",
         "surface_status": "Dry",
-        "wind_speed": "7.12",
-        "wind_gust": "9.64"
+        "wind_speed": "3.87",
+        "wind_gust": "6.58"
       },
       {
         "station": "I-80 @ MP 151 Tollgate Canyon",
@@ -7238,66 +7238,66 @@
         "roadway": "",
         "lat": 41.0531,
         "lon": -111.5987,
-        "air_temp": "30.89",
-        "surface_temp": "31.3",
+        "air_temp": "30.61",
+        "surface_temp": "30.6",
         "surface_status": "Damp",
-        "wind_speed": "5.38",
-        "wind_gust": "6.80"
+        "wind_speed": "4.73",
+        "wind_gust": "7.89"
       },
       {
         "station": "I-15 @ MP 29 Browse SB",
         "roadway": "",
         "lat": 37.309,
         "lon": -113.2971,
-        "air_temp": "48.04",
-        "surface_temp": "48.4",
+        "air_temp": "47.31",
+        "surface_temp": "47.1",
         "surface_status": "Dry",
-        "wind_speed": "18.95",
-        "wind_gust": "25.43"
+        "wind_speed": "23.11",
+        "wind_gust": "31.56"
       },
       {
         "station": "I-15 @ MP 144",
         "roadway": "",
         "lat": 38.7379,
         "lon": -112.5844,
-        "air_temp": "33.52",
+        "air_temp": "33.26",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "2.26",
-        "wind_gust": "3.51"
+        "wind_speed": "1.32",
+        "wind_gust": "3.73"
       },
       {
         "station": "US-89 @ MP 406 Weber River",
         "roadway": "",
         "lat": 41.1351,
         "lon": -111.91205,
-        "air_temp": "34.54",
-        "surface_temp": "36.3",
+        "air_temp": "34.44",
+        "surface_temp": "36",
         "surface_status": "Damp",
-        "wind_speed": "1.98",
-        "wind_gust": "3.29"
+        "wind_speed": "2.62",
+        "wind_gust": "3.73"
       },
       {
         "station": "SR-39 @ MP 17.5 Huntsville",
         "roadway": "",
         "lat": 41.24793,
         "lon": -111.77576,
-        "air_temp": "28.45",
-        "surface_temp": "30",
+        "air_temp": "28.30",
+        "surface_temp": "29.8",
         "surface_status": "Damp",
-        "wind_speed": "2.10",
-        "wind_gust": "2.63"
+        "wind_speed": "1.84",
+        "wind_gust": "2.41"
       },
       {
         "station": "I-80 @ Parleys Canyon Quarry WB",
         "roadway": "",
         "lat": 40.72865,
         "lon": -111.76525,
-        "air_temp": "35.40",
-        "surface_temp": "34.9",
+        "air_temp": "34.10",
+        "surface_temp": "34",
         "surface_status": "Dry",
-        "wind_speed": "0.47",
-        "wind_gust": "3.73"
+        "wind_speed": "6.29",
+        "wind_gust": "12.06"
       },
       {
         "station": "I-80 @ MP 139.5 Parleys Lane Bridge WB",
@@ -7326,22 +7326,22 @@
         "roadway": "",
         "lat": 38.6727,
         "lon": -112.5891,
-        "air_temp": "34.15",
+        "air_temp": "33.65",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "4.66",
-        "wind_gust": "6.36"
+        "wind_speed": "3.17",
+        "wind_gust": "4.82"
       },
       {
         "station": "I-84 @ MP 30.5 Whites Valley",
         "roadway": "",
         "lat": 41.8101,
         "lon": -112.3394,
-        "air_temp": "27.00",
+        "air_temp": "27.20",
         "surface_temp": "29.8",
         "surface_status": "Damp",
-        "wind_speed": "6.20",
-        "wind_gust": "7.67"
+        "wind_speed": "5.34",
+        "wind_gust": "8.55"
       },
       {
         "station": "I-80 @ mp 1",
@@ -7370,22 +7370,22 @@
         "roadway": "",
         "lat": 40.31918,
         "lon": -111.72648,
-        "air_temp": "33.80",
+        "air_temp": "33.45",
         "surface_temp": "35.4",
         "surface_status": "Dry",
-        "wind_speed": "2.39",
-        "wind_gust": "3.29"
+        "wind_speed": "0.01",
+        "wind_gust": "2.63"
       },
       {
         "station": "I-15 @ Provo",
         "roadway": "",
         "lat": 40.20438,
         "lon": -111.65569,
-        "air_temp": "35.34",
-        "surface_temp": "36.1",
+        "air_temp": "35.59",
+        "surface_temp": "36.7",
         "surface_status": "Dry",
-        "wind_speed": "2.05",
-        "wind_gust": "7.23"
+        "wind_speed": "0.86",
+        "wind_gust": "7.67"
       },
       {
         "station": "I-80 @ MP 163 Coalville",
@@ -7403,32 +7403,32 @@
         "roadway": "",
         "lat": 38.4809,
         "lon": -112.6166,
-        "air_temp": "33.03",
-        "surface_temp": "37.2",
+        "air_temp": "32.63",
+        "surface_temp": "36.3",
         "surface_status": "Dry",
-        "wind_speed": "15.96",
-        "wind_gust": "19.29"
+        "wind_speed": "14.27",
+        "wind_gust": "18.85"
       },
       {
         "station": "I-215 @ I-80",
         "roadway": "",
         "lat": 40.76605,
         "lon": -111.9499,
-        "air_temp": "38.70",
+        "air_temp": "38.58",
         "surface_temp": "34.7",
         "surface_status": "Dry",
-        "wind_speed": "4.79",
-        "wind_gust": "7.67"
+        "wind_speed": "4.40",
+        "wind_gust": "7.23"
       },
       {
         "station": "I-80 @ MP 81 Dolomite",
         "roadway": "",
         "lat": 40.722,
         "lon": -112.564,
-        "air_temp": "34.96",
+        "air_temp": "34.97",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "2.88",
+        "wind_speed": "3.89",
         "wind_gust": "6.36"
       },
       {
@@ -7436,44 +7436,44 @@
         "roadway": "",
         "lat": 37.655,
         "lon": -113.0829,
-        "air_temp": "37.42",
-        "surface_temp": "39",
+        "air_temp": "37.06",
+        "surface_temp": "38.7",
         "surface_status": "Dry",
-        "wind_speed": "11.81",
-        "wind_gust": "20.82"
+        "wind_speed": "17.95",
+        "wind_gust": "24.77"
       },
       {
         "station": "I-80 @ MP 2 Tripod",
         "roadway": "",
         "lat": 40.748,
         "lon": -114.009,
-        "air_temp": "36.75",
+        "air_temp": "35.88",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "4.17",
-        "wind_gust": "5.48"
+        "wind_speed": "2.81",
+        "wind_gust": "3.51"
       },
       {
         "station": "I-15 @ MP 350 Farr West",
         "roadway": "",
         "lat": 41.3204,
         "lon": -112.0267,
-        "air_temp": "33.01",
-        "surface_temp": "35.2",
+        "air_temp": "33.14",
+        "surface_temp": "35.4",
         "surface_status": "Damp",
-        "wind_speed": "2.99",
-        "wind_gust": "3.73"
+        "wind_speed": "1.07",
+        "wind_gust": "3.07"
       },
       {
         "station": "I-15 @ MP 54 Hamiltons Fort",
         "roadway": "",
         "lat": 37.62836,
         "lon": -113.12063,
-        "air_temp": "37.62",
+        "air_temp": "37.55",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "15.37",
-        "wind_gust": "26.74"
+        "wind_speed": "9.71",
+        "wind_gust": "17.32"
       },
       {
         "station": "I-84 @ MP 91 Devils Gate",
@@ -7481,7 +7481,7 @@
         "lat": 41.1397,
         "lon": -111.8539,
         "air_temp": null,
-        "surface_temp": "32.2",
+        "surface_temp": "32.4",
         "surface_status": "Dry",
         "wind_speed": null,
         "wind_gust": null
@@ -7491,21 +7491,21 @@
         "roadway": "",
         "lat": 38.6357,
         "lon": -112.6093,
-        "air_temp": "32.10",
-        "surface_temp": "36",
+        "air_temp": "32.00",
+        "surface_temp": "35.1",
         "surface_status": "Dry",
-        "wind_speed": "7.31",
-        "wind_gust": "9.21"
+        "wind_speed": "4.34",
+        "wind_gust": "6.58"
       },
       {
         "station": "SR-39 @ MP 46 Monte Cristo",
         "roadway": "",
         "lat": 41.4446,
         "lon": -111.5056,
-        "air_temp": "19.53",
+        "air_temp": "19.45",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "5.51",
+        "wind_speed": "5.74",
         "wind_gust": "7.45"
       },
       {
@@ -7513,66 +7513,66 @@
         "roadway": "",
         "lat": 40.7269,
         "lon": -113.2803,
-        "air_temp": "36.08",
+        "air_temp": "35.80",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "9.31",
-        "wind_gust": "11.84"
+        "wind_speed": "10.17",
+        "wind_gust": "13.59"
       },
       {
         "station": "I-15 @ MP 29 Browse NB",
         "roadway": "",
         "lat": 37.3087,
         "lon": -113.2969,
-        "air_temp": "48.04",
-        "surface_temp": "48.9",
+        "air_temp": "47.31",
+        "surface_temp": "47.5",
         "surface_status": "Dry",
-        "wind_speed": "18.95",
-        "wind_gust": "25.43"
+        "wind_speed": "23.11",
+        "wind_gust": "31.56"
       },
       {
         "station": "I-80 @ MP 107",
         "roadway": "",
         "lat": 40.7701,
         "lon": -112.1508,
-        "air_temp": "37.24",
-        "surface_temp": "38.8",
+        "air_temp": "36.00",
+        "surface_temp": "38.1",
         "surface_status": "Dry",
-        "wind_speed": "5.33",
-        "wind_gust": "8.55"
+        "wind_speed": "0.89",
+        "wind_gust": "5.26"
       },
       {
         "station": "I-15 @ MP 140 Baker Canyon SB",
         "roadway": "",
         "lat": 38.68175,
         "lon": -112.5975,
-        "air_temp": "34.91",
-        "surface_temp": "38.7",
+        "air_temp": "34.44",
+        "surface_temp": "37.8",
         "surface_status": "Dry",
-        "wind_speed": "1.74",
-        "wind_gust": "4.16"
+        "wind_speed": "3.39",
+        "wind_gust": "5.04"
       },
       {
         "station": "I-80 @ MP 134 East Canyon EB",
         "roadway": "",
         "lat": 40.7509,
         "lon": -111.7138,
-        "air_temp": "33.27",
-        "surface_temp": "35.4",
+        "air_temp": "32.66",
+        "surface_temp": "34.7",
         "surface_status": "Dry",
-        "wind_speed": "4.01",
-        "wind_gust": "7.23"
+        "wind_speed": "7.19",
+        "wind_gust": "8.55"
       },
       {
         "station": "SR-158 @ MP 11.5 Powder Mountain",
         "roadway": "",
         "lat": 41.37884,
         "lon": -111.7841,
-        "air_temp": "23.67",
-        "surface_temp": "26.1",
+        "air_temp": "24.15",
+        "surface_temp": "25.7",
         "surface_status": "Wet",
-        "wind_speed": "3.02",
-        "wind_gust": "8.57"
+        "wind_speed": "3.31",
+        "wind_gust": "11.92"
       },
       {
         "station": "I-80 @ MP 132 Mt. Aire WB",
@@ -7580,7 +7580,7 @@
         "lat": 40.74214,
         "lon": -111.7398,
         "air_temp": null,
-        "surface_temp": "36.1",
+        "surface_temp": "35.2",
         "surface_status": "Damp",
         "wind_speed": null,
         "wind_gust": null
@@ -7602,7 +7602,7 @@
         "lat": 40.74726,
         "lon": -111.6428,
         "air_temp": null,
-        "surface_temp": "31.5",
+        "surface_temp": "30.7",
         "surface_status": "Dry",
         "wind_speed": null,
         "wind_gust": null
@@ -7612,11 +7612,11 @@
         "roadway": "",
         "lat": 41.114,
         "lon": -111.7631,
-        "air_temp": "31.32",
+        "air_temp": "31.03",
         "surface_temp": "33.1",
         "surface_status": "Dry",
-        "wind_speed": "1.65",
-        "wind_gust": "2.63"
+        "wind_speed": "1.05",
+        "wind_gust": "2.85"
       }
     ],
     "roads": [
@@ -7978,7 +7978,16 @@
         "polyline": "m~jzF`dtjTtLF~GLhLRdBD`@@fBGbD[zA[hCw@nAm@pB_AhAu@|KaKxCoCrGaGvGiG~AeBjAcBvA_C|AkDfD{JdAcClBqDbDeErCiC`EoCnCuA|BoAxDiCbEmDnBaB`BgBzAiBnCiD|BiEtByDtCmG|BcHbCmJtAcIjBkNhBoPrAkKbCmMVmA~BeK~DcNFUnEgM|CsHdByDv@cBn@sArA{BnBcDvAgChBiDxCgEpEaG~DsEvFeGvHmIbDkE~BsEhAyCfAaDv@kEl@yE^oEJ{E@oF]gSOoTRuLj@_Nn@cPR_LAeIEmJ_Aa\\]iHMoCWkF]yJYeG"
       }
     ],
-    "plows": [],
+    "plows": [
+      {
+        "id": 273586,
+        "name": "1M2GR4JC6NM001010",
+        "lat": 41.267723,
+        "lon": -111.767666,
+        "bearing": "269",
+        "last_updated": 1797293679
+      }
+    ],
     "events": [
       {
         "id": 37257,
@@ -7991,7 +8000,7 @@
         "is_full_closure": false,
         "lat": 41.1398811340332,
         "lon": -112.061683654785,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 37264,
@@ -8004,7 +8013,7 @@
         "is_full_closure": false,
         "lat": 40.7536087036133,
         "lon": -111.57202911377,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 37356,
@@ -8017,7 +8026,7 @@
         "is_full_closure": false,
         "lat": 41.1846084594727,
         "lon": -112.011108398438,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 37551,
@@ -8030,7 +8039,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 37552,
@@ -8043,7 +8052,7 @@
         "is_full_closure": false,
         "lat": 40.9654884338379,
         "lon": -111.890907287598,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 38315,
@@ -8056,7 +8065,7 @@
         "is_full_closure": false,
         "lat": 41.0032272338867,
         "lon": -111.92830657959,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 38319,
@@ -8069,7 +8078,7 @@
         "is_full_closure": false,
         "lat": 40.9887390136719,
         "lon": -111.901420593262,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 38320,
@@ -8082,7 +8091,7 @@
         "is_full_closure": false,
         "lat": 40.9921798706055,
         "lon": -111.903396606445,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 38332,
@@ -8095,7 +8104,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 39014,
@@ -8108,7 +8117,7 @@
         "is_full_closure": false,
         "lat": 41.2544212341309,
         "lon": -111.85994720459,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 39113,
@@ -8121,7 +8130,7 @@
         "is_full_closure": false,
         "lat": 41.1372184753418,
         "lon": -111.862312316895,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 39247,
@@ -8134,7 +8143,7 @@
         "is_full_closure": false,
         "lat": 41.1396598815918,
         "lon": -111.853317260742,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 39534,
@@ -8147,7 +8156,7 @@
         "is_full_closure": false,
         "lat": 40.9892196655273,
         "lon": -111.905921936035,
-        "last_updated": 1797292715
+        "last_updated": 1797293975
       },
       {
         "id": 40916,
@@ -8174,6 +8183,19 @@
         "lat": 40.6603584289551,
         "lon": -111.901542663574,
         "last_updated": 1797292680
+      },
+      {
+        "id": 40920,
+        "type": "accidentsAndIncidents",
+        "subtype": "traffic incident",
+        "roadway": "I-15",
+        "direction": "SB",
+        "description": "Crash, SB I-15 at 900 S, SLC. Left Shoulder Blocked.",
+        "severity": "Minor",
+        "is_full_closure": false,
+        "lat": 40.7483444213867,
+        "lon": -111.90763092041,
+        "last_updated": 1797293182
       }
     ],
     "alerts": []
@@ -8182,11 +8204,11 @@
     {
       "id": "ogden_canyon",
       "name": "Ogden Canyon (SR-39)",
-      "current_speed": 35,
-      "free_flow_speed": 39,
-      "current_travel_time": 512,
-      "free_flow_travel_time": 455,
-      "confidence": 0.967649,
+      "current_speed": 40,
+      "free_flow_speed": 40,
+      "current_travel_time": 448,
+      "free_flow_travel_time": 448,
+      "confidence": 1,
       "road_closure": false,
       "coordinates": [
         [
@@ -13710,11 +13732,11 @@
     {
       "id": "i15_12th_st",
       "name": "I-15 Ogden (12th St)",
-      "current_speed": 21,
-      "free_flow_speed": 35,
-      "current_travel_time": 408,
-      "free_flow_travel_time": 240,
-      "confidence": 0.998735,
+      "current_speed": 22,
+      "free_flow_speed": 37,
+      "current_travel_time": 374,
+      "free_flow_travel_time": 228,
+      "confidence": 0.998104,
       "road_closure": false,
       "coordinates": [
         [
@@ -14242,9 +14264,9 @@
     {
       "id": "i15_2700_n",
       "name": "I-15 Pleasant View (2700 N)",
-      "current_speed": 27,
+      "current_speed": 24,
       "free_flow_speed": 36,
-      "current_travel_time": 141,
+      "current_travel_time": 156,
       "free_flow_travel_time": 105,
       "confidence": 1,
       "road_closure": false,
@@ -14503,7 +14525,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-14T12:00:00-07:00",
+          "startTime": "2026-12-14T14:00:00-07:00",
           "endTime": "2026-12-14T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 30,
@@ -14775,7 +14797,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-14T17:00:00-07:00",
+          "startTime": "2026-12-14T13:00:00-07:00",
           "endTime": "2026-12-14T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 31,
@@ -14783,13 +14805,13 @@
           "temperatureTrend": null,
           "probabilityOfPrecipitation": {
             "unitCode": "wmoUnit:percent",
-            "value": 8
+            "value": 19
           },
           "windSpeed": "5 mph",
-          "windDirection": "W",
-          "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-          "shortForecast": "Mostly Cloudy",
-          "detailedForecast": "Mostly cloudy, with a high near 31. West wind around 5 mph."
+          "windDirection": "WNW",
+          "icon": "https://api.weather.gov/icons/land/day/snow,20?size=medium",
+          "shortForecast": "Slight Chance Light Snow",
+          "detailedForecast": "A slight chance of snow before 5pm. Mostly cloudy, with a high near 31. West northwest wind around 5 mph. Chance of precipitation is 20%."
         },
         "upcoming": [
           {
@@ -14797,8 +14819,8 @@
             "temp": 31,
             "unit": "F",
             "wind": "5 mph",
-            "short": "Mostly Cloudy",
-            "detail": "Mostly cloudy, with a high near 31. West wind around 5 mph."
+            "short": "Slight Chance Light Snow",
+            "detail": "A slight chance of snow before 5pm. Mostly cloudy, with a high near 31. West northwest wind around 5 mph. Chance of precipitation is 20%."
           },
           {
             "name": "Tonight",
@@ -14911,7 +14933,7 @@
         "current_period": {
           "number": 1,
           "name": "This Afternoon",
-          "startTime": "2026-12-14T17:00:00-07:00",
+          "startTime": "2026-12-14T15:00:00-07:00",
           "endTime": "2026-12-14T18:00:00-07:00",
           "isDaytime": true,
           "temperature": 31,
@@ -14919,13 +14941,13 @@
           "temperatureTrend": null,
           "probabilityOfPrecipitation": {
             "unitCode": "wmoUnit:percent",
-            "value": 8
+            "value": 20
           },
           "windSpeed": "3 mph",
-          "windDirection": "WNW",
-          "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-          "shortForecast": "Mostly Cloudy",
-          "detailedForecast": "Mostly cloudy. High near 31, with temperatures falling to around 29 in the afternoon. West northwest wind around 3 mph."
+          "windDirection": "NW",
+          "icon": "https://api.weather.gov/icons/land/day/snow,20?size=medium",
+          "shortForecast": "Slight Chance Light Snow",
+          "detailedForecast": "A slight chance of snow before 5pm. Mostly cloudy. High near 31, with temperatures falling to around 29 in the afternoon. Northwest wind around 3 mph. Chance of precipitation is 20%."
         },
         "upcoming": [
           {
@@ -14933,8 +14955,8 @@
             "temp": 31,
             "unit": "F",
             "wind": "3 mph",
-            "short": "Mostly Cloudy",
-            "detail": "Mostly cloudy. High near 31, with temperatures falling to around 29 in the afternoon. West northwest wind around 3 mph."
+            "short": "Slight Chance Light Snow",
+            "detail": "A slight chance of snow before 5pm. Mostly cloudy. High near 31, with temperatures falling to around 29 in the afternoon. Northwest wind around 3 mph. Chance of precipitation is 20%."
           },
           {
             "name": "Tonight",
@@ -15092,7 +15114,7 @@
     },
     "nordic_valley": {
       "status": "Closed",
-      "projected_opening": "December 18, 2026",
+      "projected_opening": "December 17, 2026",
       "snow_24h": "1",
       "base_depth": "4.9",
       "season_total": "17.95",
@@ -15115,7 +15137,7 @@
     "powder_mountain": {
       "temp_f": 20,
       "condition": null,
-      "wind": "10.65",
+      "wind": "10.61",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
@@ -15126,8 +15148,8 @@
     },
     "snowbasin": {
       "temp_f": 24,
-      "condition": "Cloudy",
-      "wind": "0 mph SW",
+      "condition": "Mostly Cloudy",
+      "wind": "0 mph S",
       "source_url": "https://www.snowbasin.com/the-mountain/mountain-report/"
     }
   },
@@ -15135,46 +15157,46 @@
     "KUTEDEN87": {
       "station_id": "KUTEDEN87",
       "temp_f": 28,
-      "wind_mph": 0,
-      "wind_gust_mph": 0,
-      "winddir": 113,
-      "humidity": 90,
-      "pressure_in": 30.22,
+      "wind_mph": 3,
+      "wind_gust_mph": 3,
+      "winddir": 150,
+      "humidity": 91,
+      "pressure_in": 30.2,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 17:00:40"
+      "obs_time_local": "2026-12-14 17:20:28"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
       "temp_f": 28,
       "wind_mph": 0,
       "wind_gust_mph": 2,
-      "winddir": 270,
-      "humidity": 88,
-      "pressure_in": 30.06,
+      "winddir": 158,
+      "humidity": 92,
+      "pressure_in": 30.04,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 17:00:37"
+      "obs_time_local": "2026-12-14 17:20:25"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
       "temp_f": 28,
-      "wind_mph": 0,
-      "wind_gust_mph": 0,
-      "winddir": 195,
-      "humidity": 94,
-      "pressure_in": 29.84,
+      "wind_mph": 1,
+      "wind_gust_mph": 2,
+      "winddir": 135,
+      "humidity": 95,
+      "pressure_in": 29.82,
       "precip_total_in": 0.01,
-      "obs_time_local": "2026-12-14 17:00:00"
+      "obs_time_local": "2026-12-14 17:19:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
       "temp_f": 28,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 165,
-      "humidity": 92,
-      "pressure_in": 30.48,
+      "winddir": 87,
+      "humidity": 91,
+      "pressure_in": 30.44,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 17:00:00"
+      "obs_time_local": "2026-12-14 17:19:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
@@ -15182,21 +15204,21 @@
       "wind_mph": 0,
       "wind_gust_mph": 0,
       "winddir": 135,
-      "humidity": 92,
-      "pressure_in": 30.54,
+      "humidity": 93,
+      "pressure_in": 30.53,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 17:00:02"
+      "obs_time_local": "2026-12-14 17:15:03"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
       "temp_f": 29,
-      "wind_mph": 2,
-      "wind_gust_mph": 2,
+      "wind_mph": 0,
+      "wind_gust_mph": 0,
       "winddir": 185,
       "humidity": 94,
-      "pressure_in": 30.21,
+      "pressure_in": 30.19,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-14 16:55:00"
+      "obs_time_local": "2026-12-14 17:15:00"
     }
   }
 }
