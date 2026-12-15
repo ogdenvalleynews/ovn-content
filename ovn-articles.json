@@ -3321,6 +3321,8 @@
     "author": "",
     "location": "",
     "date": "16 June 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/pineview-300x400.webp",
+    "caption": "",
     "paragraphs": [
       "Major construction projects are currently underway at both Causey Reservoir and Pineview Reservoir to improve safety, address aging facilities, and enhance the overall visitor experience.",
       "At Causey Reservoir, Weber County is coordinating with the Federal Highway Administration, U.S. Bureau of Reclamation, and U.S. Forest Service to make safety improvements this summer using a grant from the Federal Lands Access Program. Construction has already begun and will continue through 2027. While Weber Memorial Park will remain fully accessible and operational, access to Causey Reservoir and the Causey Estates Recreation Area will be significantly impacted. Visitors should expect delays due to one-lane roadways and flaggers, though Causey Road will remain open with at least one lane always available.",
@@ -3333,8 +3335,7 @@
       "Construction schedules for these projects are subject to change. Before traveling to Ogden Valley, visitors are encouraged to visit the Utah Department of Transportation Roads to Recreation website at ogdenvalley.udot.utah.gov and follow UDOT Ogden Valley on Instagram for travel updates and trip-planning information.",
       "For additional information regarding the Causey Reservoir project, the public can contact the Ogden Ranger District at 385-405-7100 or view an interactive project map at https://webercountyutah.gov/news/post.php?id=285.",
       "Project updates for Pineview Reservoir can be found at https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/pineview-reservoir, with maps and additional information available at https://arcg.is/1u4f1m1."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-06-16-liberty-days-returns-to-liberty-park-for",
