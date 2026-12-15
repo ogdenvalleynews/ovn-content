@@ -3146,6 +3146,8 @@
     "author": "",
     "location": "",
     "date": "27 June 2026",
+    "image": "",
+    "caption": "",
     "paragraphs": [
       "As artificial intelligence transforms education, business, healthcare, and everyday life, the Weber County Library System is helping ensure these powerful tools remain accessible to everyone. Through the deployment of BrAIny AI, a locally controlled artificial intelligence platform, the library is expanding public access to emerging technology while protecting privacy and supporting lifelong learning.",
       "Funded in part through a state grant, BrAIny AI provides residents with free access to advanced AI tools in a trusted public setting. Unlike many commercial platforms that rely on advertising, extensive data collection, or pay-per-use pricing, BrAIny offers a privacyconscious environment where users can explore an artificial intelligence “green space” without commercial influence.",
@@ -3155,8 +3157,7 @@
       "Modern libraries have evolved far beyond their traditional role as repositories of books. They serve as community learning centers where people come to create, collaborate, and build new skills. Alongside makerspaces, digital media labs, and technology training programs, artificial intelligence is becoming an important resource for education, workforce development, and innovation.",
       "BrAIny AI is designed to be accessible to everyone. Community members need only an email address to create an account and begin using the on-site service. For those who do not already have an email account, library staff are available to help establish one, ensuring that all residents have an opportunity to explore and benefit from artificial intelligence technologies. This low-barrier approach reflects the library’s commitment to digital inclusion, privacy, intellectual freedom, and equitable access to information.",
       "For additional information, contact your local library or watch the website https://www.weberpl.lib.ut.us/ for announcements of library sponsored programs and classes on artificial intelligence tools and related digital skill-building."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-06-27-a-total-of-5-1-million-was-allocated-to",
