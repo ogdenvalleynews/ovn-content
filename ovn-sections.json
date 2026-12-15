@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "items": [
     {
       "title": "❄️ Ski Ogden Valley",
@@ -37,6 +37,10 @@
                 {
                   "title": "City Contacts",
                   "url": "https://www.ogdenvalleynews.com/city-contacts.html"
+                },
+                {
+                  "title": "Huntsville Mayors Message",
+                  "url": "https://www.ogdenvalleynews.com/huntsville-mayors-message.html"
                 }
               ]
             },
