@@ -92,8 +92,8 @@
 }
 .ovn-feed .ovn-card:hover .ovn-title { color: #0056b3; text-decoration: underline; }
 .ovn-feed .ovn-thumb {
-  width: 150px;
-  height: 112px;
+  width: var(--ovn-thumb-w, 150px);
+  height: var(--ovn-thumb-h, 112px);
   aspect-ratio: 4 / 3;
   display: block;
   object-fit: cover;
