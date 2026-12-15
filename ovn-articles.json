@@ -3050,6 +3050,8 @@
     "author": "",
     "location": "",
     "date": "27 June 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/wm-logo%20300x400.webp",
+    "caption": "",
     "paragraphs": [
       "**Can you explain the recent increase in WM invoices to Ogden Valley City residents?** WM (Waste Management) entered into a contract with Ogden Valley City on January 2, 2026, to provide waste collection for all residents. WM previously provided waste collection services to residents through Weber County. The contract with the new city was a rollover of the pre-existing contract with Weber County. The contract carried over the same provision for an annual CPI (Consumer Price Index, basically inflation adjustment specific to this market segment) increase which for 2026 is 4.8%, and it went into effect on April 1. (See __https://www.bls.gov/news.release/archives/cpi_01132026.htm__, *Garbage and Trash Collections* under *All Items Less Food and Energy.)* Because WM invoices for service in advance, the quarterly invoice cycle for April-June was mailed in late March and did not account for the CPI change yet. The quarterly invoice for July-September included the increased base rate for that billing period plus the increase from April-June ($3.12) that was not previously billed.",
       "**Is the increase due to a new city tax?** No. The increase is due to a contract term that was rolled over from the prior Weber County contract.",
@@ -3058,8 +3060,7 @@
       "**Have questions about your WM service or invoice**? Check your online account at wm.com.",
       "You can also chat with a live agent online or call WM Customer Service at 888-796-9696 during regular business hours.",
       "New to the city? Create an account at https://www.wm.com/ to start your weekly trash collection service."
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-06-27-pineview-reservoir-is-being-drawn-down",
