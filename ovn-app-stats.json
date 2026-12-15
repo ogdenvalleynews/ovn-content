@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-14 04:17 UTC",
+  "updated_utc": "2026-12-15 10:41 UTC",
   "android": {
     "status": "ok",
-    "total_installs": 31,
-    "active_devices": 23,
-    "latest_date": "2026-12-09"
+    "total_installs": 33,
+    "active_devices": 24,
+    "latest_date": "2026-12-10"
   },
   "ios": {
     "status": "not_configured",
