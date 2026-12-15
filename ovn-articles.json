@@ -3460,6 +3460,8 @@
     "author": "By Blaine Vernon",
     "location": "",
     "date": "2 June 2026",
+    "image": "",
+    "caption": "",
     "paragraphs": [
       "**Utah Legalized Plug-In Solar. How It Could Help Ogden Valley Residents Offset the Municipal Energy Tax.**",
       "Utah quietly made national energy history last year, and many residents still don’t know about it.",
@@ -3485,8 +3487,7 @@
       "As of May 2026, no plug-in solar products have yet completed full UL 3700 certification. The practical guidance for Ogden Valley residents: watch for products completing UL 3700 certification in the second half of 2026. Those will represent the clearest safety assurance available and will be the strongest choice for long-term reliability, insurance documentation, and HOA compliance. Never buy an uncertified system from an unknown seller regardless of price.",
       "The full text of [H.B. 340](https://le.utah.gov/~2025/bills/static/HB0340.html) is available at https://le.utah.gov/. For questions about Rocky Mountain Power's current policies on plug-in solar, contact their customer service line directly.",
       "*This article is for informational purposes only. AI was used to improve the readability of the text. Consult a licensed electrician if you have questions about your home's specific electrical setup. Tax information reflects law as of May 2026.*"
-    ],
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20260830-thumb-the-ogden-valley-news-header-2-400x78.webp"
+    ]
   },
   {
     "id": "2026-05-23-what-to-know-about-fishing-during-a-drought",
