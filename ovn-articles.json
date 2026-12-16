@@ -3925,12 +3925,13 @@
     "image": "",
     "caption": "",
     "paragraphs": [
-      "*\nThe flame of the Paralympic Winter Games will light again this Friday, March 6 in Milano-Cortina, Italy.  In eight short years that same flame will return to Ogden Valley.  Snowbasin Resort will host the 2034 Paralympic Winter Games para-alpine skiing events along with the 2034 Olympic alpine skiing events.  Our very own Ogden Valley Adaptive Sports will welcome paralympic athletes from around the world to Snowbasin’s world-class venues.",
-      "As an alpine racing fan, over these past two weeks I watched Mikaela Shiffrin’s thrilling victory in the Olympic Slalom, Breezy Johnson’s gold in the Women’s Downhill and Lindsay Vonn’s agony of defeat in the Olympic downhill at Cortina Italy.  Next up are a strong American team of paralympic alpine racers, led by Hannah Kearney and Andrew Kurka.",
-      "Skiing Snowbasin’s Grizzly downhill top to bottom is daunting enough for an able-bodied skier.  Imagine, if you will, racing the course on one leg, in a sit-ski, or without eyesight.  You can get a taste of the action this Friday, March 6 at Snowbasin.  Ogden Valley Adaptive Sports will host a two-day Adapt2Thrive winter sports celebration at Snowbasin Ski Resort, featuring the Bradley Cup adaptive ski race on Friday, March 6, followed by Demo Day on Saturday, March 7.",
-      "On Friday, the Bradley Cup brings together approximately 30 to 40 adaptive athletes for Ogden Valley Adaptives’ signature winter race, held from noon to 3:30 p.m. in Snowbasin’s Little Cat area. The day will also include a live, informal community watch opportunity of the 2026 Winter Paralympics Opening Ceremony, connecting local athletes and families to the global Paralympic movement. Please join Mayor Janet Wampler and me as we cheer on the athletes and participate in the awards ceremony at 4:00 p.m. in the Snowbasin plaza.  I might even ski a couple of laps with the racers as a longtime volunteer with the program.",
-      "We’re beginning our preparation for 2034.  Janet is actively communicating our interests and needs within Weber County’s Olympic planning committees. For the City, I applied for a grant from the State that would in part fund planning for any infrastructure upgrades we might need to the support the Games.",
-      "For more information, visit [www.ogdenvalleyadaptive.org](https://ogdenvalleyadaptive.org/).\n\n*Note: Don Hickman represents District 5 on the City Council and has served on the Board of Ogden Valley Adaptive Sports since 2013.  He’s also a volunteer coach and guide with the US Paralympic Nordic (Cross Country Skiing) Development team. He’s guided multiple visually impaired athletes in US National Cross Country ski races.*"
+      "The flame of the Paralympic Winter Games will light again this Friday, March 6 in Milano-Cortina, Italy.  In eight short years that same flame will return to Ogden Valley.  Snowbasin Resort will host the 2034 Paralympic Winter Games para-alpine skiing events along with the 2034 Olympic alpine skiing events.  Our very own Ogden Valley Adaptive Sports will welcome paralympic athletes from around the world to Snowbasin’s world-class venues.",
+      "As an alpine racing fan, over these past two weeks I watched Mikaela Shiffrin’s thrilling victory in the Olympic Slalom, Breezy Johnson’s gold in the Women’s Downhill and Lindsay Vonn’s agony of defeat in the Olympic downhill at Cortina Italy.  Next up are a strong American team of paralympic alpine racers, led by Hannah Kearney and Andrew Kurka.",
+      "Skiing Snowbasin’s Grizzly downhill top to bottom is daunting enough for an able-bodied skier.  Imagine, if you will, racing the course on one leg, in a sit-ski, or without eyesight.  You can get a taste of the action this Friday, March 6 at Snowbasin.  Ogden Valley Adaptive Sports will host a two-day Adapt2Thrive winter sports celebration at Snowbasin Ski Resort, featuring the Bradley Cup adaptive ski race on Friday, March 6, followed by Demo Day on Saturday, March 7.",
+      "On Friday, the Bradley Cup brings together approximately 30 to 40 adaptive athletes for Ogden Valley Adaptives’ signature winter race, held from noon to 3:30 p.m. in Snowbasin’s Little Cat area. The day will also include a live, informal community watch opportunity of the 2026 Winter Paralympics Opening Ceremony, connecting local athletes and families to the global Paralympic movement. Please join Mayor Janet Wampler and me as we cheer on the athletes and participate in the awards ceremony at 4:00 p.m. in the Snowbasin plaza.  I might even ski a couple of laps with the racers as a longtime volunteer with the program.",
+      "We’re beginning our preparation for 2034.  Janet is actively communicating our interests and needs within Weber County’s Olympic planning committees. For the City, I applied for a grant from the State that would in part fund planning for any infrastructure upgrades we might need to the support the Games.",
+      "For more information, visit [www.ogdenvalleyadaptive.org](https://ogdenvalleyadaptive.org/).",
+      "*Note: Don Hickman represents District 5 on the City Council and has served on the Board of Ogden Valley Adaptive Sports since 2013.  He’s also a volunteer coach and guide with the US Paralympic Nordic (Cross Country Skiing) Development team. He’s guided multiple visually impaired athletes in US National Cross Country ski races.*"
     ]
   },
   {
@@ -3939,16 +3940,26 @@
     "author": "",
     "location": "",
     "date": "28 February 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/Ogden%20Canyon%20Pipline%20Logo.webp",
     "caption": "",
     "paragraphs": [
-      "*\n**Ogden Canyon Pipeline Replacement Project Update**\nMotorists and residents traveling through Ogden Canyon along SR-39 should prepare for delays over the coming weeks as the ongoing water pipeline replacement efforts continue.",
-      "Project officials have announced a schedule of occasional periods of lane closures and traffic shifts that will impact the canyon through May 1, 2026.\n \n**February 23 – mid-March: **Crew members will be potholing various locations along the pipeline ROW from Valhalla to Wildwood, and further east to SR-39 to firmly identify pipeline depth, soil conditions, and alignment relative to local utilities.  A light duty truck, mini-excavator and a two-man crew will be traversing the ROW during this time.\n \n**Material Transport and Logistics**\nMotorists may also encounter intermittent pauses in traffic near the West Hermitage bridge. Pipeline materials are being staged just east of the river and transported across using a crane.",
-      "While transport frequency has decreased since early January, loads typically arrive in bunches, averaging one truckload per week. When these loads arrive (approx. 4 loads/day), brief road closures are required for safety to back trucks into the staging areas and unload new pipe/load old pipe.\n \n**Traffic Impacts: What Drivers Need to Know**\nBecause construction will be in close proximity to the roadway, traffic control measures are necessary to ensure the safety of both motorists and workers.",
+      "**Ogden Canyon Pipeline Replacement Project Update**",
+      "Motorists and residents traveling through Ogden Canyon along SR-39 should prepare for delays over the coming weeks as the ongoing water pipeline replacement efforts continue.",
+      "Project officials have announced a schedule of occasional periods of lane closures and traffic shifts that will impact the canyon through May 1, 2026.",
+      "**February 23 – mid-March:** Crew members will be potholing various locations along the pipeline ROW from Valhalla to Wildwood, and further east to SR-39 to firmly identify pipeline depth, soil conditions, and alignment relative to local utilities.  A light duty truck, mini-excavator and a two-man crew will be traversing the ROW during this time.",
+      "**Material Transport and Logistics**",
+      "Motorists may also encounter intermittent pauses in traffic near the West Hermitage bridge. Pipeline materials are being staged just east of the river and transported across using a crane.",
+      "While transport frequency has decreased since early January, loads typically arrive in bunches, averaging one truckload per week. When these loads arrive (approx. 4 loads/day), brief road closures are required for safety to back trucks into the staging areas and unload new pipe/load old pipe.",
+      "**Traffic Impacts: What Drivers Need to Know**",
+      "Because construction will be in close proximity to the roadway, traffic control measures are necessary to ensure the safety of both motorists and workers.",
       "- **Schedule:** Monday through Friday, 8:00 a.m. to 5:00 p.m.\n- **Traffic Pattern:** Occasional short distance one-way alternating traffic controlled by flaggers.\n- **Expected Delays:** Drivers should plan for delays of 5 minutes, with longer wait times possible during peak travel periods. Tuesday and Wednesday are expected to see the greatest potential for delays due to pipeline shipments.",
-      "**Construction Progress and Locations**\nCrews are currently active in several sections of the canyon. Work is strictly limited to daytime hours—sunrise to dusk, Monday through Friday—with no night work scheduled unless emergency tasks arise.",
+      "**Construction Progress and Locations**",
+      "Crews are currently active in several sections of the canyon. Work is strictly limited to daytime hours—sunrise to dusk, Monday through Friday—with no night work scheduled unless emergency tasks arise.",
       "- **Section 1 (Cobbles Community):** Installation crews have completed work within the Cobbles Community. Officials report that construction crews have recently moved well east of the Cobbles Community and full access through the bridge has been restored. Light-duty trucks may still cross the West Hermitage bridge, as work will continue replacing pipeline from Cobbles into the Lower Hermitage community. (see Section 3)\n- **Section 2 (Valhalla to Alaskan Inn):** This leg is nearing completion.\n- **Section 3 (Hermitage Community)** Starting Monday, February 23*,* crews will be installing pipeline in the Hermitage Community east of the lower (west) bridge. Access to the west bridge will be restricted for residents along the lower road. During this time, the Upper Hermitage Bridge near the Alaskan Inn will serve as the designated detour route. Emergency access will be provided as needed.",
-      "**Looking ahead to Spring/Summer 2026 Work:**\nDesign is underway for pipeline replacement work along the east bench of the Ogden Valley to replace the pipeline from SR-39 to the water tanks near the 22nd Street Trailhead.  More information TBA.\n \n**Ongoing Survey Work**\nIn addition to the heavy construction, residents may see geotechnical and survey crews conducting \"potholing,\" soil analysis, and geolocating work along the pipeline route. This survey work is continuous.",
+      "**Looking ahead to Spring/Summer 2026 Work:**",
+      "Design is underway for pipeline replacement work along the east bench of the Ogden Valley to replace the pipeline from SR-39 to the water tanks near the 22nd Street Trailhead.  More information TBA.",
+      "**Ongoing Survey Work**",
+      "In addition to the heavy construction, residents may see geotechnical and survey crews conducting \"potholing,\" soil analysis, and geolocating work along the pipeline route. This survey work is continuous.",
       "Project coordinators note that specific updates for local property owners will be sent via email or text message. Residents wishing to opt out of text alerts are encouraged to notify the project team directly.",
       "For more information visit [ogdencitypipeline.com](https://www.ogdencitypipeline.com/) or email info@ogdencitypipeline.com."
     ]
@@ -3959,12 +3970,12 @@
     "author": "",
     "location": "",
     "date": "28 February 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/Red%20Cross.webp",
     "caption": "",
     "paragraphs": [
-      "*\nAmerican Red Cross Blood Services and the Huntsville Utah Stake of The Church of Jesus Christ of Latter-day Saints have teamed up for a community blood drive Thursday, March 12, 2026 from 1:00 to 7:00 p.m. The blood drive will be held at the Huntsville Utah Stake Center building located at 6450 E. 1900 N. in Eden. The Red Cross states that there is a dire need for donations.",
+      "American Red Cross Blood Services and the Huntsville Utah Stake of The Church of Jesus Christ of Latter-day Saints have teamed up for a community blood drive Thursday, March 12, 2026 from 1:00 to 7:00 p.m. The blood drive will be held at the Huntsville Utah Stake Center building located at 6450 E. 1900 N. in Eden. The Red Cross states that there is a dire need for donations.",
       "The most common type of donation extracts approximately a pint of “whole blood” from the donor. This type of blood donation usually takes about an hour.",
-      "Donors are encouraged to register to donate by calling 1-800-RED CROSS, or online at [redcrossblood.org/give.html/find-drive](https://www.redcrossblood.org/give.html/find-drive). While registering is encouraged, walk-in donations will also be accepted on March 12."
+      "Donors are encouraged to register to donate by calling 1-800-RED CROSS, or online at [redcrossblood.org/give.html/find-drive](https://www.redcrossblood.org/give.html/find-drive). While registering is encouraged, walk-in donations will also be accepted on March 12."
     ]
   },
   {
@@ -3973,7 +3984,7 @@
     "author": "",
     "location": "",
     "date": "28 February 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/DNR%20Water.webp",
     "caption": "",
     "paragraphs": [
       "Utah experienced a more active storm cycle near the end of February. While this is a welcome respite from the dry winter so far, the state would need the active pattern to persist through the beginning of April, when the state typically experiences peak snowpack, to achieve near-normal runoff in the spring.",
@@ -3990,9 +4001,11 @@
     "author": "",
     "location": "",
     "date": "28 February 2026",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/watershed-2-300x400.webp",
     "caption": "",
     "paragraphs": [
+      "[IMAGE: right | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/watershed-1.webp]",
+      "[IMAGE: left | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/watershed-2.webp]",
       "*Part 2 of a series on protecting Ogden Valley’s water, presented by the Ogden Valley Watershed Action Group (OVWAG).*",
       "When we talk about protecting water in Ogden Valley, we often hear the word *watershed*. It can sound technical or abstract. In reality, it describes something very practical: how water moves across the land we all share.",
       "A watershed is simply the area of land where rain and snowmelt drain downhill into a common body of water. In Ogden Valley, that shared destination is Pineview Reservoir and the Ogden River system.",
