@@ -729,6 +729,41 @@
             max-width: 1400px;
             cursor: zoom-out;
           }
+          .ovn-wv-page-fallback {
+            width: min(520px, calc(100vw - 148px));
+            min-height: 360px;
+            background: #ffffff;
+            border: 1px solid #d4d4d4;
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 36px 24px;
+            box-sizing: border-box;
+            color: #444444;
+          }
+          .ovn-wv-page-fallback svg {
+            width: 56px;
+            height: 56px;
+            color: #777777;
+            margin-bottom: 14px;
+          }
+          .ovn-wv-page-fallback-title {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 8px;
+          }
+          .ovn-wv-page-fallback-msg {
+            font-size: 14px;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+          }
           .ovn-wv-indicator {
             position: fixed;
             bottom: 12px;
@@ -858,6 +893,24 @@
         stage.classList.toggle("ovn-wv-zoomed", isZoomed);
       };
 
+      var pageFallback = document.createElement("div");
+      pageFallback.className = "ovn-wv-page-fallback";
+      pageFallback.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">' +
+          '<path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 12h6m-6-4h2" />' +
+        '</svg>' +
+        '<div class="ovn-wv-page-fallback-title">The Ogden Valley News</div>' +
+        '<div class="ovn-wv-page-fallback-msg">Page Not Yet Available</div>';
+
+      pageImg.onerror = function () {
+        pageImg.style.display = "none";
+        pageFallback.style.display = "flex";
+      };
+      pageImg.onload = function () {
+        pageFallback.style.display = "none";
+        pageImg.style.display = "block";
+      };
+
       var pageIndicator = document.createElement("div");
       pageIndicator.className = "ovn-wv-indicator";
 
@@ -869,8 +922,13 @@
         stage.classList.remove("ovn-wv-zoomed");
 
         issueLabel.innerText = title.text;
+        pageFallback.style.display = "none";
+        pageImg.style.display = "block";
         if (pages[currentPageIdx]) {
           pageImg.src = getThumbnailUrl(pages[currentPageIdx], "s2048");
+        } else {
+          pageImg.style.display = "none";
+          pageFallback.style.display = "flex";
         }
         pageIndicator.innerText = "Page " + (currentPageIdx + 1) + " of " + pages.length;
 
@@ -885,6 +943,7 @@
 
       pageRow.appendChild(prevPageBtn);
       pageRow.appendChild(pageImg);
+      pageRow.appendChild(pageFallback);
       pageRow.appendChild(nextPageBtn);
 
       stage.appendChild(pageRow);
