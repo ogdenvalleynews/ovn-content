@@ -594,12 +594,171 @@
       var existing = document.getElementById("ovn-web-archive-modal");
       if (existing) existing.remove();
 
+      if (!document.getElementById("ovn-web-viewer-styles")) {
+        var vStyle = document.createElement("style");
+        vStyle.id = "ovn-web-viewer-styles";
+        vStyle.textContent = `
+          #ovn-web-archive-modal {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: #f4f4f4;
+            z-index: 2147483647;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          }
+          .ovn-wv-topbar {
+            width: 100%;
+            height: 48px;
+            background: #000000;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-shrink: 0;
+            user-select: none;
+            padding: 0 12px;
+            box-sizing: border-box;
+          }
+          .ovn-wv-icon-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 4px;
+            padding: 0;
+            transition: background 0.15s ease, opacity 0.15s ease;
+          }
+          .ovn-wv-icon-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.16);
+          }
+          .ovn-wv-icon-btn:disabled {
+            opacity: 0.28;
+            cursor: default;
+          }
+          .ovn-wv-icon-btn svg {
+            width: 22px;
+            height: 22px;
+            display: block;
+            fill: currentColor;
+          }
+          .ovn-wv-issue-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            padding: 0 8px;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+          }
+          .ovn-wv-stage {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            background: #f4f4f4;
+            padding: 12px 16px 48px;
+            box-sizing: border-box;
+          }
+          .ovn-wv-stage.ovn-wv-zoomed {
+            align-items: flex-start;
+          }
+          .ovn-wv-page-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            max-width: 100%;
+          }
+          .ovn-wv-stage.ovn-wv-zoomed .ovn-wv-page-row {
+            align-items: flex-start;
+          }
+          .ovn-wv-page-btn {
+            background: rgba(0, 0, 0, 0.82);
+            color: #ffffff;
+            border: none;
+            width: 44px;
+            height: 56px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 6px;
+            flex-shrink: 0;
+            transition: background 0.15s ease, transform 0.15s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+          }
+          .ovn-wv-stage.ovn-wv-zoomed .ovn-wv-page-btn {
+            position: sticky;
+            top: 45vh;
+          }
+          .ovn-wv-page-btn:hover {
+            background: #000000;
+          }
+          .ovn-wv-page-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+          }
+          .ovn-wv-page-img {
+            max-width: calc(100vw - 148px);
+            max-height: calc(100vh - 108px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            background: #ffffff;
+            cursor: zoom-in;
+            display: block;
+          }
+          .ovn-wv-stage.ovn-wv-zoomed .ovn-wv-page-img {
+            max-height: none;
+            max-width: 1400px;
+            cursor: zoom-out;
+          }
+          .ovn-wv-indicator {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.78);
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            pointer-events: none;
+            z-index: 12;
+          }
+          @media (max-width: 640px) {
+            .ovn-wv-topbar { gap: 4px; }
+            .ovn-wv-issue-label { font-size: 14px; padding: 0 4px; }
+            .ovn-wv-page-row { gap: 6px; }
+            .ovn-wv-page-btn { width: 34px; height: 46px; }
+            .ovn-wv-page-img { max-width: calc(100vw - 92px); }
+          }
+        `;
+        document.head.appendChild(vStyle);
+      }
+
       var modal = document.createElement("div");
       modal.id = "ovn-web-archive-modal";
-      modal.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;background:#ffffff;z-index:2147483647;display:flex;flex-direction:column;";
 
       var topBar = document.createElement("div");
-      topBar.style.cssText = "width:100%;height:44px;background:#000000;color:#ffffff;display:flex;align-items:center;justify-content:center;gap:18px;flex-shrink:0;user-select:none;font-family:sans-serif;";
+      topBar.className = "ovn-wv-topbar";
 
       function closeModal() {
         document.removeEventListener("keydown", onKeyDown);
@@ -622,33 +781,38 @@
       }
       document.addEventListener("keydown", onKeyDown);
 
-      function makeBarBtn(html, title, onClick) {
+      function makeBarBtn(svgHtml, title, onClick) {
         var btn = document.createElement("button");
-        btn.innerHTML = html;
+        btn.type = "button";
+        btn.className = "ovn-wv-icon-btn";
+        btn.innerHTML = svgHtml;
         btn.title = title;
-        btn.style.cssText = "background:none;border:none;color:#ffffff;font-size:18px;cursor:pointer;padding:6px 10px;line-height:1;";
+        btn.setAttribute("aria-label", title);
         btn.onclick = onClick;
         return btn;
       }
 
-      var closeBtn = makeBarBtn("&#8962; Back to Archives", "Close Viewer", closeModal);
-      closeBtn.style.fontSize = "14px";
-      closeBtn.style.fontWeight = "bold";
+      var homeSvg = '<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>';
+      var firstSvg = '<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>';
+      var prevIssueSvg = '<svg viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>';
+      var nextIssueSvg = '<svg viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>';
+      var lastSvg = '<svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>';
 
-      var firstIssueBtn = makeBarBtn("&#9198;", "First Issue", function () {
+      var closeBtn = makeBarBtn(homeSvg, "Back to Archives", closeModal);
+      var firstIssueBtn = makeBarBtn(firstSvg, "First Issue", function () {
         if (currentIssueIdx > 0) { currentIssueIdx = 0; currentPageIdx = 0; render(); }
       });
-      var prevIssueBtn = makeBarBtn("&#9194;", "Previous Issue", function () {
+      var prevIssueBtn = makeBarBtn(prevIssueSvg, "Previous Issue", function () {
         if (currentIssueIdx > 0) { currentIssueIdx--; currentPageIdx = 0; render(); }
       });
 
       var issueLabel = document.createElement("span");
-      issueLabel.style.cssText = "font-size:14px;font-weight:bold;padding:0 6px;";
+      issueLabel.className = "ovn-wv-issue-label";
 
-      var nextIssueBtn = makeBarBtn("&#9193;", "Next Issue", function () {
+      var nextIssueBtn = makeBarBtn(nextIssueSvg, "Next Issue", function () {
         if (currentIssueIdx < issueList.length - 1) { currentIssueIdx++; currentPageIdx = 0; render(); }
       });
-      var lastIssueBtn = makeBarBtn("&#9197;", "Last Issue", function () {
+      var lastIssueBtn = makeBarBtn(lastSvg, "Last Issue", function () {
         if (currentIssueIdx < issueList.length - 1) { currentIssueIdx = issueList.length - 1; currentPageIdx = 0; render(); }
       });
 
@@ -660,53 +824,49 @@
       topBar.appendChild(lastIssueBtn);
 
       var stage = document.createElement("div");
-      stage.style.cssText = "flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:auto;background:#f4f4f4;padding:10px;";
+      stage.className = "ovn-wv-stage";
+
+      var pageRow = document.createElement("div");
+      pageRow.className = "ovn-wv-page-row";
 
       var prevPageBtn = document.createElement("button");
-      prevPageBtn.innerHTML = "&#10094; Prev Page";
-      prevPageBtn.style.cssText = "position:fixed;left:20px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.8);color:#fff;border:none;padding:14px 18px;font-size:15px;font-weight:bold;cursor:pointer;border-radius:4px;z-index:10;";
+      prevPageBtn.type = "button";
+      prevPageBtn.className = "ovn-wv-page-btn";
+      prevPageBtn.title = "Previous Page";
+      prevPageBtn.setAttribute("aria-label", "Previous Page");
+      prevPageBtn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>';
       prevPageBtn.onclick = function () {
         if (currentPageIdx > 0) { currentPageIdx--; render(); }
       };
 
       var nextPageBtn = document.createElement("button");
-      nextPageBtn.innerHTML = "Next Page &#10095;";
-      nextPageBtn.style.cssText = "position:fixed;right:20px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.8);color:#fff;border:none;padding:14px 18px;font-size:15px;font-weight:bold;cursor:pointer;border-radius:4px;z-index:10;";
+      nextPageBtn.type = "button";
+      nextPageBtn.className = "ovn-wv-page-btn";
+      nextPageBtn.title = "Next Page";
+      nextPageBtn.setAttribute("aria-label", "Next Page");
+      nextPageBtn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
       nextPageBtn.onclick = function () {
         var pages = issueList[currentIssueIdx].pageLinks || [];
         if (currentPageIdx < pages.length - 1) { currentPageIdx++; render(); }
       };
 
       var pageImg = document.createElement("img");
-      pageImg.style.cssText = "max-width:95%;max-height:92vh;width:auto;height:auto;object-fit:contain;box-shadow:0 4px 20px rgba(0,0,0,0.25);background:#fff;cursor:zoom-in;transition:max-height 0.2s;";
+      pageImg.className = "ovn-wv-page-img";
       var isZoomed = false;
       pageImg.onclick = function () {
         isZoomed = !isZoomed;
-        if (isZoomed) {
-          pageImg.style.maxHeight = "none";
-          pageImg.style.maxWidth = "1400px";
-          pageImg.style.cursor = "zoom-out";
-          stage.style.alignItems = "flex-start";
-        } else {
-          pageImg.style.maxHeight = "92vh";
-          pageImg.style.maxWidth = "95%";
-          pageImg.style.cursor = "zoom-in";
-          stage.style.alignItems = "center";
-        }
+        stage.classList.toggle("ovn-wv-zoomed", isZoomed);
       };
 
       var pageIndicator = document.createElement("div");
-      pageIndicator.style.cssText = "position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.75);color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-family:sans-serif;";
+      pageIndicator.className = "ovn-wv-indicator";
 
       function render() {
         var issue = issueList[currentIssueIdx];
         var pages = issue ? (issue.pageLinks || []) : [];
         var title = formatIssueTitle(issue.issueId);
         isZoomed = false;
-        pageImg.style.maxHeight = "92vh";
-        pageImg.style.maxWidth = "95%";
-        pageImg.style.cursor = "zoom-in";
-        stage.style.alignItems = "center";
+        stage.classList.remove("ovn-wv-zoomed");
 
         issueLabel.innerText = title.text;
         if (pages[currentPageIdx]) {
@@ -714,18 +874,20 @@
         }
         pageIndicator.innerText = "Page " + (currentPageIdx + 1) + " of " + pages.length;
 
-        firstIssueBtn.style.opacity = currentIssueIdx > 0 ? "1" : "0.35";
-        prevIssueBtn.style.opacity = currentIssueIdx > 0 ? "1" : "0.35";
-        nextIssueBtn.style.opacity = currentIssueIdx < issueList.length - 1 ? "1" : "0.35";
-        lastIssueBtn.style.opacity = currentIssueIdx < issueList.length - 1 ? "1" : "0.35";
+        firstIssueBtn.disabled = !(currentIssueIdx > 0);
+        prevIssueBtn.disabled = !(currentIssueIdx > 0);
+        nextIssueBtn.disabled = !(currentIssueIdx < issueList.length - 1);
+        lastIssueBtn.disabled = !(currentIssueIdx < issueList.length - 1);
 
-        prevPageBtn.style.display = currentPageIdx > 0 ? "block" : "none";
-        nextPageBtn.style.display = currentPageIdx < pages.length - 1 ? "block" : "none";
+        prevPageBtn.style.visibility = currentPageIdx > 0 ? "visible" : "hidden";
+        nextPageBtn.style.visibility = currentPageIdx < pages.length - 1 ? "visible" : "hidden";
       }
 
-      stage.appendChild(prevPageBtn);
-      stage.appendChild(pageImg);
-      stage.appendChild(nextPageBtn);
+      pageRow.appendChild(prevPageBtn);
+      pageRow.appendChild(pageImg);
+      pageRow.appendChild(nextPageBtn);
+
+      stage.appendChild(pageRow);
       stage.appendChild(pageIndicator);
 
       modal.appendChild(topBar);
