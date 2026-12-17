@@ -1,26 +1,5 @@
 [
   {
-    "id": "election-2026",
-    "title": "Congratulations To Our Mayor and Council!",
-    "author": "By The Ogden Valley News Staff",
-    "location": "Ogden Valley City",
-    "date": "12 January 2026",
-    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/New%20City%20Logo%20300x400.webp",
-    "caption": "",
-    "paragraphs": [
-      "[IMAGE: left 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20261130-thumb-20251118-121851_3-400x300.webp]",
-      "[IMAGE: left 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20261130-img01-20251124-110411_3-634x475.webp]",
-      "Congratulations To Our Mayor and Council! Election results ([found here](https://electionresults.utah.gov/results/public/weber-county-ut/elections/general11042025?st=ogden%20valley&sv=ogden%20valley&sm=name)):",
-      "Mayor: Janet Wampler",
-      "Council Members:",
-      "District 1 (Liberty): Tia Shaw",
-      "District 2 (Nordic): Peggy Dooling-Baker",
-      "District 3 (Wolf Creek): Kay Hoogland",
-      "District 4 (Eden – Middle Fork): Chad Booth",
-      "District 5 (South Fork): Don Hickman"
-    ]
-  },
-  {
     "id": "former-huntsville-resident-publishes-novel-2026",
     "title": "Former Huntsville Resident Publishes Novel",
     "author": "",
@@ -4958,6 +4937,27 @@
       "The lawsuit filed by Carver, who had touted incorporation, had called for a halt by county officials in making zoning, land-use and other related decisions ahead of incorporation. Approval of varied measures by county commissioners setting some of the parameters for development of a ski village near the Nordic Valley resort, now inside the new city's boundaries, spurred the filing of the lawsuit on January 28 last year.",
       "Hall's decision last August dealt a blow to Carver's suit. Then the Utah Supreme Court rejected Carver's bid to appeal the decision last November, leading to last week's dismissal. A desire for more local control over development has motivated the push for incorporation.",
       "*Note: This article, published by [KSL.co](https://www.ksl.com/article/51432222/after-incorporation-weber-county-judge-dismisses-lawsuit-focused-on-ogden-valley-development)**[m](https://www.ksl.com/article/51432222/after-incorporation-weber-county-judge-dismisses-lawsuit-focused-on-ogden-valley-development)** on January 13, 2026, is being reprinted by permission of [KSL](https://www.ksl.com/)*."
+    ]
+  },
+  {
+    "id": "election-2026",
+    "title": "Congratulations To Our Mayor and Council!",
+    "author": "By The Ogden Valley News Staff",
+    "location": "Ogden Valley City",
+    "date": "12 January 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/New%20City%20Logo%20300x400.webp",
+    "caption": "",
+    "paragraphs": [
+      "[IMAGE: left 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20261130-thumb-20251118-121851_3-400x300.webp]",
+      "[IMAGE: left 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20261130-img01-20251124-110411_3-634x475.webp]",
+      "Congratulations To Our Mayor and Council! Election results ([found here](https://electionresults.utah.gov/results/public/weber-county-ut/elections/general11042025?st=ogden%20valley&sv=ogden%20valley&sm=name)):",
+      "Mayor: Janet Wampler",
+      "Council Members:",
+      "District 1 (Liberty): Tia Shaw",
+      "District 2 (Nordic): Peggy Dooling-Baker",
+      "District 3 (Wolf Creek): Kay Hoogland",
+      "District 4 (Eden – Middle Fork): Chad Booth",
+      "District 5 (South Fork): Don Hickman"
     ]
   },
   {
