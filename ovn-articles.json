@@ -1,5 +1,26 @@
 [
   {
+    "id": "election-2026",
+    "title": "Congratulations To Our Mayor and Council!",
+    "author": "By The Ogden Valley News Staff",
+    "location": "Ogden Valley City",
+    "date": "12 January 2026",
+    "image": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/stock/New%20City%20Logo%20300x400.webp",
+    "caption": "",
+    "paragraphs": [
+      "[IMAGE: left 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20261130-thumb-20251118-121851_3-400x300.webp]",
+      "[IMAGE: left 75% | https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/articles/20261130-img01-20251124-110411_3-634x475.webp]",
+      "Congratulations To Our Mayor and Council! Election results ([found here](https://electionresults.utah.gov/results/public/weber-county-ut/elections/general11042025?st=ogden%20valley&sv=ogden%20valley&sm=name)):",
+      "Mayor: Janet Wampler",
+      "Council Members:",
+      "District 1 (Liberty): Tia Shaw",
+      "District 2 (Nordic): Peggy Dooling-Baker",
+      "District 3 (Wolf Creek): Kay Hoogland",
+      "District 4 (Eden – Middle Fork): Chad Booth",
+      "District 5 (South Fork): Don Hickman"
+    ]
+  },
+  {
     "id": "2026-01-26-certificate",
     "title": "A New Chapter: Ogden Valley Officially Becomes Utah’s Newest City",
     "author": "",
