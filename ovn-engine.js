@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ovn-engine.js (v24) — Unified Ogden Valley News Feed, Reader, Flipbook, Events
+   ovn-engine.js (v24.4) — Unified Ogden Valley News Feed, Reader, Flipbook, Events
                          & Unified Site-Wide Search (/apps/search)
    Host via GitHub Pages: https://ogdenvalleynews.github.io/ovn-content/ovn-engine.js
    Updated for OVN Publisher v24 (Unified Photo Galleries, Paragraph Spacing,
@@ -200,7 +200,7 @@
       hashPrefix: 'ovcgen:',
       defaultHomeMax: 3,
       legacyMaxVar: 'OVN_OVCGEN_MAX_ITEMS',
-      portrait: true,
+      portrait: false,
       signoff: true,
       flipbook: false,
       isObituary: false,
@@ -223,7 +223,7 @@
       hashPrefix: 'county:',
       defaultHomeMax: 3,
       legacyMaxVar: 'OVN_COUNTY_MAX_ITEMS',
-      portrait: true,
+      portrait: false,
       signoff: true,
       flipbook: false,
       isObituary: false,
@@ -246,7 +246,7 @@
       hashPrefix: 'state:',
       defaultHomeMax: 3,
       legacyMaxVar: 'OVN_STATE_MAX_ITEMS',
-      portrait: true,
+      portrait: false,
       signoff: true,
       flipbook: false,
       isObituary: false,
@@ -269,7 +269,7 @@
       hashPrefix: 'nation:',
       defaultHomeMax: 3,
       legacyMaxVar: 'OVN_NATION_MAX_ITEMS',
-      portrait: true,
+      portrait: false,
       signoff: true,
       flipbook: false,
       isObituary: false,
@@ -1511,7 +1511,8 @@
       currentGallery = [];
 
       var portraitHtml = '';
-      if (cfg.portrait && item.image) {
+      var showPortrait = (typeof item.portrait === 'boolean') ? item.portrait : Boolean(cfg.portrait);
+      if (showPortrait && item.image) {
         var pIdx = currentGallery.length;
         currentGallery.push({ url: item.image, caption: item.caption || '' });
         var pCapAl = /^(left|center|right|justify)$/i.test(item.caption_align || '') ? item.caption_align.toLowerCase() : 'center';
