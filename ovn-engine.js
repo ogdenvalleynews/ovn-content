@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ovn-engine.js (v24.4) — Unified Ogden Valley News Feed, Reader, Flipbook, Events
+   ovn-engine.js (v24.5) — Unified Ogden Valley News Feed, Reader, Flipbook, Events
                          & Unified Site-Wide Search (/apps/search)
    Host via GitHub Pages: https://ogdenvalleynews.github.io/ovn-content/ovn-engine.js
    Updated for OVN Publisher v24 (Unified Photo Galleries, Paragraph Spacing,
@@ -195,7 +195,7 @@
     },
     ovcgen: {
       file: 'ovn-ovcgeneral.json',
-      displayName: 'Ogden Valley City',
+      displayName: 'OVC News',
       group: 'City',
       hashPrefix: 'ovcgen:',
       defaultHomeMax: 3,
@@ -204,17 +204,40 @@
       signoff: true,
       flipbook: false,
       isObituary: false,
-      trackArchive: 'OVC General Archive Page',
-      trackHome: 'OVC General Home Page',
-      loading: 'Loading General Information...',
-      empty: 'No General Information articles available at this time.',
-      error: 'No General Information articles available right now.',
+      trackArchive: 'OVC News Archive Page',
+      trackHome: 'OVC News Home Page',
+      loading: 'Loading OVC News...',
+      empty: 'No OVC News articles available at this time.',
+      error: 'No OVC News articles available right now.',
       nounPlural: 'articles',
-      nounSingular: 'Ogden Valley City',
+      nounSingular: 'OVC News',
       backArchive: 'Back to All Articles',
       searchPlaceholder: 'Search articles by headline, date, or keyword...',
-      emailSubjectPrefix: 'Ogden Valley City: ',
-      emailIntro: 'shared an Ogden Valley City article with you from The Ogden Valley News:'
+      emailSubjectPrefix: 'OVC News: ',
+      emailIntro: 'shared an OVC News article with you from The Ogden Valley News:'
+    },
+    huntsvillenews: {
+      file: 'ovn-huntsvillenews.json',
+      displayName: 'Huntsville News',
+      group: 'City',
+      hashPrefix: 'huntsvillenews:',
+      defaultHomeMax: 3,
+      legacyMaxVar: 'OVN_HUNTSVILLENEWS_MAX_ITEMS',
+      portrait: false,
+      signoff: true,
+      flipbook: false,
+      isObituary: false,
+      trackArchive: 'Huntsville News Archive Page',
+      trackHome: 'Huntsville News Home Page',
+      loading: 'Loading Huntsville News...',
+      empty: 'No Huntsville News articles available at this time.',
+      error: 'No Huntsville News articles available right now.',
+      nounPlural: 'articles',
+      nounSingular: 'Huntsville News',
+      backArchive: 'Back to All Articles',
+      searchPlaceholder: 'Search Huntsville News by headline, date, or keyword...',
+      emailSubjectPrefix: 'Huntsville News: ',
+      emailIntro: 'shared a Huntsville News article with you from The Ogden Valley News:'
     },
     county: {
       file: 'ovn-county.json',
