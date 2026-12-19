@@ -6,6 +6,7 @@
     "REQUIRED UPDATE (non-dismissible + overrides 24h snooze): Raise minVersionCode (Android) and minVersion (iOS).",
     "ANNOUNCEMENTS: Set enabled to true and assign a NEW unique id (e.g., 2026-12-new-feature) each time you post a new message. Set enabled to false when done.",
     "ANNOUNCEMENT PLATFORMS: Use [\"android\", \"ios\"], [\"android\"], [\"ios\"], or [] (empty shows on both).",
+    "ANNOUNCEMENT VERSION FILTER (Android): Use numbers for minVersionCode / maxVersionCode, or null for no limit (do not use empty quotes \"\").",
     "ANNOUNCEMENT EXPIRATION: Use YYYY-MM-DD (active through the end of that day) or YYYY-MM-DDTHH:MM:SSZ, or leave blank for no expiration."
   ],
   "android": {
@@ -27,6 +28,8 @@
       "android",
       "ios"
     ],
+    "minVersionCode": null,
+    "maxVersionCode": null,
     "expiresAt": "",
     "title": "New Feature: Events Search",
     "message": "You can now search upcoming Ogden Valley community events right from the Events tab.",
