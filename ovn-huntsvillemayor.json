@@ -95,7 +95,8 @@
       "Respectfully,",
       "*Richard L. Sorensen, Mayor, Town of Huntsville*"
     ],
-    "thumb_width": 100
+    "thumb_width": 100,
+    "footer": "This update was provided by Huntsville Town as a community service and is independent of The Ogden Valley News."
   },
   {
     "id": "huntsville-mayor-s-message-powder-landing-follow-u-2026",
@@ -144,7 +145,8 @@
       "We will get through this.",
       "Respectfully,",
       "*Richard L. Sorensen Mayor Town of Huntsville*"
-    ]
+    ],
+    "footer": "This update was provided by Huntsville Town as a community service and is independent of The Ogden Valley News."
   },
   {
     "id": "2026-08-16-news-from-huntsville-town-august-mayors",
@@ -172,7 +174,8 @@
       "The good news is that, with Pineview Reservoir continuing to drop, boat launching at Cemetery Point will likely no longer be possible by mid-August. Looking ahead to next summer, we are optimistic that the improvements at Port Ramp will help return traffic patterns to something much closer to normal.",
       "We recognize the growing impact this has had on our residents. Since Pineview Dam was raised in the early 1960s, the west end of town has become an increasingly popular recreation destination. While living in such a beautiful place comes with challenges, please know we are committed to doing everything we reasonably can to lessen the impact on our community."
     ],
-    "thumb_width": 100
+    "thumb_width": 100,
+    "footer": "This update was provided by Huntsville Town as a community service and is independent of The Ogden Valley News."
   },
   {
     "id": "2026-07-12-back-then-one-of-the-highlights-was-an",
@@ -198,6 +201,7 @@
       "I hope your summer is off to a wonderful start. Thank you for everything you do to make Huntsville such an incredible place to live.",
       "*Warm regards, Richard L. Sorensen Mayor of Huntsville*"
     ],
-    "thumb_width": 100
+    "thumb_width": 100,
+    "footer": "This update was provided by Huntsville Town as a community service and is independent of The Ogden Valley News."
   }
 ]
