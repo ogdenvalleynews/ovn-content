@@ -1,0 +1,49 @@
+{
+  "updated": "December 21, 2026",
+  "issue_focus": "Week 3: Tax & Municipal Revenue",
+  "snapshot": [
+    {
+      "label": "Active Listings (84310)",
+      "value": "84",
+      "delta": "+6.3% YoY",
+      "trend": "up",
+      "note": "4-week rolling avg"
+    },
+    {
+      "label": "Median List Price",
+      "value": "$865,000",
+      "delta": "-1.2% YoY",
+      "trend": "down",
+      "note": "ZIP 84310 residential"
+    },
+    {
+      "label": "Ogden-Clearfield Jobs",
+      "value": "3.5%",
+      "delta": "Unchanged MoM",
+      "trend": "flat",
+      "note": "BLS unemployment rate"
+    },
+    {
+      "label": "Resort Terrain Open",
+      "value": "68%",
+      "delta": "+14% vs last wk",
+      "trend": "up",
+      "note": "3-resort Valley avg"
+    }
+  ],
+  "deep_dive": {
+    "kicker": "MONTHLY SCORECARD",
+    "headline": "Early Snowpack Lifts Hospitality Hiring Ahead of Holiday Week",
+    "paragraphs": [
+      "Sales and transient room tax distributions from the Utah State Tax Commission show steady year-over-year retail resilience across Ogden Valley as winter tourism ramps up.",
+      "While regional nonfarm employment held flat over the last reporting period, local lodging operators and resort employers added seasonal shifts earlier than last December, offsetting a modest cooling in single-family home closings."
+    ],
+    "highlights": [
+      { "label": "Local Sales Tax Dist. (YoY)", "value": "+4.1%" },
+      { "label": "Transient Room Tax (YoY)", "value": "+7.8%" },
+      { "label": "Active STR Licenses", "value": "142" }
+    ]
+  },
+  "takeaway": "Housing inventory in 84310 is giving buyers slightly more breathing room heading into January, while strong early-season resort operations are keeping local service and hospitality cash flow healthy.",
+  "sources": "Sources: Utah State Tax Commission, U.S. Bureau of Labor Statistics (Ogden-Clearfield MSA), local MLS data (ZIP 84310), and resort operational reports."
+}
