@@ -120,7 +120,7 @@ def fetch_usgs_daily(sites):
 
 def fmt_pct_delta(val, suffix="YoY"):
     if val in (None, "", "NA"):
-        return "N/A", "flat"
+        return "—", "flat"
     pct = float(val) * 100
     if pct > 0.05:
         return f"+{pct:.1f}% {suffix}", "up"
@@ -202,9 +202,9 @@ def main():
         permits_card = {
             "label": "Weber Co. Permits",
             "value": "Unavailable",
-            "delta": "Monthly series",
+            "delta": "Data temporarily unavailable",
             "trend": "flat",
-            "note": "Census / FRED",
+            "note": "U.S. Census Bureau",
         }
 
     ed_re = ed.get("real_estate", {})
@@ -261,8 +261,8 @@ def main():
             {"label": f"ZIP {TARGET_ZIP} Price / Sq Ft", "value": f"${int(ppsf):,}"},
             {"label": "Price-Reduced Listings", "value": f"{int(price_cut_cnt)} ({cut_share:.1f}%)"},
             {"label": "Pending / Active Ratio", "value": f"{pending_ratio:.1f}%"},
-            {"label": "OVC Building Permits (MTD)", "value": ed_re.get("ovc_permits_mtd", "Not yet published")},
-            {"label": "OVC Housing Starts (YTD)", "value": ed_re.get("ovc_starts_ytd", "Not yet published")},
+            {"label": "OVC Building Permits (MTD)", "value": ed_re.get("ovc_permits_mtd", "Pending release")},
+            {"label": "OVC Housing Starts (YTD)", "value": ed_re.get("ovc_starts_ytd", "Pending release")},
         ],
         "chart": {
             "title": "Weber County Median List Price (12-Mo)",
@@ -335,15 +335,15 @@ def main():
             },
             {
                 "label": "Construction & Mining",
-                "value": f"{const_val:.1f}k" if const_val else "N/A",
-                "delta": f"{'+' if c_yoy > 0 else ''}{c_yoy:.1f}% YoY" if const_val else "Monthly",
+                "value": f"{const_val:.1f}k" if const_val else "—",
+                "delta": f"{'+' if c_yoy > 0 else ''}{c_yoy:.1f}% YoY" if const_val else "Data unavailable",
                 "trend": "up" if c_yoy > 0.1 else ("down" if c_yoy < -0.1 else "flat"),
                 "note": "Metro trade & build sector",
             },
             {
                 "label": "Government Sector",
-                "value": f"{govt_val:.1f}k" if govt_val else "N/A",
-                "delta": f"{'+' if g_yoy > 0 else ''}{g_yoy:.1f}% YoY" if govt_val else "Monthly",
+                "value": f"{govt_val:.1f}k" if govt_val else "—",
+                "delta": f"{'+' if g_yoy > 0 else ''}{g_yoy:.1f}% YoY" if govt_val else "Data unavailable",
                 "trend": "up" if g_yoy > 0.1 else ("down" if g_yoy < -0.1 else "flat"),
                 "note": "Federal, state & local",
             },
@@ -370,9 +370,9 @@ def main():
         "highlights": [
             {"label": "Metro Unemployment", "value": f"{ur_val:.1f}% ({ur_month})"},
             {"label": "Total Nonfarm Jobs", "value": f"{nf_val:.1f}k"},
-            {"label": "Construction & Mining", "value": f"{const_val:.1f}k" if const_val else "N/A"},
-            {"label": "Public-Sector Jobs", "value": f"{govt_val:.1f}k" if govt_val else "N/A"},
-            {"label": "Leisure & Hospitality", "value": ed_emp.get("leisure_hospitality", "See BLS Release")},
+            {"label": "Construction & Mining", "value": f"{const_val:.1f}k" if const_val else "—"},
+            {"label": "Public-Sector Jobs", "value": f"{govt_val:.1f}k" if govt_val else "—"},
+            {"label": "Leisure & Hospitality", "value": ed_emp.get("leisure_hospitality", "Pending release")},
         ],
         "chart": {
             "title": "Ogden-Clearfield Unemployment Rate (12-Mo)",
@@ -396,13 +396,13 @@ def main():
     ed_lic = ed.get("licensing", {})
     tab_licensing = {
         "sources": [
-            {"label": "Ogden Valley City (CityInspect / Council Packets)", "url": "https://www.ogdenvalley.gov/"},
+            {"label": "Ogden Valley City Municipal Records", "url": "https://www.ogdenvalley.gov/"},
         ],
         "cards": [
             {
                 "label": "Active STR Permits",
                 "value": ed_lic.get("active_str", "—"),
-                "delta": ed_lic.get("str_delta", "CityInspect / Clerk"),
+                "delta": ed_lic.get("str_delta", "Ogden Valley City"),
                 "trend": ed_lic.get("str_trend", "flat"),
                 "note": "Short-term rentals (<30 days)",
             },
@@ -438,18 +438,22 @@ def main():
                 (
                     "Following Ogden Valley City's incorporation in January 2026, municipal business licensing "
                     "and short-term rental (STR) permitting transitioned from Weber County to city administration "
-                    "across Eden, Liberty, and the unincorporated Valley floor."
+                    "across Eden, Liberty, and the surrounding valley."
+                ),
+                (
+                    "Active license totals and monthly application figures are updated as Ogden Valley City "
+                    "publishes new municipal records."
                 ),
             ],
         ),
         "highlights": ed_lic.get(
             "highlights",
             [
-                {"label": "Reporting Period", "value": ed_lic.get("period", "Not yet published")},
+                {"label": "Reporting Period", "value": ed_lic.get("period", "Pending release")},
                 {"label": "Active STR Permits", "value": ed_lic.get("active_str", "—")},
                 {"label": "Commercial Business Licenses", "value": ed_lic.get("commercial_active", "—")},
                 {"label": "Home-Occupation Licenses", "value": ed_lic.get("home_occ_active", "—")},
-                {"label": "STR Waitlist / Cap Notes", "value": ed_lic.get("cap_notes", "See City Code")},
+                {"label": "STR Administration", "value": ed_lic.get("cap_notes", "Ogden Valley City")},
             ],
         ),
     }
@@ -467,9 +471,9 @@ def main():
             {
                 "label": "Local Sales Tax Dist.",
                 "value": ed_tax.get("sales_tax_dist", "—"),
-                "delta": ed_tax.get("sales_tax_delta", "Utah Tax Comm."),
+                "delta": ed_tax.get("sales_tax_delta", "Monthly local option"),
                 "trend": ed_tax.get("sales_tax_trend", "flat"),
-                "note": ed_tax.get("sales_tax_note", "Monthly municipal payout"),
+                "note": ed_tax.get("sales_tax_note", "Utah State Tax Commission"),
             },
             {
                 "label": "Municipal TRT (1.0%)",
@@ -488,9 +492,9 @@ def main():
             {
                 "label": "Certified Property Rate",
                 "value": ed_tax.get("property_tax_rate", "—"),
-                "delta": ed_tax.get("property_tax_delta", "Weber Co. / OVC"),
+                "delta": ed_tax.get("property_tax_delta", "Annual certified rate"),
                 "trend": ed_tax.get("property_tax_trend", "flat"),
-                "note": "Annual certified tax rate",
+                "note": "Weber County / OVC",
             },
         ],
         "headline": ed_tax.get(
@@ -515,7 +519,7 @@ def main():
         "highlights": ed_tax.get(
             "highlights",
             [
-                {"label": "Tax Commission Period", "value": ed_tax.get("period", "Monthly Distribution")},
+                {"label": "Tax Commission Period", "value": ed_tax.get("period", "Pending release")},
                 {"label": "OVC Sales & Use Payout", "value": ed_tax.get("sales_tax_dist", "—")},
                 {"label": "OVC Municipal TRT (1%)", "value": ed_tax.get("municipal_trt", "—")},
                 {"label": "Huntsville Sales Tax Payout", "value": ed_tax.get("huntsville_sales_tax", "—")},
@@ -536,28 +540,28 @@ def main():
             {
                 "label": "SR-39 Ogden Canyon",
                 "value": ed_traf.get("sr39_aadt", "—"),
-                "delta": ed_traf.get("sr39_delta", "UDOT Station"),
+                "delta": ed_traf.get("sr39_delta", "UDOT AADT"),
                 "trend": ed_traf.get("sr39_trend", "flat"),
                 "note": "Primary canyon gateway",
             },
             {
                 "label": "SR-167 Trappers Loop",
                 "value": ed_traf.get("sr167_aadt", "—"),
-                "delta": ed_traf.get("sr167_delta", "UDOT Station"),
+                "delta": ed_traf.get("sr167_delta", "UDOT AADT"),
                 "trend": ed_traf.get("sr167_trend", "flat"),
                 "note": "I-84 / Mountain Green link",
             },
             {
                 "label": "SR-158 Powder Mtn Rd",
                 "value": ed_traf.get("sr158_aadt", "—"),
-                "delta": ed_traf.get("sr158_delta", "UDOT Station"),
+                "delta": ed_traf.get("sr158_delta", "UDOT AADT"),
                 "trend": ed_traf.get("sr158_trend", "flat"),
                 "note": "Eden to Powder Mountain",
             },
             {
                 "label": "SR-226 Snowbasin Rd",
                 "value": ed_traf.get("sr226_aadt", "—"),
-                "delta": ed_traf.get("sr226_delta", "UDOT Station"),
+                "delta": ed_traf.get("sr226_delta", "UDOT AADT"),
                 "trend": ed_traf.get("sr226_trend", "flat"),
                 "note": "Trappers Loop to Snowbasin",
             },
@@ -584,11 +588,11 @@ def main():
         "highlights": ed_traf.get(
             "highlights",
             [
-                {"label": "SR-39 (Ogden Canyon)", "value": ed_traf.get("sr39_aadt", "See UDOT AADT")},
-                {"label": "SR-167 (Trappers Loop)", "value": ed_traf.get("sr167_aadt", "See UDOT AADT")},
-                {"label": "SR-158 (Powder Mtn Rd)", "value": ed_traf.get("sr158_aadt", "See UDOT AADT")},
-                {"label": "SR-226 (Snowbasin Rd)", "value": ed_traf.get("sr226_aadt", "See UDOT AADT")},
-                {"label": "Weber County Monthly VMT", "value": ed_traf.get("weber_vmt", "UDOT Monthly Sheet")},
+                {"label": "SR-39 (Ogden Canyon)", "value": ed_traf.get("sr39_aadt", "—")},
+                {"label": "SR-167 (Trappers Loop)", "value": ed_traf.get("sr167_aadt", "—")},
+                {"label": "SR-158 (Powder Mtn Rd)", "value": ed_traf.get("sr158_aadt", "—")},
+                {"label": "SR-226 (Snowbasin Rd)", "value": ed_traf.get("sr226_aadt", "—")},
+                {"label": "Weber County Monthly VMT", "value": ed_traf.get("weber_vmt", "—")},
             ],
         ),
     }
@@ -670,7 +674,7 @@ def main():
                 "value": f"{int(pv_storage_af):,} AF" if pv_storage_af else ed_water.get("pineview_af", "—"),
                 "delta": f"{pv_pct_cap:.1f}% of capacity" if pv_storage_af else "110,150 AF full",
                 "trend": "up" if pv_pct_cap >= 65 else ("down" if pv_pct_cap and pv_pct_cap < 40 else "flat"),
-                "note": "USBR / NRCS 10139000:UT:BOR",
+                "note": "USBR / NRCS Station 10139000",
             },
             {
                 "label": "Ben Lomond SWE",
@@ -691,7 +695,7 @@ def main():
                 "value": f"{sf_ogden_cfs:.1f} cfs" if sf_ogden_cfs else "—",
                 "delta": "Near Huntsville",
                 "trend": "flat",
-                "note": "USGS / Div. Water Rights #10137500",
+                "note": "USGS Gauge 10137500",
             },
         ],
         "headline": ed_water.get(
@@ -711,7 +715,7 @@ def main():
                     f"Pineview Reservoir holds {int(pv_storage_af):,} acre-feet ({pv_pct_cap:.1f}% of its "
                     f"110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near "
                     f"Huntsville ({sf_ogden_cfs:.1f} cfs). Under Utah Division of Water Rights Ogden River "
-                    f"Distribution System accounting (WCAT), natural flow and storage releases are apportioned "
+                    f"Distribution System accounting, natural flow and storage releases are apportioned "
                     f"between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
                 ),
             ],
@@ -721,8 +725,8 @@ def main():
             {"label": "Current Pineview Storage", "value": f"{int(pv_storage_af):,} AF ({pv_pct_cap:.1f}%)" if pv_storage_af else "—"},
             {"label": "Ben Lomond Peak SWE", "value": f'{ben_swe:.1f}" ({ben_pct:.0f}% med)' if ben_swe else "—"},
             {"label": "Monte Cristo SWE", "value": f'{mc_swe:.1f}" ({mc_pct:.0f}% med)' if mc_swe else "—"},
-            {"label": "Div. Water Resources Outlook", "value": ed_water.get("dwre_outlook", "Weber Basin Monthly")},
-            {"label": "Div. Water Rights (WCAT)", "value": ed_water.get("dwri_accounting", "Ogden River System #245")},
+            {"label": "Div. Water Resources Outlook", "value": ed_water.get("dwre_outlook", "Weber Basin Supply Report")},
+            {"label": "Div. Water Rights Accounting", "value": ed_water.get("dwri_accounting", "Ogden River Distribution System")},
         ],
         "chart": {
             "title": "Ben Lomond Peak Snow Water Equivalent (12-Mo Daily, Inches)",
@@ -780,7 +784,7 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"Updated {OUTPUT_FILE} successfully with all 6 tabs and structured sources.", flush=True)
+    print(f"Updated {OUTPUT_FILE} successfully with all 6 tabs.", flush=True)
 
 
 if __name__ == "__main__":
