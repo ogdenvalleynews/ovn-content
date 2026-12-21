@@ -1,49 +1,114 @@
 {
   "updated": "December 21, 2026",
-  "issue_focus": "Week 3: Tax & Municipal Revenue",
+  "issue_focus": "Automated Weekly Pulse",
   "snapshot": [
     {
       "label": "Active Listings (84310)",
-      "value": "84",
-      "delta": "+6.3% YoY",
+      "value": "88",
+      "delta": "+18.2% YoY",
       "trend": "up",
-      "note": "4-week rolling avg"
+      "note": "Realtor.com (Nov 2026)"
     },
     {
-      "label": "Median List Price",
-      "value": "$865,000",
-      "delta": "-1.2% YoY",
+      "label": "Median List Price (84310)",
+      "value": "$1,130,999",
+      "delta": "-1.6% YoY",
       "trend": "down",
-      "note": "ZIP 84310 residential"
+      "note": "Residential (Nov 2026)"
+    },
+    {
+      "label": "Median Days on Market",
+      "value": "118 days",
+      "delta": "+25.1% YoY",
+      "trend": "up",
+      "note": "ZIP 84310 (Nov 2026)"
     },
     {
       "label": "Ogden-Clearfield Jobs",
-      "value": "3.5%",
+      "value": "3.4%",
       "delta": "Unchanged MoM",
       "trend": "flat",
-      "note": "BLS unemployment rate"
-    },
-    {
-      "label": "Resort Terrain Open",
-      "value": "68%",
-      "delta": "+14% vs last wk",
-      "trend": "up",
-      "note": "3-resort Valley avg"
+      "note": "BLS unemployment (Oct 2026)"
     }
   ],
   "deep_dive": {
-    "kicker": "MONTHLY SCORECARD",
-    "headline": "Early Snowpack Lifts Hospitality Hiring Ahead of Holiday Week",
+    "kicker": "AUTOMATED DATA BRIEFING",
+    "headline": "ZIP 84310 Listings at 88 as Regional Unemployment Holds at 3.4%",
     "paragraphs": [
-      "Sales and transient room tax distributions from the Utah State Tax Commission show steady year-over-year retail resilience across Ogden Valley as winter tourism ramps up.",
-      "While regional nonfarm employment held flat over the last reporting period, local lodging operators and resort employers added seasonal shifts earlier than last December, offsetting a modest cooling in single-family home closings."
+      "Active residential inventory in Ogden Valley (ZIP 84310) stood at 88 listings in the Nov 2026 Realtor.com dataset (+18.2% YoY), with a median listing price of $1,130,999 (-1.6% YoY) and a median of 118 days on market.",
+      "Across the broader Ogden-Clearfield metro area, the Bureau of Labor Statistics reported an unemployment rate of 3.4% for Oct 2026 (Unchanged MoM) and 272.8k total nonfarm jobs (+1.3% YoY). Ogden Valley's median listing price remains 2.32x the Weber County median of $487,425."
     ],
     "highlights": [
-      { "label": "Local Sales Tax Dist. (YoY)", "value": "+4.1%" },
-      { "label": "Transient Room Tax (YoY)", "value": "+7.8%" },
-      { "label": "Active STR Licenses", "value": "142" }
+      {
+        "label": "Weber County Median List",
+        "value": "$487,425"
+      },
+      {
+        "label": "Valley vs. County Ratio",
+        "value": "2.32x"
+      },
+      {
+        "label": "Metro Nonfarm Jobs",
+        "value": "272.8k (+1.3% YoY)"
+      },
+      {
+        "label": "ZIP 84310 Median DOM",
+        "value": "118 days"
+      }
     ]
   },
-  "takeaway": "Housing inventory in 84310 is giving buyers slightly more breathing room heading into January, while strong early-season resort operations are keeping local service and hospitality cash flow healthy.",
-  "sources": "Sources: Utah State Tax Commission, U.S. Bureau of Labor Statistics (Ogden-Clearfield MSA), local MLS data (ZIP 84310), and resort operational reports."
+  "takeaway": "ZIP 84310 currently tracks at 88 active listings with homes spending a median of 118 days on market, while regional employment remains steady at 3.4% unemployment.",
+  "sources": "Sources: Realtor.com Economic Research (ZIP 84310 Core Metrics), Federal Reserve Bank of St. Louis (FRED / BLS Ogden-Clearfield MSA & Weber County).",
+  "history": {
+    "unemployment_rate": [
+      {
+        "date": "2025-11-01",
+        "value": 3.6
+      },
+      {
+        "date": "2025-12-01",
+        "value": 3.6
+      },
+      {
+        "date": "2026-01-01",
+        "value": 3.6
+      },
+      {
+        "date": "2026-02-01",
+        "value": 3.7
+      },
+      {
+        "date": "2026-03-01",
+        "value": 3.7
+      },
+      {
+        "date": "2026-04-01",
+        "value": 3.7
+      },
+      {
+        "date": "2026-05-01",
+        "value": 3.6
+      },
+      {
+        "date": "2026-06-01",
+        "value": 3.5
+      },
+      {
+        "date": "2026-07-01",
+        "value": 3.5
+      },
+      {
+        "date": "2026-08-01",
+        "value": 3.5
+      },
+      {
+        "date": "2026-09-01",
+        "value": 3.4
+      },
+      {
+        "date": "2026-10-01",
+        "value": 3.4
+      }
+    ]
+  }
 }
