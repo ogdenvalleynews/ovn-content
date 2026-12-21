@@ -1,60 +1,59 @@
 {
   "subtitle": "Ogden Valley City & Weber Basin Economic Indicators",
   "real_estate": {
-    "ovc_permits_mtd": "Pending City Packet",
-    "ovc_starts_ytd": "Pending City Packet"
+    "ovc_permits_mtd": "Pending release",
+    "ovc_starts_ytd": "Pending release"
   },
   "employment": {
-    "leisure_hospitality": "29.1k (+3.2% YoY, MSA)"
+    "leisure_hospitality": "Pending release"
   },
   "licensing": {
-    "period": "December 2026",
-    "active_str": "142",
+    "period": "Pending release",
+    "active_str": "—",
     "str_delta": "Ogden Valley City",
     "str_trend": "flat",
-    "commercial_active": "68",
+    "commercial_active": "—",
     "commercial_delta": "Active retail & lodging",
     "commercial_trend": "flat",
-    "home_occ_active": "94",
+    "home_occ_active": "—",
     "home_occ_delta": "Home-based businesses",
     "home_occ_trend": "flat",
-    "new_apps_mtd": "7",
+    "new_apps_mtd": "—",
     "new_apps_delta": "Current month filings",
-    "new_apps_trend": "up",
-    "cap_notes": "Administered via CityInspect"
+    "new_apps_trend": "flat",
+    "cap_notes": "Ogden Valley City"
   },
   "taxes": {
-    "period": "October 2026 Distribution",
-    "sales_tax_dist": "Pending release",
+    "period": "Pending release",
+    "sales_tax_dist": "—",
     "sales_tax_delta": "Monthly local option",
     "sales_tax_trend": "flat",
     "municipal_trt": "1.0% Active",
     "trt_delta": "Adopted Jan 2026 (Ord. 2026-04)",
     "trt_trend": "up",
     "combined_lodging_rate": "11.32%",
-    "property_tax_rate": "Pending release",
-    "property_tax_delta": "Annual Truth-in-Taxation",
+    "property_tax_rate": "—",
+    "property_tax_delta": "Annual certified rate",
     "property_tax_trend": "flat",
-    "huntsville_sales_tax": "Pending release"
+    "huntsville_sales_tax": "—"
   },
   "traffic": {
-    "sr39_aadt": "8,400 AADT",
+    "sr39_aadt": "—",
     "sr39_delta": "Ogden Canyon (UDOT)",
     "sr39_trend": "flat",
-    "sr167_aadt": "5,200 AADT",
+    "sr167_aadt": "—",
     "sr167_delta": "Trappers Loop (UDOT)",
     "sr167_trend": "flat",
-    "sr158_aadt": "2,100 AADT",
+    "sr158_aadt": "—",
     "sr158_delta": "Powder Mountain Rd",
     "sr158_trend": "flat",
-    "sr226_aadt": "2,600 AADT",
+    "sr226_aadt": "—",
     "sr226_delta": "Snowbasin Rd",
     "sr226_trend": "flat",
-    "weber_vmt": "UDOT Monthly VMT"
+    "weber_vmt": "—"
   },
   "water": {
-    "dwre_outlook": "Weber Basin Monthly Supply Report",
-    "dwri_accounting": "Ogden River Distribution System (#245)"
-  },
-  "takeaway": "Ogden Valley's winter economy is anchored by early-season mountain snowpack, active STR and hospitality operations under Ogden Valley City's 1% municipal transient room tax, and steady metro employment."
+    "dwre_outlook": "Weber Basin Supply Report",
+    "dwri_accounting": "Ogden River Distribution System"
+  }
 }
