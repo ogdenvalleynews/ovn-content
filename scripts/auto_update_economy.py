@@ -84,7 +84,6 @@ def fetch_realtor_zip(zip_code):
 
 
 def fetch_nrcs_station(triplet, elements):
-    """Fetch daily CSV from NRCS reportGenerator (skips '#' comment lines)."""
     url = NRCS_DAILY_CSV_URL.format(triplet=triplet, elements=elements)
     with urlopen_with_retry(url, timeout=40, retries=2) as resp:
         raw_lines = resp.read().decode("utf-8", errors="replace").splitlines()
@@ -94,15 +93,10 @@ def fetch_nrcs_station(triplet, elements):
         return []
 
     reader = csv.DictReader(io.StringIO("\n".join(data_lines)))
-    rows = []
-    for r in reader:
-        if r.get("Date"):
-            rows.append(r)
-    return rows
+    return [r for r in reader if r.get("Date")]
 
 
 def fetch_usgs_daily(sites):
-    """Fetch 12 months of daily values from USGS Water Services JSON API."""
     url = USGS_DV_JSON_URL.format(sites=sites)
     with urlopen_with_retry(url, timeout=40, retries=2) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
@@ -159,7 +153,6 @@ def safe_float(val, default=None):
 
 
 def main():
-    prev = load_json_if_exists(OUTPUT_FILE)
     ed = load_json_if_exists(EDITORIAL_OVERRIDE_FILE)
     now_str = datetime.now(timezone.utc).strftime("%B %d, %Y").replace(" 0", " ")
 
@@ -216,6 +209,10 @@ def main():
 
     ed_re = ed.get("real_estate", {})
     tab_real_estate = {
+        "sources": [
+            {"label": "Realtor.com Economic Research (ZIP 84310)", "url": "https://www.realtor.com/research/data/"},
+            {"label": "FRED / U.S. Census Bureau", "url": "https://fred.stlouisfed.org/series/BPPRIV049057"},
+        ],
         "cards": [
             {
                 "label": f"Active Listings ({TARGET_ZIP})",
@@ -270,14 +267,16 @@ def main():
         "chart": {
             "title": "Weber County Median List Price (12-Mo)",
             "series": [{"date": d, "value": v} for d, v in weber_rows[-12:]],
-            "color": "#8d2b0b",
+            "color": "#3b5fc0",
             "format": "currency_k",
+            "source": {"label": "FRED / Realtor.com (MEDLISPRI49057)", "url": "https://fred.stlouisfed.org/series/MEDLISPRI49057"},
         },
         "chart2": {
             "title": "Weber County Residential Building Permits (12-Mo)",
             "series": [{"date": d, "value": v} for d, v in permits_rows[-12:]],
-            "color": "#243b53",
+            "color": "#2e7d32",
             "format": "int",
+            "source": {"label": "FRED / U.S. Census Bureau (BPPRIV049057)", "url": "https://fred.stlouisfed.org/series/BPPRIV049057"},
         },
     }
 
@@ -290,7 +289,7 @@ def main():
     ur_diff = round(ur_val - ur_prev, 1)
     ur_month = datetime.strptime(ur_date, "%Y-%m-%d").strftime("%b %Y")
     ur_delta = f"+{ur_diff:.1f}% MoM" if ur_diff > 0 else (f"{ur_diff:.1f}% MoM" if ur_diff < 0 else "Unchanged MoM")
-    ur_trend = "up" if ur_diff > 0 else ("down" if ur_diff < 0 else "flat")
+    ur_trend = "down" if ur_diff > 0 else ("up" if ur_diff < 0 else "flat")
 
     nf_rows = fetch_fred_series("OGDE249NA")
     nf_date, nf_val = nf_rows[-1]
@@ -316,6 +315,9 @@ def main():
 
     ed_emp = ed.get("employment", {})
     tab_employment = {
+        "sources": [
+            {"label": "U.S. Bureau of Labor Statistics (FRED Ogden-Clearfield MSA)", "url": "https://fred.stlouisfed.org/series/OGDE249UR"},
+        ],
         "cards": [
             {
                 "label": "MSA Unemployment Rate",
@@ -375,14 +377,16 @@ def main():
         "chart": {
             "title": "Ogden-Clearfield Unemployment Rate (12-Mo)",
             "series": [{"date": d, "value": v} for d, v in ur_rows[-12:]],
-            "color": "#243b53",
+            "color": "#3b5fc0",
             "format": "pct",
+            "source": {"label": "FRED / BLS (OGDE249UR)", "url": "https://fred.stlouisfed.org/series/OGDE249UR"},
         },
         "chart2": {
             "title": "Total Nonfarm Employment in Thousands (12-Mo)",
             "series": [{"date": d, "value": v} for d, v in nf_rows[-12:]],
-            "color": "#1f7a38",
+            "color": "#2e7d32",
             "format": "k",
+            "source": {"label": "FRED / BLS (OGDE249NA)", "url": "https://fred.stlouisfed.org/series/OGDE249NA"},
         },
     }
 
@@ -391,6 +395,9 @@ def main():
     # =========================================================================
     ed_lic = ed.get("licensing", {})
     tab_licensing = {
+        "sources": [
+            {"label": "Ogden Valley City (CityInspect / Council Packets)", "url": "https://www.ogdenvalley.gov/"},
+        ],
         "cards": [
             {
                 "label": "Active STR Permits",
@@ -456,6 +463,10 @@ def main():
     # =========================================================================
     ed_tax = ed.get("taxes", {})
     tab_taxes = {
+        "sources": [
+            {"label": "Utah State Tax Commission", "url": "https://tax.utah.gov/sales/distribution"},
+            {"label": "Weber County Clerk/Auditor", "url": "https://www.webercountyutah.gov/Clerk_Auditor/"},
+        ],
         "cards": [
             {
                 "label": "Local Sales Tax Dist.",
@@ -522,6 +533,9 @@ def main():
     # =========================================================================
     ed_traf = ed.get("traffic", {})
     tab_traffic = {
+        "sources": [
+            {"label": "Utah Department of Transportation (UDOT Traffic Statistics)", "url": "https://www.udot.utah.gov/connect/business/traffic-data/traffic-statistics/"},
+        ],
         "cards": [
             {
                 "label": "SR-39 Ogden Canyon",
@@ -649,6 +663,11 @@ def main():
 
     ed_water = ed.get("water", {})
     tab_water = {
+        "sources": [
+            {"label": "NRCS SNOTEL (#332 & #634)", "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332"},
+            {"label": "USBR / Utah Div. of Water Resources", "url": "https://water.utah.gov/reservoirlevels/"},
+            {"label": "USGS / Utah Div. of Water Rights", "url": "https://waterrights.utah.gov/"},
+        ],
         "cards": [
             {
                 "label": "Pineview Storage",
@@ -712,20 +731,23 @@ def main():
         "chart": {
             "title": "Ben Lomond Peak Snow Water Equivalent (12-Mo Daily, Inches)",
             "series": ben_history,
-            "color": "#0b69a3",
+            "color": "#3b5fc0",
             "format": "in",
+            "source": {"label": "NRCS SNOTEL (Ben Lomond Peak #332)", "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332"},
         },
         "chart2": {
             "title": "Monte Cristo Snow Water Equivalent (12-Mo Daily, Inches)",
             "series": mc_history,
-            "color": "#1d7a85",
+            "color": "#2e7d32",
             "format": "in",
+            "source": {"label": "NRCS SNOTEL (Monte Cristo #634)", "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=634"},
         },
         "chart3": {
             "title": "Pineview Reservoir Storage (12-Mo Daily, Acre-Feet)",
             "series": pv_history,
-            "color": "#243b53",
+            "color": "#6d3ea8",
             "format": "af",
+            "source": {"label": "USBR / NRCS (Pineview Reservoir 10139000)", "url": "https://water.utah.gov/reservoirlevels/"},
         },
     }
 
@@ -754,7 +776,7 @@ def main():
             "Sources: Realtor.com Economic Research (ZIP 84310), Federal Reserve Bank of St. Louis (FRED / BLS "
             "Ogden-Clearfield MSA & U.S. Census Building Permits), Ogden Valley City Municipal Records, "
             "Utah State Tax Commission, UDOT Traffic Statistics, NRCS SNOTEL (#332 Ben Lomond Peak & #634 Monte Cristo), "
-            "U.S. Bureau of Reclamation / USGS (#10139000 Pineview & #10137500 SF Ogden River), "
+            "U.S. Bureau of Reclamation / NRCS (#10139000 Pineview), USGS (#10137500 SF Ogden River), "
             "Utah Division of Water Resources, and Utah Division of Water Rights."
         ),
     }
@@ -762,7 +784,7 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"Updated {OUTPUT_FILE} successfully with all 6 tabs.", flush=True)
+    print(f"Updated {OUTPUT_FILE} successfully with all 6 tabs and structured sources.", flush=True)
 
 
 if __name__ == "__main__":
