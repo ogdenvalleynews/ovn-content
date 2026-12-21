@@ -201,7 +201,7 @@ def main():
         permits_rows = []
         permits_card = {
             "label": "Weber Co. Permits",
-            "value": "See Editorial",
+            "value": "Unavailable",
             "delta": "Monthly series",
             "trend": "flat",
             "note": "Census / FRED",
@@ -261,8 +261,8 @@ def main():
             {"label": f"ZIP {TARGET_ZIP} Price / Sq Ft", "value": f"${int(ppsf):,}"},
             {"label": "Price-Reduced Listings", "value": f"{int(price_cut_cnt)} ({cut_share:.1f}%)"},
             {"label": "Pending / Active Ratio", "value": f"{pending_ratio:.1f}%"},
-            {"label": "OVC Building Permits (MTD)", "value": ed_re.get("ovc_permits_mtd", "Pending City Packet")},
-            {"label": "OVC Housing Starts (YTD)", "value": ed_re.get("ovc_starts_ytd", "Pending City Packet")},
+            {"label": "OVC Building Permits (MTD)", "value": ed_re.get("ovc_permits_mtd", "Not yet published")},
+            {"label": "OVC Housing Starts (YTD)", "value": ed_re.get("ovc_starts_ytd", "Not yet published")},
         ],
         "chart": {
             "title": "Weber County Median List Price (12-Mo)",
@@ -440,16 +440,12 @@ def main():
                     "and short-term rental (STR) permitting transitioned from Weber County to city administration "
                     "across Eden, Liberty, and the unincorporated Valley floor."
                 ),
-                (
-                    "Update the 'licensing' block in ovn-economy-editorial.json as monthly CityInspect reports "
-                    "and City Council packets are published to display current active license counts."
-                ),
             ],
         ),
         "highlights": ed_lic.get(
             "highlights",
             [
-                {"label": "Reporting Period", "value": ed_lic.get("period", "Awaiting Monthly Packet")},
+                {"label": "Reporting Period", "value": ed_lic.get("period", "Not yet published")},
                 {"label": "Active STR Permits", "value": ed_lic.get("active_str", "—")},
                 {"label": "Commercial Business Licenses", "value": ed_lic.get("commercial_active", "—")},
                 {"label": "Home-Occupation Licenses", "value": ed_lic.get("home_occ_active", "—")},
