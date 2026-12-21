@@ -4,10 +4,19 @@ on:
   schedule:
     # Runs every Monday at 13:00 UTC (6:00 AM MST / 7:00 AM MDT)
     - cron: "0 13 * * 1"
+  push:
+    branches:
+      - main
+    paths:
+      - "ovn-economy-editorial.json"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-ovn-economy
+  cancel-in-progress: false
 
 jobs:
   update-economy-json:
@@ -32,7 +41,7 @@ jobs:
           git config user.email "actions@github.com"
           if [ -n "$(git status --porcelain ovn-economy.json)" ]; then
             git add ovn-economy.json
-            git commit -m "chore: weekly automated update to ovn-economy.json"
+            git commit -m "chore: automated update to ovn-economy.json"
             git push
           else
             echo "No changes to ovn-economy.json."
