@@ -1,6 +1,5 @@
 import codecs
 import csv
-import io
 import json
 import os
 import time
@@ -25,16 +24,14 @@ HEADERS = {
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     ),
-    "Accept": "text/csv,text/plain,*/*",
+    "Accept": "application/json,text/csv,text/plain,*/*",
 }
 
 
 def urlopen_with_retry(url, timeout=60, retries=3):
-    """Open a URL with retries and backoff for slow or flaky endpoints."""
     last_err = None
     for attempt in range(1, retries + 1):
         try:
-            print(f"Fetching {url} (attempt {attempt}/{retries})...", flush=True)
             req = urllib.request.Request(url, headers=HEADERS)
             return urllib.request.urlopen(req, timeout=timeout)
         except Exception as exc:
@@ -168,7 +165,7 @@ def main():
     nf_yoy_pct = ((nf_val - nf_yoy_base) / nf_yoy_base) * 100
     nf_sign = "+" if nf_yoy_pct > 0 else ""
 
-    # 3. Fetch FRED Weber County Median Listing Price for comparison
+    # 3. Fetch FRED Weber County Median Listing Price (12-month history + ratio)
     weber_rows = fetch_fred_series("MEDLISPRI49057")
     _, weber_med_price = weber_rows[-1]
     valley_premium = med_price / weber_med_price if weber_med_price else 0
@@ -219,6 +216,8 @@ def main():
         ),
         "history": {
             "unemployment_rate": [{"date": d, "value": v} for d, v in ur_rows[-12:]],
+            "weber_median_price": [{"date": d, "value": v} for d, v in weber_rows[-12:]],
+            "nonfarm_jobs": [{"date": d, "value": v} for d, v in nf_rows[-12:]],
         },
     }
 
