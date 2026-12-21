@@ -37,21 +37,6 @@
     "property_tax_trend": "flat",
     "huntsville_sales_tax": "—"
   },
-  "traffic": {
-    "sr39_aadt": "—",
-    "sr39_delta": "Ogden Canyon (UDOT)",
-    "sr39_trend": "flat",
-    "sr167_aadt": "—",
-    "sr167_delta": "Trappers Loop (UDOT)",
-    "sr167_trend": "flat",
-    "sr158_aadt": "—",
-    "sr158_delta": "Powder Mountain Rd",
-    "sr158_trend": "flat",
-    "sr226_aadt": "—",
-    "sr226_delta": "Snowbasin Rd",
-    "sr226_trend": "flat",
-    "weber_vmt": "—"
-  },
   "water": {
     "dwre_outlook": "Weber Basin Supply Report",
     "dwri_accounting": "Ogden River Distribution System"
