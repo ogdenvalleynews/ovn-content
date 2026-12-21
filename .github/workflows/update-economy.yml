@@ -1,0 +1,37 @@
+name: Update OVN Economic Pulse
+
+on:
+  schedule:
+    # Runs every Monday at 13:00 UTC (6:00 AM MST / 7:00 AM MDT)
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-economy-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run economy data builder
+        run: python scripts/auto_update_economy.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "OVN Economy Bot"
+          git config user.email "actions@github.com"
+          if ! git diff --quiet ovn-economy.json; then
+            git add ovn-economy.json
+            git commit -m "chore: weekly automated update to ovn-economy.json"
+            git push
+          else
+            echo "No changes to ovn-economy.json."
+          fi
