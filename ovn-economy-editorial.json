@@ -1,5 +1,6 @@
 {
   "subtitle": "Ogden Valley City & Weber Basin Economic Indicators",
+  "takeaway": "test",
   "real_estate": {
     "ovc_permits_mtd": "Pending release",
     "ovc_starts_ytd": "Pending release"
@@ -8,7 +9,6 @@
     "leisure_hospitality": "Pending release"
   },
   "licensing": {
-    "period": "Pending release",
     "active_str": "—",
     "str_delta": "Ogden Valley City",
     "str_trend": "flat",
@@ -21,10 +21,10 @@
     "new_apps_mtd": "—",
     "new_apps_delta": "Current month filings",
     "new_apps_trend": "flat",
+    "period": "Pending release",
     "cap_notes": "Ogden Valley City"
   },
   "taxes": {
-    "period": "Pending release",
     "sales_tax_dist": "—",
     "sales_tax_delta": "Monthly local option",
     "sales_tax_trend": "flat",
@@ -35,6 +35,7 @@
     "property_tax_rate": "—",
     "property_tax_delta": "Annual certified rate",
     "property_tax_trend": "flat",
+    "period": "Pending release",
     "huntsville_sales_tax": "—"
   },
   "water": {
