@@ -1,0 +1,18 @@
+{
+  "enabled": false,
+  "issue_focus": "Week 3: Tax & Municipal Revenue",
+  "deep_dive": {
+    "kicker": "LOCAL BRIEFING",
+    "headline": "Early Snowpack Lifts Hospitality Hiring Ahead of Holiday Week",
+    "paragraphs": [
+      "Replace this with your first paragraph of custom Ogden Valley economic reporting.",
+      "Replace this with your second paragraph covering local business licenses, tax distributions, or council updates."
+    ],
+    "highlights": [
+      { "label": "Local Sales Tax (YoY)", "value": "+4.1%" },
+      { "label": "Transient Room Tax (YoY)", "value": "+7.8%" },
+      { "label": "Active STR Licenses", "value": "142" }
+    ]
+  },
+  "takeaway": "Replace this with your 2-3 sentence local takeaway for Ogden Valley readers."
+}
