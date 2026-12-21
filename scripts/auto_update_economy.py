@@ -3,7 +3,9 @@ import csv
 import io
 import json
 import os
+import re
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -27,9 +29,28 @@ USGS_DV_JSON_URL = (
     "https://waterservices.usgs.gov/nwis/dv/?format=json"
     "&sites={sites}&period=P370D&siteStatus=all"
 )
+UDOT_CENTRAL_AADT_DIR = "https://maps.udot.utah.gov/central/rest/services/AADT?f=pjson"
+UDOT_AADT_SEARCH_URLS = [
+    (
+        "https://uplan.maps.arcgis.com/sharing/rest/search"
+        "?q=title%3A%22AADT+Unrounded%22+type%3A%22Feature+Service%22&num=10&f=json"
+    ),
+    (
+        "https://uplan.maps.arcgis.com/sharing/rest/search"
+        "?q=title%3A%22AADT+Rounded%22+type%3A%22Feature+Service%22&num=10&f=json"
+    ),
+]
 
 TARGET_ZIP = "84310"
 PINEVIEW_CAPACITY_AF = 110150.0  # Full conservation pool (acre-feet)
+
+# Corridor milepost windows: (target_midpoint_mp, min_mp, max_mp, fallback_keyword)
+OV_CORRIDORS = {
+    "39":  (11.0, 8.0, 14.5, "CANYON"),     # SR-39 Ogden Canyon (mouth to Pineview Dam)
+    "167": (6.0,  1.0, 11.5, "TRAPPERS"),   # SR-167 Trappers Loop
+    "158": (2.5,  0.0,  6.5, "EDEN"),       # SR-158 Powder Mountain Rd (SR-39 through Eden)
+    "226": (1.5,  0.0,  4.0, "SNOWBASIN"),  # SR-226 Snowbasin Rd
+}
 
 HEADERS = {
     "User-Agent": (
@@ -116,6 +137,213 @@ def fetch_usgs_daily(sites):
         if pts:
             series_map[f"{site_code}:{param_code}"] = pts
     return series_map
+
+
+def discover_udot_aadt_layer():
+    """Auto-discover the active public UDOT AADT FeatureServer/MapServer layer URL."""
+    candidates = []
+
+    # 1. UDOT central ArcGIS server AADT folder
+    try:
+        with urlopen_with_retry(UDOT_CENTRAL_AADT_DIR, timeout=25, retries=2) as resp:
+            folder = json.loads(resp.read().decode("utf-8"))
+        for svc in folder.get("services", []):
+            name = svc.get("name", "")
+            stype = svc.get("type", "")
+            if stype in ("FeatureServer", "MapServer") and "AADT" in name.upper():
+                svc_url = f"https://maps.udot.utah.gov/central/rest/services/{name}/{stype}"
+                priority = 0 if "UNROUNDED" in name.upper() else 1
+                candidates.append((priority, svc_url))
+    except Exception as exc:
+        print(f"  UDOT central directory note: {exc}", flush=True)
+
+    # 2. UDOT UPlan ArcGIS Online portal search
+    for search_url in UDOT_AADT_SEARCH_URLS:
+        try:
+            with urlopen_with_retry(search_url, timeout=25, retries=2) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            for item in data.get("results", []):
+                svc_url = (item.get("url") or "").rstrip("/")
+                if svc_url and ("FeatureServer" in svc_url or "MapServer" in svc_url):
+                    priority = 2 if "pA2nEVnB6tquxgOW" in svc_url or "udot.utah.gov" in svc_url else 3
+                    candidates.append((priority, svc_url))
+        except Exception as exc:
+            print(f"  UDOT UPlan search note: {exc}", flush=True)
+
+    candidates.sort(key=lambda x: x[0])
+
+    seen = set()
+    for _, base_url in candidates:
+        if base_url in seen:
+            continue
+        seen.add(base_url)
+        try:
+            with urlopen_with_retry(f"{base_url}?f=pjson", timeout=25, retries=1) as resp:
+                meta = json.loads(resp.read().decode("utf-8"))
+            layers = meta.get("layers", [])
+            layer_ids = [lyr["id"] for lyr in layers[:3]] if layers else [0]
+            for lid in layer_ids:
+                lyr_url = base_url if re.search(r"/\d+$", base_url) else f"{base_url}/{lid}"
+                with urlopen_with_retry(f"{lyr_url}?f=pjson", timeout=25, retries=1) as resp:
+                    lyr_meta = json.loads(resp.read().decode("utf-8"))
+                fields = lyr_meta.get("fields", [])
+                year_fields = sorted(
+                    [
+                        (int(m.group(1)), f["name"])
+                        for f in fields
+                        for m in [re.match(r"^AADT_?((?:19|20)\d{2})$", f["name"], re.IGNORECASE)]
+                        if m
+                    ]
+                )
+                if not year_fields:
+                    year_fields = sorted(
+                        [
+                            (int(m.group(1)), f["name"])
+                            for f in fields
+                            for m in [re.match(r"^[FY]?((?:19|20)\d{2})$", f["name"], re.IGNORECASE)]
+                            if m
+                        ]
+                    )
+                if year_fields:
+                    return lyr_url, fields, year_fields
+        except Exception:
+            continue
+
+    raise RuntimeError("Could not locate an active UDOT AADT FeatureServer/MapServer layer.")
+
+
+def fetch_udot_aadt():
+    """Query UDOT AADT for SR-39, SR-167, SR-158, and SR-226 in Ogden Valley."""
+    lyr_url, fields, year_fields = discover_udot_aadt_layer()
+    field_lookup = {f["name"].upper(): f for f in fields}
+
+    def pick_field(names):
+        for n in names:
+            if n.upper() in field_lookup:
+                return field_lookup[n.upper()]["name"]
+        return None
+
+    route_field = pick_field(["ROUTE_NAME", "ROUTE_ID", "ROUTE", "RT_NAME", "FULL_ROUTE", "ROUTENAME"])
+    beg_field = pick_field(["START_ACCUM", "BEG_MILEPO", "BEG_MP", "FROM_MEASURE", "BEGIN_MP", "START_MP"])
+    end_field = pick_field(["END_ACCUM", "END_MILEPO", "END_MP", "TO_MEASURE", "STOP_MP"])
+    desc_field = pick_field(["DESC_", "DESCRIPTION", "LOCATION", "STATION_DESC", "ROAD_NAME"])
+
+    if not route_field:
+        raise RuntimeError(f"UDOT AADT layer missing route field: {lyr_url}")
+
+    is_numeric_route = "Integer" in field_lookup[route_field.upper()].get("type", "")
+    if is_numeric_route:
+        where_clause = f"{route_field} IN (39, 167, 158, 226)"
+    else:
+        where_clause = " OR ".join([
+            f"UPPER({route_field}) LIKE '%0039%'",
+            f"UPPER({route_field}) LIKE '%0167%'",
+            f"UPPER({route_field}) LIKE '%0158%'",
+            f"UPPER({route_field}) LIKE '%0226%'",
+            (
+                f"UPPER({route_field}) IN "
+                "('39','167','158','226','SR39','SR167','SR158','SR226','SR-39','SR-167','SR-158','SR-226')"
+            ),
+        ])
+
+    params = urllib.parse.urlencode({
+        "where": where_clause,
+        "outFields": "*",
+        "returnGeometry": "false",
+        "resultRecordCount": 2000,
+        "f": "json",
+    })
+    query_url = f"{lyr_url}/query?{params}"
+    print(f"Fetching UDOT AADT from {lyr_url} (latest year: {year_fields[-1][0]})...", flush=True)
+
+    with urlopen_with_retry(query_url, timeout=45, retries=2) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    features = data.get("features", [])
+    if not features:
+        raise RuntimeError("UDOT AADT query returned 0 features.")
+
+    by_route = {k: [] for k in OV_CORRIDORS}
+    for feat in features:
+        attrs = feat.get("attributes", {})
+        raw_rt = str(attrs.get(route_field, "")).strip().upper()
+        cleaned = re.sub(r"[^A-Z0-9]", "", raw_rt)
+        m = re.match(r"^(?:SR|US|I)?0*(39|167|158|226)(P|PM|M|N|NM)?$", cleaned)
+        if not m:
+            continue
+        rt_num, direction = m.group(1), (m.group(2) or "P")
+        is_positive = not direction.startswith("N")
+
+        series = []
+        for yr, fname in year_fields:
+            val = safe_float(attrs.get(fname))
+            if val is not None and val > 0:
+                series.append({"date": str(yr), "value": int(round(val))})
+        if not series:
+            continue
+
+        beg_mp = safe_float(attrs.get(beg_field)) if beg_field else None
+        end_mp = safe_float(attrs.get(end_field)) if end_field else None
+        mid_mp = ((beg_mp + end_mp) / 2.0) if (beg_mp is not None and end_mp is not None) else beg_mp
+        desc = str(attrs.get(desc_field) or "").strip() if desc_field else ""
+
+        by_route[rt_num].append({
+            "route": raw_rt,
+            "is_positive": is_positive,
+            "beg_mp": beg_mp,
+            "end_mp": end_mp,
+            "mid_mp": mid_mp,
+            "desc": desc,
+            "series": series,
+        })
+
+    selected = {}
+    for rt_num, (target_mp, min_mp, max_mp, keyword) in OV_CORRIDORS.items():
+        segs = by_route.get(rt_num, [])
+        if not segs:
+            continue
+
+        pos_segs = [s for s in segs if s["is_positive"]] or segs
+        in_window = [
+            s for s in pos_segs
+            if s["mid_mp"] is not None and min_mp <= s["mid_mp"] <= max_mp
+        ]
+        if in_window:
+            best = min(in_window, key=lambda s: abs(s["mid_mp"] - target_mp))
+        else:
+            kw_matches = [s for s in pos_segs if keyword in s["desc"].upper()]
+            pool = kw_matches or pos_segs
+            with_mp = [s for s in pool if s["mid_mp"] is not None]
+            best = min(with_mp, key=lambda s: abs(s["mid_mp"] - target_mp)) if with_mp else pool[0]
+
+        latest = best["series"][-1]
+        prev = best["series"][-2] if len(best["series"]) >= 2 else None
+        if prev and prev["value"] > 0:
+            yoy = (latest["value"] - prev["value"]) / prev["value"] * 100.0
+            delta = f"{'+' if yoy > 0.05 else ''}{yoy:.1f}% YoY" if abs(yoy) > 0.05 else "Unchanged YoY"
+            trend = "up" if yoy > 0.5 else ("down" if yoy < -0.5 else "flat")
+        else:
+            delta, trend = f"UDOT {latest['date']}", "flat"
+
+        mp_note = (
+            f"MP {best['beg_mp']:.1f}–{best['end_mp']:.1f} ({latest['date']})"
+            if best["beg_mp"] is not None and best["end_mp"] is not None
+            else f"UDOT AADT ({latest['date']})"
+        )
+
+        selected[rt_num] = {
+            "latest_year": latest["date"],
+            "aadt": latest["value"],
+            "aadt_str": f"{latest['value']:,} AADT",
+            "delta": delta,
+            "trend": trend,
+            "mp_note": mp_note,
+            "desc": best["desc"],
+            "series_10yr": best["series"][-10:],
+        }
+        print(f"  ✓ SR-{rt_num}: {latest['value']:,} AADT ({delta}) [{mp_note}]", flush=True)
+
+    return selected
 
 
 def fmt_pct_delta(val, suffix="YoY"):
@@ -289,7 +517,7 @@ def main():
     ur_diff = round(ur_val - ur_prev, 1)
     ur_month = datetime.strptime(ur_date, "%Y-%m-%d").strftime("%b %Y")
     ur_delta = f"+{ur_diff:.1f}% MoM" if ur_diff > 0 else (f"{ur_diff:.1f}% MoM" if ur_diff < 0 else "Unchanged MoM")
-    ur_trend = "down" if ur_diff > 0 else ("up" if ur_diff < 0 else "flat")
+    ur_trend = "up" if ur_diff > 0 else ("down" if ur_diff < 0 else "flat")
 
     nf_rows = fetch_fred_series("OGDE249NA")
     nf_date, nf_val = nf_rows[-1]
@@ -529,73 +757,149 @@ def main():
     }
 
     # =========================================================================
-    # TAB 5: CANYON & PASS TRAFFIC COUNTS (UDOT)
+    # TAB 5: CANYON & PASS TRAFFIC COUNTS (UDOT LIVE AADT)
     # =========================================================================
     ed_traf = ed.get("traffic", {})
+    udot_corridors = {}
+    try:
+        udot_corridors = fetch_udot_aadt()
+    except Exception as exc:
+        print(f"  Warning: UDOT live AADT fetch failed ({exc}); using fallback values.", flush=True)
+
+    def corridor_card(rt_num, label, default_note, ed_val_key, ed_delta_key, ed_trend_key):
+        live = udot_corridors.get(rt_num)
+        if live:
+            return {
+                "label": label,
+                "value": live["aadt_str"],
+                "delta": live["delta"],
+                "trend": live["trend"],
+                "note": live["mp_note"],
+            }
+        return {
+            "label": label,
+            "value": ed_traf.get(ed_val_key, "—"),
+            "delta": ed_traf.get(ed_delta_key, "UDOT AADT"),
+            "trend": ed_traf.get(ed_trend_key, "flat"),
+            "note": default_note,
+        }
+
+    sr39 = udot_corridors.get("39")
+    sr167 = udot_corridors.get("167")
+    sr158 = udot_corridors.get("158")
+    sr226 = udot_corridors.get("226")
+    aadt_year = (sr39 or sr167 or sr158 or sr226 or {}).get("latest_year", "latest")
+
+    if sr39 and sr167:
+        combined_gateway = sr39["aadt"] + sr167["aadt"]
+        default_traf_headline = (
+            f"Ogden Canyon ({sr39['aadt']:,}) & Trappers Loop ({sr167['aadt']:,}) "
+            f"Carry {combined_gateway:,} Vehicles Daily ({aadt_year} AADT)"
+        )
+        p2_parts = []
+        if sr158 and sr226:
+            p2_parts.append(
+                f"Resort corridor volumes measured {sr158['aadt']:,} AADT on Powder Mountain Road "
+                f"(SR-158, {sr158['delta']}) and {sr226['aadt']:,} AADT on Snowbasin Road "
+                f"(SR-226, {sr226['delta']})."
+            )
+        elif sr158:
+            p2_parts.append(
+                f"Powder Mountain Road (SR-158) recorded {sr158['aadt']:,} AADT ({sr158['delta']})."
+            )
+        elif sr226:
+            p2_parts.append(
+                f"Snowbasin Road (SR-226) recorded {sr226['aadt']:,} AADT ({sr226['delta']})."
+            )
+        p2_parts.append(
+            "Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, "
+            "concentrating non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+        )
+        default_traf_paragraphs = [
+            (
+                f"UDOT's {aadt_year} Annual Average Daily Traffic (AADT) dataset recorded "
+                f"{sr39['aadt']:,} vehicles per day through Ogden Canyon on SR-39 ({sr39['delta']}) "
+                f"and {sr167['aadt']:,} vehicles per day along Trappers Loop on SR-167 ({sr167['delta']}), "
+                f"accounting for {combined_gateway:,} combined daily vehicle trips across Ogden Valley's "
+                f"two primary year-round gateways."
+            ),
+            " ".join(p2_parts),
+        ]
+    else:
+        default_traf_headline = "Canyon & Mountain Pass Traffic Volumes (SR-39, SR-167, SR-158 & SR-226)"
+        default_traf_paragraphs = [
+            (
+                "UDOT continuous count stations and Annual Average Daily Traffic (AADT) datasets measure "
+                "vehicle inflow across Ogden Valley's four primary corridors: Ogden Canyon (SR-39), "
+                "Trappers Loop (SR-167), Powder Mountain Road (SR-158), and Snowbasin Road (SR-226)."
+            ),
+            (
+                "Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, "
+                "concentrating non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+            ),
+        ]
+
     tab_traffic = {
         "sources": [
-            {"label": "Utah Department of Transportation (UDOT Traffic Statistics)", "url": "https://www.udot.utah.gov/connect/business/traffic-data/traffic-statistics/"},
+            {
+                "label": "Utah Department of Transportation (UDOT Traffic Statistics)",
+                "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
+            },
         ],
         "cards": [
+            corridor_card("39",  "SR-39 Ogden Canyon",   "Primary canyon gateway",     "sr39_aadt",  "sr39_delta",  "sr39_trend"),
+            corridor_card("167", "SR-167 Trappers Loop", "I-84 / Mountain Green link", "sr167_aadt", "sr167_delta", "sr167_trend"),
+            corridor_card("158", "SR-158 Powder Mtn Rd", "Eden to Powder Mountain",    "sr158_aadt", "sr158_delta", "sr158_trend"),
+            corridor_card("226", "SR-226 Snowbasin Rd",  "Trappers Loop to Snowbasin", "sr226_aadt", "sr226_delta", "sr226_trend"),
+        ],
+        "headline": ed_traf.get("headline", default_traf_headline),
+        "paragraphs": ed_traf.get("paragraphs", default_traf_paragraphs),
+        "highlights": [
             {
-                "label": "SR-39 Ogden Canyon",
-                "value": ed_traf.get("sr39_aadt", "—"),
-                "delta": ed_traf.get("sr39_delta", "UDOT AADT"),
-                "trend": ed_traf.get("sr39_trend", "flat"),
-                "note": "Primary canyon gateway",
+                "label": f"SR-39 Ogden Canyon ({sr39['latest_year']})" if sr39 else "SR-39 Ogden Canyon",
+                "value": f"{sr39['aadt']:,} ({sr39['delta']})" if sr39 else ed_traf.get("sr39_aadt", "—"),
             },
             {
-                "label": "SR-167 Trappers Loop",
-                "value": ed_traf.get("sr167_aadt", "—"),
-                "delta": ed_traf.get("sr167_delta", "UDOT AADT"),
-                "trend": ed_traf.get("sr167_trend", "flat"),
-                "note": "I-84 / Mountain Green link",
+                "label": f"SR-167 Trappers Loop ({sr167['latest_year']})" if sr167 else "SR-167 Trappers Loop",
+                "value": f"{sr167['aadt']:,} ({sr167['delta']})" if sr167 else ed_traf.get("sr167_aadt", "—"),
             },
             {
-                "label": "SR-158 Powder Mtn Rd",
-                "value": ed_traf.get("sr158_aadt", "—"),
-                "delta": ed_traf.get("sr158_delta", "UDOT AADT"),
-                "trend": ed_traf.get("sr158_trend", "flat"),
-                "note": "Eden to Powder Mountain",
+                "label": f"SR-158 Powder Mtn Rd ({sr158['latest_year']})" if sr158 else "SR-158 Powder Mtn Rd",
+                "value": f"{sr158['aadt']:,} ({sr158['delta']})" if sr158 else ed_traf.get("sr158_aadt", "—"),
             },
             {
-                "label": "SR-226 Snowbasin Rd",
-                "value": ed_traf.get("sr226_aadt", "—"),
-                "delta": ed_traf.get("sr226_delta", "UDOT AADT"),
-                "trend": ed_traf.get("sr226_trend", "flat"),
-                "note": "Trappers Loop to Snowbasin",
+                "label": f"SR-226 Snowbasin Rd ({sr226['latest_year']})" if sr226 else "SR-226 Snowbasin Rd",
+                "value": f"{sr226['aadt']:,} ({sr226['delta']})" if sr226 else ed_traf.get("sr226_aadt", "—"),
+            },
+            {
+                "label": "Combined Gateway Flow",
+                "value": f"{(sr39['aadt'] + sr167['aadt']):,} / day" if (sr39 and sr167) else "—",
             },
         ],
-        "headline": ed_traf.get(
-            "headline",
-            "Canyon & Mountain Pass Traffic Volumes (SR-39, SR-167, SR-158 & SR-226)",
-        ),
-        "paragraphs": ed_traf.get(
-            "paragraphs",
-            [
-                (
-                    "UDOT continuous count stations and Annual Average Daily Traffic (AADT) datasets measure "
-                    "vehicle inflow across Ogden Valley's four primary corridors: Ogden Canyon (SR-39), "
-                    "Trappers Loop (SR-167), Powder Mountain Road (SR-158), and Snowbasin Road (SR-226)."
-                ),
-                (
-                    "Note that upper Monte Cristo Highway (SR-39 east of Huntsville from MP 37 to MP 56) "
-                    "closes seasonally each winter, concentrating all non-resident Valley access through "
-                    "Ogden Canyon, Trappers Loop, and North Ogden Divide."
-                ),
-            ],
-        ),
-        "highlights": ed_traf.get(
-            "highlights",
-            [
-                {"label": "SR-39 (Ogden Canyon)", "value": ed_traf.get("sr39_aadt", "—")},
-                {"label": "SR-167 (Trappers Loop)", "value": ed_traf.get("sr167_aadt", "—")},
-                {"label": "SR-158 (Powder Mtn Rd)", "value": ed_traf.get("sr158_aadt", "—")},
-                {"label": "SR-226 (Snowbasin Rd)", "value": ed_traf.get("sr226_aadt", "—")},
-                {"label": "Weber County Monthly VMT", "value": ed_traf.get("weber_vmt", "—")},
-            ],
-        ),
     }
+
+    if sr39 and len(sr39["series_10yr"]) >= 2:
+        tab_traffic["chart"] = {
+            "title": "SR-39 Ogden Canyon Daily Traffic (10-Yr AADT)",
+            "series": sr39["series_10yr"],
+            "color": "#3b5fc0",
+            "format": "vpd",
+            "source": {
+                "label": f"UDOT AADT ({sr39['mp_note']})",
+                "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
+            },
+        }
+    if sr167 and len(sr167["series_10yr"]) >= 2:
+        tab_traffic["chart2"] = {
+            "title": "SR-167 Trappers Loop Daily Traffic (10-Yr AADT)",
+            "series": sr167["series_10yr"],
+            "color": "#2e7d32",
+            "format": "vpd",
+            "source": {
+                "label": f"UDOT AADT ({sr167['mp_note']})",
+                "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
+            },
+        }
 
     # =========================================================================
     # TAB 6: SNOWPACK, PINEVIEW RESERVOIR & UTAH WATER RESOURCES / WATER RIGHTS
