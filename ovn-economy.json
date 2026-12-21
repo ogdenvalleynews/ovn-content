@@ -520,60 +520,162 @@
       "cards": [
         {
           "label": "SR-39 Ogden Canyon",
-          "value": "—",
-          "delta": "UDOT AADT",
-          "trend": "flat",
-          "note": "Primary canyon gateway"
+          "value": "9,316 AADT",
+          "delta": "+0.6% YoY",
+          "trend": "up",
+          "note": "MP 8.7–13.8 (2024)"
         },
         {
           "label": "SR-167 Trappers Loop",
-          "value": "—",
-          "delta": "UDOT AADT",
-          "trend": "flat",
-          "note": "I-84 / Mountain Green link"
+          "value": "4,724 AADT",
+          "delta": "+0.6% YoY",
+          "trend": "up",
+          "note": "MP 1.6–7.1 (2024)"
         },
         {
           "label": "SR-158 Powder Mtn Rd",
-          "value": "—",
-          "delta": "UDOT AADT",
-          "trend": "flat",
-          "note": "Eden to Powder Mountain"
+          "value": "6,044 AADT",
+          "delta": "+0.6% YoY",
+          "trend": "up",
+          "note": "MP 3.8–4.3 (2024)"
         },
         {
           "label": "SR-226 Snowbasin Rd",
-          "value": "—",
-          "delta": "UDOT AADT",
-          "trend": "flat",
-          "note": "Trappers Loop to Snowbasin"
+          "value": "323 AADT",
+          "delta": "+1.3% YoY",
+          "trend": "up",
+          "note": "MP 0.0–3.0 (2024)"
         }
       ],
-      "headline": "Canyon & Mountain Pass Traffic Volumes (SR-39, SR-167, SR-158 & SR-226)",
+      "headline": "Ogden Canyon (9,316) & Trappers Loop (4,724) Carry 14,040 Vehicles Daily (2024 AADT)",
       "paragraphs": [
-        "UDOT continuous count stations and Annual Average Daily Traffic (AADT) datasets measure vehicle inflow across Ogden Valley's four primary corridors: Ogden Canyon (SR-39), Trappers Loop (SR-167), Powder Mountain Road (SR-158), and Snowbasin Road (SR-226).",
-        "Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, concentrating non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+        "UDOT's 2024 Annual Average Daily Traffic (AADT) dataset recorded 9,316 vehicles per day through Ogden Canyon on SR-39 (+0.6% YoY) and 4,724 vehicles per day along Trappers Loop on SR-167 (+0.6% YoY), accounting for 14,040 combined daily vehicle trips across Ogden Valley's two primary year-round gateways.",
+        "Resort corridor volumes measured 6,044 AADT on Powder Mountain Road (SR-158, +0.6% YoY) and 323 AADT on Snowbasin Road (SR-226, +1.3% YoY). Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, concentrating non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
       ],
       "highlights": [
         {
-          "label": "SR-39 Ogden Canyon",
-          "value": "—"
+          "label": "SR-39 Ogden Canyon (2024)",
+          "value": "9,316 (+0.6% YoY)"
         },
         {
-          "label": "SR-167 Trappers Loop",
-          "value": "—"
+          "label": "SR-167 Trappers Loop (2024)",
+          "value": "4,724 (+0.6% YoY)"
         },
         {
-          "label": "SR-158 Powder Mtn Rd",
-          "value": "—"
+          "label": "SR-158 Powder Mtn Rd (2024)",
+          "value": "6,044 (+0.6% YoY)"
         },
         {
-          "label": "SR-226 Snowbasin Rd",
-          "value": "—"
+          "label": "SR-226 Snowbasin Rd (2024)",
+          "value": "323 (+1.3% YoY)"
         },
         {
           "label": "Combined Gateway Flow",
-          "value": "—"
+          "value": "14,040 / day"
         }
-      ]
+      ],
+      "chart": {
+        "title": "SR-39 Ogden Canyon Daily Traffic (10-Yr AADT)",
+        "series": [
+          {
+            "date": "2015",
+            "value": 8005
+          },
+          {
+            "date": "2016",
+            "value": 8393
+          },
+          {
+            "date": "2017",
+            "value": 8640
+          },
+          {
+            "date": "2018",
+            "value": 8936
+          },
+          {
+            "date": "2019",
+            "value": 9056
+          },
+          {
+            "date": "2020",
+            "value": 9563
+          },
+          {
+            "date": "2021",
+            "value": 8463
+          },
+          {
+            "date": "2022",
+            "value": 8878
+          },
+          {
+            "date": "2023",
+            "value": 9260
+          },
+          {
+            "date": "2024",
+            "value": 9316
+          }
+        ],
+        "color": "#3b5fc0",
+        "format": "vpd",
+        "source": {
+          "label": "UDOT AADT (MP 8.7–13.8 (2024))",
+          "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/"
+        }
+      },
+      "chart2": {
+        "title": "SR-167 Trappers Loop Daily Traffic (10-Yr AADT)",
+        "series": [
+          {
+            "date": "2015",
+            "value": 3110
+          },
+          {
+            "date": "2016",
+            "value": 3337
+          },
+          {
+            "date": "2017",
+            "value": 3815
+          },
+          {
+            "date": "2018",
+            "value": 4025
+          },
+          {
+            "date": "2019",
+            "value": 4250
+          },
+          {
+            "date": "2020",
+            "value": 4305
+          },
+          {
+            "date": "2021",
+            "value": 4529
+          },
+          {
+            "date": "2022",
+            "value": 4502
+          },
+          {
+            "date": "2023",
+            "value": 4696
+          },
+          {
+            "date": "2024",
+            "value": 4724
+          }
+        ],
+        "color": "#2e7d32",
+        "format": "vpd",
+        "source": {
+          "label": "UDOT AADT (MP 1.6–7.1 (2024))",
+          "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/"
+        }
+      }
     },
     "water": {
       "sources": [
@@ -593,8 +695,8 @@
       "cards": [
         {
           "label": "Pineview Storage",
-          "value": "2,744 AF",
-          "delta": "2.5% of capacity",
+          "value": "3,239 AF",
+          "delta": "2.9% of capacity",
           "trend": "down",
           "note": "USBR / NRCS Station 10139000"
         },
@@ -623,7 +725,7 @@
       "headline": "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting",
       "paragraphs": [
         "Ben Lomond Peak SNOTEL (7,690 ft) currently holds 6.6 inches of snow water equivalent (0% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) stands at 7.3 inches (0% of median)—key benchmarks tracked by the Utah Division of Water Resources for Weber Basin runoff forecasts.",
-        "Pineview Reservoir holds 2,744 acre-feet (2.5% of its 110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near Huntsville (21.8 cfs). Under Utah Division of Water Rights Ogden River Distribution System accounting, natural flow and storage releases are apportioned between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
+        "Pineview Reservoir holds 3,239 acre-feet (2.9% of its 110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near Huntsville (21.8 cfs). Under Utah Division of Water Rights Ogden River Distribution System accounting, natural flow and storage releases are apportioned between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
       ],
       "highlights": [
         {
@@ -632,7 +734,7 @@
         },
         {
           "label": "Current Pineview Storage",
-          "value": "2,744 AF (2.5%)"
+          "value": "3,239 AF (2.9%)"
         },
         {
           "label": "Ben Lomond Peak SWE",
@@ -3597,18 +3699,6 @@
         "title": "Pineview Reservoir Storage (12-Mo Daily, Acre-Feet)",
         "series": [
           {
-            "date": "2025-12-19",
-            "value": 62272.0
-          },
-          {
-            "date": "2025-12-20",
-            "value": 62358.0
-          },
-          {
-            "date": "2025-12-21",
-            "value": 62401.0
-          },
-          {
             "date": "2025-12-22",
             "value": 62466.0
           },
@@ -5046,15 +5136,27 @@
           },
           {
             "date": "2026-12-16",
-            "value": 2572.0
+            "value": 2615.0
           },
           {
             "date": "2026-12-17",
-            "value": 2657.0
+            "value": 2744.0
           },
           {
             "date": "2026-12-18",
-            "value": 2744.0
+            "value": 2875.0
+          },
+          {
+            "date": "2026-12-19",
+            "value": 2964.0
+          },
+          {
+            "date": "2026-12-20",
+            "value": 3100.0
+          },
+          {
+            "date": "2026-12-21",
+            "value": 3239.0
           }
         ],
         "color": "#6d3ea8",
@@ -5066,6 +5168,6 @@
       }
     }
   },
-  "takeaway": "ZIP 84310 active inventory sits at 88 listings (118 median days on market) while regional unemployment holds at 3.4% and Pineview Reservoir stands at 2.5% capacity.",
+  "takeaway": "ZIP 84310 active inventory sits at 88 listings (118 median days on market) while regional unemployment holds at 3.4% and Pineview Reservoir stands at 2.9% capacity.",
   "sources": "Sources: Realtor.com Economic Research (ZIP 84310), Federal Reserve Bank of St. Louis (FRED / BLS Ogden-Clearfield MSA & U.S. Census Building Permits), Ogden Valley City Municipal Records, Utah State Tax Commission, UDOT Traffic Statistics, NRCS SNOTEL (#332 Ben Lomond Peak & #634 Monte Cristo), U.S. Bureau of Reclamation / NRCS (#10139000 Pineview), USGS (#10137500 SF Ogden River), Utah Division of Water Resources, and Utah Division of Water Rights."
 }
