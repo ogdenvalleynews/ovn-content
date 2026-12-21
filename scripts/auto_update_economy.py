@@ -623,19 +623,29 @@ def main():
     pv_storage_af = 0.0
     pv_pct_cap = 0.0
     pv_history = []
+    try:
+        pv_rows = fetch_nrcs_station("10139000:UT:BOR", "RESC::value")
+        if pv_rows:
+            val_col = next((k for k in pv_rows[0].keys() if k != "Date"), None)
+            if val_col:
+                for r in pv_rows[-365:]:
+                    v = safe_float(r.get(val_col))
+                    if v is not None:
+                        pv_history.append({"date": r["Date"], "value": round(v, 0)})
+            if pv_history:
+                pv_storage_af = pv_history[-1]["value"]
+                pv_pct_cap = (pv_storage_af / PINEVIEW_CAPACITY_AF) * 100
+    except Exception as exc:
+        print(f"  Warning: Pineview BOR/NRCS storage fetch failed: {exc}", flush=True)
+
     sf_ogden_cfs = 0.0
     try:
-        usgs_map = fetch_usgs_daily("10139000,10137500")
-        pv_pts = usgs_map.get("10139000:00054", [])
-        if pv_pts:
-            _, pv_storage_af = pv_pts[-1]
-            pv_pct_cap = (pv_storage_af / PINEVIEW_CAPACITY_AF * 100)
-            pv_history = [{"date": d, "value": round(v, 0)} for d, v in pv_pts[-365:]]
+        usgs_map = fetch_usgs_daily("10137500")
         sf_pts = usgs_map.get("10137500:00060", [])
         if sf_pts:
             _, sf_ogden_cfs = sf_pts[-1]
     except Exception as exc:
-        print(f"  Warning: USGS Pineview/SF Ogden fetch failed: {exc}", flush=True)
+        print(f"  Warning: USGS SF Ogden River fetch failed: {exc}", flush=True)
 
     ed_water = ed.get("water", {})
     tab_water = {
