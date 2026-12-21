@@ -67,11 +67,11 @@
         },
         {
           "label": "OVC Building Permits (MTD)",
-          "value": "Pending City Packet"
+          "value": "Pending release"
         },
         {
           "label": "OVC Housing Starts (YTD)",
-          "value": "Pending City Packet"
+          "value": "Pending release"
         }
       ],
       "chart": {
@@ -254,7 +254,7 @@
         },
         {
           "label": "Leisure & Hospitality",
-          "value": "29.1k (+3.2% YoY, MSA)"
+          "value": "Pending release"
         }
       ],
       "chart": {
@@ -379,64 +379,65 @@
     "licensing": {
       "sources": [
         {
-          "label": "Ogden Valley City (CityInspect / Council Packets)",
+          "label": "Ogden Valley City Municipal Records",
           "url": "https://www.ogdenvalley.gov/"
         }
       ],
       "cards": [
         {
           "label": "Active STR Permits",
-          "value": "142",
+          "value": "—",
           "delta": "Ogden Valley City",
           "trend": "flat",
           "note": "Short-term rentals (<30 days)"
         },
         {
           "label": "Commercial Licenses",
-          "value": "68",
+          "value": "—",
           "delta": "Active retail & lodging",
           "trend": "flat",
           "note": "Retail, dining & lodging"
         },
         {
           "label": "Home Occupations",
-          "value": "94",
+          "value": "—",
           "delta": "Home-based businesses",
           "trend": "flat",
           "note": "Registered home businesses"
         },
         {
           "label": "New Applications (MTD)",
-          "value": "7",
+          "value": "—",
           "delta": "Current month filings",
-          "trend": "up",
+          "trend": "flat",
           "note": "Pending & approved filings"
         }
       ],
       "headline": "Ogden Valley City Business & Short-Term Rental Licensing Tracker",
       "paragraphs": [
-        "Following Ogden Valley City's incorporation in January 2026, municipal business licensing and short-term rental (STR) permitting transitioned from Weber County to city administration across Eden, Liberty, and the unincorporated Valley floor."
+        "Following Ogden Valley City's incorporation in January 2026, municipal business licensing and short-term rental (STR) permitting transitioned from Weber County to city administration across Eden, Liberty, and the surrounding valley.",
+        "Active license totals and monthly application figures are updated as Ogden Valley City publishes new municipal records."
       ],
       "highlights": [
         {
           "label": "Reporting Period",
-          "value": "December 2026"
+          "value": "Pending release"
         },
         {
           "label": "Active STR Permits",
-          "value": "142"
+          "value": "—"
         },
         {
           "label": "Commercial Business Licenses",
-          "value": "68"
+          "value": "—"
         },
         {
           "label": "Home-Occupation Licenses",
-          "value": "94"
+          "value": "—"
         },
         {
-          "label": "STR Waitlist / Cap Notes",
-          "value": "Administered via CityInspect"
+          "label": "STR Administration",
+          "value": "Ogden Valley City"
         }
       ]
     },
@@ -454,10 +455,10 @@
       "cards": [
         {
           "label": "Local Sales Tax Dist.",
-          "value": "Pending release",
+          "value": "—",
           "delta": "Monthly local option",
           "trend": "flat",
-          "note": "Monthly municipal payout"
+          "note": "Utah State Tax Commission"
         },
         {
           "label": "Municipal TRT (1.0%)",
@@ -475,10 +476,10 @@
         },
         {
           "label": "Certified Property Rate",
-          "value": "Pending release",
-          "delta": "Annual Truth-in-Taxation",
+          "value": "—",
+          "delta": "Annual certified rate",
           "trend": "flat",
-          "note": "Annual certified tax rate"
+          "note": "Weber County / OVC"
         }
       ],
       "headline": "Ogden Valley City Sales Tax, 1% Municipal TRT & Property Tax Ledger",
@@ -489,11 +490,11 @@
       "highlights": [
         {
           "label": "Tax Commission Period",
-          "value": "October 2026 Distribution"
+          "value": "Pending release"
         },
         {
           "label": "OVC Sales & Use Payout",
-          "value": "Pending release"
+          "value": "—"
         },
         {
           "label": "OVC Municipal TRT (1%)",
@@ -501,11 +502,11 @@
         },
         {
           "label": "Huntsville Sales Tax Payout",
-          "value": "Pending release"
+          "value": "—"
         },
         {
           "label": "OVC Certified Property Rate",
-          "value": "Pending release"
+          "value": "—"
         }
       ]
     },
@@ -519,28 +520,28 @@
       "cards": [
         {
           "label": "SR-39 Ogden Canyon",
-          "value": "8,400 AADT",
+          "value": "—",
           "delta": "Ogden Canyon (UDOT)",
           "trend": "flat",
           "note": "Primary canyon gateway"
         },
         {
           "label": "SR-167 Trappers Loop",
-          "value": "5,200 AADT",
+          "value": "—",
           "delta": "Trappers Loop (UDOT)",
           "trend": "flat",
           "note": "I-84 / Mountain Green link"
         },
         {
           "label": "SR-158 Powder Mtn Rd",
-          "value": "2,100 AADT",
+          "value": "—",
           "delta": "Powder Mountain Rd",
           "trend": "flat",
           "note": "Eden to Powder Mountain"
         },
         {
           "label": "SR-226 Snowbasin Rd",
-          "value": "2,600 AADT",
+          "value": "—",
           "delta": "Snowbasin Rd",
           "trend": "flat",
           "note": "Trappers Loop to Snowbasin"
@@ -554,23 +555,23 @@
       "highlights": [
         {
           "label": "SR-39 (Ogden Canyon)",
-          "value": "8,400 AADT"
+          "value": "—"
         },
         {
           "label": "SR-167 (Trappers Loop)",
-          "value": "5,200 AADT"
+          "value": "—"
         },
         {
           "label": "SR-158 (Powder Mtn Rd)",
-          "value": "2,100 AADT"
+          "value": "—"
         },
         {
           "label": "SR-226 (Snowbasin Rd)",
-          "value": "2,600 AADT"
+          "value": "—"
         },
         {
           "label": "Weber County Monthly VMT",
-          "value": "UDOT Monthly VMT"
+          "value": "—"
         }
       ]
     },
@@ -595,7 +596,7 @@
           "value": "2,744 AF",
           "delta": "2.5% of capacity",
           "trend": "down",
-          "note": "USBR / NRCS 10139000:UT:BOR"
+          "note": "USBR / NRCS Station 10139000"
         },
         {
           "label": "Ben Lomond SWE",
@@ -613,16 +614,16 @@
         },
         {
           "label": "S. Fork Ogden River",
-          "value": "—",
+          "value": "21.8 cfs",
           "delta": "Near Huntsville",
           "trend": "flat",
-          "note": "USGS / Div. Water Rights #10137500"
+          "note": "USGS Gauge 10137500"
         }
       ],
       "headline": "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting",
       "paragraphs": [
         "Ben Lomond Peak SNOTEL (7,690 ft) currently holds 6.6 inches of snow water equivalent (0% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) stands at 7.3 inches (0% of median)—key benchmarks tracked by the Utah Division of Water Resources for Weber Basin runoff forecasts.",
-        "Pineview Reservoir holds 2,744 acre-feet (2.5% of its 110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near Huntsville (0.0 cfs). Under Utah Division of Water Rights Ogden River Distribution System accounting (WCAT), natural flow and storage releases are apportioned between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
+        "Pineview Reservoir holds 2,744 acre-feet (2.5% of its 110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near Huntsville (21.8 cfs). Under Utah Division of Water Rights Ogden River Distribution System accounting, natural flow and storage releases are apportioned between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
       ],
       "highlights": [
         {
@@ -643,11 +644,11 @@
         },
         {
           "label": "Div. Water Resources Outlook",
-          "value": "Weber Basin Monthly Supply Report"
+          "value": "Weber Basin Supply Report"
         },
         {
-          "label": "Div. Water Rights (WCAT)",
-          "value": "Ogden River Distribution System (#245)"
+          "label": "Div. Water Rights Accounting",
+          "value": "Ogden River Distribution System"
         }
       ],
       "chart": {
@@ -5065,6 +5066,6 @@
       }
     }
   },
-  "takeaway": "Ogden Valley's winter economy is anchored by early-season mountain snowpack, active STR and hospitality operations under Ogden Valley City's 1% municipal transient room tax, and steady metro employment.",
+  "takeaway": "ZIP 84310 active inventory sits at 88 listings (118 median days on market) while regional unemployment holds at 3.4% and Pineview Reservoir stands at 2.5% capacity.",
   "sources": "Sources: Realtor.com Economic Research (ZIP 84310), Federal Reserve Bank of St. Louis (FRED / BLS Ogden-Clearfield MSA & U.S. Census Building Permits), Ogden Valley City Municipal Records, Utah State Tax Commission, UDOT Traffic Statistics, NRCS SNOTEL (#332 Ben Lomond Peak & #634 Monte Cristo), U.S. Bureau of Reclamation / NRCS (#10139000 Pineview), USGS (#10137500 SF Ogden River), Utah Division of Water Resources, and Utah Division of Water Rights."
 }
