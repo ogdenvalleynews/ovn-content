@@ -1,214 +1,2063 @@
 {
   "updated": "December 21, 2026",
-  "issue_focus": "Automated Weekly Pulse",
-  "snapshot": [
-    {
-      "label": "Active Listings (84310)",
-      "value": "88",
-      "delta": "+18.2% YoY",
-      "trend": "up",
-      "note": "Realtor.com (Nov 2026)"
+  "subtitle": "Ogden Valley City & Weber Basin Economic Indicators",
+  "tabs": {
+    "real_estate": {
+      "cards": [
+        {
+          "label": "Active Listings (84310)",
+          "value": "88",
+          "delta": "+18.2% YoY",
+          "trend": "up",
+          "note": "Realtor.com (Nov 2026)"
+        },
+        {
+          "label": "Median List Price (84310)",
+          "value": "$1,130,999",
+          "delta": "-1.6% YoY",
+          "trend": "down",
+          "note": "Residential (Nov 2026)"
+        },
+        {
+          "label": "Median Days on Market",
+          "value": "118 days",
+          "delta": "+25.1% YoY",
+          "trend": "up",
+          "note": "ZIP 84310 (Nov 2026)"
+        },
+        {
+          "label": "Weber Co. Permits",
+          "value": "1,490 units",
+          "delta": "+111.9% YoY",
+          "trend": "up",
+          "note": "Census monthly (Jan 2025)"
+        }
+      ],
+      "headline": "ZIP 84310 Inventory Stands at 88 Listings (2.32x Weber County Median)",
+      "paragraphs": [
+        "Ogden Valley residential inventory (ZIP 84310) recorded 88 active listings in the Nov 2026 Realtor.com dataset (+18.2% YoY), with a median list price of $1,130,999 (-1.6% YoY) and $396/sq. ft.",
+        "Roughly 13.6% of active listings (12) carried a price reduction, while pending listings equaled 26.1% of active inventory. Ogden Valley's median price remains 2.32x the Weber County median of $487,425."
+      ],
+      "highlights": [
+        {
+          "label": "Weber County Median List",
+          "value": "$487,425"
+        },
+        {
+          "label": "ZIP 84310 Price / Sq Ft",
+          "value": "$396"
+        },
+        {
+          "label": "Price-Reduced Listings",
+          "value": "12 (13.6%)"
+        },
+        {
+          "label": "Pending / Active Ratio",
+          "value": "26.1%"
+        },
+        {
+          "label": "OVC Building Permits (MTD)",
+          "value": "Pending City Packet"
+        },
+        {
+          "label": "OVC Housing Starts (YTD)",
+          "value": "Pending City Packet"
+        }
+      ],
+      "chart": {
+        "title": "Weber County Median List Price (12-Mo)",
+        "series": [
+          {
+            "date": "2025-12-01",
+            "value": 497225.0
+          },
+          {
+            "date": "2026-01-01",
+            "value": 495000.0
+          },
+          {
+            "date": "2026-02-01",
+            "value": 491250.0
+          },
+          {
+            "date": "2026-03-01",
+            "value": 493925.0
+          },
+          {
+            "date": "2026-04-01",
+            "value": 490463.0
+          },
+          {
+            "date": "2026-05-01",
+            "value": 482500.0
+          },
+          {
+            "date": "2026-06-01",
+            "value": 494450.0
+          },
+          {
+            "date": "2026-07-01",
+            "value": 499450.0
+          },
+          {
+            "date": "2026-08-01",
+            "value": 482450.0
+          },
+          {
+            "date": "2026-09-01",
+            "value": 482875.0
+          },
+          {
+            "date": "2026-10-01",
+            "value": 482956.0
+          },
+          {
+            "date": "2026-11-01",
+            "value": 487425.0
+          }
+        ],
+        "color": "#8d2b0b",
+        "format": "currency_k"
+      },
+      "chart2": {
+        "title": "Weber County Residential Building Permits (12-Mo)",
+        "series": [
+          {
+            "date": "2014-01-01",
+            "value": 919.0
+          },
+          {
+            "date": "2015-01-01",
+            "value": 1053.0
+          },
+          {
+            "date": "2016-01-01",
+            "value": 1569.0
+          },
+          {
+            "date": "2017-01-01",
+            "value": 1551.0
+          },
+          {
+            "date": "2018-01-01",
+            "value": 1135.0
+          },
+          {
+            "date": "2019-01-01",
+            "value": 1754.0
+          },
+          {
+            "date": "2020-01-01",
+            "value": 2407.0
+          },
+          {
+            "date": "2021-01-01",
+            "value": 2636.0
+          },
+          {
+            "date": "2022-01-01",
+            "value": 2311.0
+          },
+          {
+            "date": "2023-01-01",
+            "value": 1440.0
+          },
+          {
+            "date": "2024-01-01",
+            "value": 1630.0
+          },
+          {
+            "date": "2025-01-01",
+            "value": 1490.0
+          }
+        ],
+        "color": "#243b53",
+        "format": "int"
+      }
     },
-    {
-      "label": "Median List Price (84310)",
-      "value": "$1,130,999",
-      "delta": "-1.6% YoY",
-      "trend": "down",
-      "note": "Residential (Nov 2026)"
+    "employment": {
+      "cards": [
+        {
+          "label": "MSA Unemployment Rate",
+          "value": "3.4%",
+          "delta": "Unchanged MoM",
+          "trend": "flat",
+          "note": "Ogden-Clearfield (Oct 2026)"
+        },
+        {
+          "label": "Total Nonfarm Jobs",
+          "value": "272.8k",
+          "delta": "+1.3% YoY",
+          "trend": "up",
+          "note": "BLS CES (Nov 2026)"
+        },
+        {
+          "label": "Construction & Mining",
+          "value": "22.8k",
+          "delta": "+4.6% YoY",
+          "trend": "up",
+          "note": "Metro trade & build sector"
+        },
+        {
+          "label": "Government Sector",
+          "value": "54.6k",
+          "delta": "-1.1% YoY",
+          "trend": "down",
+          "note": "Federal, state & local"
+        }
+      ],
+      "headline": "Ogden-Clearfield Unemployment at 3.4% as Metro Payrolls Reach 272.8k",
+      "paragraphs": [
+        "The U.S. Bureau of Labor Statistics reported an Ogden-Clearfield metro unemployment rate of 3.4% for Oct 2026 (Unchanged MoM), alongside 272.8k total nonfarm jobs (+1.3% year-over-year).",
+        "While regional job totals reflect Weber, Davis, Morgan, and Box Elder counties—including Hill Air Force Base commuters—Ogden Valley's on-valley workforce is heavily concentrated in winter ski resorts, summer recreation, hospitality, and residential construction."
+      ],
+      "highlights": [
+        {
+          "label": "Metro Unemployment",
+          "value": "3.4% (Oct 2026)"
+        },
+        {
+          "label": "Total Nonfarm Jobs",
+          "value": "272.8k"
+        },
+        {
+          "label": "Construction & Mining",
+          "value": "22.8k"
+        },
+        {
+          "label": "Public-Sector Jobs",
+          "value": "54.6k"
+        },
+        {
+          "label": "Leisure & Hospitality",
+          "value": "29.1k (+3.2% YoY, MSA)"
+        }
+      ],
+      "chart": {
+        "title": "Ogden-Clearfield Unemployment Rate (12-Mo)",
+        "series": [
+          {
+            "date": "2025-11-01",
+            "value": 3.6
+          },
+          {
+            "date": "2025-12-01",
+            "value": 3.6
+          },
+          {
+            "date": "2026-01-01",
+            "value": 3.6
+          },
+          {
+            "date": "2026-02-01",
+            "value": 3.7
+          },
+          {
+            "date": "2026-03-01",
+            "value": 3.7
+          },
+          {
+            "date": "2026-04-01",
+            "value": 3.7
+          },
+          {
+            "date": "2026-05-01",
+            "value": 3.6
+          },
+          {
+            "date": "2026-06-01",
+            "value": 3.5
+          },
+          {
+            "date": "2026-07-01",
+            "value": 3.5
+          },
+          {
+            "date": "2026-08-01",
+            "value": 3.5
+          },
+          {
+            "date": "2026-09-01",
+            "value": 3.4
+          },
+          {
+            "date": "2026-10-01",
+            "value": 3.4
+          }
+        ],
+        "color": "#243b53",
+        "format": "pct"
+      },
+      "chart2": {
+        "title": "Total Nonfarm Employment in Thousands (12-Mo)",
+        "series": [
+          {
+            "date": "2025-12-01",
+            "value": 269.5
+          },
+          {
+            "date": "2026-01-01",
+            "value": 269.1
+          },
+          {
+            "date": "2026-02-01",
+            "value": 269.5
+          },
+          {
+            "date": "2026-03-01",
+            "value": 269.6
+          },
+          {
+            "date": "2026-04-01",
+            "value": 270.4
+          },
+          {
+            "date": "2026-05-01",
+            "value": 270.9
+          },
+          {
+            "date": "2026-06-01",
+            "value": 269.9
+          },
+          {
+            "date": "2026-07-01",
+            "value": 270.9
+          },
+          {
+            "date": "2026-08-01",
+            "value": 272.1
+          },
+          {
+            "date": "2026-09-01",
+            "value": 272.4
+          },
+          {
+            "date": "2026-10-01",
+            "value": 272.2
+          },
+          {
+            "date": "2026-11-01",
+            "value": 272.8
+          }
+        ],
+        "color": "#1f7a38",
+        "format": "k"
+      }
     },
-    {
-      "label": "Median Days on Market",
-      "value": "118 days",
-      "delta": "+25.1% YoY",
-      "trend": "up",
-      "note": "ZIP 84310 (Nov 2026)"
+    "licensing": {
+      "cards": [
+        {
+          "label": "Active STR Permits",
+          "value": "142",
+          "delta": "Ogden Valley City",
+          "trend": "flat",
+          "note": "Short-term rentals (<30 days)"
+        },
+        {
+          "label": "Commercial Licenses",
+          "value": "68",
+          "delta": "Active retail & lodging",
+          "trend": "flat",
+          "note": "Retail, dining & lodging"
+        },
+        {
+          "label": "Home Occupations",
+          "value": "94",
+          "delta": "Home-based businesses",
+          "trend": "flat",
+          "note": "Registered home businesses"
+        },
+        {
+          "label": "New Applications (MTD)",
+          "value": "7",
+          "delta": "Current month filings",
+          "trend": "up",
+          "note": "Pending & approved filings"
+        }
+      ],
+      "headline": "Ogden Valley City Business & Short-Term Rental Licensing Tracker",
+      "paragraphs": [
+        "Following Ogden Valley City's incorporation in January 2026, municipal business licensing and short-term rental (STR) permitting transitioned from Weber County to city administration across Eden, Liberty, and the unincorporated Valley floor.",
+        "Update the 'licensing' block in ovn-economy-editorial.json as monthly CityInspect reports and City Council packets are published to display current active license counts."
+      ],
+      "highlights": [
+        {
+          "label": "Reporting Period",
+          "value": "December 2026"
+        },
+        {
+          "label": "Active STR Permits",
+          "value": "142"
+        },
+        {
+          "label": "Commercial Business Licenses",
+          "value": "68"
+        },
+        {
+          "label": "Home-Occupation Licenses",
+          "value": "94"
+        },
+        {
+          "label": "STR Waitlist / Cap Notes",
+          "value": "Administered via CityInspect"
+        }
+      ]
     },
-    {
-      "label": "Ogden-Clearfield Jobs",
-      "value": "3.4%",
-      "delta": "Unchanged MoM",
-      "trend": "flat",
-      "note": "BLS unemployment (Oct 2026)"
+    "taxes": {
+      "cards": [
+        {
+          "label": "Local Sales Tax Dist.",
+          "value": "See Tax Comm. Report",
+          "delta": "Monthly local option",
+          "trend": "flat",
+          "note": "Monthly municipal payout"
+        },
+        {
+          "label": "Municipal TRT (1.0%)",
+          "value": "1.0% Active",
+          "delta": "Adopted Jan 2026 (Ord. 2026-04)",
+          "trend": "up",
+          "note": "1% city lodging & STR tax"
+        },
+        {
+          "label": "Combined Lodging Tax",
+          "value": "11.32%",
+          "delta": "State + County + 1% City",
+          "trend": "flat",
+          "note": "On stays <30 consecutive days"
+        },
+        {
+          "label": "Certified Property Rate",
+          "value": "See Weber Co. Certified Rate",
+          "delta": "Annual Truth-in-Taxation",
+          "trend": "flat",
+          "note": "Annual certified tax rate"
+        }
+      ],
+      "headline": "Ogden Valley City Sales Tax, 1% Municipal TRT & Property Tax Ledger",
+      "paragraphs": [
+        "The Utah State Tax Commission's Financial Operations Division distributes local option sales and use taxes and transient room taxes monthly. In January 2026, the Ogden Valley City Council adopted Ordinance 2026-04 imposing a 1% municipal transient room tax on hotels, lodges, resorts, and short-term rentals within city boundaries.",
+        "Property tax rates and municipal general fund revenue benchmarks are updated from Weber County Clerk/Auditor certified tax rate tables and Ogden Valley City budget filings."
+      ],
+      "highlights": [
+        {
+          "label": "Tax Commission Period",
+          "value": "October 2026 Distribution"
+        },
+        {
+          "label": "OVC Sales & Use Payout",
+          "value": "See Tax Comm. Report"
+        },
+        {
+          "label": "OVC Municipal TRT (1%)",
+          "value": "1.0% Active"
+        },
+        {
+          "label": "Huntsville Sales Tax Payout",
+          "value": "See Tax Comm. Report"
+        },
+        {
+          "label": "OVC Certified Property Rate",
+          "value": "See Weber Co. Certified Rate"
+        }
+      ]
+    },
+    "traffic": {
+      "cards": [
+        {
+          "label": "SR-39 Ogden Canyon",
+          "value": "8,400 AADT",
+          "delta": "Ogden Canyon (UDOT)",
+          "trend": "flat",
+          "note": "Primary canyon gateway"
+        },
+        {
+          "label": "SR-167 Trappers Loop",
+          "value": "5,200 AADT",
+          "delta": "Trappers Loop (UDOT)",
+          "trend": "flat",
+          "note": "I-84 / Mountain Green link"
+        },
+        {
+          "label": "SR-158 Powder Mtn Rd",
+          "value": "2,100 AADT",
+          "delta": "Powder Mountain Rd",
+          "trend": "flat",
+          "note": "Eden to Powder Mountain"
+        },
+        {
+          "label": "SR-226 Snowbasin Rd",
+          "value": "2,600 AADT",
+          "delta": "Snowbasin Rd",
+          "trend": "flat",
+          "note": "Trappers Loop to Snowbasin"
+        }
+      ],
+      "headline": "Canyon & Mountain Pass Traffic Volumes (SR-39, SR-167, SR-158 & SR-226)",
+      "paragraphs": [
+        "UDOT continuous count stations and Annual Average Daily Traffic (AADT) datasets measure vehicle inflow across Ogden Valley's four primary corridors: Ogden Canyon (SR-39), Trappers Loop (SR-167), Powder Mountain Road (SR-158), and Snowbasin Road (SR-226).",
+        "Note that upper Monte Cristo Highway (SR-39 east of Huntsville from MP 37 to MP 56) closes seasonally each winter, concentrating all non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+      ],
+      "highlights": [
+        {
+          "label": "SR-39 (Ogden Canyon)",
+          "value": "8,400 AADT"
+        },
+        {
+          "label": "SR-167 (Trappers Loop)",
+          "value": "5,200 AADT"
+        },
+        {
+          "label": "SR-158 (Powder Mtn Rd)",
+          "value": "2,100 AADT"
+        },
+        {
+          "label": "SR-226 (Snowbasin Rd)",
+          "value": "2,600 AADT"
+        },
+        {
+          "label": "Weber County Monthly VMT",
+          "value": "UDOT Monthly VMT"
+        }
+      ]
+    },
+    "water": {
+      "cards": [
+        {
+          "label": "Pineview Storage",
+          "value": "—",
+          "delta": "110,150 AF full",
+          "trend": "flat",
+          "note": "USGS / USBR Gauge 10139000"
+        },
+        {
+          "label": "Ben Lomond SWE",
+          "value": "6.6\"",
+          "delta": "7,690 ft SNOTEL",
+          "trend": "flat",
+          "note": "Snow depth: 20\""
+        },
+        {
+          "label": "Monte Cristo SWE",
+          "value": "7.3\"",
+          "delta": "8,930 ft SNOTEL",
+          "trend": "flat",
+          "note": "Upper Ogden watershed (#634)"
+        },
+        {
+          "label": "S. Fork Ogden River",
+          "value": "21.8 cfs",
+          "delta": "Near Huntsville",
+          "trend": "flat",
+          "note": "USGS / Div. Water Rights #10137500"
+        }
+      ],
+      "headline": "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting",
+      "paragraphs": [
+        "Ben Lomond Peak SNOTEL (7,690 ft) currently holds 6.6 inches of snow water equivalent (0% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) stands at 7.3 inches (0% of median)—key benchmarks tracked by the Utah Division of Water Resources for Weber Basin runoff forecasts.",
+        "Pineview Reservoir holds 0 acre-feet (0.0% of its 110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near Huntsville (21.8 cfs). Under Utah Division of Water Rights Ogden River Distribution System accounting (WCAT), natural flow and storage releases are apportioned between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
+      ],
+      "highlights": [
+        {
+          "label": "Pineview Full Pool Capacity",
+          "value": "110,150 AF"
+        },
+        {
+          "label": "Current Pineview Storage",
+          "value": "—"
+        },
+        {
+          "label": "Ben Lomond Peak SWE",
+          "value": "6.6\" (0% med)"
+        },
+        {
+          "label": "Monte Cristo SWE",
+          "value": "7.3\" (0% med)"
+        },
+        {
+          "label": "Div. Water Resources Outlook",
+          "value": "Weber Basin Monthly Supply Report"
+        },
+        {
+          "label": "Div. Water Rights (WCAT)",
+          "value": "Ogden River Distribution System (#245)"
+        }
+      ],
+      "chart": {
+        "title": "Ben Lomond Peak Snow Water Equivalent (12-Mo Daily, Inches)",
+        "series": [
+          {
+            "date": "2025-12-22",
+            "value": 4.9
+          },
+          {
+            "date": "2025-12-23",
+            "value": 4.8
+          },
+          {
+            "date": "2025-12-24",
+            "value": 4.8
+          },
+          {
+            "date": "2025-12-25",
+            "value": 4.5
+          },
+          {
+            "date": "2025-12-26",
+            "value": 4.4
+          },
+          {
+            "date": "2025-12-27",
+            "value": 5.6
+          },
+          {
+            "date": "2025-12-28",
+            "value": 5.6
+          },
+          {
+            "date": "2025-12-29",
+            "value": 5.6
+          },
+          {
+            "date": "2025-12-30",
+            "value": 5.6
+          },
+          {
+            "date": "2025-12-31",
+            "value": 5.9
+          },
+          {
+            "date": "2026-01-01",
+            "value": 6.0
+          },
+          {
+            "date": "2026-01-02",
+            "value": 7.9
+          },
+          {
+            "date": "2026-01-03",
+            "value": 8.1
+          },
+          {
+            "date": "2026-01-04",
+            "value": 8.1
+          },
+          {
+            "date": "2026-01-05",
+            "value": 10.3
+          },
+          {
+            "date": "2026-01-06",
+            "value": 11.1
+          },
+          {
+            "date": "2026-01-07",
+            "value": 11.1
+          },
+          {
+            "date": "2026-01-08",
+            "value": 11.7
+          },
+          {
+            "date": "2026-01-09",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-10",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-11",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-12",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-13",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-14",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-15",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-16",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-17",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-18",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-19",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-20",
+            "value": 12.8
+          },
+          {
+            "date": "2026-01-21",
+            "value": 12.7
+          },
+          {
+            "date": "2026-01-22",
+            "value": 12.3
+          },
+          {
+            "date": "2026-01-23",
+            "value": 12.1
+          },
+          {
+            "date": "2026-01-24",
+            "value": 11.7
+          },
+          {
+            "date": "2026-01-25",
+            "value": 11.6
+          },
+          {
+            "date": "2026-01-26",
+            "value": 11.5
+          },
+          {
+            "date": "2026-01-27",
+            "value": 11.5
+          },
+          {
+            "date": "2026-01-28",
+            "value": 11.5
+          },
+          {
+            "date": "2026-01-29",
+            "value": 11.5
+          },
+          {
+            "date": "2026-01-30",
+            "value": 11.5
+          },
+          {
+            "date": "2026-01-31",
+            "value": 11.5
+          },
+          {
+            "date": "2026-02-01",
+            "value": 11.3
+          },
+          {
+            "date": "2026-02-02",
+            "value": 11.3
+          },
+          {
+            "date": "2026-02-03",
+            "value": 11.3
+          },
+          {
+            "date": "2026-02-04",
+            "value": 11.3
+          },
+          {
+            "date": "2026-02-05",
+            "value": 11.3
+          },
+          {
+            "date": "2026-02-06",
+            "value": 11.3
+          },
+          {
+            "date": "2026-02-07",
+            "value": 11.3
+          },
+          {
+            "date": "2026-02-08",
+            "value": 11.3
+          },
+          {
+            "date": "2026-02-09",
+            "value": 11.3
+          },
+          {
+            "date": "2026-02-10",
+            "value": 11.5
+          },
+          {
+            "date": "2026-02-11",
+            "value": 12.0
+          },
+          {
+            "date": "2026-02-12",
+            "value": 13.0
+          },
+          {
+            "date": "2026-02-13",
+            "value": 14.0
+          },
+          {
+            "date": "2026-02-14",
+            "value": 14.0
+          },
+          {
+            "date": "2026-02-15",
+            "value": 14.0
+          },
+          {
+            "date": "2026-02-16",
+            "value": 14.0
+          },
+          {
+            "date": "2026-02-17",
+            "value": 14.1
+          },
+          {
+            "date": "2026-02-18",
+            "value": 14.6
+          },
+          {
+            "date": "2026-02-19",
+            "value": 16.0
+          },
+          {
+            "date": "2026-02-20",
+            "value": 16.2
+          },
+          {
+            "date": "2026-02-21",
+            "value": 16.4
+          },
+          {
+            "date": "2026-02-22",
+            "value": 16.4
+          },
+          {
+            "date": "2026-02-23",
+            "value": 16.4
+          },
+          {
+            "date": "2026-02-24",
+            "value": 16.4
+          },
+          {
+            "date": "2026-02-25",
+            "value": 16.4
+          },
+          {
+            "date": "2026-02-26",
+            "value": 16.4
+          },
+          {
+            "date": "2026-02-27",
+            "value": 16.4
+          },
+          {
+            "date": "2026-02-28",
+            "value": 16.4
+          },
+          {
+            "date": "2026-03-01",
+            "value": 16.4
+          },
+          {
+            "date": "2026-03-02",
+            "value": 16.4
+          },
+          {
+            "date": "2026-03-03",
+            "value": 17.2
+          },
+          {
+            "date": "2026-03-04",
+            "value": 17.2
+          },
+          {
+            "date": "2026-03-05",
+            "value": 17.5
+          },
+          {
+            "date": "2026-03-06",
+            "value": 17.9
+          },
+          {
+            "date": "2026-03-07",
+            "value": 17.9
+          },
+          {
+            "date": "2026-03-08",
+            "value": 17.9
+          },
+          {
+            "date": "2026-03-09",
+            "value": 17.9
+          },
+          {
+            "date": "2026-03-10",
+            "value": 17.9
+          },
+          {
+            "date": "2026-03-11",
+            "value": 17.9
+          },
+          {
+            "date": "2026-03-12",
+            "value": 17.9
+          },
+          {
+            "date": "2026-03-13",
+            "value": 17.6
+          },
+          {
+            "date": "2026-03-14",
+            "value": 17.2
+          },
+          {
+            "date": "2026-03-15",
+            "value": 17.1
+          },
+          {
+            "date": "2026-03-16",
+            "value": 17.1
+          },
+          {
+            "date": "2026-03-17",
+            "value": 16.9
+          },
+          {
+            "date": "2026-03-18",
+            "value": 16.1
+          },
+          {
+            "date": "2026-03-19",
+            "value": 14.6
+          },
+          {
+            "date": "2026-03-20",
+            "value": 13.3
+          },
+          {
+            "date": "2026-03-21",
+            "value": 12.2
+          },
+          {
+            "date": "2026-03-22",
+            "value": 10.7
+          },
+          {
+            "date": "2026-03-23",
+            "value": 9.8
+          },
+          {
+            "date": "2026-03-24",
+            "value": 9.0
+          },
+          {
+            "date": "2026-03-25",
+            "value": 7.4
+          },
+          {
+            "date": "2026-03-26",
+            "value": 5.7
+          },
+          {
+            "date": "2026-03-27",
+            "value": 4.4
+          },
+          {
+            "date": "2026-03-28",
+            "value": 3.8
+          },
+          {
+            "date": "2026-03-29",
+            "value": 2.6
+          },
+          {
+            "date": "2026-03-30",
+            "value": 1.1
+          },
+          {
+            "date": "2026-03-31",
+            "value": 0.5
+          },
+          {
+            "date": "2026-04-01",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-02",
+            "value": 0.6
+          },
+          {
+            "date": "2026-04-03",
+            "value": 1.2
+          },
+          {
+            "date": "2026-04-04",
+            "value": 1.2
+          },
+          {
+            "date": "2026-04-05",
+            "value": 0.9
+          },
+          {
+            "date": "2026-04-06",
+            "value": 0.5
+          },
+          {
+            "date": "2026-04-07",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-08",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-09",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-10",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-11",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-12",
+            "value": 0.1
+          },
+          {
+            "date": "2026-04-13",
+            "value": 0.3
+          },
+          {
+            "date": "2026-04-14",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-15",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-16",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-17",
+            "value": 0.2
+          },
+          {
+            "date": "2026-04-18",
+            "value": 0.1
+          },
+          {
+            "date": "2026-04-19",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-20",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-21",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-22",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-23",
+            "value": 0.4
+          },
+          {
+            "date": "2026-04-24",
+            "value": 1.4
+          },
+          {
+            "date": "2026-04-25",
+            "value": 0.9
+          },
+          {
+            "date": "2026-04-26",
+            "value": 0.0
+          },
+          {
+            "date": "2026-04-27",
+            "value": 2.8
+          },
+          {
+            "date": "2026-04-28",
+            "value": 3.1
+          },
+          {
+            "date": "2026-04-29",
+            "value": 3.1
+          },
+          {
+            "date": "2026-04-30",
+            "value": 2.9
+          },
+          {
+            "date": "2026-05-01",
+            "value": 2.5
+          },
+          {
+            "date": "2026-05-02",
+            "value": 1.9
+          },
+          {
+            "date": "2026-05-03",
+            "value": 1.0
+          },
+          {
+            "date": "2026-05-04",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-05",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-06",
+            "value": 0.2
+          },
+          {
+            "date": "2026-05-07",
+            "value": 0.2
+          },
+          {
+            "date": "2026-05-08",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-09",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-10",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-11",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-12",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-13",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-14",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-15",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-16",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-17",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-18",
+            "value": 0.3
+          },
+          {
+            "date": "2026-05-19",
+            "value": 0.3
+          },
+          {
+            "date": "2026-05-20",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-21",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-22",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-23",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-24",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-25",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-26",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-27",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-28",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-29",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-30",
+            "value": 0.0
+          },
+          {
+            "date": "2026-05-31",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-01",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-02",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-03",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-04",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-05",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-06",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-07",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-08",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-09",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-10",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-11",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-12",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-13",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-14",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-15",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-16",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-17",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-18",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-19",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-20",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-21",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-22",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-23",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-24",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-25",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-26",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-27",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-28",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-29",
+            "value": 0.0
+          },
+          {
+            "date": "2026-06-30",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-01",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-02",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-03",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-04",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-05",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-06",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-07",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-08",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-09",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-10",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-11",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-12",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-13",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-14",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-15",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-16",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-17",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-18",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-19",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-20",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-21",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-22",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-23",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-24",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-25",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-26",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-27",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-28",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-29",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-30",
+            "value": 0.0
+          },
+          {
+            "date": "2026-07-31",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-01",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-02",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-03",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-04",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-05",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-06",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-07",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-08",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-09",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-10",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-11",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-12",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-13",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-14",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-15",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-16",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-17",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-18",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-19",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-20",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-21",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-22",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-23",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-24",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-25",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-26",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-27",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-28",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-29",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-30",
+            "value": 0.0
+          },
+          {
+            "date": "2026-08-31",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-01",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-02",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-03",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-04",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-05",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-06",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-07",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-08",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-09",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-10",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-11",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-12",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-13",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-14",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-15",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-16",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-17",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-18",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-19",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-20",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-21",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-22",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-23",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-24",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-25",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-26",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-27",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-28",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-29",
+            "value": 0.0
+          },
+          {
+            "date": "2026-09-30",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-01",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-02",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-03",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-04",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-05",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-06",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-07",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-08",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-09",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-10",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-11",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-12",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-13",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-14",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-15",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-16",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-17",
+            "value": 0.1
+          },
+          {
+            "date": "2026-10-18",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-19",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-20",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-21",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-22",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-23",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-24",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-25",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-26",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-27",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-28",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-29",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-30",
+            "value": 0.0
+          },
+          {
+            "date": "2026-10-31",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-01",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-02",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-03",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-04",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-05",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-06",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-07",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-08",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-09",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-10",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-11",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-12",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-13",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-14",
+            "value": 0.0
+          },
+          {
+            "date": "2026-11-15",
+            "value": 0.6
+          },
+          {
+            "date": "2026-11-16",
+            "value": 0.6
+          },
+          {
+            "date": "2026-11-17",
+            "value": 0.6
+          },
+          {
+            "date": "2026-11-18",
+            "value": 1.7
+          },
+          {
+            "date": "2026-11-19",
+            "value": 1.8
+          },
+          {
+            "date": "2026-11-20",
+            "value": 2.4
+          },
+          {
+            "date": "2026-11-21",
+            "value": 3.2
+          },
+          {
+            "date": "2026-11-22",
+            "value": 3.4
+          },
+          {
+            "date": "2026-11-23",
+            "value": 3.4
+          },
+          {
+            "date": "2026-11-24",
+            "value": 3.4
+          },
+          {
+            "date": "2026-11-25",
+            "value": 3.4
+          },
+          {
+            "date": "2026-11-26",
+            "value": 3.4
+          },
+          {
+            "date": "2026-11-27",
+            "value": 3.4
+          },
+          {
+            "date": "2026-11-28",
+            "value": 3.4
+          },
+          {
+            "date": "2026-11-29",
+            "value": 3.4
+          },
+          {
+            "date": "2026-11-30",
+            "value": 3.4
+          },
+          {
+            "date": "2026-12-01",
+            "value": 3.5
+          },
+          {
+            "date": "2026-12-02",
+            "value": 3.5
+          },
+          {
+            "date": "2026-12-03",
+            "value": 3.4
+          },
+          {
+            "date": "2026-12-04",
+            "value": 3.6
+          },
+          {
+            "date": "2026-12-05",
+            "value": 4.9
+          },
+          {
+            "date": "2026-12-06",
+            "value": 5.8
+          },
+          {
+            "date": "2026-12-07",
+            "value": 5.8
+          },
+          {
+            "date": "2026-12-08",
+            "value": 5.8
+          },
+          {
+            "date": "2026-12-09",
+            "value": 5.8
+          },
+          {
+            "date": "2026-12-10",
+            "value": 5.8
+          },
+          {
+            "date": "2026-12-11",
+            "value": 5.8
+          },
+          {
+            "date": "2026-12-12",
+            "value": 5.9
+          },
+          {
+            "date": "2026-12-13",
+            "value": 6.1
+          },
+          {
+            "date": "2026-12-14",
+            "value": 6.3
+          },
+          {
+            "date": "2026-12-15",
+            "value": 6.4
+          },
+          {
+            "date": "2026-12-16",
+            "value": 6.5
+          },
+          {
+            "date": "2026-12-17",
+            "value": 6.5
+          },
+          {
+            "date": "2026-12-18",
+            "value": 6.4
+          },
+          {
+            "date": "2026-12-19",
+            "value": 6.6
+          },
+          {
+            "date": "2026-12-20",
+            "value": 6.6
+          },
+          {
+            "date": "2026-12-21",
+            "value": 6.6
+          }
+        ],
+        "color": "#0b69a3",
+        "format": "in"
+      },
+      "chart2": {
+        "title": "Pineview Reservoir Storage (12-Mo Daily, Acre-Feet)",
+        "series": [],
+        "color": "#243b53",
+        "format": "af"
+      }
     }
-  ],
-  "deep_dive": {
-    "kicker": "AUTOMATED DATA BRIEFING",
-    "headline": "ZIP 84310 Listings at 88 as Regional Unemployment Holds at 3.4%",
-    "paragraphs": [
-      "Active residential inventory in Ogden Valley (ZIP 84310) stood at 88 listings in the Nov 2026 Realtor.com dataset (+18.2% YoY), with a median listing price of $1,130,999 (-1.6% YoY) and a median of 118 days on market.",
-      "Across the broader Ogden-Clearfield metro area, the Bureau of Labor Statistics reported an unemployment rate of 3.4% for Oct 2026 (Unchanged MoM) and 272.8k total nonfarm jobs (+1.3% YoY). Ogden Valley's median listing price remains 2.32x the Weber County median of $487,425."
-    ],
-    "highlights": [
-      {
-        "label": "Weber County Median List",
-        "value": "$487,425"
-      },
-      {
-        "label": "Valley vs. County Ratio",
-        "value": "2.32x"
-      },
-      {
-        "label": "Metro Nonfarm Jobs",
-        "value": "272.8k (+1.3% YoY)"
-      },
-      {
-        "label": "ZIP 84310 Median DOM",
-        "value": "118 days"
-      }
-    ]
   },
-  "takeaway": "ZIP 84310 currently tracks at 88 active listings with homes spending a median of 118 days on market, while regional employment remains steady at 3.4% unemployment.",
-  "sources": "Sources: Realtor.com Economic Research (ZIP 84310 Core Metrics), Federal Reserve Bank of St. Louis (FRED / BLS Ogden-Clearfield MSA & Weber County).",
-  "history": {
-    "unemployment_rate": [
-      {
-        "date": "2025-11-01",
-        "value": 3.6
-      },
-      {
-        "date": "2025-12-01",
-        "value": 3.6
-      },
-      {
-        "date": "2026-01-01",
-        "value": 3.6
-      },
-      {
-        "date": "2026-02-01",
-        "value": 3.7
-      },
-      {
-        "date": "2026-03-01",
-        "value": 3.7
-      },
-      {
-        "date": "2026-04-01",
-        "value": 3.7
-      },
-      {
-        "date": "2026-05-01",
-        "value": 3.6
-      },
-      {
-        "date": "2026-06-01",
-        "value": 3.5
-      },
-      {
-        "date": "2026-07-01",
-        "value": 3.5
-      },
-      {
-        "date": "2026-08-01",
-        "value": 3.5
-      },
-      {
-        "date": "2026-09-01",
-        "value": 3.4
-      },
-      {
-        "date": "2026-10-01",
-        "value": 3.4
-      }
-    ],
-    "weber_median_price": [
-      {
-        "date": "2025-12-01",
-        "value": 497225.0
-      },
-      {
-        "date": "2026-01-01",
-        "value": 495000.0
-      },
-      {
-        "date": "2026-02-01",
-        "value": 491250.0
-      },
-      {
-        "date": "2026-03-01",
-        "value": 493925.0
-      },
-      {
-        "date": "2026-04-01",
-        "value": 490463.0
-      },
-      {
-        "date": "2026-05-01",
-        "value": 482500.0
-      },
-      {
-        "date": "2026-06-01",
-        "value": 494450.0
-      },
-      {
-        "date": "2026-07-01",
-        "value": 499450.0
-      },
-      {
-        "date": "2026-08-01",
-        "value": 482450.0
-      },
-      {
-        "date": "2026-09-01",
-        "value": 482875.0
-      },
-      {
-        "date": "2026-10-01",
-        "value": 482956.0
-      },
-      {
-        "date": "2026-11-01",
-        "value": 487425.0
-      }
-    ],
-    "nonfarm_jobs": [
-      {
-        "date": "2025-12-01",
-        "value": 269.5
-      },
-      {
-        "date": "2026-01-01",
-        "value": 269.1
-      },
-      {
-        "date": "2026-02-01",
-        "value": 269.5
-      },
-      {
-        "date": "2026-03-01",
-        "value": 269.6
-      },
-      {
-        "date": "2026-04-01",
-        "value": 270.4
-      },
-      {
-        "date": "2026-05-01",
-        "value": 270.9
-      },
-      {
-        "date": "2026-06-01",
-        "value": 269.9
-      },
-      {
-        "date": "2026-07-01",
-        "value": 270.9
-      },
-      {
-        "date": "2026-08-01",
-        "value": 272.1
-      },
-      {
-        "date": "2026-09-01",
-        "value": 272.4
-      },
-      {
-        "date": "2026-10-01",
-        "value": 272.2
-      },
-      {
-        "date": "2026-11-01",
-        "value": 272.8
-      }
-    ]
-  }
+  "takeaway": "Ogden Valley's winter economy is anchored by early-season mountain snowpack, active STR and hospitality operations under Ogden Valley City's 1% municipal transient room tax, and steady metro employment.",
+  "sources": "Sources: Realtor.com Economic Research (ZIP 84310), Federal Reserve Bank of St. Louis (FRED / BLS Ogden-Clearfield MSA & U.S. Census Building Permits), Ogden Valley City Municipal Records, Utah State Tax Commission, UDOT Traffic Statistics, NRCS SNOTEL (#332 Ben Lomond Peak & #634 Monte Cristo), U.S. Bureau of Reclamation / USGS (#10139000 Pineview & #10137500 SF Ogden River), Utah Division of Water Resources, and Utah Division of Water Rights."
 }
