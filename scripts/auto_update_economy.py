@@ -29,14 +29,19 @@ USGS_DV_JSON_URL = (
     "https://waterservices.usgs.gov/nwis/dv/?format=json"
     "&sites={sites}&period=P370D&siteStatus=all"
 )
+
 UDOT_CENTRAL_AADT_DIR = "https://maps.udot.utah.gov/central/rest/services/AADT?f=pjson"
 UDOT_AADT_SEARCH_URLS = [
     (
-        "https://uplan.maps.arcgis.com/sharing/rest/search"
+        "https://www.arcgis.com/sharing/rest/search"
+        "?q=orgid%3ApA2nEVnB6tquxgOW+title%3A%22AADT%22+type%3A%22Feature+Service%22&num=20&f=json"
+    ),
+    (
+        "https://www.arcgis.com/sharing/rest/search"
         "?q=title%3A%22AADT+Unrounded%22+type%3A%22Feature+Service%22&num=10&f=json"
     ),
     (
-        "https://uplan.maps.arcgis.com/sharing/rest/search"
+        "https://www.arcgis.com/sharing/rest/search"
         "?q=title%3A%22AADT+Rounded%22+type%3A%22Feature+Service%22&num=10&f=json"
     ),
 ]
@@ -46,10 +51,10 @@ PINEVIEW_CAPACITY_AF = 110150.0  # Full conservation pool (acre-feet)
 
 # Corridor milepost windows: (target_midpoint_mp, min_mp, max_mp, fallback_keyword)
 OV_CORRIDORS = {
-    "39":  (11.0, 8.0, 14.5, "CANYON"),     # SR-39 Ogden Canyon (mouth to Pineview Dam)
-    "167": (6.0,  1.0, 11.5, "TRAPPERS"),   # SR-167 Trappers Loop
-    "158": (2.5,  0.0,  6.5, "EDEN"),       # SR-158 Powder Mountain Rd (SR-39 through Eden)
-    "226": (1.5,  0.0,  4.0, "SNOWBASIN"),  # SR-226 Snowbasin Rd
+    "39":  (11.0, 8.0, 14.0, "CANYON"),     # SR-39 Ogden Canyon (mouth to Pineview Dam)
+    "167": (5.5,  1.0, 11.0, "TRAPPERS"),   # SR-167 Trappers Loop (I-84 to SR-39)
+    "158": (3.0,  0.0, 11.7, "EDEN"),       # SR-158 Powder Mountain Rd (SR-39 through Eden)
+    "226": (1.5,  0.0,  3.5, "SNOWBASIN"),  # SR-226 Snowbasin Rd (SR-167 to Snowbasin)
 }
 
 HEADERS = {
@@ -69,7 +74,7 @@ def urlopen_with_retry(url, timeout=45, retries=3):
             return urllib.request.urlopen(req, timeout=timeout)
         except Exception as exc:
             last_err = exc
-            print(f"  Attempt {attempt} failed for {url[:75]}...: {exc}", flush=True)
+            print(f"  Attempt {attempt} failed for {url[:85]}...: {exc}", flush=True)
             if attempt < retries:
                 time.sleep(attempt * 4)
     raise last_err
@@ -139,11 +144,41 @@ def fetch_usgs_daily(sites):
     return series_map
 
 
+def _pick_field(field_lookup, names):
+    for n in names:
+        if n.upper() in field_lookup:
+            return field_lookup[n.upper()]["name"]
+    return None
+
+
 def discover_udot_aadt_layer():
-    """Auto-discover the active public UDOT AADT FeatureServer/MapServer layer URL."""
+    """Find the newest public UDOT AADT FeatureServer/MapServer layer."""
     candidates = []
 
-    # 1. UDOT central ArcGIS server AADT folder
+    # 1. Search UDOT ArcGIS Online org (pA2nEVnB6tquxgOW) and public AADT services
+    for search_url in UDOT_AADT_SEARCH_URLS:
+        try:
+            with urlopen_with_retry(search_url, timeout=25, retries=2) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            for item in data.get("results", []):
+                svc_url = (item.get("url") or "").rstrip("/")
+                title = (item.get("title") or "").upper()
+                if not svc_url or ("FeatureServer" not in svc_url and "MapServer" not in svc_url):
+                    continue
+                is_udot = "pA2nEVnB6tquxgOW" in svc_url or "udot.utah.gov" in svc_url
+                if title in ("AADT UNROUNDED", "AADT ROUNDED") and is_udot:
+                    priority = 0 if "UNROUNDED" in title else 1
+                elif is_udot and "AADT" in title:
+                    priority = 2
+                elif "AADT" in title:
+                    priority = 3
+                else:
+                    priority = 4
+                candidates.append((priority, title, svc_url))
+        except Exception as exc:
+            print(f"  UDOT ArcGIS search note: {exc}", flush=True)
+
+    # 2. Check UDOT central ArcGIS server AADT folder
     try:
         with urlopen_with_retry(UDOT_CENTRAL_AADT_DIR, timeout=25, retries=2) as resp:
             folder = json.loads(resp.read().decode("utf-8"))
@@ -153,40 +188,40 @@ def discover_udot_aadt_layer():
             if stype in ("FeatureServer", "MapServer") and "AADT" in name.upper():
                 svc_url = f"https://maps.udot.utah.gov/central/rest/services/{name}/{stype}"
                 priority = 0 if "UNROUNDED" in name.upper() else 1
-                candidates.append((priority, svc_url))
+                candidates.append((priority, name.upper(), svc_url))
     except Exception as exc:
         print(f"  UDOT central directory note: {exc}", flush=True)
 
-    # 2. UDOT UPlan ArcGIS Online portal search
-    for search_url in UDOT_AADT_SEARCH_URLS:
-        try:
-            with urlopen_with_retry(search_url, timeout=25, retries=2) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            for item in data.get("results", []):
-                svc_url = (item.get("url") or "").rstrip("/")
-                if svc_url and ("FeatureServer" in svc_url or "MapServer" in svc_url):
-                    priority = 2 if "pA2nEVnB6tquxgOW" in svc_url or "udot.utah.gov" in svc_url else 3
-                    candidates.append((priority, svc_url))
-        except Exception as exc:
-            print(f"  UDOT UPlan search note: {exc}", flush=True)
-
     candidates.sort(key=lambda x: x[0])
 
+    best_match = None  # (score_tuple, lyr_url, fields, year_fields)
     seen = set()
-    for _, base_url in candidates:
+    for priority, title, base_url in candidates[:12]:
         if base_url in seen:
             continue
         seen.add(base_url)
         try:
             with urlopen_with_retry(f"{base_url}?f=pjson", timeout=25, retries=1) as resp:
                 meta = json.loads(resp.read().decode("utf-8"))
+            if "error" in meta:
+                continue
             layers = meta.get("layers", [])
             layer_ids = [lyr["id"] for lyr in layers[:3]] if layers else [0]
             for lid in layer_ids:
                 lyr_url = base_url if re.search(r"/\d+$", base_url) else f"{base_url}/{lid}"
                 with urlopen_with_retry(f"{lyr_url}?f=pjson", timeout=25, retries=1) as resp:
                     lyr_meta = json.loads(resp.read().decode("utf-8"))
+                if "error" in lyr_meta:
+                    continue
                 fields = lyr_meta.get("fields", [])
+                field_lookup = {f["name"].upper(): f for f in fields}
+                route_field = _pick_field(
+                    field_lookup,
+                    ["RouteID", "ROUTE_ID", "ROUTE_NAME", "ROUTE", "RT_NAME", "FULL_ROUTE", "ROUTENAME"],
+                )
+                if not route_field:
+                    continue
+
                 year_fields = sorted(
                     [
                         (int(m.group(1)), f["name"])
@@ -204,12 +239,63 @@ def discover_udot_aadt_layer():
                             if m
                         ]
                     )
-                if year_fields:
+                if not year_fields:
+                    continue
+
+                latest_yr = year_fields[-1][0]
+                is_unrounded = 1 if "UNROUNDED" in title or "UNROUNDED" in lyr_url.upper() else 0
+                score = (latest_yr, -priority, is_unrounded, len(year_fields))
+                print(
+                    f"  Candidate UDOT layer: {lyr_url} (latest={latest_yr}, route={route_field}, yrs={len(year_fields)})",
+                    flush=True,
+                )
+                if best_match is None or score > best_match[0]:
+                    best_match = (score, lyr_url, fields, year_fields)
+
+                # Stop early once we find an official current UDOT layer (2024+)
+                if priority <= 1 and latest_yr >= 2024:
                     return lyr_url, fields, year_fields
         except Exception:
             continue
 
+    if best_match:
+        _, lyr_url, fields, year_fields = best_match
+        return lyr_url, fields, year_fields
+
     raise RuntimeError("Could not locate an active UDOT AADT FeatureServer/MapServer layer.")
+
+
+def _query_arcgis_features(lyr_url, where_clause, paginate=False):
+    """Query features from an ArcGIS REST layer with optional pagination."""
+    all_features = []
+    offset = 0
+    page_size = 2000
+
+    for _ in range(10):
+        query_params = {
+            "where": where_clause,
+            "outFields": "*",
+            "returnGeometry": "false",
+            "resultRecordCount": page_size,
+            "f": "json",
+        }
+        if paginate and offset > 0:
+            query_params["resultOffset"] = offset
+
+        url = f"{lyr_url}/query?{urllib.parse.urlencode(query_params)}"
+        with urlopen_with_retry(url, timeout=45, retries=2) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+
+        if "error" in data:
+            raise RuntimeError(f"ArcGIS query error: {data['error']}")
+
+        feats = data.get("features", [])
+        all_features.extend(feats)
+        if not paginate or not data.get("exceededTransferLimit") or not feats:
+            break
+        offset += len(feats)
+
+    return all_features
 
 
 def fetch_udot_aadt():
@@ -217,56 +303,64 @@ def fetch_udot_aadt():
     lyr_url, fields, year_fields = discover_udot_aadt_layer()
     field_lookup = {f["name"].upper(): f for f in fields}
 
-    def pick_field(names):
-        for n in names:
-            if n.upper() in field_lookup:
-                return field_lookup[n.upper()]["name"]
-        return None
-
-    route_field = pick_field(["ROUTE_NAME", "ROUTE_ID", "ROUTE", "RT_NAME", "FULL_ROUTE", "ROUTENAME"])
-    beg_field = pick_field(["START_ACCUM", "BEG_MILEPO", "BEG_MP", "FROM_MEASURE", "BEGIN_MP", "START_MP"])
-    end_field = pick_field(["END_ACCUM", "END_MILEPO", "END_MP", "TO_MEASURE", "STOP_MP"])
-    desc_field = pick_field(["DESC_", "DESCRIPTION", "LOCATION", "STATION_DESC", "ROAD_NAME"])
+    route_field = _pick_field(
+        field_lookup,
+        ["RouteID", "ROUTE_ID", "ROUTE_NAME", "ROUTE", "RT_NAME", "FULL_ROUTE", "ROUTENAME"],
+    )
+    beg_field = _pick_field(
+        field_lookup,
+        ["BeginPoint", "START_ACCUM", "BEG_MILEPO", "BEG_MP", "FROM_MEASURE", "BEGIN_MP", "START_MP"],
+    )
+    end_field = _pick_field(
+        field_lookup,
+        ["EndPoint", "END_ACCUM", "END_MILEPO", "END_MP", "TO_MEASURE", "STOP_MP"],
+    )
+    desc_field = _pick_field(
+        field_lookup,
+        ["DESC", "DESC_", "DESCRIPTION", "LOCATION", "STATION_DESC", "ROAD_NAME"],
+    )
 
     if not route_field:
         raise RuntimeError(f"UDOT AADT layer missing route field: {lyr_url}")
 
-    is_numeric_route = "Integer" in field_lookup[route_field.upper()].get("type", "")
-    if is_numeric_route:
-        where_clause = f"{route_field} IN (39, 167, 158, 226)"
-    else:
+    route_type = field_lookup[route_field.upper()].get("type", "")
+    is_string_route = "String" in route_type
+    if is_string_route:
         where_clause = " OR ".join([
-            f"UPPER({route_field}) LIKE '%0039%'",
-            f"UPPER({route_field}) LIKE '%0167%'",
-            f"UPPER({route_field}) LIKE '%0158%'",
-            f"UPPER({route_field}) LIKE '%0226%'",
-            (
-                f"UPPER({route_field}) IN "
-                "('39','167','158','226','SR39','SR167','SR158','SR226','SR-39','SR-167','SR-158','SR-226')"
-            ),
+            f"{route_field} LIKE '%39%'",
+            f"{route_field} LIKE '%167%'",
+            f"{route_field} LIKE '%158%'",
+            f"{route_field} LIKE '%226%'",
         ])
+    else:
+        where_clause = f"{route_field} IN (39, 167, 158, 226)"
 
-    params = urllib.parse.urlencode({
-        "where": where_clause,
-        "outFields": "*",
-        "returnGeometry": "false",
-        "resultRecordCount": 2000,
-        "f": "json",
-    })
-    query_url = f"{lyr_url}/query?{params}"
-    print(f"Fetching UDOT AADT from {lyr_url} (latest year: {year_fields[-1][0]})...", flush=True)
+    print(
+        f"Fetching UDOT AADT from {lyr_url} "
+        f"(route={route_field}, mp={beg_field}/{end_field}, latest={year_fields[-1][0]})...",
+        flush=True,
+    )
 
-    with urlopen_with_retry(query_url, timeout=45, retries=2) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    features = []
+    try:
+        features = _query_arcgis_features(lyr_url, where_clause, paginate=True)
+    except Exception as exc:
+        print(f"  Targeted UDOT query failed ({exc}); retrying full table scan...", flush=True)
 
-    features = data.get("features", [])
+    if not features:
+        features = _query_arcgis_features(lyr_url, "1=1", paginate=True)
+
     if not features:
         raise RuntimeError("UDOT AADT query returned 0 features.")
 
     by_route = {k: [] for k in OV_CORRIDORS}
+    sample_routes = []
     for feat in features:
         attrs = feat.get("attributes", {})
         raw_rt = str(attrs.get(route_field, "")).strip().upper()
+        if len(sample_routes) < 10 and raw_rt not in sample_routes:
+            sample_routes.append(raw_rt)
+
         cleaned = re.sub(r"[^A-Z0-9]", "", raw_rt)
         m = re.match(r"^(?:SR|US|I)?0*(39|167|158|226)(P|PM|M|N|NM)?$", cleaned)
         if not m:
@@ -341,7 +435,13 @@ def fetch_udot_aadt():
             "desc": best["desc"],
             "series_10yr": best["series"][-10:],
         }
-        print(f"  ✓ SR-{rt_num}: {latest['value']:,} AADT ({delta}) [{mp_note}]", flush=True)
+        print(
+            f"  ✓ SR-{rt_num}: {latest['value']:,} AADT ({delta}) [{mp_note}] {best['desc']}",
+            flush=True,
+        )
+
+    if not selected:
+        print(f"  ! Matched 0 Ogden Valley routes. Sample {route_field} values: {sample_routes}", flush=True)
 
     return selected
 
