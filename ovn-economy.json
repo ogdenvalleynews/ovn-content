@@ -514,35 +514,35 @@
       "sources": [
         {
           "label": "Utah Department of Transportation (UDOT Traffic Statistics)",
-          "url": "https://www.udot.utah.gov/connect/business/traffic-data/traffic-statistics/"
+          "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/"
         }
       ],
       "cards": [
         {
           "label": "SR-39 Ogden Canyon",
           "value": "—",
-          "delta": "Ogden Canyon (UDOT)",
+          "delta": "UDOT AADT",
           "trend": "flat",
           "note": "Primary canyon gateway"
         },
         {
           "label": "SR-167 Trappers Loop",
           "value": "—",
-          "delta": "Trappers Loop (UDOT)",
+          "delta": "UDOT AADT",
           "trend": "flat",
           "note": "I-84 / Mountain Green link"
         },
         {
           "label": "SR-158 Powder Mtn Rd",
           "value": "—",
-          "delta": "Powder Mountain Rd",
+          "delta": "UDOT AADT",
           "trend": "flat",
           "note": "Eden to Powder Mountain"
         },
         {
           "label": "SR-226 Snowbasin Rd",
           "value": "—",
-          "delta": "Snowbasin Rd",
+          "delta": "UDOT AADT",
           "trend": "flat",
           "note": "Trappers Loop to Snowbasin"
         }
@@ -550,27 +550,27 @@
       "headline": "Canyon & Mountain Pass Traffic Volumes (SR-39, SR-167, SR-158 & SR-226)",
       "paragraphs": [
         "UDOT continuous count stations and Annual Average Daily Traffic (AADT) datasets measure vehicle inflow across Ogden Valley's four primary corridors: Ogden Canyon (SR-39), Trappers Loop (SR-167), Powder Mountain Road (SR-158), and Snowbasin Road (SR-226).",
-        "Note that upper Monte Cristo Highway (SR-39 east of Huntsville from MP 37 to MP 56) closes seasonally each winter, concentrating all non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+        "Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, concentrating non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
       ],
       "highlights": [
         {
-          "label": "SR-39 (Ogden Canyon)",
+          "label": "SR-39 Ogden Canyon",
           "value": "—"
         },
         {
-          "label": "SR-167 (Trappers Loop)",
+          "label": "SR-167 Trappers Loop",
           "value": "—"
         },
         {
-          "label": "SR-158 (Powder Mtn Rd)",
+          "label": "SR-158 Powder Mtn Rd",
           "value": "—"
         },
         {
-          "label": "SR-226 (Snowbasin Rd)",
+          "label": "SR-226 Snowbasin Rd",
           "value": "—"
         },
         {
-          "label": "Weber County Monthly VMT",
+          "label": "Combined Gateway Flow",
           "value": "—"
         }
       ]
