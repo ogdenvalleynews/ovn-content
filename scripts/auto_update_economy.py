@@ -603,14 +603,20 @@ def main():
     except Exception as exc:
         print(f"  Warning: Ben Lomond SNOTEL fetch failed: {exc}", flush=True)
 
-    mc_swe, mc_med, mc_pct = 0.0, 0.0, 0.0
+    mc_swe, mc_med, mc_pct, mc_depth = 0.0, 0.0, 0.0, 0.0
+    mc_history = []
     try:
         mc_rows = fetch_nrcs_station("634:UT:SNTL", "WTEQ::value,WTEQ::median_1991,SNWD::value")
         if mc_rows:
             last = mc_rows[-1]
             mc_swe = safe_float(last.get("Snow Water Equivalent (in) Start of Day Values"), 0.0)
             mc_med = safe_float(last.get("Snow Water Equivalent (in) Median (1991-2020)"), 0.0)
+            mc_depth = safe_float(last.get("Snow Depth (in) Start of Day Values"), 0.0)
             mc_pct = (mc_swe / mc_med * 100) if mc_med else 0.0
+            for r in mc_rows[-365:]:
+                v = safe_float(r.get("Snow Water Equivalent (in) Start of Day Values"))
+                if v is not None:
+                    mc_history.append({"date": r["Date"], "value": v})
     except Exception as exc:
         print(f"  Warning: Monte Cristo SNOTEL fetch failed: {exc}", flush=True)
 
@@ -653,7 +659,7 @@ def main():
                 "value": f'{mc_swe:.1f}"' if mc_swe else "—",
                 "delta": f"{mc_pct:.0f}% of 1991-2020 med" if mc_med else "8,930 ft SNOTEL",
                 "trend": "up" if mc_pct >= 100 else ("down" if mc_pct and mc_pct < 80 else "flat"),
-                "note": "Upper Ogden watershed (#634)",
+                "note": f'Snow depth: {int(mc_depth)}"' if mc_depth else "NRCS SNOTEL #634",
             },
             {
                 "label": "S. Fork Ogden River",
@@ -700,6 +706,12 @@ def main():
             "format": "in",
         },
         "chart2": {
+            "title": "Monte Cristo Snow Water Equivalent (12-Mo Daily, Inches)",
+            "series": mc_history,
+            "color": "#1d7a85",
+            "format": "in",
+        },
+        "chart3": {
             "title": "Pineview Reservoir Storage (12-Mo Daily, Acre-Feet)",
             "series": pv_history,
             "color": "#243b53",
