@@ -22,6 +22,8 @@ jobs:
           python-version: "3.12"
 
       - name: Run economy data builder
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/auto_update_economy.py
 
       - name: Commit and push if changed
