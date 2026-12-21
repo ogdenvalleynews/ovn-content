@@ -3,6 +3,7 @@ import csv
 import io
 import json
 import os
+import time
 import urllib.request
 from datetime import datetime, timezone
 
@@ -15,13 +16,35 @@ REALTOR_ZIP_CSV_URL = (
     "RDC_Inventory_Core_Metrics_Zip.csv"
 )
 TARGET_ZIP = "84310"
-HEADERS = {"User-Agent": "OVN-Economy-Automation/1.0"}
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/csv,text/plain,*/*",
+}
+
+
+def urlopen_with_retry(url, timeout=60, retries=3):
+    """Open a URL with retries and backoff for slow or flaky endpoints."""
+    last_err = None
+    for attempt in range(1, retries + 1):
+        try:
+            print(f"Fetching {url} (attempt {attempt}/{retries})...", flush=True)
+            req = urllib.request.Request(url, headers=HEADERS)
+            return urllib.request.urlopen(req, timeout=timeout)
+        except Exception as exc:
+            last_err = exc
+            print(f"  Attempt {attempt} failed: {exc}", flush=True)
+            if attempt < retries:
+                time.sleep(attempt * 5)
+    raise last_err
 
 
 def fetch_fred_series(series_id):
     """Fetch a FRED series via direct CSV download."""
-    req = urllib.request.Request(FRED_CSV_URL.format(series_id=series_id), headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    url = FRED_CSV_URL.format(series_id=series_id)
+    with urlopen_with_retry(url, timeout=60, retries=3) as resp:
         text = resp.read().decode("utf-8")
 
     rows = []
@@ -38,8 +61,7 @@ def fetch_fred_series(series_id):
 
 def fetch_realtor_zip(zip_code):
     """Stream Realtor.com's public ZIP CSV and return the row for TARGET_ZIP."""
-    req = urllib.request.Request(REALTOR_ZIP_CSV_URL, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urlopen_with_retry(REALTOR_ZIP_CSV_URL, timeout=60, retries=3) as resp:
         lines = codecs.iterdecode(resp, "utf-8-sig")
         reader = csv.DictReader(lines)
         for row in reader:
@@ -49,7 +71,6 @@ def fetch_realtor_zip(zip_code):
 
 
 def fmt_pct_delta(val, suffix="YoY"):
-    """Format a decimal YoY ratio (e.g. 0.063) into '+6.3% YoY' and a trend key."""
     if val in (None, "", "NA"):
         return "N/A", "flat"
     pct = float(val) * 100
@@ -75,45 +96,44 @@ def load_json_if_exists(path):
 
 
 def main():
-    prev = load_json_if_exists(OUTPUT_FILE)
     override = load_json_if_exists(EDITORIAL_OVERRIDE_FILE)
 
     # 1. Fetch ZIP 84310 Real Estate Metrics
     zip_data = fetch_realtor_zip(TARGET_ZIP)
-    if zip_data:
-        re_month = fmt_month_yyyymm(zip_data.get("month_date_yyyymm", ""))
-        active_cnt = int(float(zip_data["active_listing_count"]))
-        active_delta, active_trend = fmt_pct_delta(zip_data.get("active_listing_count_yy"))
-
-        med_price = int(float(zip_data["median_listing_price"]))
-        price_delta, price_trend = fmt_pct_delta(zip_data.get("median_listing_price_yy"))
-
-        dom = int(float(zip_data["median_days_on_market"]))
-        dom_delta, dom_trend = fmt_pct_delta(zip_data.get("median_days_on_market_yy"))
-
-        listings_card = {
-            "label": f"Active Listings ({TARGET_ZIP})",
-            "value": f"{active_cnt:,}",
-            "delta": active_delta,
-            "trend": active_trend,
-            "note": f"Realtor.com ({re_month})",
-        }
-        price_card = {
-            "label": f"Median List Price ({TARGET_ZIP})",
-            "value": f"${med_price:,}",
-            "delta": price_delta,
-            "trend": price_trend,
-            "note": f"Residential ({re_month})",
-        }
-        dom_card = {
-            "label": "Median Days on Market",
-            "value": f"{dom} days",
-            "delta": dom_delta,
-            "trend": dom_trend,
-            "note": f"ZIP {TARGET_ZIP} ({re_month})",
-        }
-    else:
+    if not zip_data:
         raise RuntimeError(f"ZIP {TARGET_ZIP} not found in Realtor.com CSV.")
+
+    re_month = fmt_month_yyyymm(zip_data.get("month_date_yyyymm", ""))
+    active_cnt = int(float(zip_data["active_listing_count"]))
+    active_delta, active_trend = fmt_pct_delta(zip_data.get("active_listing_count_yy"))
+
+    med_price = int(float(zip_data["median_listing_price"]))
+    price_delta, price_trend = fmt_pct_delta(zip_data.get("median_listing_price_yy"))
+
+    dom = int(float(zip_data["median_days_on_market"]))
+    dom_delta, dom_trend = fmt_pct_delta(zip_data.get("median_days_on_market_yy"))
+
+    listings_card = {
+        "label": f"Active Listings ({TARGET_ZIP})",
+        "value": f"{active_cnt:,}",
+        "delta": active_delta,
+        "trend": active_trend,
+        "note": f"Realtor.com ({re_month})",
+    }
+    price_card = {
+        "label": f"Median List Price ({TARGET_ZIP})",
+        "value": f"${med_price:,}",
+        "delta": price_delta,
+        "trend": price_trend,
+        "note": f"Residential ({re_month})",
+    }
+    dom_card = {
+        "label": "Median Days on Market",
+        "value": f"{dom} days",
+        "delta": dom_delta,
+        "trend": dom_trend,
+        "note": f"ZIP {TARGET_ZIP} ({re_month})",
+    }
 
     # 2. Fetch FRED Ogden-Clearfield Unemployment & Nonfarm Jobs
     ur_rows = fetch_fred_series("OGDE249UR")
@@ -137,7 +157,7 @@ def main():
     }
 
     nf_rows = fetch_fred_series("OGDE249NA")
-    nf_date, nf_val = nf_rows[-1]
+    _, nf_val = nf_rows[-1]
     nf_yoy_base = nf_rows[-13][1] if len(nf_rows) >= 13 else nf_val
     nf_yoy_pct = ((nf_val - nf_yoy_base) / nf_yoy_base) * 100
     nf_sign = "+" if nf_yoy_pct > 0 else ""
@@ -147,7 +167,7 @@ def main():
     _, weber_med_price = weber_rows[-1]
     valley_premium = med_price / weber_med_price if weber_med_price else 0
 
-    # 4. Build default data-driven Deep Dive (unless editorial override is active)
+    # 4. Build default data-driven Deep Dive
     now_str = datetime.now(timezone.utc).strftime("%B %d, %Y").replace(" 0", " ")
     default_deep_dive = {
         "kicker": "AUTOMATED DATA BRIEFING",
@@ -199,7 +219,7 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"Updated {OUTPUT_FILE} successfully.")
+    print(f"Updated {OUTPUT_FILE} successfully.", flush=True)
 
 
 if __name__ == "__main__":
