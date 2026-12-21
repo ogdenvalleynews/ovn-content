@@ -10,7 +10,11 @@ from datetime import datetime, timezone
 OUTPUT_FILE = "ovn-economy.json"
 EDITORIAL_OVERRIDE_FILE = "ovn-economy-editorial.json"
 
-FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+FRED_API_URL = (
+    "https://api.stlouisfed.org/fred/series/observations"
+    "?series_id={series_id}&api_key={api_key}&file_type=json"
+    "&sort_order=desc&limit=24"
+)
 REALTOR_ZIP_CSV_URL = (
     "https://econdata.s3-us-west-2.amazonaws.com/Reports/Core/"
     "RDC_Inventory_Core_Metrics_Zip.csv"
@@ -42,18 +46,20 @@ def urlopen_with_retry(url, timeout=60, retries=3):
 
 
 def fetch_fred_series(series_id):
-    """Fetch a FRED series via direct CSV download."""
-    url = FRED_CSV_URL.format(series_id=series_id)
-    with urlopen_with_retry(url, timeout=60, retries=3) as resp:
-        text = resp.read().decode("utf-8")
+    """Fetch a FRED series via the official JSON API."""
+    api_key = os.environ.get("FRED_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("FRED_API_KEY environment variable is not set.")
+
+    url = FRED_API_URL.format(series_id=series_id, api_key=api_key)
+    with urlopen_with_retry(url, timeout=30, retries=3) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
 
     rows = []
-    reader = csv.reader(io.StringIO(text))
-    next(reader, None)
-    for row in reader:
-        if len(row) >= 2 and row[1] not in ("", "."):
+    for obs in reversed(data.get("observations", [])):
+        if obs.get("value") not in ("", ".", None):
             try:
-                rows.append((row[0], float(row[1])))
+                rows.append((obs["date"], float(obs["value"])))
             except ValueError:
                 continue
     return rows
