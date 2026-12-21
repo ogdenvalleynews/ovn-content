@@ -655,7 +655,7 @@ def main():
                 "value": f"{int(pv_storage_af):,} AF" if pv_storage_af else ed_water.get("pineview_af", "—"),
                 "delta": f"{pv_pct_cap:.1f}% of capacity" if pv_storage_af else "110,150 AF full",
                 "trend": "up" if pv_pct_cap >= 65 else ("down" if pv_pct_cap and pv_pct_cap < 40 else "flat"),
-                "note": "USGS / USBR Gauge 10139000",
+                "note": "USBR / NRCS 10139000:UT:BOR",
             },
             {
                 "label": "Ben Lomond SWE",
