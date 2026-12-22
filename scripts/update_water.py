@@ -4,21 +4,31 @@ import json
 import os
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:
+    ZoneInfo = None
 
 OUTPUT_FILE = "ovn-water.json"
 EDITORIAL_OVERRIDE_FILE = "ovn-economy-editorial.json"
-
-# +1 hour daily retry skips automatically if the 14:00 UTC morning run succeeded cleanly
-RETRY_CRONS = {"0 15 * * *"}
 
 NRCS_DAILY_CSV_URL = (
     "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/"
     "customSingleStationReport/daily/{triplet}/-370,0/{elements}"
 )
+NRCS_HOURLY_CSV_URL = (
+    "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/"
+    "customSingleStationReport/hourly/{triplet}/-24,0/{elements}"
+)
 USGS_DV_JSON_URL = (
     "https://waterservices.usgs.gov/nwis/dv/?format=json"
     "&sites={sites}&period=P370D&siteStatus=all"
+)
+USGS_IV_JSON_URL = (
+    "https://waterservices.usgs.gov/nwis/iv/?format=json"
+    "&sites={sites}&parameterCd=00060&period=PT6H&siteStatus=all"
 )
 
 PINEVIEW_CAPACITY_AF = 110150.0  # Full conservation pool (acre-feet)
@@ -62,37 +72,13 @@ def safe_float(val, default=None):
         return default
 
 
-def should_skip_retry_run(prev_data, now_utc):
-    """Skip the +1 hr retry run if today's primary morning update already completed cleanly."""
-    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
-    event_schedule = os.environ.get("GITHUB_EVENT_SCHEDULE", "").strip()
-    if event_name != "schedule" or event_schedule not in RETRY_CRONS:
-        return False
-
-    meta = prev_data.get("_meta", {})
-    degraded = meta.get("degraded_feeds") or []
-    last_ok_str = meta.get("last_full_success_utc", "")
-    if degraded or not last_ok_str:
-        print(
-            f"Daily retry ({event_schedule}) active: prior run incomplete or degraded "
-            f"({degraded or 'no prior success'}). Proceeding...",
-            flush=True,
-        )
-        return False
-
-    try:
-        last_ok = datetime.fromisoformat(last_ok_str.replace("Z", "+00:00"))
-    except ValueError:
-        return False
-
-    today_window_start = now_utc.replace(hour=13, minute=0, second=0, microsecond=0)
-    if last_ok >= today_window_start:
-        print(
-            f"Skipping daily retry ({event_schedule}): clean water update already completed at {last_ok_str}.",
-            flush=True,
-        )
-        return True
-    return False
+def now_mountain(now_utc):
+    if ZoneInfo is not None:
+        try:
+            return now_utc.astimezone(ZoneInfo("America/Denver"))
+        except Exception:
+            pass
+    return now_utc.astimezone(timezone(timedelta(hours=-7)))
 
 
 def get_prev_card(prev_tab, index=None, label_contains=None):
@@ -124,9 +110,8 @@ def get_prev_chart(prev_tab, key):
     return None
 
 
-def fetch_nrcs_station(triplet, elements):
-    url = NRCS_DAILY_CSV_URL.format(triplet=triplet, elements=elements)
-    with urlopen_with_retry(url, timeout=40, retries=2) as resp:
+def _parse_nrcs_csv(url, timeout=40, retries=2):
+    with urlopen_with_retry(url, timeout=timeout, retries=retries) as resp:
         raw_lines = resp.read().decode("utf-8", errors="replace").splitlines()
 
     data_lines = [ln for ln in raw_lines if ln.strip() and not ln.lstrip().startswith("#")]
@@ -137,11 +122,53 @@ def fetch_nrcs_station(triplet, elements):
     return [r for r in reader if r.get("Date")]
 
 
-def fetch_usgs_daily(sites):
-    url = USGS_DV_JSON_URL.format(sites=sites)
-    with urlopen_with_retry(url, timeout=40, retries=2) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+def fetch_nrcs_station(triplet, elements):
+    return _parse_nrcs_csv(NRCS_DAILY_CSV_URL.format(triplet=triplet, elements=elements))
 
+
+def fetch_nrcs_hourly(triplet, elements="WTEQ::value,SNWD::value"):
+    return _parse_nrcs_csv(
+        NRCS_HOURLY_CSV_URL.format(triplet=triplet, elements=elements),
+        timeout=30,
+        retries=2,
+    )
+
+
+def _find_col(row, includes, excludes=()):
+    for col in row.keys():
+        low = col.lower()
+        if all(inc in low for inc in includes) and not any(exc in low for exc in excludes):
+            return col
+    return None
+
+
+def latest_hourly_snotel(rows):
+    """Return (swe, depth, timestamp_str) from the latest valid hourly SNOTEL row."""
+    if not rows:
+        return None, None, None
+    swe_col = _find_col(rows[0], ("snow water equivalent",), ("median",))
+    depth_col = _find_col(rows[0], ("snow depth",), ("median",))
+    swe_val, depth_val, obs_ts = None, None, None
+
+    for r in reversed(rows):
+        if swe_val is None and swe_col:
+            v = safe_float(r.get(swe_col))
+            if v is not None and v >= 0:
+                swe_val = v
+                obs_ts = r.get("Date")
+        if depth_val is None and depth_col:
+            v = safe_float(r.get(depth_col))
+            if v is not None and v >= 0:
+                depth_val = v
+                if obs_ts is None:
+                    obs_ts = r.get("Date")
+        if swe_val is not None and depth_val is not None:
+            break
+
+    return swe_val, depth_val, obs_ts
+
+
+def _parse_usgs_series(payload):
     series_map = {}
     for ts in payload.get("value", {}).get("timeSeries", []):
         site_code = ts["sourceInfo"]["siteCode"][0]["value"]
@@ -151,7 +178,9 @@ def fetch_usgs_daily(sites):
             val_str = v.get("value")
             if val_str and val_str not in ("-999999", ""):
                 try:
-                    pts.append((v["dateTime"][:10], float(val_str)))
+                    val = float(val_str)
+                    if val >= 0:
+                        pts.append((v["dateTime"], val))
                 except ValueError:
                     continue
         if pts:
@@ -159,68 +188,122 @@ def fetch_usgs_daily(sites):
     return series_map
 
 
+def fetch_usgs_daily(sites):
+    url = USGS_DV_JSON_URL.format(sites=sites)
+    with urlopen_with_retry(url, timeout=40, retries=2) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    raw_map = _parse_usgs_series(payload)
+    return {k: [(dt[:10], v) for dt, v in pts] for k, pts in raw_map.items()}
+
+
+def fetch_usgs_instantaneous(sites):
+    url = USGS_IV_JSON_URL.format(sites=sites)
+    with urlopen_with_retry(url, timeout=30, retries=2) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    return _parse_usgs_series(payload)
+
+
 def main():
     now_utc = datetime.now(timezone.utc)
+    local_now = now_mountain(now_utc)
+    obs_time_str = local_now.strftime("%b %d, %Y %I:%M %p").replace(" 0", " ")
+
     prev_data = load_json_if_exists(OUTPUT_FILE)
     prev_water = prev_data.get("tab", {})
 
-    if should_skip_retry_run(prev_data, now_utc):
-        return
-
     ed = load_json_if_exists(EDITORIAL_OVERRIDE_FILE)
     ed_water = ed.get("water", {})
-    now_str = now_utc.strftime("%B %d, %Y").replace(" 0", " ")
     degraded_feeds = []
 
-    # 1. Ben Lomond Peak SNOTEL (#332, 7,690 ft)
+    # -------------------------------------------------------------------------
+    # 1. Ben Lomond Peak SNOTEL (#332, 7,690 ft) — hourly card + daily chart
+    # -------------------------------------------------------------------------
     ben_ok = False
+    ben_hourly_ok = False
     ben_swe, ben_med, ben_pct, ben_depth = 0.0, 0.0, 0.0, 0.0
     ben_history = []
     try:
         ben_rows = fetch_nrcs_station("332:UT:SNTL", "WTEQ::value,WTEQ::median_1991,SNWD::value")
         if ben_rows:
+            swe_col = _find_col(ben_rows[0], ("snow water equivalent",), ("median",))
+            med_col = _find_col(ben_rows[0], ("snow water equivalent", "median"))
+            depth_col = _find_col(ben_rows[0], ("snow depth",), ("median",))
             last = ben_rows[-1]
-            swe_val = safe_float(last.get("Snow Water Equivalent (in) Start of Day Values"))
-            med_val = safe_float(last.get("Snow Water Equivalent (in) Median (1991-2020)"), 0.0)
-            depth_val = safe_float(last.get("Snow Depth (in) Start of Day Values"), 0.0)
+            swe_val = safe_float(last.get(swe_col)) if swe_col else None
+            med_val = safe_float(last.get(med_col), 0.0) if med_col else 0.0
+            depth_val = safe_float(last.get(depth_col), 0.0) if depth_col else 0.0
             for r in ben_rows[-365:]:
-                v = safe_float(r.get("Snow Water Equivalent (in) Start of Day Values"))
+                v = safe_float(r.get(swe_col)) if swe_col else None
                 if v is not None:
                     ben_history.append({"date": r["Date"], "value": v})
             if swe_val is not None and ben_history:
                 ben_swe, ben_med, ben_depth = swe_val, med_val, depth_val
-                ben_pct = (ben_swe / ben_med * 100) if ben_med else 0.0
                 ben_ok = True
     except Exception as exc:
-        print(f"  Warning: Ben Lomond SNOTEL fetch failed ({exc}); carrying forward prior data.", flush=True)
-    if not ben_ok:
+        print(f"  Warning: Ben Lomond daily SNOTEL fetch failed ({exc}); carrying forward prior data.", flush=True)
+
+    try:
+        hr_swe, hr_depth, _ = latest_hourly_snotel(fetch_nrcs_hourly("332:UT:SNTL"))
+        if hr_swe is not None:
+            ben_swe = hr_swe
+            if hr_depth is not None:
+                ben_depth = hr_depth
+            ben_hourly_ok = True
+            ben_ok = True
+    except Exception as exc:
+        print(f"  Note: Ben Lomond hourly SNOTEL unavailable ({exc}); using daily value.", flush=True)
+
+    if ben_ok:
+        ben_pct = (ben_swe / ben_med * 100) if ben_med else 0.0
+    else:
         degraded_feeds.append("nrcs_ben_lomond")
 
-    # 2. Monte Cristo SNOTEL (#634, 8,930 ft)
+    # -------------------------------------------------------------------------
+    # 2. Monte Cristo SNOTEL (#634, 8,930 ft) — hourly card + daily chart
+    # -------------------------------------------------------------------------
     mc_ok = False
+    mc_hourly_ok = False
     mc_swe, mc_med, mc_pct, mc_depth = 0.0, 0.0, 0.0, 0.0
     mc_history = []
     try:
         mc_rows = fetch_nrcs_station("634:UT:SNTL", "WTEQ::value,WTEQ::median_1991,SNWD::value")
         if mc_rows:
+            swe_col = _find_col(mc_rows[0], ("snow water equivalent",), ("median",))
+            med_col = _find_col(mc_rows[0], ("snow water equivalent", "median"))
+            depth_col = _find_col(mc_rows[0], ("snow depth",), ("median",))
             last = mc_rows[-1]
-            swe_val = safe_float(last.get("Snow Water Equivalent (in) Start of Day Values"))
-            med_val = safe_float(last.get("Snow Water Equivalent (in) Median (1991-2020)"), 0.0)
-            depth_val = safe_float(last.get("Snow Depth (in) Start of Day Values"), 0.0)
+            swe_val = safe_float(last.get(swe_col)) if swe_col else None
+            med_val = safe_float(last.get(med_col), 0.0) if med_col else 0.0
+            depth_val = safe_float(last.get(depth_col), 0.0) if depth_col else 0.0
             for r in mc_rows[-365:]:
-                v = safe_float(r.get("Snow Water Equivalent (in) Start of Day Values"))
+                v = safe_float(r.get(swe_col)) if swe_col else None
                 if v is not None:
                     mc_history.append({"date": r["Date"], "value": v})
             if swe_val is not None and mc_history:
                 mc_swe, mc_med, mc_depth = swe_val, med_val, depth_val
-                mc_pct = (mc_swe / mc_med * 100) if mc_med else 0.0
                 mc_ok = True
     except Exception as exc:
-        print(f"  Warning: Monte Cristo SNOTEL fetch failed ({exc}); carrying forward prior data.", flush=True)
-    if not mc_ok:
+        print(f"  Warning: Monte Cristo daily SNOTEL fetch failed ({exc}); carrying forward prior data.", flush=True)
+
+    try:
+        hr_swe, hr_depth, _ = latest_hourly_snotel(fetch_nrcs_hourly("634:UT:SNTL"))
+        if hr_swe is not None:
+            mc_swe = hr_swe
+            if hr_depth is not None:
+                mc_depth = hr_depth
+            mc_hourly_ok = True
+            mc_ok = True
+    except Exception as exc:
+        print(f"  Note: Monte Cristo hourly SNOTEL unavailable ({exc}); using daily value.", flush=True)
+
+    if mc_ok:
+        mc_pct = (mc_swe / mc_med * 100) if mc_med else 0.0
+    else:
         degraded_feeds.append("nrcs_monte_cristo")
 
-    # 3. Pineview Reservoir Storage (USBR / NRCS 10139000:UT:BOR)
+    # -------------------------------------------------------------------------
+    # 3. Pineview Reservoir Storage (USBR / NRCS 10139000:UT:BOR) — daily only
+    # -------------------------------------------------------------------------
     pv_ok = False
     pv_storage_af, pv_pct_cap = 0.0, 0.0
     pv_history = []
@@ -242,8 +325,11 @@ def main():
     if not pv_ok:
         degraded_feeds.append("usbr_pineview")
 
-    # 4. South Fork Ogden River near Huntsville (USGS 10137500)
+    # -------------------------------------------------------------------------
+    # 4. South Fork Ogden River near Huntsville (USGS 10137500) — live iv + daily chart
+    # -------------------------------------------------------------------------
     sf_ok = False
+    sf_live_ok = False
     sf_ogden_cfs = 0.0
     sf_history = []
     try:
@@ -251,14 +337,21 @@ def main():
         sf_pts = usgs_map.get("10137500:00060", [])
         if sf_pts:
             _, sf_ogden_cfs = sf_pts[-1]
-            sf_history = [
-                {"date": d, "value": round(v, 1)}
-                for d, v in sf_pts[-365:]
-                if v >= 0
-            ]
+            sf_history = [{"date": d, "value": round(v, 1)} for d, v in sf_pts[-365:]]
             sf_ok = True
     except Exception as exc:
-        print(f"  Warning: USGS SF Ogden River fetch failed ({exc}); carrying forward prior data.", flush=True)
+        print(f"  Warning: USGS daily SF Ogden River fetch failed ({exc}); carrying forward prior data.", flush=True)
+
+    try:
+        iv_map = fetch_usgs_instantaneous("10137500")
+        iv_pts = iv_map.get("10137500:00060", [])
+        if iv_pts:
+            _, sf_ogden_cfs = iv_pts[-1]
+            sf_live_ok = True
+            sf_ok = True
+    except Exception as exc:
+        print(f"  Note: USGS instantaneous SF Ogden River unavailable ({exc}); using daily mean.", flush=True)
+
     if not sf_ok:
         degraded_feeds.append("usgs_sf_ogden")
 
@@ -271,7 +364,7 @@ def main():
             "value": f"{int(pv_storage_af):,} AF",
             "delta": f"{pv_pct_cap:.1f}% of capacity",
             "trend": "up" if pv_pct_cap >= 65 else ("down" if pv_pct_cap < 40 else "flat"),
-            "note": "USBR / NRCS Station 10139000",
+            "note": "USBR / NRCS Station 10139000 (daily)",
         }
         if pv_ok
         else (
@@ -281,7 +374,7 @@ def main():
                 "value": ed_water.get("pineview_af") or "—",
                 "delta": "110,150 AF full",
                 "trend": "flat",
-                "note": "USBR / NRCS Station 10139000",
+                "note": "USBR / NRCS Station 10139000 (daily)",
             }
         )
     )
@@ -292,7 +385,11 @@ def main():
             "value": f'{ben_swe:.1f}"',
             "delta": f"{ben_pct:.0f}% of 1991-2020 med" if ben_med else "7,690 ft SNOTEL",
             "trend": "up" if ben_pct >= 100 else ("down" if ben_med and ben_pct < 80 else "flat"),
-            "note": f'Snow depth: {int(ben_depth)}"' if ben_depth else "NRCS SNOTEL #332",
+            "note": (
+                f'Snow depth: {int(round(ben_depth))}"' + (" • Hourly" if ben_hourly_ok else "")
+                if ben_depth
+                else ("NRCS SNOTEL #332 • Hourly" if ben_hourly_ok else "NRCS SNOTEL #332")
+            ),
         }
         if ben_ok
         else (
@@ -313,7 +410,11 @@ def main():
             "value": f'{mc_swe:.1f}"',
             "delta": f"{mc_pct:.0f}% of 1991-2020 med" if mc_med else "8,930 ft SNOTEL",
             "trend": "up" if mc_pct >= 100 else ("down" if mc_med and mc_pct < 80 else "flat"),
-            "note": f'Snow depth: {int(mc_depth)}"' if mc_depth else "NRCS SNOTEL #634",
+            "note": (
+                f'Snow depth: {int(round(mc_depth))}"' + (" • Hourly" if mc_hourly_ok else "")
+                if mc_depth
+                else ("NRCS SNOTEL #634 • Hourly" if mc_hourly_ok else "NRCS SNOTEL #634")
+            ),
         }
         if mc_ok
         else (
@@ -332,7 +433,7 @@ def main():
         {
             "label": "S. Fork Ogden River",
             "value": f"{sf_ogden_cfs:.1f} cfs",
-            "delta": "Near Huntsville",
+            "delta": "Near Huntsville (Live)" if sf_live_ok else "Near Huntsville",
             "trend": "flat",
             "note": "USGS Gauge 10137500",
         }
@@ -382,8 +483,8 @@ def main():
 
     tab_water = {
         "banner": (
-            f"Current Readings — Daily observations from NRCS SNOTEL, USBR Pineview & USGS Gauges "
-            f"(Updated {now_str} • Refreshes daily)"
+            f"Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage "
+            f"(Observed {obs_time_str} • Refreshes hourly)"
         ),
         "sources": [
             {"label": "NRCS SNOTEL (#332 & #634)", "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332"},
@@ -418,7 +519,7 @@ def main():
         ],
     }
 
-    if ben_ok:
+    if ben_history:
         tab_water["chart"] = {
             "title": "Ben Lomond Peak Snow Water Equivalent (12-Mo Daily, Inches)",
             "series": ben_history,
@@ -429,7 +530,7 @@ def main():
     elif get_prev_chart(prev_water, "chart"):
         tab_water["chart"] = get_prev_chart(prev_water, "chart")
 
-    if mc_ok:
+    if mc_history:
         tab_water["chart2"] = {
             "title": "Monte Cristo Snow Water Equivalent (12-Mo Daily, Inches)",
             "series": mc_history,
@@ -451,7 +552,7 @@ def main():
     elif get_prev_chart(prev_water, "chart3"):
         tab_water["chart3"] = get_prev_chart(prev_water, "chart3")
 
-    if sf_ok and len(sf_history) >= 2:
+    if len(sf_history) >= 2:
         tab_water["chart4"] = {
             "title": "South Fork Ogden River Daily Flow (12-Mo Daily, cfs)",
             "series": sf_history,
@@ -470,11 +571,16 @@ def main():
     )
 
     payload = {
-        "updated": now_str,
+        "updated": obs_time_str,
         "_meta": {
             "last_run_utc": now_utc.isoformat(),
             "last_full_success_utc": last_full_success_utc,
             "degraded_feeds": degraded_feeds,
+            "hourly_sources": {
+                "ben_lomond": ben_hourly_ok,
+                "monte_cristo": mc_hourly_ok,
+                "sf_ogden": sf_live_ok,
+            },
         },
         "tab": tab_water,
     }
@@ -484,11 +590,14 @@ def main():
 
     if degraded_feeds:
         print(
-            f"Updated {OUTPUT_FILE} with carried-forward fallback data for: {', '.join(degraded_feeds)}.",
+            f"Updated {OUTPUT_FILE} ({obs_time_str}) with carried-forward fallback data for: {', '.join(degraded_feeds)}.",
             flush=True,
         )
     else:
-        print(f"Updated {OUTPUT_FILE} cleanly across all 4 watershed gauges.", flush=True)
+        print(
+            f"Updated {OUTPUT_FILE} cleanly ({obs_time_str}; hourly SNOTEL={ben_hourly_ok}/{mc_hourly_ok}, live USGS={sf_live_ok}).",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":
