@@ -11,6 +11,10 @@ from datetime import datetime, timedelta, timezone
 OUTPUT_FILE = "ovn-air-quality.json"
 DEQ_CSV_URL = "https://air.utah.gov/csvFeed.php?id=hv"
 DEQ_XML_URL = "https://air.utah.gov/xmlFeed.php?id=hv"
+AIRNOW_FORECAST_URL = (
+    "https://www.airnowapi.org/aq/forecast/zipCode/"
+    "?format=application/json&zipCode=84310&date={date_str}&distance=25&API_KEY={api_key}"
+)
 
 # Suppress transient outage failures until last good data exceeds this age
 STALE_ALERT_HOURS = 8.0
@@ -22,7 +26,7 @@ HEADERS = {
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     ),
-    "Accept": "text/plain,text/csv,application/xml,*/*",
+    "Accept": "text/plain,text/csv,application/xml,application/json,*/*",
 }
 
 # Official EPA / Utah DEQ AQI Breakpoints
@@ -53,7 +57,8 @@ def urlopen_with_retry(url, timeout=30, retries=3):
             return urllib.request.urlopen(req, timeout=timeout)
         except Exception as exc:
             last_err = exc
-            print(f"  Attempt {attempt} failed for {url}: {exc}", flush=True)
+            safe_url = url.split("API_KEY=")[0] + ("API_KEY=***" if "API_KEY=" in url else "")
+            print(f"  Attempt {attempt} failed for {safe_url}: {exc}", flush=True)
             if attempt < retries:
                 time.sleep(attempt * 4)
     raise last_err
@@ -244,6 +249,65 @@ def fetch_deq_xml():
     return rows
 
 
+def fetch_airnow_forecast(now_utc):
+    """Fetch official EPA AirNow / Utah DEQ multi-day AQI forecast & burn/health discussion."""
+    api_key = os.environ.get("AIRNOW_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    # Use Mountain Time date (UTC-7 standard / UTC-6 daylight)
+    local_date = (now_utc - timedelta(hours=7)).strftime("%Y-%m-%d")
+    url = AIRNOW_FORECAST_URL.format(date_str=local_date, api_key=api_key)
+    with urlopen_with_retry(url, timeout=25, retries=2) as resp:
+        rows = json.loads(resp.read().decode("utf-8"))
+
+    if not isinstance(rows, list) or not rows:
+        return None
+
+    by_date = {}
+    discussion = ""
+    action_day = False
+    reporting_area = ""
+
+    for r in rows:
+        d_key = (r.get("DateForecast") or "").strip()
+        if not d_key:
+            continue
+        if not discussion and r.get("Discussion"):
+            discussion = str(r["Discussion"]).strip()
+        if not reporting_area and r.get("ReportingArea"):
+            reporting_area = str(r["ReportingArea"]).strip()
+        if r.get("ActionDay") is True:
+            action_day = True
+
+        aqi_val = safe_float(r.get("AQI"))
+        aqi_int = int(round(aqi_val)) if aqi_val is not None else None
+        cat_name = ((r.get("Category") or {}).get("Name") or "").strip()
+        param = (r.get("ParameterName") or "").strip()
+
+        existing = by_date.get(d_key)
+        if not existing or (aqi_int is not None and (existing["aqi"] is None or aqi_int > existing["aqi"])):
+            by_date[d_key] = {
+                "date": d_key,
+                "aqi": aqi_int,
+                "category": cat_name,
+                "primary": param,
+                "action_day": bool(r.get("ActionDay")),
+            }
+
+    days = [by_date[k] for k in sorted(by_date.keys())][:3]
+    if not days:
+        return None
+
+    return {
+        "source": "EPA AirNow / Utah DEQ",
+        "reporting_area": reporting_area or "Ogden / Weber County",
+        "action_day": action_day,
+        "discussion": discussion,
+        "days": days,
+    }
+
+
 def latest_sensor_row(ordered, fields, ref_dt, max_hours=SENSOR_LOOKBACK_HOURS):
     cutoff = ref_dt - timedelta(hours=max_hours)
     for r in reversed(ordered):
@@ -413,7 +477,7 @@ def main():
         degraded_sensors.append("nox")
         nox_card = get_prev_card(prev_tab, index=3, label_contains="nox") or {
             "label": "Nitrogen Oxides (NOx)",
-            "value": "-",
+            "value": "—",
             "delta": "EPA AQI score not assigned",
             "trend": "flat",
             "note": "1-hr reading: —",
@@ -492,6 +556,24 @@ def main():
         for r in recent_72
         if r["nox"] is not None
     ]
+
+    # -------------------------------------------------------------------------
+    # EPA AIRNOW / UTAH DEQ MULTI-DAY FORECAST & DISCUSSION
+    # -------------------------------------------------------------------------
+    airnow_forecast = None
+    try:
+        airnow_forecast = fetch_airnow_forecast(now_utc)
+        if airnow_forecast:
+            print(
+                f"Fetched {len(airnow_forecast['days'])}-day AirNow forecast "
+                f"({airnow_forecast['reporting_area']}).",
+                flush=True,
+            )
+    except Exception as exc:
+        print(f"  AirNow forecast fetch warning: {exc}", flush=True)
+
+    if not airnow_forecast:
+        airnow_forecast = prev_data.get("forecast")
 
     now_str = now_utc.strftime("%B %d, %Y").replace(" 0", " ")
 
@@ -613,6 +695,7 @@ def main():
             "last_aqi_pm": aqi_pm,
             "last_aqi_o3": aqi_o3,
         },
+        "forecast": airnow_forecast,
         "tab": tab_air_quality,
     }
 
