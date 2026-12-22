@@ -1,6 +1,5 @@
 {
   "subtitle": "Ogden Valley City & Weber Basin Economic Indicators",
-  "takeaway": "test",
   "real_estate": {
     "ovc_permits_mtd": "Pending release",
     "ovc_starts_ytd": "Pending release"
@@ -30,7 +29,7 @@
     "sales_tax_trend": "flat",
     "municipal_trt": "1.0% Active",
     "trt_delta": "Adopted Jan 2026 (Ord. 2026-04)",
-    "trt_trend": "up",
+    "trt_trend": "flat",
     "combined_lodging_rate": "11.32%",
     "property_tax_rate": "—",
     "property_tax_delta": "Annual certified rate",
