@@ -88,10 +88,12 @@ def get_prev_highlight(prev_tab, label_contains):
     return None
 
 
-def get_prev_chart(prev_tab, key):
-    ch = (prev_tab or {}).get(key)
-    if isinstance(ch, dict) and ch.get("series"):
-        return ch
+def get_prev_chart_matching(prev_tab, keyword):
+    for key in ("chart", "chart2", "chart3", "chart4"):
+        ch = (prev_tab or {}).get(key)
+        if isinstance(ch, dict) and ch.get("series"):
+            if keyword.lower() in str(ch.get("title", "")).lower():
+                return ch
     return None
 
 
@@ -294,7 +296,6 @@ def main():
     station_time = latest_dt.strftime("%b %d, %Y %I:%M %p").replace(" 0", " ")
     degraded_sensors = []
 
-    # Helper to decide whether cached sub-AQI is still fresh enough to use during calibration
     prev_meta_fresh = False
     prev_ok_str = prev_meta.get("last_success_utc", "")
     if prev_ok_str:
@@ -447,9 +448,35 @@ def main():
         aqi_hl = get_prev_highlight(prev_tab, "overall us aqi") or {"label": "Overall US AQI", "value": "—"}
 
     # -------------------------------------------------------------------------
-    # 72-HOUR CHARTS (with prior-chart fallback if a sensor dropped out)
+    # 72-HOUR CHARTS (1: US AQI, 2: PM2.5, 3: Ozone, 4: NOx)
     # -------------------------------------------------------------------------
     recent_72 = ordered[-72:]
+
+    aqi_series = []
+    for r in recent_72:
+        dt_r = r["dt"]
+        pm24_r = r["pm25_24hr"]
+        if pm24_r is None:
+            w_pm = [
+                x["pm25"] for x in ordered
+                if (dt_r - timedelta(hours=24)) <= x["dt"] <= dt_r and x["pm25"] is not None
+            ]
+            pm24_r = (sum(w_pm) / len(w_pm)) if w_pm else r["pm25"]
+
+        o3_8_r = r["ozone_8hr"]
+        if o3_8_r is None:
+            w_o3 = [
+                x["ozone"] for x in ordered
+                if (dt_r - timedelta(hours=8)) <= x["dt"] <= dt_r and x["ozone"] is not None
+            ]
+            o3_8_r = (sum(w_o3) / len(w_o3)) if w_o3 else r["ozone"]
+
+        sub_pm = calc_sub_aqi(pm24_r, PM25_BREAKPOINTS, decimals=1)
+        sub_o3 = calc_sub_aqi(o3_8_r, OZONE_8HR_BREAKPOINTS, decimals=3)
+        vals_r = [v for v in (sub_pm, sub_o3) if v is not None]
+        if vals_r:
+            aqi_series.append({"date": dt_r.strftime("%Y-%m-%dT%H:%M"), "value": max(vals_r)})
+
     pm25_series = [
         {"date": r["dt"].strftime("%Y-%m-%dT%H:%M"), "value": round(r["pm25"], 1)}
         for r in recent_72
@@ -459,6 +486,11 @@ def main():
         {"date": r["dt"].strftime("%Y-%m-%dT%H:%M"), "value": round(r["ozone"] * 1000.0, 1)}
         for r in recent_72
         if r["ozone"] is not None
+    ]
+    nox_series = [
+        {"date": r["dt"].strftime("%Y-%m-%dT%H:%M"), "value": round(r["nox"], 3)}
+        for r in recent_72
+        if r["nox"] is not None
     ]
 
     now_str = now_utc.strftime("%B %d, %Y").replace(" 0", " ")
@@ -479,6 +511,10 @@ def main():
         )
 
     tab_air_quality = {
+        "banner": (
+            f"Current Readings — Live hourly observations at Utah DEQ's Harrisville Station "
+            f"(Observed {station_time} • Refreshes every 2 hours)"
+        ),
         "sources": [
             {
                 "label": "Utah Division of Air Quality (Harrisville Station)",
@@ -511,8 +547,22 @@ def main():
         ],
     }
 
-    if len(pm25_series) >= 2:
+    if len(aqi_series) >= 2:
         tab_air_quality["chart"] = {
+            "title": "Weber County US AQI Hourly Trend (Last 72 Hours)",
+            "series": aqi_series,
+            "color": "#6d3ea8",
+            "format": "aqi",
+            "source": {
+                "label": "Utah DEQ — Harrisville Station (hv)",
+                "url": "https://air.utah.gov/currentconditions.php?id=hv",
+            },
+        }
+    elif get_prev_chart_matching(prev_tab, "aqi"):
+        tab_air_quality["chart"] = get_prev_chart_matching(prev_tab, "aqi")
+
+    if len(pm25_series) >= 2:
+        tab_air_quality["chart2"] = {
             "title": "Weber County PM2.5 Hourly Trend (Last 72 Hours, µg/m³)",
             "series": pm25_series,
             "color": "#3b5fc0",
@@ -522,11 +572,11 @@ def main():
                 "url": "https://air.utah.gov/currentconditions.php?id=hv",
             },
         }
-    elif get_prev_chart(prev_tab, "chart"):
-        tab_air_quality["chart"] = get_prev_chart(prev_tab, "chart")
+    elif get_prev_chart_matching(prev_tab, "pm2.5"):
+        tab_air_quality["chart2"] = get_prev_chart_matching(prev_tab, "pm2.5")
 
     if len(ozone_series) >= 2:
-        tab_air_quality["chart2"] = {
+        tab_air_quality["chart3"] = {
             "title": "Weber County Ozone Hourly Trend (Last 72 Hours, ppb)",
             "series": ozone_series,
             "color": "#2e7d32",
@@ -536,8 +586,22 @@ def main():
                 "url": "https://air.utah.gov/currentconditions.php?id=hv",
             },
         }
-    elif get_prev_chart(prev_tab, "chart2"):
-        tab_air_quality["chart2"] = get_prev_chart(prev_tab, "chart2")
+    elif get_prev_chart_matching(prev_tab, "ozone"):
+        tab_air_quality["chart3"] = get_prev_chart_matching(prev_tab, "ozone")
+
+    if len(nox_series) >= 2:
+        tab_air_quality["chart4"] = {
+            "title": "Weber County Nitrogen Oxides (NOx) Hourly Trend (Last 72 Hours, ppm)",
+            "series": nox_series,
+            "color": "#b45309",
+            "format": "ppm",
+            "source": {
+                "label": "Utah DEQ — Harrisville Station (hv)",
+                "url": "https://air.utah.gov/currentconditions.php?id=hv",
+            },
+        }
+    elif get_prev_chart_matching(prev_tab, "nox"):
+        tab_air_quality["chart4"] = get_prev_chart_matching(prev_tab, "nox")
 
     payload = {
         "updated": station_time,
