@@ -54,10 +54,11 @@ PINEVIEW_CAPACITY_AF = 110150.0  # Full conservation pool (acre-feet)
 
 # Corridor milepost windows: (target_midpoint_mp, min_mp, max_mp, fallback_keyword)
 OV_CORRIDORS = {
-    "39":  (11.0, 8.0, 14.0, "CANYON"),     # SR-39 Ogden Canyon (mouth to Pineview Dam)
-    "167": (5.5,  1.0, 11.0, "TRAPPERS"),   # SR-167 Trappers Loop (I-84 to SR-39)
-    "158": (3.0,  0.0, 11.7, "EDEN"),       # SR-158 Powder Mountain Rd (SR-39 through Eden)
-    "226": (1.5,  0.0,  3.5, "SNOWBASIN"),  # SR-226 Snowbasin Rd (SR-167 to Snowbasin)
+    "39":     (11.0, 8.0, 14.0, "CANYON"),     # SR-39 Ogden Canyon (mouth to Pineview Dam)
+    "167":    (5.5,  1.0, 11.0, "TRAPPERS"),   # SR-167 Trappers Loop (I-84 to SR-39)
+    "divide": (3.0,  0.0,  8.5, "DIVIDE"),     # Federal-Aid 3464 North Ogden Divide / North Ogden Canyon Rd
+    "158":    (3.0,  0.0, 11.7, "EDEN"),       # SR-158 Powder Mountain Rd (SR-39 through Eden)
+    "226":    (1.5,  0.0,  3.5, "SNOWBASIN"),  # SR-226 Snowbasin Rd (SR-167 to Snowbasin)
 }
 
 HEADERS = {
@@ -106,7 +107,6 @@ def should_skip_retry_run(prev_data, now_utc):
     except ValueError:
         return False
 
-    # Anchor to Monday 12:00 UTC of the current week so Sunday edits never suppress Monday retries
     monday_window_start = (now_utc - timedelta(days=now_utc.weekday())).replace(
         hour=12, minute=0, second=0, microsecond=0
     )
@@ -365,8 +365,61 @@ def _query_arcgis_features(lyr_url, where_clause, paginate=False):
     return all_features
 
 
+def _extract_aadt_segment(attrs, route_field, beg_field, end_field, desc_field, year_fields):
+    series = []
+    for yr, fname in year_fields:
+        val = safe_float(attrs.get(fname))
+        if val is not None and val > 0:
+            series.append({"date": str(yr), "value": int(round(val))})
+    if not series:
+        return None
+
+    raw_rt = str(attrs.get(route_field, "")).strip().upper()
+    cleaned = re.sub(r"[^A-Z0-9]", "", raw_rt)
+    is_positive = not cleaned.endswith(("N", "NM"))
+    beg_mp = safe_float(attrs.get(beg_field)) if beg_field else None
+    end_mp = safe_float(attrs.get(end_field)) if end_field else None
+    mid_mp = ((beg_mp + end_mp) / 2.0) if (beg_mp is not None and end_mp is not None) else beg_mp
+    desc = str(attrs.get(desc_field) or "").strip() if desc_field else ""
+
+    return {
+        "route": raw_rt,
+        "cleaned": cleaned,
+        "is_positive": is_positive,
+        "beg_mp": beg_mp,
+        "end_mp": end_mp,
+        "mid_mp": mid_mp,
+        "desc": desc,
+        "series": series,
+    }
+
+
+def _score_divide_candidate(seg):
+    """Score Federal-Aid segments for North Ogden Divide / North Ogden Canyon Rd."""
+    d = seg["desc"].upper()
+    c = seg["cleaned"]
+    score = 0
+
+    if "3464" in c:
+        score += 10
+    if "NORTH OGDEN CANYON" in d or "N OGDEN CANYON" in d or "N. OGDEN CANYON" in d:
+        score += 12
+    if "NORTH OGDEN DIVIDE" in d or "N OGDEN DIVIDE" in d or "N. OGDEN DIVIDE" in d:
+        score += 12
+    if "DIVIDE" in d and ("OGDEN" in d or "LIBERTY" in d or "EDEN" in d or "WEBER" in d):
+        score += 9
+    if ("NORTH OGDEN" in d or "N OGDEN" in d) and ("LIBERTY" in d or "CANYON" in d or "PASS" in d or "SUMMIT" in d):
+        score += 8
+    if "LIBERTY" in d and "34" in c:
+        score += 5
+    # Weber County Federal-Aid routes are typically 34xx
+    if re.match(r"^(?:FA|CR|CO)?0*34\d{2}(?:P|PM|M)?$", c):
+        score += 2
+    return score
+
+
 def fetch_udot_aadt():
-    """Query UDOT AADT for SR-39, SR-167, SR-158, and SR-226 in Ogden Valley."""
+    """Query UDOT AADT for SR-39, SR-167, North Ogden Divide (FA-3464), SR-158, and SR-226."""
     lyr_url, fields, year_fields = discover_udot_aadt_layer()
     field_lookup = {f["name"].upper(): f for f in fields}
 
@@ -398,13 +451,14 @@ def fetch_udot_aadt():
             f"{route_field} LIKE '%167%'",
             f"{route_field} LIKE '%158%'",
             f"{route_field} LIKE '%226%'",
+            f"{route_field} LIKE '%3464%'",
         ])
     else:
-        where_clause = f"{route_field} IN (39, 167, 158, 226)"
+        where_clause = f"{route_field} IN (39, 167, 158, 226, 3464)"
 
     print(
         f"Fetching UDOT AADT from {lyr_url} "
-        f"(route={route_field}, mp={beg_field}/{end_field}, latest={year_fields[-1][0]})...",
+        f"(route={route_field}, mp={beg_field}/{end_field}, desc={desc_field}, latest={year_fields[-1][0]})...",
         flush=True,
     )
 
@@ -423,55 +477,78 @@ def fetch_udot_aadt():
     by_route = {k: [] for k in OV_CORRIDORS}
     for feat in features:
         attrs = feat.get("attributes", {})
-        raw_rt = str(attrs.get(route_field, "")).strip().upper()
-        cleaned = re.sub(r"[^A-Z0-9]", "", raw_rt)
-        m = re.match(r"^(?:SR|US|I)?0*(39|167|158|226)(P|PM|M|N|NM)?$", cleaned)
+        seg = _extract_aadt_segment(attrs, route_field, beg_field, end_field, desc_field, year_fields)
+        if not seg:
+            continue
+
+        m = re.match(r"^(?:SR|US|I|FA|CR|CO)?0*(39|167|158|226|3464)(P|PM|M|N|NM)?$", seg["cleaned"])
         if not m:
             continue
-        rt_num, direction = m.group(1), (m.group(2) or "P")
-        is_positive = not direction.startswith("N")
+        rt_key = "divide" if m.group(1) == "3464" else m.group(1)
+        by_route[rt_key].append(seg)
 
-        series = []
-        for yr, fname in year_fields:
-            val = safe_float(attrs.get(fname))
-            if val is not None and val > 0:
-                series.append({"date": str(yr), "value": int(round(val))})
-        if not series:
-            continue
-
-        beg_mp = safe_float(attrs.get(beg_field)) if beg_field else None
-        end_mp = safe_float(attrs.get(end_field)) if end_field else None
-        mid_mp = ((beg_mp + end_mp) / 2.0) if (beg_mp is not None and end_mp is not None) else beg_mp
-        desc = str(attrs.get(desc_field) or "").strip() if desc_field else ""
-
-        by_route[rt_num].append({
-            "route": raw_rt,
-            "is_positive": is_positive,
-            "beg_mp": beg_mp,
-            "end_mp": end_mp,
-            "mid_mp": mid_mp,
-            "desc": desc,
-            "series": series,
-        })
+    # Secondary discovery for North Ogden Divide if Route 3464 was renumbered in UDOT's table
+    divide_diag_candidates = []
+    if not by_route["divide"] and desc_field:
+        print("  Route 3464 not found directly; searching UDOT descriptions for North Ogden Divide...", flush=True)
+        desc_where = " OR ".join([
+            f"{desc_field} LIKE '%DIVIDE%'",
+            f"{desc_field} LIKE '%Divide%'",
+            f"{desc_field} LIKE '%NORTH OGDEN%'",
+            f"{desc_field} LIKE '%North Ogden%'",
+            f"{desc_field} LIKE '%N OGDEN%'",
+            f"{desc_field} LIKE '%N. OGDEN%'",
+            f"{desc_field} LIKE '%LIBERTY%'",
+            f"{desc_field} LIKE '%Liberty%'",
+        ])
+        try:
+            extra_feats = _query_arcgis_features(lyr_url, desc_where, paginate=True)
+            for feat in extra_feats:
+                attrs = feat.get("attributes", {})
+                seg = _extract_aadt_segment(attrs, route_field, beg_field, end_field, desc_field, year_fields)
+                if not seg:
+                    continue
+                # Skip primary state routes already handled
+                if re.match(r"^(?:SR|US|I)?0*(39|167|158|226)(P|PM|M|N|NM)?$", seg["cleaned"]):
+                    continue
+                # Keep 4-digit Federal-Aid / local routes for matching & diagnostics
+                if re.match(r"^(?:FA|CR|CO)?0*\d{4}(P|PM|M|N|NM)?$", seg["cleaned"]):
+                    sc = _score_divide_candidate(seg)
+                    divide_diag_candidates.append((sc, seg))
+                    if sc >= 8:
+                        by_route["divide"].append(seg)
+        except Exception as exc:
+            print(f"  North Ogden Divide description search note: {exc}", flush=True)
 
     selected = {}
-    for rt_num, (target_mp, min_mp, max_mp, keyword) in OV_CORRIDORS.items():
-        segs = by_route.get(rt_num, [])
+    for rt_key, (target_mp, min_mp, max_mp, keyword) in OV_CORRIDORS.items():
+        segs = by_route.get(rt_key, [])
         if not segs:
             continue
 
         pos_segs = [s for s in segs if s["is_positive"]] or segs
-        in_window = [
-            s for s in pos_segs
-            if s["mid_mp"] is not None and min_mp <= s["mid_mp"] <= max_mp
-        ]
-        if in_window:
-            best = min(in_window, key=lambda s: abs(s["mid_mp"] - target_mp))
+        if rt_key == "divide":
+            # Prefer strongest Divide/North Ogden Canyon description match, then milepost proximity
+            best = max(
+                pos_segs,
+                key=lambda s: (
+                    _score_divide_candidate(s),
+                    1 if (s["mid_mp"] is not None and min_mp <= s["mid_mp"] <= max_mp) else 0,
+                    -(abs(s["mid_mp"] - target_mp) if s["mid_mp"] is not None else 999),
+                ),
+            )
         else:
-            kw_matches = [s for s in pos_segs if keyword in s["desc"].upper()]
-            pool = kw_matches or pos_segs
-            with_mp = [s for s in pool if s["mid_mp"] is not None]
-            best = min(with_mp, key=lambda s: abs(s["mid_mp"] - target_mp)) if with_mp else pool[0]
+            in_window = [
+                s for s in pos_segs
+                if s["mid_mp"] is not None and min_mp <= s["mid_mp"] <= max_mp
+            ]
+            if in_window:
+                best = min(in_window, key=lambda s: abs(s["mid_mp"] - target_mp))
+            else:
+                kw_matches = [s for s in pos_segs if keyword in s["desc"].upper()]
+                pool = kw_matches or pos_segs
+                with_mp = [s for s in pool if s["mid_mp"] is not None]
+                best = min(with_mp, key=lambda s: abs(s["mid_mp"] - target_mp)) if with_mp else pool[0]
 
         latest = best["series"][-1]
         prev = best["series"][-2] if len(best["series"]) >= 2 else None
@@ -482,13 +559,26 @@ def fetch_udot_aadt():
         else:
             delta, trend = f"UDOT {latest['date']}", "flat"
 
-        mp_note = (
-            f"MP {best['beg_mp']:.1f}–{best['end_mp']:.1f} ({latest['date']})"
-            if best["beg_mp"] is not None and best["end_mp"] is not None
-            else f"UDOT AADT ({latest['date']})"
-        )
+        if rt_key == "divide":
+            m_fa = re.search(r"(\d{4})", best["cleaned"])
+            route_label = f"FA-{m_fa.group(1)}" if m_fa else best["route"]
+            mp_note = (
+                f"{route_label} MP {best['beg_mp']:.1f}–{best['end_mp']:.1f} ({latest['date']})"
+                if best["beg_mp"] is not None and best["end_mp"] is not None
+                else f"{route_label} ({latest['date']})"
+            )
+            log_tag = f"North Ogden Divide ({route_label})"
+        else:
+            route_label = f"SR-{rt_key}"
+            mp_note = (
+                f"MP {best['beg_mp']:.1f}–{best['end_mp']:.1f} ({latest['date']})"
+                if best["beg_mp"] is not None and best["end_mp"] is not None
+                else f"UDOT AADT ({latest['date']})"
+            )
+            log_tag = route_label
 
-        selected[rt_num] = {
+        selected[rt_key] = {
+            "route_label": route_label,
             "latest_year": latest["date"],
             "aadt": latest["value"],
             "aadt_str": f"{latest['value']:,} AADT",
@@ -499,9 +589,22 @@ def fetch_udot_aadt():
             "series_10yr": best["series"][-10:],
         }
         print(
-            f"  ✓ SR-{rt_num}: {latest['value']:,} AADT ({delta}) [{mp_note}] {best['desc']}",
+            f"  ✓ {log_tag}: {latest['value']:,} AADT ({delta}) [{mp_note}] {best['desc']}",
             flush=True,
         )
+
+    if "divide" not in selected:
+        print("  ! North Ogden Divide (FA-3464) was not matched automatically.", flush=True)
+        if divide_diag_candidates:
+            divide_diag_candidates.sort(key=lambda x: x[0], reverse=True)
+            print("  ! Candidate North Ogden / Liberty / Divide Federal-Aid segments found:", flush=True)
+            for sc, seg in divide_diag_candidates[:12]:
+                lat = seg["series"][-1]
+                print(
+                    f"      RouteID={seg['route']} | MP={seg['beg_mp']}–{seg['end_mp']} | "
+                    f"{lat['date']}={lat['value']:,} | score={sc} | DESC={seg['desc']}",
+                    flush=True,
+                )
 
     return selected
 
@@ -799,7 +902,6 @@ def main():
             emp_card_ur, emp_card_nf, emp_headline, emp_paragraphs = None, None, "", []
             emp_hl_ur, emp_hl_nf, emp_chart1, emp_chart2 = None, None, None, None
 
-    # Abort loudly if both core feeds failed (total network/API outage) so GitHub alerts & retries
     if not re_core_ok and not emp_core_ok:
         raise RuntimeError("Both Realtor.com and FRED core feeds failed; aborting without overwriting ovn-economy.json.")
     if not re_core_ok and not prev_re:
@@ -1020,7 +1122,7 @@ def main():
     }
 
     # =========================================================================
-    # TAB 5: CANYON & PASS TRAFFIC COUNTS (UDOT LIVE AADT)
+    # TAB 5: CANYON & PASS TRAFFIC COUNTS (UDOT LIVE AADT — 5 CORRIDORS)
     # =========================================================================
     prev_traf = prev_tabs.get("traffic", {})
     ed_traf = ed.get("traffic", {})
@@ -1030,12 +1132,12 @@ def main():
     except Exception as exc:
         print(f"  Warning: UDOT live AADT fetch failed ({exc}); carrying forward prior traffic data.", flush=True)
 
-    missing_routes = [r for r in ("39", "167", "158", "226") if r not in udot_corridors]
-    if missing_routes:
+    missing_state_routes = [r for r in ("39", "167", "158", "226") if r not in udot_corridors]
+    if missing_state_routes:
         degraded_feeds.append("udot_aadt")
 
-    def corridor_card(rt_num, label, default_note, ed_val_key, ed_delta_key, ed_trend_key):
-        live = udot_corridors.get(rt_num)
+    def corridor_card(rt_key, label, match_hint, default_note, ed_val_key, ed_delta_key, ed_trend_key):
+        live = udot_corridors.get(rt_key)
         if live:
             return {
                 "label": label,
@@ -1044,7 +1146,7 @@ def main():
                 "trend": live["trend"],
                 "note": live["mp_note"],
             }
-        prev_c = get_prev_card(prev_traf, label_contains=f"SR-{rt_num}")
+        prev_c = get_prev_card(prev_traf, label_contains=match_hint)
         if prev_c:
             return prev_c
         return {
@@ -1055,30 +1157,56 @@ def main():
             "note": default_note,
         }
 
-    def corridor_highlight(rt_num, label, ed_val_key):
-        live = udot_corridors.get(rt_num)
+    def corridor_highlight(rt_key, label, match_hint, ed_val_key):
+        live = udot_corridors.get(rt_key)
         if live:
             return {
                 "label": f"{label} ({live['latest_year']})",
                 "value": f"{live['aadt']:,} ({live['delta']})",
             }
-        prev_h = get_prev_highlight(prev_traf, f"SR-{rt_num}")
+        prev_h = get_prev_highlight(prev_traf, match_hint)
         if prev_h:
             return prev_h
         return {"label": label, "value": ed_traf.get(ed_val_key, "—")}
 
     sr39 = udot_corridors.get("39")
     sr167 = udot_corridors.get("167")
+    divide = udot_corridors.get("divide")
     sr158 = udot_corridors.get("158")
     sr226 = udot_corridors.get("226")
-    aadt_year = (sr39 or sr167 or sr158 or sr226 or {}).get("latest_year", "latest")
+    aadt_year = (sr39 or sr167 or divide or sr158 or sr226 or {}).get("latest_year", "latest")
 
     if sr39 and sr167:
-        combined_gateway = sr39["aadt"] + sr167["aadt"]
-        default_traf_headline = (
-            f"Ogden Canyon ({sr39['aadt']:,}) & Trappers Loop ({sr167['aadt']:,}) "
-            f"Carry {combined_gateway:,} Vehicles Daily ({aadt_year} AADT)"
-        )
+        if divide:
+            combined_gateway = sr39["aadt"] + sr167["aadt"] + divide["aadt"]
+            default_traf_headline = (
+                f"Valley Gateways Carry {combined_gateway:,} Vehicles Daily Across "
+                f"Ogden Canyon, Trappers Loop & North Ogden Divide ({aadt_year} AADT)"
+            )
+            p1_traf = (
+                f"UDOT's {aadt_year} Annual Average Daily Traffic (AADT) dataset recorded "
+                f"{sr39['aadt']:,} vehicles per day through Ogden Canyon on SR-39 ({sr39['delta']}), "
+                f"{sr167['aadt']:,} vehicles per day along Trappers Loop on SR-167 ({sr167['delta']}), "
+                f"and {divide['aadt']:,} vehicles per day over North Ogden Divide ({divide['route_label']}, "
+                f"{divide['delta']})—a combined {combined_gateway:,} daily vehicle trips across Ogden "
+                f"Valley's three primary access corridors."
+            )
+            combined_hl = {"label": "Combined 3-Gateway Flow", "value": f"{combined_gateway:,} / day"}
+        else:
+            combined_gateway = sr39["aadt"] + sr167["aadt"]
+            default_traf_headline = (
+                f"Ogden Canyon ({sr39['aadt']:,}) & Trappers Loop ({sr167['aadt']:,}) "
+                f"Carry {combined_gateway:,} Vehicles Daily ({aadt_year} AADT)"
+            )
+            p1_traf = (
+                f"UDOT's {aadt_year} Annual Average Daily Traffic (AADT) dataset recorded "
+                f"{sr39['aadt']:,} vehicles per day through Ogden Canyon on SR-39 ({sr39['delta']}) "
+                f"and {sr167['aadt']:,} vehicles per day along Trappers Loop on SR-167 ({sr167['delta']}), "
+                f"accounting for {combined_gateway:,} combined daily vehicle trips across Ogden Valley's "
+                f"two primary state highway gateways."
+            )
+            combined_hl = {"label": "Combined Gateway Flow", "value": f"{combined_gateway:,} / day"}
+
         p2_parts = []
         if sr158 and sr226:
             p2_parts.append(
@@ -1096,31 +1224,21 @@ def main():
             )
         p2_parts.append(
             "Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, "
-            "concentrating non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+            "concentrating all non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
         )
-        default_traf_paragraphs = [
-            (
-                f"UDOT's {aadt_year} Annual Average Daily Traffic (AADT) dataset recorded "
-                f"{sr39['aadt']:,} vehicles per day through Ogden Canyon on SR-39 ({sr39['delta']}) "
-                f"and {sr167['aadt']:,} vehicles per day along Trappers Loop on SR-167 ({sr167['delta']}), "
-                f"accounting for {combined_gateway:,} combined daily vehicle trips across Ogden Valley's "
-                f"two primary year-round gateways."
-            ),
-            " ".join(p2_parts),
-        ]
-        combined_hl = {"label": "Combined Gateway Flow", "value": f"{combined_gateway:,} / day"}
+        default_traf_paragraphs = [p1_traf, " ".join(p2_parts)]
     else:
         default_traf_headline = prev_traf.get(
             "headline",
-            "Canyon & Mountain Pass Traffic Volumes (SR-39, SR-167, SR-158 & SR-226)",
+            "Canyon & Mountain Pass Traffic Volumes (SR-39, SR-167, Divide, SR-158 & SR-226)",
         )
         default_traf_paragraphs = prev_traf.get(
             "paragraphs",
             [
                 (
-                    "UDOT continuous count stations and Annual Average Daily Traffic (AADT) datasets measure "
-                    "vehicle inflow across Ogden Valley's four primary corridors: Ogden Canyon (SR-39), "
-                    "Trappers Loop (SR-167), Powder Mountain Road (SR-158), and Snowbasin Road (SR-226)."
+                    "UDOT Annual Average Daily Traffic (AADT) datasets measure vehicle inflow across Ogden "
+                    "Valley's primary corridors: Ogden Canyon (SR-39), Trappers Loop (SR-167), North Ogden "
+                    "Divide (North Ogden Canyon Rd), Powder Mountain Road (SR-158), and Snowbasin Road (SR-226)."
                 ),
                 (
                     "Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, "
@@ -1128,7 +1246,7 @@ def main():
                 ),
             ],
         )
-        combined_hl = get_prev_highlight(prev_traf, "combined gateway") or {
+        combined_hl = get_prev_highlight(prev_traf, "combined") or {
             "label": "Combined Gateway Flow",
             "value": "—",
         }
@@ -1141,18 +1259,20 @@ def main():
             },
         ],
         "cards": [
-            corridor_card("39",  "SR-39 Ogden Canyon",   "Primary canyon gateway",     "sr39_aadt",  "sr39_delta",  "sr39_trend"),
-            corridor_card("167", "SR-167 Trappers Loop", "I-84 / Mountain Green link", "sr167_aadt", "sr167_delta", "sr167_trend"),
-            corridor_card("158", "SR-158 Powder Mtn Rd", "Eden to Powder Mountain",    "sr158_aadt", "sr158_delta", "sr158_trend"),
-            corridor_card("226", "SR-226 Snowbasin Rd",  "Trappers Loop to Snowbasin", "sr226_aadt", "sr226_delta", "sr226_trend"),
+            corridor_card("39",     "SR-39 Ogden Canyon",   "SR-39",              "Primary canyon gateway",     "sr39_aadt",   "sr39_delta",   "sr39_trend"),
+            corridor_card("167",    "SR-167 Trappers Loop", "SR-167",             "I-84 / Mountain Green link", "sr167_aadt",  "sr167_delta",  "sr167_trend"),
+            corridor_card("divide", "North Ogden Divide",   "North Ogden Divide", "North Ogden Canyon Rd",      "divide_aadt", "divide_delta", "divide_trend"),
+            corridor_card("158",    "SR-158 Powder Mtn Rd", "SR-158",             "Eden to Powder Mountain",    "sr158_aadt",  "sr158_delta",  "sr158_trend"),
+            corridor_card("226",    "SR-226 Snowbasin Rd",  "SR-226",             "Trappers Loop to Snowbasin", "sr226_aadt",  "sr226_delta",  "sr226_trend"),
         ],
         "headline": ed_traf.get("headline", default_traf_headline),
         "paragraphs": ed_traf.get("paragraphs", default_traf_paragraphs),
         "highlights": [
-            corridor_highlight("39",  "SR-39 Ogden Canyon",   "sr39_aadt"),
-            corridor_highlight("167", "SR-167 Trappers Loop", "sr167_aadt"),
-            corridor_highlight("158", "SR-158 Powder Mtn Rd", "sr158_aadt"),
-            corridor_highlight("226", "SR-226 Snowbasin Rd",  "sr226_aadt"),
+            corridor_highlight("39",     "SR-39 Ogden Canyon",   "SR-39",              "sr39_aadt"),
+            corridor_highlight("167",    "SR-167 Trappers Loop", "SR-167",             "sr167_aadt"),
+            corridor_highlight("divide", "North Ogden Divide",   "North Ogden Divide", "divide_aadt"),
+            corridor_highlight("158",    "SR-158 Powder Mtn Rd", "SR-158",             "sr158_aadt"),
+            corridor_highlight("226",    "SR-226 Snowbasin Rd",  "SR-226",             "sr226_aadt"),
             combined_hl,
         ],
     }
@@ -1184,6 +1304,20 @@ def main():
         }
     elif get_prev_chart(prev_traf, "chart2"):
         tab_traffic["chart2"] = get_prev_chart(prev_traf, "chart2")
+
+    if divide and len(divide["series_10yr"]) >= 2:
+        tab_traffic["chart3"] = {
+            "title": "North Ogden Divide Daily Traffic (10-Yr AADT)",
+            "series": divide["series_10yr"],
+            "color": "#6d3ea8",
+            "format": "vpd",
+            "source": {
+                "label": f"UDOT AADT ({divide['mp_note']})",
+                "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
+            },
+        }
+    elif get_prev_chart(prev_traf, "chart3"):
+        tab_traffic["chart3"] = get_prev_chart(prev_traf, "chart3")
 
     # =========================================================================
     # TAB 6: SNOWPACK, PINEVIEW RESERVOIR & UTAH WATER RESOURCES / WATER RIGHTS
