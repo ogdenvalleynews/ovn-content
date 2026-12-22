@@ -245,11 +245,17 @@ def main():
     # 4. South Fork Ogden River near Huntsville (USGS 10137500)
     sf_ok = False
     sf_ogden_cfs = 0.0
+    sf_history = []
     try:
         usgs_map = fetch_usgs_daily("10137500")
         sf_pts = usgs_map.get("10137500:00060", [])
         if sf_pts:
             _, sf_ogden_cfs = sf_pts[-1]
+            sf_history = [
+                {"date": d, "value": round(v, 1)}
+                for d, v in sf_pts[-365:]
+                if v >= 0
+            ]
             sf_ok = True
     except Exception as exc:
         print(f"  Warning: USGS SF Ogden River fetch failed ({exc}); carrying forward prior data.", flush=True)
@@ -440,6 +446,17 @@ def main():
         }
     elif get_prev_chart(prev_water, "chart3"):
         tab_water["chart3"] = get_prev_chart(prev_water, "chart3")
+
+    if sf_ok and len(sf_history) >= 2:
+        tab_water["chart4"] = {
+            "title": "South Fork Ogden River Daily Flow (12-Mo Daily, cfs)",
+            "series": sf_history,
+            "color": "#0d9488",
+            "format": "cfs",
+            "source": {"label": "USGS Water Data (South Fork Ogden River #10137500)", "url": "https://waterdata.usgs.gov/monitoring-location/USGS-10137500/"},
+        }
+    elif get_prev_chart(prev_water, "chart4"):
+        tab_water["chart4"] = get_prev_chart(prev_water, "chart4")
 
     prev_meta = prev_data.get("_meta", {})
     last_full_success_utc = (
