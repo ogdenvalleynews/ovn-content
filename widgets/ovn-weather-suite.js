@@ -1000,13 +1000,13 @@
         `;
       }).join("");
 
-      if (advisoryText) {
-        const advEl = document.getElementById("ovn-aqi-advisory");
-        advEl.classList.toggle("ovn-aqi-advisory--action", Boolean(isActionDay));
-        const label = isActionDay ? "Utah DEQ Action Advisory:" : "Air Quality Outlook:";
-        advEl.innerHTML = `<strong>${label}</strong> ${advisoryText}`;
-        advEl.hidden = false;
-      }
+      const advEl = document.getElementById("ovn-aqi-advisory");
+      advEl.classList.toggle("ovn-aqi-advisory--action", Boolean(isActionDay));
+      const label = isActionDay ? "Utah DEQ Action Advisory:" : "Air Quality Outlook:";
+      const bodyText = advisoryText || "No active Utah DEQ wood-burning restrictions or air quality advisories for Weber County.";
+      advEl.innerHTML = `<strong>${label}</strong> ${bodyText}`;
+      advEl.hidden = false;
+
       if (sourceHtml) {
         document.getElementById("ovn-aqi-citation").innerHTML = sourceHtml;
       }
