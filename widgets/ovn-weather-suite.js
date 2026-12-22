@@ -163,11 +163,24 @@
           border-color: #0d9488;
         }
 
+        /* Equal-width 7-tile row with centered vertical separator */
         .ovn-aqi-layout {
           display: grid;
-          grid-template-columns: 1.35fr 1fr;
-          gap: 14px;
+          grid-template-columns: 4fr 1px 3fr;
+          gap: 12px;
           align-items: stretch;
+        }
+
+        .ovn-aqi-col {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+        }
+
+        .ovn-aqi-divider {
+          background: #cbd5e1;
+          width: 1px;
+          align-self: stretch;
         }
 
         .ovn-aqi-subhead {
@@ -181,14 +194,16 @@
 
         .ovn-aqi-current-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 8px;
+          flex: 1;
         }
 
         .ovn-aqi-forecast-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 8px;
+          flex: 1;
         }
 
         .ovn-aqi-card {
@@ -200,11 +215,15 @@
           box-shadow: 0 1px 3px rgba(0,0,0,0.03);
           display: flex;
           flex-direction: column;
-          justify-content: center;
+          align-items: center;
+          justify-content: space-between;
+          min-width: 0;
+          height: 100%;
+          box-sizing: border-box;
         }
 
         .ovn-aqi-card-label {
-          font-size: 10.5px;
+          font-size: 10px;
           font-weight: 700;
           text-transform: uppercase;
           color: #666;
@@ -213,17 +232,18 @@
         }
 
         .ovn-aqi-card-val {
-          font-size: 18px;
+          font-size: 17.5px;
           font-weight: 700;
           color: #111;
           line-height: 1.2;
-          margin-bottom: 3px;
+          margin: 2px 0;
         }
 
         .ovn-aqi-card-badge {
           font-size: 11px;
           font-weight: 700;
-          margin-bottom: 2px;
+          line-height: 1.2;
+          margin-bottom: 3px;
         }
 
         .ovn-aqi-card-note {
@@ -615,15 +635,22 @@
         }
 
         /* Responsive Grids for Tablet & Mobile */
+        @media (max-width: 960px) {
+          .ovn-aqi-layout {
+            grid-template-columns: 1fr;
+          }
+          .ovn-aqi-divider {
+            width: 100%;
+            height: 1px;
+            margin: 2px 0;
+          }
+        }
         @media (max-width: 900px) {
           .ovn-telemetry-grid {
             grid-template-columns: repeat(3, 1fr);
           }
           .ovn-station-tabs {
             grid-template-columns: repeat(3, 1fr);
-          }
-          .ovn-aqi-layout {
-            grid-template-columns: 1fr;
           }
         }
         @media (max-width: 480px) {
@@ -692,14 +719,16 @@
         </div>
 
         <div class="ovn-aqi-layout">
-          <div>
+          <div class="ovn-aqi-col">
             <div class="ovn-aqi-subhead">Current Readings</div>
             <div class="ovn-aqi-current-grid" id="ovn-aqi-current-grid">
               <div class="ovn-telemetry-loading">Loading Utah DEQ Harrisville readings...</div>
             </div>
           </div>
 
-          <div>
+          <div class="ovn-aqi-divider" aria-hidden="true"></div>
+
+          <div class="ovn-aqi-col">
             <div class="ovn-aqi-subhead">Multi-Day AQI Forecast</div>
             <div class="ovn-aqi-forecast-grid" id="ovn-aqi-forecast-grid">
               <div class="ovn-telemetry-loading">Loading AQI forecast...</div>
