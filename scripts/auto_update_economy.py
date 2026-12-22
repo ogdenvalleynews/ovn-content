@@ -323,8 +323,6 @@ def discover_udot_aadt_layer():
                 if best_match is None or score > best_match[0]:
                     best_match = (score, lyr_url, fields, year_fields)
 
-                if priority <= 1 and latest_yr >= 2024:
-                    return lyr_url, fields, year_fields
         except Exception:
             continue
 
