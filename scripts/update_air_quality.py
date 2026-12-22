@@ -2,14 +2,20 @@ import csv
 import io
 import json
 import math
+import os
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 OUTPUT_FILE = "ovn-air-quality.json"
 DEQ_CSV_URL = "https://air.utah.gov/csvFeed.php?id=hv"
 DEQ_XML_URL = "https://air.utah.gov/xmlFeed.php?id=hv"
+
+# Suppress transient outage failures until last good data exceeds this age
+STALE_ALERT_HOURS = 8.0
+# Look back up to 6 hours within the current feed when one analyzer is calibrating
+SENSOR_LOOKBACK_HOURS = 6.0
 
 HEADERS = {
     "User-Agent": (
@@ -53,6 +59,70 @@ def urlopen_with_retry(url, timeout=30, retries=3):
     raise last_err
 
 
+def load_json_if_exists(path):
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def get_prev_card(prev_tab, index=None, label_contains=None):
+    cards = (prev_tab or {}).get("cards") or []
+    if label_contains:
+        for c in cards:
+            if label_contains.lower() in str(c.get("label", "")).lower():
+                if c.get("value") not in (None, "", "—", "Unavailable"):
+                    return c
+    if index is not None and 0 <= index < len(cards):
+        c = cards[index]
+        if c.get("value") not in (None, "", "—", "Unavailable"):
+            return c
+    return None
+
+
+def get_prev_highlight(prev_tab, label_contains):
+    for h in (prev_tab or {}).get("highlights") or []:
+        if label_contains.lower() in str(h.get("label", "")).lower():
+            if h.get("value") not in (None, "", "—"):
+                return h
+    return None
+
+
+def get_prev_chart(prev_tab, key):
+    ch = (prev_tab or {}).get(key)
+    if isinstance(ch, dict) and ch.get("series"):
+        return ch
+    return None
+
+
+def handle_outage_with_threshold(prev_data, now_utc, reason):
+    """Exit cleanly on transient DEQ blips; raise loudly once data exceeds STALE_ALERT_HOURS."""
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+    if event_name == "workflow_dispatch":
+        raise RuntimeError(reason)
+
+    last_ok_str = (prev_data.get("_meta") or {}).get("last_success_utc", "")
+    if last_ok_str:
+        try:
+            last_ok = datetime.fromisoformat(last_ok_str.replace("Z", "+00:00"))
+            age_hours = (now_utc - last_ok).total_seconds() / 3600.0
+            if age_hours < STALE_ALERT_HOURS:
+                print(
+                    f"Transient Utah DEQ outage ({reason}). Keeping prior {OUTPUT_FILE} "
+                    f"({age_hours:.1f}h old; alert threshold is {STALE_ALERT_HOURS:.0f}h).",
+                    flush=True,
+                )
+                return True
+            raise RuntimeError(
+                f"{reason} — last successful air quality update is {age_hours:.1f}h old "
+                f"(exceeds {STALE_ALERT_HOURS:.0f}h threshold)."
+            )
+        except ValueError:
+            pass
+
+    raise RuntimeError(reason)
+
+
 def safe_float(val):
     if val is None:
         return None
@@ -78,13 +148,11 @@ def parse_deq_timestamp(raw_str):
         except ValueError:
             pass
 
-    # Slash-separated dates: disambiguate DD/MM/YYYY vs MM/DD/YYYY against current date
     now = datetime.now()
     candidates = []
     for fmt in ("%d/%m/%Y %H:%M:%S", "%m/%d/%Y %H:%M:%S", "%d/%m/%Y %H:%M", "%m/%d/%Y %H:%M"):
         try:
-            dt = datetime.strptime(s, fmt)
-            candidates.append(dt)
+            candidates.append(datetime.strptime(s, fmt))
         except ValueError:
             continue
 
@@ -174,62 +242,213 @@ def fetch_deq_xml():
     return rows
 
 
+def latest_sensor_row(ordered, fields, ref_dt, max_hours=SENSOR_LOOKBACK_HOURS):
+    cutoff = ref_dt - timedelta(hours=max_hours)
+    for r in reversed(ordered):
+        if r["dt"] < cutoff:
+            break
+        if any(r.get(f) is not None for f in fields):
+            return r
+    return None
+
+
 def main():
+    now_utc = datetime.now(timezone.utc)
+    prev_data = load_json_if_exists(OUTPUT_FILE)
+    prev_tab = prev_data.get("tab", {})
+    prev_meta = prev_data.get("_meta", {})
+
     rows = []
+    csv_err = None
     try:
         rows = fetch_deq_csv()
         print(f"Fetched {len(rows)} rows from Utah DEQ CSV feed (Harrisville).", flush=True)
     except Exception as exc:
+        csv_err = exc
         print(f"  DEQ CSV feed failed ({exc}); trying XML fallback...", flush=True)
 
     if not rows:
-        rows = fetch_deq_xml()
-        print(f"Fetched {len(rows)} rows from Utah DEQ XML feed (Harrisville).", flush=True)
+        try:
+            rows = fetch_deq_xml()
+            print(f"Fetched {len(rows)} rows from Utah DEQ XML feed (Harrisville).", flush=True)
+        except Exception as xml_err:
+            reason = f"Utah DEQ CSV ({csv_err}) and XML ({xml_err}) feeds failed"
+            if handle_outage_with_threshold(prev_data, now_utc, reason):
+                return
 
     if not rows:
-        raise RuntimeError("No valid air quality observations returned from Utah DEQ.")
+        if handle_outage_with_threshold(prev_data, now_utc, "No air quality rows returned from Utah DEQ"):
+            return
 
-    # Deduplicate by timestamp and sort chronologically
     by_dt = {r["dt"]: r for r in rows}
     ordered = [by_dt[k] for k in sorted(by_dt.keys())]
-
-    # Pick most recent observation that has at least PM2.5 or Ozone
-    valid_obs = [r for r in ordered if r["pm25"] is not None or r["ozone"] is not None]
+    valid_obs = [
+        r for r in ordered
+        if any(r[k] is not None for k in ("pm25", "pm25_24hr", "ozone", "ozone_8hr", "nox"))
+    ]
     if not valid_obs:
-        raise RuntimeError("Utah DEQ observations contained no numeric PM2.5 or Ozone readings.")
+        if handle_outage_with_threshold(prev_data, now_utc, "Utah DEQ feed contained no numeric sensor readings"):
+            return
 
-    latest = valid_obs[-1]
-    latest_dt = latest["dt"]
+    latest_dt = valid_obs[-1]["dt"]
     station_time = latest_dt.strftime("%b %d, %Y %I:%M %p").replace(" 0", " ")
+    degraded_sensors = []
 
-    # Compute rolling 24-hr PM2.5 if feed omitted pm25_24hr_avg
-    pm25_24 = latest["pm25_24hr"]
-    if pm25_24 is None:
-        last_24_pm = [r["pm25"] for r in ordered[-24:] if r["pm25"] is not None]
-        pm25_24 = (sum(last_24_pm) / len(last_24_pm)) if last_24_pm else latest["pm25"]
+    # Helper to decide whether cached sub-AQI is still fresh enough to use during calibration
+    prev_meta_fresh = False
+    prev_ok_str = prev_meta.get("last_success_utc", "")
+    if prev_ok_str:
+        try:
+            prev_ok_dt = datetime.fromisoformat(prev_ok_str.replace("Z", "+00:00"))
+            prev_meta_fresh = ((now_utc - prev_ok_dt).total_seconds() / 3600.0) < STALE_ALERT_HOURS
+        except ValueError:
+            prev_meta_fresh = False
 
-    o3_8hr = latest["ozone_8hr"]
-    if o3_8hr is None:
-        last_8_o3 = [r["ozone"] for r in ordered[-8:] if r["ozone"] is not None]
-        o3_8hr = (sum(last_8_o3) / len(last_8_o3)) if last_8_o3 else latest["ozone"]
+    # -------------------------------------------------------------------------
+    # PM2.5 (with 6-hr lookback + prior-JSON fallback)
+    # -------------------------------------------------------------------------
+    pm_row = latest_sensor_row(ordered, ("pm25", "pm25_24hr"), latest_dt)
+    pm25_1hr = pm_row["pm25"] if pm_row else None
+    pm25_24 = pm_row["pm25_24hr"] if pm_row else None
+    if pm_row and pm25_24 is None:
+        win_start = pm_row["dt"] - timedelta(hours=24)
+        vals = [r["pm25"] for r in ordered if win_start <= r["dt"] <= pm_row["dt"] and r["pm25"] is not None]
+        pm25_24 = (sum(vals) / len(vals)) if vals else pm25_1hr
 
-    aqi_pm = calc_sub_aqi(pm25_24, PM25_BREAKPOINTS, decimals=1)
-    aqi_o3 = calc_sub_aqi(o3_8hr, OZONE_8HR_BREAKPOINTS, decimals=3)
+    pm_ok = pm25_24 is not None
+    aqi_pm = calc_sub_aqi(pm25_24, PM25_BREAKPOINTS, decimals=1) if pm_ok else (
+        prev_meta.get("last_aqi_pm") if prev_meta_fresh else None
+    )
+    if pm_ok:
+        pm_cat, pm_style, _ = aqi_category(aqi_pm)
+        pm25_24_str = f"{pm25_24:.1f} µg/m³"
+        pm25_1hr_str = f"{pm25_1hr:.1f} µg/m³" if pm25_1hr is not None else "—"
+        pm_note = f"1-hr reading: {pm25_1hr_str}"
+        if pm_row["dt"] < latest_dt:
+            pm_note += f" ({pm_row['dt'].strftime('%I:%M %p').lstrip('0')})"
+        pm_card = {
+            "label": "PM2.5 (24-Hr Avg)",
+            "value": pm25_24_str,
+            "delta": pm_cat,
+            "trend": pm_style,
+            "note": pm_note,
+        }
+        pm_hl = {"label": "PM2.5 (1-Hr / 24-Hr)", "value": f"{pm25_1hr_str} / {pm25_24_str}"}
+    else:
+        degraded_sensors.append("pm25")
+        pm_card = get_prev_card(prev_tab, index=1, label_contains="pm2.5") or {
+            "label": "PM2.5 (24-Hr Avg)",
+            "value": "—",
+            "delta": "Sensor offline",
+            "trend": "flat",
+            "note": "Harrisville Station (hv)",
+        }
+        pm_hl = get_prev_highlight(prev_tab, "pm2.5") or {"label": "PM2.5 (1-Hr / 24-Hr)", "value": "—"}
+        pm25_24_str = pm_card.get("value", "—")
 
+    # -------------------------------------------------------------------------
+    # OZONE (with 6-hr lookback + prior-JSON fallback)
+    # -------------------------------------------------------------------------
+    o3_row = latest_sensor_row(ordered, ("ozone", "ozone_8hr"), latest_dt)
+    o3_1hr = o3_row["ozone"] if o3_row else None
+    o3_8hr = o3_row["ozone_8hr"] if o3_row else None
+    if o3_row and o3_8hr is None:
+        win_start = o3_row["dt"] - timedelta(hours=8)
+        vals = [r["ozone"] for r in ordered if win_start <= r["dt"] <= o3_row["dt"] and r["ozone"] is not None]
+        o3_8hr = (sum(vals) / len(vals)) if vals else o3_1hr
+
+    o3_ok = o3_8hr is not None
+    aqi_o3 = calc_sub_aqi(o3_8hr, OZONE_8HR_BREAKPOINTS, decimals=3) if o3_ok else (
+        prev_meta.get("last_aqi_o3") if prev_meta_fresh else None
+    )
+    if o3_ok:
+        o3_cat, o3_style, _ = aqi_category(aqi_o3)
+        o3_8hr_str = f"{o3_8hr * 1000.0:.0f} ppb"
+        o3_note = (
+            f"1-hr reading: {o3_1hr * 1000.0:.0f} ppb"
+            if o3_1hr is not None
+            else "EPA 8-hr standard: 70 ppb"
+        )
+        if o3_row["dt"] < latest_dt:
+            o3_note += f" ({o3_row['dt'].strftime('%I:%M %p').lstrip('0')})"
+        o3_card = {
+            "label": "Ozone (8-Hr Avg)",
+            "value": o3_8hr_str,
+            "delta": o3_cat,
+            "trend": o3_style,
+            "note": o3_note,
+        }
+        o3_hl = {"label": "Ozone (8-Hr Avg)", "value": o3_8hr_str}
+    else:
+        degraded_sensors.append("ozone")
+        o3_card = get_prev_card(prev_tab, index=2, label_contains="ozone") or {
+            "label": "Ozone (8-Hr Avg)",
+            "value": "—",
+            "delta": "Sensor offline",
+            "trend": "flat",
+            "note": "Harrisville Station (hv)",
+        }
+        o3_hl = get_prev_highlight(prev_tab, "ozone") or {"label": "Ozone (8-Hr Avg)", "value": "—"}
+        o3_8hr_str = o3_card.get("value", "—")
+
+    # -------------------------------------------------------------------------
+    # NOx (with 6-hr lookback + prior-JSON fallback)
+    # -------------------------------------------------------------------------
+    nox_row = latest_sensor_row(ordered, ("nox",), latest_dt)
+    if nox_row and nox_row["nox"] is not None:
+        nox_str = f"{nox_row['nox']:.3f} ppm"
+        nox_note = "Harrisville Station (hv)"
+        if nox_row["dt"] < latest_dt:
+            nox_note = f"Observed {nox_row['dt'].strftime('%I:%M %p').lstrip('0')}"
+        nox_card = {
+            "label": "Nitrogen Oxides (NOx)",
+            "value": nox_str,
+            "delta": "Hourly reading",
+            "trend": "flat",
+            "note": nox_note,
+        }
+        nox_hl = {"label": "NOx (1-Hr)", "value": nox_str}
+    else:
+        degraded_sensors.append("nox")
+        nox_card = get_prev_card(prev_tab, index=3, label_contains="nox") or {
+            "label": "Nitrogen Oxides (NOx)",
+            "value": "—",
+            "delta": "Sensor calibrating",
+            "trend": "flat",
+            "note": "Harrisville Station (hv)",
+        }
+        nox_hl = get_prev_highlight(prev_tab, "nox") or {"label": "NOx (1-Hr)", "value": "—"}
+
+    # -------------------------------------------------------------------------
+    # OVERALL US AQI
+    # -------------------------------------------------------------------------
     sub_scores = [(s, name) for s, name in ((aqi_pm, "PM2.5"), (aqi_o3, "Ozone")) if s is not None]
     if sub_scores:
         overall_aqi, primary_pollutant = max(sub_scores, key=lambda x: x[0])
+        cat_label, cat_style, cat_advisory = aqi_category(overall_aqi)
+        aqi_card = {
+            "label": "Weber County US AQI",
+            "value": str(overall_aqi),
+            "delta": cat_label,
+            "trend": cat_style,
+            "note": f"Primary: {primary_pollutant} ({station_time})",
+        }
+        aqi_hl = {"label": "Overall US AQI", "value": f"{overall_aqi} ({cat_label})"}
     else:
-        overall_aqi, primary_pollutant = None, "N/A"
+        overall_aqi = None
+        cat_label, cat_advisory = "Unavailable", "Readings temporarily unavailable"
+        aqi_card = get_prev_card(prev_tab, index=0, label_contains="aqi") or {
+            "label": "Weber County US AQI",
+            "value": "—",
+            "delta": "Unavailable",
+            "trend": "flat",
+            "note": f"Harrisville ({station_time})",
+        }
+        aqi_hl = get_prev_highlight(prev_tab, "overall us aqi") or {"label": "Overall US AQI", "value": "—"}
 
-    cat_label, cat_style, cat_advisory = aqi_category(overall_aqi)
-    pm_cat, pm_style, _ = aqi_category(aqi_pm)
-    o3_cat, o3_style, _ = aqi_category(aqi_o3)
-
-    o3_ppb = (o3_8hr * 1000.0) if o3_8hr is not None else None
-    o3_1hr_ppb = (latest["ozone"] * 1000.0) if latest["ozone"] is not None else None
-
-    # Build 72-hour hourly chart series
+    # -------------------------------------------------------------------------
+    # 72-HOUR CHARTS (with prior-chart fallback if a sensor dropped out)
+    # -------------------------------------------------------------------------
     recent_72 = ordered[-72:]
     pm25_series = [
         {"date": r["dt"].strftime("%Y-%m-%dT%H:%M"), "value": round(r["pm25"], 1)}
@@ -242,12 +461,22 @@ def main():
         if r["ozone"] is not None
     ]
 
-    pm25_24_str = f"{pm25_24:.1f} µg/m³" if pm25_24 is not None else "—"
-    pm25_1hr_str = f"{latest['pm25']:.1f} µg/m³" if latest["pm25"] is not None else "—"
-    o3_8hr_str = f"{o3_ppb:.0f} ppb" if o3_ppb is not None else "—"
-    nox_str = f"{latest['nox']:.3f} ppm" if latest["nox"] is not None else "—"
+    now_str = now_utc.strftime("%B %d, %Y").replace(" 0", " ")
 
-    now_str = datetime.now(timezone.utc).strftime("%B %d, %Y").replace(" 0", " ")
+    if overall_aqi is not None:
+        headline = f"Weber County Air Quality Rated {cat_label} (AQI {overall_aqi}) at Harrisville Monitor"
+        p1 = (
+            f"As of {station_time}, the Utah Division of Air Quality's Harrisville monitoring station "
+            f"(EPA AIRS 490571003) recorded a 24-hour average fine particulate (PM2.5) concentration of "
+            f"{pm25_24_str} and an 8-hour average ozone level of {o3_8hr_str}, placing the regional "
+            f"U.S. Air Quality Index at {overall_aqi} ({cat_label}). {cat_advisory}."
+        )
+    else:
+        headline = prev_tab.get("headline", "Weber County Air Quality Monitor — Harrisville Station")
+        p1 = (
+            (prev_tab.get("paragraphs") or [None])[0]
+            or "Live PM2.5 and ozone readings from Utah DEQ's Harrisville monitoring station are temporarily delayed."
+        )
 
     tab_air_quality = {
         "sources": [
@@ -260,48 +489,10 @@ def main():
                 "url": "https://www.airnow.gov/?zip=84310",
             },
         ],
-        "cards": [
-            {
-                "label": "Weber County US AQI",
-                "value": str(overall_aqi) if overall_aqi is not None else "—",
-                "delta": cat_label,
-                "trend": cat_style,
-                "note": f"Primary: {primary_pollutant} ({station_time})",
-            },
-            {
-                "label": "PM2.5 (24-Hr Avg)",
-                "value": pm25_24_str,
-                "delta": pm_cat,
-                "trend": pm_style,
-                "note": f"1-hr reading: {pm25_1hr_str}",
-            },
-            {
-                "label": "Ozone (8-Hr Avg)",
-                "value": o3_8hr_str,
-                "delta": o3_cat,
-                "trend": o3_style,
-                "note": f"1-hr reading: {o3_1hr_ppb:.0f} ppb" if o3_1hr_ppb is not None else "EPA 8-hr standard: 70 ppb",
-            },
-            {
-                "label": "Nitrogen Oxides (NOx)",
-                "value": nox_str,
-                "delta": "Hourly reading",
-                "trend": "flat",
-                "note": "Harrisville Station (hv)",
-            },
-        ],
-        "headline": (
-            f"Weber County Air Quality Rated {cat_label} (AQI {overall_aqi}) at Harrisville Monitor"
-            if overall_aqi is not None
-            else "Weber County Air Quality Monitor — Harrisville Station"
-        ),
+        "cards": [aqi_card, pm_card, o3_card, nox_card],
+        "headline": headline,
         "paragraphs": [
-            (
-                f"As of {station_time}, the Utah Division of Air Quality's Harrisville monitoring station "
-                f"(EPA AIRS 490571003) recorded a 24-hour average fine particulate (PM2.5) concentration of "
-                f"{pm25_24_str} and an 8-hour average ozone level of {o3_8hr_str}, placing the regional "
-                f"U.S. Air Quality Index at {overall_aqi} ({cat_label}). {cat_advisory}."
-            ),
+            p1,
             (
                 "Utah DEQ does not maintain a permanent regulatory air-monitoring station on the Ogden Valley "
                 "floor; Harrisville is Weber County's official compliance monitor just west of Ogden Canyon. "
@@ -312,13 +503,16 @@ def main():
         ],
         "highlights": [
             {"label": "Station Observed", "value": station_time},
-            {"label": "Overall US AQI", "value": f"{overall_aqi} ({cat_label})" if overall_aqi is not None else "—"},
-            {"label": "PM2.5 (1-Hr / 24-Hr)", "value": f"{pm25_1hr_str} / {pm25_24_str}"},
-            {"label": "Ozone (8-Hr Avg)", "value": o3_8hr_str},
-            {"label": "NOx (1-Hr)", "value": nox_str},
+            aqi_hl,
+            pm_hl,
+            o3_hl,
+            nox_hl,
             {"label": "Monitoring Station", "value": "Harrisville, UT (490571003)"},
         ],
-        "chart": {
+    }
+
+    if len(pm25_series) >= 2:
+        tab_air_quality["chart"] = {
             "title": "Weber County PM2.5 Hourly Trend (Last 72 Hours, µg/m³)",
             "series": pm25_series,
             "color": "#3b5fc0",
@@ -327,8 +521,12 @@ def main():
                 "label": "Utah DEQ — Harrisville Station (hv)",
                 "url": "https://air.utah.gov/currentconditions.php?id=hv",
             },
-        },
-        "chart2": {
+        }
+    elif get_prev_chart(prev_tab, "chart"):
+        tab_air_quality["chart"] = get_prev_chart(prev_tab, "chart")
+
+    if len(ozone_series) >= 2:
+        tab_air_quality["chart2"] = {
             "title": "Weber County Ozone Hourly Trend (Last 72 Hours, ppb)",
             "series": ozone_series,
             "color": "#2e7d32",
@@ -337,20 +535,28 @@ def main():
                 "label": "Utah DEQ — Harrisville Station (hv)",
                 "url": "https://air.utah.gov/currentconditions.php?id=hv",
             },
-        },
-    }
+        }
+    elif get_prev_chart(prev_tab, "chart2"):
+        tab_air_quality["chart2"] = get_prev_chart(prev_tab, "chart2")
 
     payload = {
         "updated": station_time,
         "updated_date": now_str,
         "station": "Harrisville (hv)",
+        "_meta": {
+            "last_success_utc": now_utc.isoformat(),
+            "degraded_sensors": degraded_sensors,
+            "last_aqi_pm": aqi_pm,
+            "last_aqi_o3": aqi_o3,
+        },
         "tab": tab_air_quality,
     }
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"Updated {OUTPUT_FILE} (AQI {overall_aqi}, {cat_label}, {station_time}).", flush=True)
+    note = f" (fallback sensors: {', '.join(degraded_sensors)})" if degraded_sensors else ""
+    print(f"Updated {OUTPUT_FILE} (AQI {overall_aqi}, {cat_label}, {station_time}){note}.", flush=True)
 
 
 if __name__ == "__main__":
