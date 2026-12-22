@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 OUTPUT_FILE = "ovn-air-quality.json"
+EDITORIAL_OVERRIDE_FILE = "ovn-economy-editorial.json"
 DEQ_CSV_URL = "https://air.utah.gov/csvFeed.php?id=hv"
 DEQ_XML_URL = "https://air.utah.gov/xmlFeed.php?id=hv"
 AIRNOW_FORECAST_URL = (
@@ -324,6 +325,9 @@ def main():
     prev_tab = prev_data.get("tab", {})
     prev_meta = prev_data.get("_meta", {})
 
+    ed = load_json_if_exists(EDITORIAL_OVERRIDE_FILE)
+    ed_air = ed.get("air_quality", {})
+
     rows = []
     csv_err = None
     try:
@@ -578,7 +582,7 @@ def main():
     now_str = now_utc.strftime("%B %d, %Y").replace(" 0", " ")
 
     if overall_aqi is not None:
-        headline = f"Weber County Air Quality Rated {cat_label} (AQI {overall_aqi}) at Harrisville Monitor"
+        default_headline = f"Weber County Air Quality Rated {cat_label} (AQI {overall_aqi}) at Harrisville Monitor"
         p1 = (
             f"As of {station_time}, the Utah Division of Air Quality's Harrisville monitoring station "
             f"(EPA AIRS 490571003) recorded a 24-hour average fine particulate (PM2.5) concentration of "
@@ -586,11 +590,25 @@ def main():
             f"U.S. Air Quality Index at {overall_aqi} ({cat_label}). {cat_advisory}."
         )
     else:
-        headline = prev_tab.get("headline", "Weber County Air Quality Monitor — Harrisville Station")
+        default_headline = prev_tab.get("headline", "Weber County Air Quality Monitor — Harrisville Station")
         p1 = (
             (prev_tab.get("paragraphs") or [None])[0]
             or "Live PM2.5 and ozone readings from Utah DEQ's Harrisville monitoring station are temporarily delayed."
         )
+
+    default_paragraphs = [
+        p1,
+        (
+            "Utah DEQ does not maintain a permanent regulatory air-monitoring station on the Ogden Valley "
+            "floor; Harrisville is Weber County's official compliance monitor just west of Ogden Canyon. "
+            "Because Ogden Valley sits roughly 700 feet higher than the Wasatch Front bench, localized "
+            "wood-smoke trapping or winter temperature inversions can cause Valley-floor conditions to "
+            "differ from Harrisville readings."
+        ),
+    ]
+
+    ed_headline = (ed_air.get("headline") or "").strip()
+    ed_paragraphs = [str(p).strip() for p in (ed_air.get("paragraphs") or []) if str(p).strip()]
 
     tab_air_quality = {
         "banner": (
@@ -608,17 +626,9 @@ def main():
             },
         ],
         "cards": [aqi_card, pm_card, o3_card, nox_card],
-        "headline": headline,
-        "paragraphs": [
-            p1,
-            (
-                "Utah DEQ does not maintain a permanent regulatory air-monitoring station on the Ogden Valley "
-                "floor; Harrisville is Weber County's official compliance monitor just west of Ogden Canyon. "
-                "Because Ogden Valley sits roughly 700 feet higher than the Wasatch Front bench, localized "
-                "wood-smoke trapping or winter temperature inversions can cause Valley-floor conditions to "
-                "differ from Harrisville readings."
-            ),
-        ],
+        "headline": ed_headline or default_headline,
+        "paragraphs": ed_paragraphs or default_paragraphs,
+        "takeaway": (ed_air.get("takeaway") or "").strip(),
         "highlights": [
             {"label": "Station Observed", "value": station_time},
             aqi_hl,
