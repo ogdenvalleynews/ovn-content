@@ -2,6 +2,12 @@
   "updated": "Dec 22, 2026 4:00 AM",
   "updated_date": "December 22, 2026",
   "station": "Harrisville (hv)",
+  "_meta": {
+    "last_success_utc": "2026-12-22T13:06:27.322342+00:00",
+    "degraded_sensors": [],
+    "last_aqi_pm": 12,
+    "last_aqi_o3": 14
+  },
   "tab": {
     "sources": [
       {
