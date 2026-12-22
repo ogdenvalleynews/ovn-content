@@ -2,10 +2,12 @@
   "subtitle": "Ogden Valley City & Weber Basin Economic Indicators",
   "real_estate": {
     "ovc_permits_mtd": "Pending release",
-    "ovc_starts_ytd": "Pending release"
+    "ovc_starts_ytd": "Pending release",
+    "takeaway": ""
   },
   "employment": {
-    "leisure_hospitality": "Pending release"
+    "leisure_hospitality": "Pending release",
+    "takeaway": ""
   },
   "licensing": {
     "active_str": "—",
@@ -21,7 +23,8 @@
     "new_apps_delta": "Current month filings",
     "new_apps_trend": "flat",
     "period": "Pending release",
-    "cap_notes": "Ogden Valley City"
+    "cap_notes": "Ogden Valley City",
+    "takeaway": ""
   },
   "taxes": {
     "sales_tax_dist": "—",
@@ -35,10 +38,20 @@
     "property_tax_delta": "Annual certified rate",
     "property_tax_trend": "flat",
     "period": "Pending release",
-    "huntsville_sales_tax": "—"
+    "huntsville_sales_tax": "—",
+    "takeaway": ""
+  },
+  "traffic": {
+    "takeaway": ""
   },
   "water": {
     "dwre_outlook": "Weber Basin Supply Report",
-    "dwri_accounting": "Ogden River Distribution System"
+    "dwri_accounting": "Ogden River Distribution System",
+    "takeaway": ""
+  },
+  "air_quality": {
+    "headline": "",
+    "paragraphs": [],
+    "takeaway": ""
   }
 }
