@@ -715,7 +715,7 @@
             <h3 class="ovn-aqi-title">Weber County Air Quality &amp; Forecast</h3>
             <p class="ovn-aqi-subtitle" id="ovn-aqi-subtitle">Harrisville Compliance Monitor (Utah DEQ) &amp; Ogden Valley Outlook</p>
           </div>
-          <a href="/environment.html" class="ovn-aqi-env-link">72-Hr Charts &rarr;</a>
+          <a href="/environment.html#air-quality" class="ovn-aqi-env-link">72-Hr Charts &rarr;</a>
         </div>
 
         <div class="ovn-aqi-layout">
