@@ -7,10 +7,13 @@ import re
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 OUTPUT_FILE = "ovn-economy.json"
 EDITORIAL_OVERRIDE_FILE = "ovn-economy-editorial.json"
+
+# Retry schedules that skip automatically if the Monday primary run succeeded cleanly
+RETRY_CRONS = {"0 14 * * 1", "0 13 * * 2"}
 
 FRED_API_URL = (
     "https://api.stlouisfed.org/fred/series/observations"
@@ -78,6 +81,78 @@ def urlopen_with_retry(url, timeout=45, retries=3):
             if attempt < retries:
                 time.sleep(attempt * 4)
     raise last_err
+
+
+def should_skip_retry_run(prev_data, now_utc):
+    """Skip the +1 hr and next-day retry runs if this week's primary run succeeded cleanly."""
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+    event_schedule = os.environ.get("GITHUB_EVENT_SCHEDULE", "").strip()
+    if event_name != "schedule" or event_schedule not in RETRY_CRONS:
+        return False
+
+    meta = prev_data.get("_meta", {})
+    degraded = meta.get("degraded_feeds") or []
+    last_ok_str = meta.get("last_full_success_utc", "")
+    if degraded or not last_ok_str:
+        print(
+            f"Retry schedule ({event_schedule}) active: prior run incomplete or degraded "
+            f"({degraded or 'no prior success'}). Proceeding with retry...",
+            flush=True,
+        )
+        return False
+
+    try:
+        last_ok = datetime.fromisoformat(last_ok_str.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+
+    # Anchor to Monday 12:00 UTC of the current week so Sunday edits never suppress Monday retries
+    monday_window_start = (now_utc - timedelta(days=now_utc.weekday())).replace(
+        hour=12, minute=0, second=0, microsecond=0
+    )
+    if last_ok >= monday_window_start:
+        print(
+            f"Skipping retry run ({event_schedule}): full clean update already completed at "
+            f"{last_ok_str}.",
+            flush=True,
+        )
+        return True
+
+    print(
+        f"Retry schedule ({event_schedule}) active: last full success ({last_ok_str}) predates "
+        f"this week's Monday window. Proceeding with retry...",
+        flush=True,
+    )
+    return False
+
+
+def get_prev_card(prev_tab, index=None, label_contains=None):
+    cards = (prev_tab or {}).get("cards") or []
+    if label_contains:
+        for c in cards:
+            if label_contains.lower() in str(c.get("label", "")).lower():
+                if c.get("value") not in (None, "", "—", "Unavailable"):
+                    return c
+    if index is not None and 0 <= index < len(cards):
+        c = cards[index]
+        if c.get("value") not in (None, "", "—", "Unavailable"):
+            return c
+    return None
+
+
+def get_prev_highlight(prev_tab, label_contains):
+    for h in (prev_tab or {}).get("highlights") or []:
+        if label_contains.lower() in str(h.get("label", "")).lower():
+            if h.get("value") not in (None, "", "—"):
+                return h
+    return None
+
+
+def get_prev_chart(prev_tab, key):
+    ch = (prev_tab or {}).get(key)
+    if isinstance(ch, dict) and ch.get("series"):
+        return ch
+    return None
 
 
 def fetch_fred_series(series_id):
@@ -155,7 +230,6 @@ def discover_udot_aadt_layer():
     """Find the newest public UDOT AADT FeatureServer/MapServer layer."""
     candidates = []
 
-    # 1. Search UDOT ArcGIS Online org (pA2nEVnB6tquxgOW) and public AADT services
     for search_url in UDOT_AADT_SEARCH_URLS:
         try:
             with urlopen_with_retry(search_url, timeout=25, retries=2) as resp:
@@ -178,7 +252,6 @@ def discover_udot_aadt_layer():
         except Exception as exc:
             print(f"  UDOT ArcGIS search note: {exc}", flush=True)
 
-    # 2. Check UDOT central ArcGIS server AADT folder
     try:
         with urlopen_with_retry(UDOT_CENTRAL_AADT_DIR, timeout=25, retries=2) as resp:
             folder = json.loads(resp.read().decode("utf-8"))
@@ -194,7 +267,7 @@ def discover_udot_aadt_layer():
 
     candidates.sort(key=lambda x: x[0])
 
-    best_match = None  # (score_tuple, lyr_url, fields, year_fields)
+    best_match = None
     seen = set()
     for priority, title, base_url in candidates[:12]:
         if base_url in seen:
@@ -245,14 +318,9 @@ def discover_udot_aadt_layer():
                 latest_yr = year_fields[-1][0]
                 is_unrounded = 1 if "UNROUNDED" in title or "UNROUNDED" in lyr_url.upper() else 0
                 score = (latest_yr, -priority, is_unrounded, len(year_fields))
-                print(
-                    f"  Candidate UDOT layer: {lyr_url} (latest={latest_yr}, route={route_field}, yrs={len(year_fields)})",
-                    flush=True,
-                )
                 if best_match is None or score > best_match[0]:
                     best_match = (score, lyr_url, fields, year_fields)
 
-                # Stop early once we find an official current UDOT layer (2024+)
                 if priority <= 1 and latest_yr >= 2024:
                     return lyr_url, fields, year_fields
         except Exception:
@@ -266,7 +334,6 @@ def discover_udot_aadt_layer():
 
 
 def _query_arcgis_features(lyr_url, where_clause, paginate=False):
-    """Query features from an ArcGIS REST layer with optional pagination."""
     all_features = []
     offset = 0
     page_size = 2000
@@ -354,13 +421,9 @@ def fetch_udot_aadt():
         raise RuntimeError("UDOT AADT query returned 0 features.")
 
     by_route = {k: [] for k in OV_CORRIDORS}
-    sample_routes = []
     for feat in features:
         attrs = feat.get("attributes", {})
         raw_rt = str(attrs.get(route_field, "")).strip().upper()
-        if len(sample_routes) < 10 and raw_rt not in sample_routes:
-            sample_routes.append(raw_rt)
-
         cleaned = re.sub(r"[^A-Z0-9]", "", raw_rt)
         m = re.match(r"^(?:SR|US|I)?0*(39|167|158|226)(P|PM|M|N|NM)?$", cleaned)
         if not m:
@@ -440,9 +503,6 @@ def fetch_udot_aadt():
             flush=True,
         )
 
-    if not selected:
-        print(f"  ! Matched 0 Ogden Valley routes. Sample {route_field} values: {sample_routes}", flush=True)
-
     return selected
 
 
@@ -481,67 +541,53 @@ def safe_float(val, default=None):
 
 
 def main():
+    now_utc = datetime.now(timezone.utc)
+    prev_data = load_json_if_exists(OUTPUT_FILE)
+    prev_tabs = prev_data.get("tabs", {})
+
+    if should_skip_retry_run(prev_data, now_utc):
+        return
+
     ed = load_json_if_exists(EDITORIAL_OVERRIDE_FILE)
-    now_str = datetime.now(timezone.utc).strftime("%B %d, %Y").replace(" 0", " ")
+    now_str = now_utc.strftime("%B %d, %Y").replace(" 0", " ")
+    degraded_feeds = []
 
     # =========================================================================
     # TAB 1: REAL ESTATE & BUILDING PERMITS / STARTS
     # =========================================================================
-    zip_data = fetch_realtor_zip(TARGET_ZIP)
-    if not zip_data:
-        raise RuntimeError(f"ZIP {TARGET_ZIP} not found in Realtor.com CSV.")
-
-    re_month = fmt_month_yyyymm(zip_data.get("month_date_yyyymm", ""))
-    active_cnt = int(float(zip_data["active_listing_count"]))
-    active_delta, active_trend = fmt_pct_delta(zip_data.get("active_listing_count_yy"))
-
-    med_price = int(float(zip_data["median_listing_price"]))
-    price_delta, price_trend = fmt_pct_delta(zip_data.get("median_listing_price_yy"))
-
-    dom = int(float(zip_data["median_days_on_market"]))
-    dom_delta, dom_trend = fmt_pct_delta(zip_data.get("median_days_on_market_yy"))
-
-    price_cut_cnt = safe_float(zip_data.get("price_reduced_count"), 0)
-    pending_cnt = safe_float(zip_data.get("pending_listing_count"), 0)
-    ppsf = safe_float(zip_data.get("median_listing_price_per_square_foot"), 0)
-    cut_share = (price_cut_cnt / active_cnt * 100) if active_cnt else 0.0
-    pending_ratio = (pending_cnt / active_cnt * 100) if active_cnt else 0.0
-
-    weber_rows = fetch_fred_series("MEDLISPRI49057")
-    _, weber_med_price = weber_rows[-1]
-    valley_premium = med_price / weber_med_price if weber_med_price else 0
+    prev_re = prev_tabs.get("real_estate", {})
+    ed_re = ed.get("real_estate", {})
+    re_core_ok = False
+    active_cnt, dom = None, None
 
     try:
-        permits_rows = fetch_fred_series("BPPRIV049057")
-        p_date, p_val = permits_rows[-1]
-        p_prev = permits_rows[-13][1] if len(permits_rows) >= 13 else p_val
-        p_yoy = ((p_val - p_prev) / p_prev * 100) if p_prev else 0.0
-        p_month = datetime.strptime(p_date, "%Y-%m-%d").strftime("%b %Y")
-        permits_card = {
-            "label": "Weber Co. Permits",
-            "value": f"{int(p_val):,} units",
-            "delta": f"{'+' if p_yoy > 0 else ''}{p_yoy:.1f}% YoY",
-            "trend": "up" if p_yoy > 0.5 else ("down" if p_yoy < -0.5 else "flat"),
-            "note": f"Census monthly ({p_month})",
-        }
-    except Exception as exc:
-        print(f"  Warning: Could not fetch BPPRIV049057: {exc}", flush=True)
-        permits_rows = []
-        permits_card = {
-            "label": "Weber Co. Permits",
-            "value": "Unavailable",
-            "delta": "Data temporarily unavailable",
-            "trend": "flat",
-            "note": "U.S. Census Bureau",
-        }
+        zip_data = fetch_realtor_zip(TARGET_ZIP)
+        if not zip_data:
+            raise RuntimeError(f"ZIP {TARGET_ZIP} not found in Realtor.com CSV.")
+        weber_rows = fetch_fred_series("MEDLISPRI49057")
+        if not weber_rows:
+            raise RuntimeError("Empty MEDLISPRI49057 series from FRED.")
 
-    ed_re = ed.get("real_estate", {})
-    tab_real_estate = {
-        "sources": [
-            {"label": "Realtor.com Economic Research (ZIP 84310)", "url": "https://www.realtor.com/research/data/"},
-            {"label": "FRED / U.S. Census Bureau", "url": "https://fred.stlouisfed.org/series/BPPRIV049057"},
-        ],
-        "cards": [
+        re_month = fmt_month_yyyymm(zip_data.get("month_date_yyyymm", ""))
+        active_cnt = int(float(zip_data["active_listing_count"]))
+        active_delta, active_trend = fmt_pct_delta(zip_data.get("active_listing_count_yy"))
+
+        med_price = int(float(zip_data["median_listing_price"]))
+        price_delta, price_trend = fmt_pct_delta(zip_data.get("median_listing_price_yy"))
+
+        dom = int(float(zip_data["median_days_on_market"]))
+        dom_delta, dom_trend = fmt_pct_delta(zip_data.get("median_days_on_market_yy"))
+
+        price_cut_cnt = safe_float(zip_data.get("price_reduced_count"), 0)
+        pending_cnt = safe_float(zip_data.get("pending_listing_count"), 0)
+        ppsf = safe_float(zip_data.get("median_listing_price_per_square_foot"), 0)
+        cut_share = (price_cut_cnt / active_cnt * 100) if active_cnt else 0.0
+        pending_ratio = (pending_cnt / active_cnt * 100) if active_cnt else 0.0
+
+        _, weber_med_price = weber_rows[-1]
+        valley_premium = med_price / weber_med_price if weber_med_price else 0
+
+        re_cards_core = [
             {
                 "label": f"Active Listings ({TARGET_ZIP})",
                 "value": f"{active_cnt:,}",
@@ -563,13 +609,12 @@ def main():
                 "trend": dom_trend,
                 "note": f"ZIP {TARGET_ZIP} ({re_month})",
             },
-            permits_card,
-        ],
-        "headline": ed_re.get(
+        ]
+        re_headline = ed_re.get(
             "headline",
             f"ZIP {TARGET_ZIP} Inventory Stands at {active_cnt:,} Listings ({valley_premium:.2f}x Weber County Median)",
-        ),
-        "paragraphs": ed_re.get(
+        )
+        re_paragraphs = ed_re.get(
             "paragraphs",
             [
                 (
@@ -583,104 +628,130 @@ def main():
                     f"median price remains {valley_premium:.2f}x the Weber County median of ${int(weber_med_price):,}."
                 ),
             ],
-        ),
-        "highlights": [
+        )
+        re_highlights_core = [
             {"label": "Weber County Median List", "value": f"${int(weber_med_price):,}"},
             {"label": f"ZIP {TARGET_ZIP} Price / Sq Ft", "value": f"${int(ppsf):,}"},
             {"label": "Price-Reduced Listings", "value": f"{int(price_cut_cnt)} ({cut_share:.1f}%)"},
             {"label": "Pending / Active Ratio", "value": f"{pending_ratio:.1f}%"},
-            {"label": "OVC Building Permits (MTD)", "value": ed_re.get("ovc_permits_mtd", "Pending release")},
-            {"label": "OVC Housing Starts (YTD)", "value": ed_re.get("ovc_starts_ytd", "Pending release")},
-        ],
-        "chart": {
+        ]
+        re_chart1 = {
             "title": "Weber County Median List Price (12-Mo)",
             "series": [{"date": d, "value": v} for d, v in weber_rows[-12:]],
             "color": "#3b5fc0",
             "format": "currency_k",
             "source": {"label": "FRED / Realtor.com (MEDLISPRI49057)", "url": "https://fred.stlouisfed.org/series/MEDLISPRI49057"},
-        },
-        "chart2": {
+        }
+        re_core_ok = True
+    except Exception as exc:
+        print(f"  Warning: Real estate core fetch failed ({exc}); carrying forward prior data.", flush=True)
+        degraded_feeds.append("real_estate_core")
+        if prev_re:
+            re_cards_core = (prev_re.get("cards") or [])[:3]
+            re_headline = ed_re.get("headline", prev_re.get("headline", ""))
+            re_paragraphs = ed_re.get("paragraphs", prev_re.get("paragraphs", []))
+            re_highlights_core = (prev_re.get("highlights") or [])[:4]
+            re_chart1 = get_prev_chart(prev_re, "chart")
+        else:
+            re_cards_core, re_headline, re_paragraphs, re_highlights_core, re_chart1 = [], "", [], [], None
+
+    try:
+        permits_rows = fetch_fred_series("BPPRIV049057")
+        if not permits_rows:
+            raise RuntimeError("Empty BPPRIV049057 series.")
+        p_date, p_val = permits_rows[-1]
+        p_prev = permits_rows[-13][1] if len(permits_rows) >= 13 else p_val
+        p_yoy = ((p_val - p_prev) / p_prev * 100) if p_prev else 0.0
+        p_month = datetime.strptime(p_date, "%Y-%m-%d").strftime("%b %Y")
+        permits_card = {
+            "label": "Weber Co. Permits",
+            "value": f"{int(p_val):,} units",
+            "delta": f"{'+' if p_yoy > 0 else ''}{p_yoy:.1f}% YoY",
+            "trend": "up" if p_yoy > 0.5 else ("down" if p_yoy < -0.5 else "flat"),
+            "note": f"Census monthly ({p_month})",
+        }
+        re_chart2 = {
             "title": "Weber County Residential Building Permits (12-Mo)",
             "series": [{"date": d, "value": v} for d, v in permits_rows[-12:]],
             "color": "#2e7d32",
             "format": "int",
             "source": {"label": "FRED / U.S. Census Bureau (BPPRIV049057)", "url": "https://fred.stlouisfed.org/series/BPPRIV049057"},
-        },
+        }
+    except Exception as exc:
+        print(f"  Warning: Could not fetch BPPRIV049057 ({exc}); carrying forward prior permits data.", flush=True)
+        degraded_feeds.append("fred_weber_permits")
+        permits_card = get_prev_card(prev_re, index=3, label_contains="permits") or {
+            "label": "Weber Co. Permits",
+            "value": "Unavailable",
+            "delta": "Data temporarily unavailable",
+            "trend": "flat",
+            "note": "U.S. Census Bureau",
+        }
+        re_chart2 = get_prev_chart(prev_re, "chart2")
+
+    tab_real_estate = {
+        "sources": [
+            {"label": "Realtor.com Economic Research (ZIP 84310)", "url": "https://www.realtor.com/research/data/"},
+            {"label": "FRED / U.S. Census Bureau", "url": "https://fred.stlouisfed.org/series/BPPRIV049057"},
+        ],
+        "cards": re_cards_core + [permits_card],
+        "headline": re_headline,
+        "paragraphs": re_paragraphs,
+        "highlights": re_highlights_core + [
+            {"label": "OVC Building Permits (MTD)", "value": ed_re.get("ovc_permits_mtd", "Pending release")},
+            {"label": "OVC Housing Starts (YTD)", "value": ed_re.get("ovc_starts_ytd", "Pending release")},
+        ],
     }
+    if re_chart1:
+        tab_real_estate["chart"] = re_chart1
+    if re_chart2:
+        tab_real_estate["chart2"] = re_chart2
 
     # =========================================================================
     # TAB 2: EMPLOYMENT (OGDEN-CLEARFIELD MSA)
     # =========================================================================
-    ur_rows = fetch_fred_series("OGDE249UR")
-    ur_date, ur_val = ur_rows[-1]
-    ur_prev = ur_rows[-2][1]
-    ur_diff = round(ur_val - ur_prev, 1)
-    ur_month = datetime.strptime(ur_date, "%Y-%m-%d").strftime("%b %Y")
-    ur_delta = f"+{ur_diff:.1f}% MoM" if ur_diff > 0 else (f"{ur_diff:.1f}% MoM" if ur_diff < 0 else "Unchanged MoM")
-    ur_trend = "up" if ur_diff > 0 else ("down" if ur_diff < 0 else "flat")
-
-    nf_rows = fetch_fred_series("OGDE249NA")
-    nf_date, nf_val = nf_rows[-1]
-    nf_yoy_base = nf_rows[-13][1] if len(nf_rows) >= 13 else nf_val
-    nf_yoy_pct = (nf_val - nf_yoy_base) / nf_yoy_base * 100
-    nf_month = datetime.strptime(nf_date, "%Y-%m-%d").strftime("%b %Y")
-
-    try:
-        const_rows = fetch_fred_series("OGDE249NRMN")
-        _, const_val = const_rows[-1]
-        c_base = const_rows[-13][1] if len(const_rows) >= 13 else const_val
-        c_yoy = (const_val - c_base) / c_base * 100
-    except Exception:
-        const_val, c_yoy = 0.0, 0.0
-
-    try:
-        govt_rows = fetch_fred_series("OGDE249GOVT")
-        _, govt_val = govt_rows[-1]
-        g_base = govt_rows[-13][1] if len(govt_rows) >= 13 else govt_val
-        g_yoy = (govt_val - g_base) / g_base * 100
-    except Exception:
-        govt_val, g_yoy = 0.0, 0.0
-
+    prev_emp = prev_tabs.get("employment", {})
     ed_emp = ed.get("employment", {})
-    tab_employment = {
-        "sources": [
-            {"label": "U.S. Bureau of Labor Statistics (FRED Ogden-Clearfield MSA)", "url": "https://fred.stlouisfed.org/series/OGDE249UR"},
-        ],
-        "cards": [
-            {
-                "label": "MSA Unemployment Rate",
-                "value": f"{ur_val:.1f}%",
-                "delta": ur_delta,
-                "trend": ur_trend,
-                "note": f"Ogden-Clearfield ({ur_month})",
-            },
-            {
-                "label": "Total Nonfarm Jobs",
-                "value": f"{nf_val:.1f}k",
-                "delta": f"{'+' if nf_yoy_pct > 0 else ''}{nf_yoy_pct:.1f}% YoY",
-                "trend": "up" if nf_yoy_pct > 0.1 else ("down" if nf_yoy_pct < -0.1 else "flat"),
-                "note": f"BLS CES ({nf_month})",
-            },
-            {
-                "label": "Construction & Mining",
-                "value": f"{const_val:.1f}k" if const_val else "—",
-                "delta": f"{'+' if c_yoy > 0 else ''}{c_yoy:.1f}% YoY" if const_val else "Data unavailable",
-                "trend": "up" if c_yoy > 0.1 else ("down" if c_yoy < -0.1 else "flat"),
-                "note": "Metro trade & build sector",
-            },
-            {
-                "label": "Government Sector",
-                "value": f"{govt_val:.1f}k" if govt_val else "—",
-                "delta": f"{'+' if g_yoy > 0 else ''}{g_yoy:.1f}% YoY" if govt_val else "Data unavailable",
-                "trend": "up" if g_yoy > 0.1 else ("down" if g_yoy < -0.1 else "flat"),
-                "note": "Federal, state & local",
-            },
-        ],
-        "headline": ed_emp.get(
+    emp_core_ok = False
+    ur_val = None
+
+    try:
+        ur_rows = fetch_fred_series("OGDE249UR")
+        nf_rows = fetch_fred_series("OGDE249NA")
+        if not ur_rows or not nf_rows:
+            raise RuntimeError("Empty core BLS/FRED employment series.")
+
+        ur_date, ur_val = ur_rows[-1]
+        ur_prev = ur_rows[-2][1] if len(ur_rows) >= 2 else ur_val
+        ur_diff = round(ur_val - ur_prev, 1)
+        ur_month = datetime.strptime(ur_date, "%Y-%m-%d").strftime("%b %Y")
+        ur_delta = f"+{ur_diff:.1f}% MoM" if ur_diff > 0 else (f"{ur_diff:.1f}% MoM" if ur_diff < 0 else "Unchanged MoM")
+        ur_trend = "up" if ur_diff > 0 else ("down" if ur_diff < 0 else "flat")
+
+        nf_date, nf_val = nf_rows[-1]
+        nf_yoy_base = nf_rows[-13][1] if len(nf_rows) >= 13 else nf_val
+        nf_yoy_pct = (nf_val - nf_yoy_base) / nf_yoy_base * 100
+        nf_month = datetime.strptime(nf_date, "%Y-%m-%d").strftime("%b %Y")
+
+        emp_card_ur = {
+            "label": "MSA Unemployment Rate",
+            "value": f"{ur_val:.1f}%",
+            "delta": ur_delta,
+            "trend": ur_trend,
+            "note": f"Ogden-Clearfield ({ur_month})",
+        }
+        emp_card_nf = {
+            "label": "Total Nonfarm Jobs",
+            "value": f"{nf_val:.1f}k",
+            "delta": f"{'+' if nf_yoy_pct > 0 else ''}{nf_yoy_pct:.1f}% YoY",
+            "trend": "up" if nf_yoy_pct > 0.1 else ("down" if nf_yoy_pct < -0.1 else "flat"),
+            "note": f"BLS CES ({nf_month})",
+        }
+        emp_headline = ed_emp.get(
             "headline",
             f"Ogden-Clearfield Unemployment at {ur_val:.1f}% as Metro Payrolls Reach {nf_val:.1f}k",
-        ),
-        "paragraphs": ed_emp.get(
+        )
+        emp_paragraphs = ed_emp.get(
             "paragraphs",
             [
                 (
@@ -694,29 +765,121 @@ def main():
                     "in winter ski resorts, summer recreation, hospitality, and residential construction."
                 ),
             ],
-        ),
-        "highlights": [
-            {"label": "Metro Unemployment", "value": f"{ur_val:.1f}% ({ur_month})"},
-            {"label": "Total Nonfarm Jobs", "value": f"{nf_val:.1f}k"},
-            {"label": "Construction & Mining", "value": f"{const_val:.1f}k" if const_val else "—"},
-            {"label": "Public-Sector Jobs", "value": f"{govt_val:.1f}k" if govt_val else "—"},
-            {"label": "Leisure & Hospitality", "value": ed_emp.get("leisure_hospitality", "Pending release")},
-        ],
-        "chart": {
+        )
+        emp_hl_ur = {"label": "Metro Unemployment", "value": f"{ur_val:.1f}% ({ur_month})"}
+        emp_hl_nf = {"label": "Total Nonfarm Jobs", "value": f"{nf_val:.1f}k"}
+        emp_chart1 = {
             "title": "Ogden-Clearfield Unemployment Rate (12-Mo)",
             "series": [{"date": d, "value": v} for d, v in ur_rows[-12:]],
             "color": "#3b5fc0",
             "format": "pct",
             "source": {"label": "FRED / BLS (OGDE249UR)", "url": "https://fred.stlouisfed.org/series/OGDE249UR"},
-        },
-        "chart2": {
+        }
+        emp_chart2 = {
             "title": "Total Nonfarm Employment in Thousands (12-Mo)",
             "series": [{"date": d, "value": v} for d, v in nf_rows[-12:]],
             "color": "#2e7d32",
             "format": "k",
             "source": {"label": "FRED / BLS (OGDE249NA)", "url": "https://fred.stlouisfed.org/series/OGDE249NA"},
-        },
+        }
+        emp_core_ok = True
+    except Exception as exc:
+        print(f"  Warning: Employment core fetch failed ({exc}); carrying forward prior data.", flush=True)
+        degraded_feeds.append("employment_core")
+        if prev_emp:
+            emp_card_ur = get_prev_card(prev_emp, index=0, label_contains="unemployment") or {"label": "MSA Unemployment Rate", "value": "—", "delta": "Unavailable", "trend": "flat", "note": "Ogden-Clearfield"}
+            emp_card_nf = get_prev_card(prev_emp, index=1, label_contains="nonfarm") or {"label": "Total Nonfarm Jobs", "value": "—", "delta": "Unavailable", "trend": "flat", "note": "BLS CES"}
+            emp_headline = ed_emp.get("headline", prev_emp.get("headline", ""))
+            emp_paragraphs = ed_emp.get("paragraphs", prev_emp.get("paragraphs", []))
+            emp_hl_ur = get_prev_highlight(prev_emp, "unemployment") or {"label": "Metro Unemployment", "value": "—"}
+            emp_hl_nf = get_prev_highlight(prev_emp, "nonfarm") or {"label": "Total Nonfarm Jobs", "value": "—"}
+            emp_chart1 = get_prev_chart(prev_emp, "chart")
+            emp_chart2 = get_prev_chart(prev_emp, "chart2")
+        else:
+            emp_card_ur, emp_card_nf, emp_headline, emp_paragraphs = None, None, "", []
+            emp_hl_ur, emp_hl_nf, emp_chart1, emp_chart2 = None, None, None, None
+
+    # Abort loudly if both core feeds failed (total network/API outage) so GitHub alerts & retries
+    if not re_core_ok and not emp_core_ok:
+        raise RuntimeError("Both Realtor.com and FRED core feeds failed; aborting without overwriting ovn-economy.json.")
+    if not re_core_ok and not prev_re:
+        raise RuntimeError("Real estate core feed failed with no prior data to fall back to.")
+    if not emp_core_ok and not prev_emp:
+        raise RuntimeError("Employment core feed failed with no prior data to fall back to.")
+
+    try:
+        const_rows = fetch_fred_series("OGDE249NRMN")
+        if not const_rows:
+            raise RuntimeError("Empty OGDE249NRMN series.")
+        _, const_val = const_rows[-1]
+        c_base = const_rows[-13][1] if len(const_rows) >= 13 else const_val
+        c_yoy = (const_val - c_base) / c_base * 100
+        emp_card_const = {
+            "label": "Construction & Mining",
+            "value": f"{const_val:.1f}k",
+            "delta": f"{'+' if c_yoy > 0 else ''}{c_yoy:.1f}% YoY",
+            "trend": "up" if c_yoy > 0.1 else ("down" if c_yoy < -0.1 else "flat"),
+            "note": "Metro trade & build sector",
+        }
+        emp_hl_const = {"label": "Construction & Mining", "value": f"{const_val:.1f}k"}
+    except Exception as exc:
+        print(f"  Warning: Construction sector fetch failed ({exc}); carrying forward prior data.", flush=True)
+        degraded_feeds.append("fred_construction")
+        emp_card_const = get_prev_card(prev_emp, index=2, label_contains="construction") or {
+            "label": "Construction & Mining",
+            "value": "—",
+            "delta": "Data unavailable",
+            "trend": "flat",
+            "note": "Metro trade & build sector",
+        }
+        emp_hl_const = get_prev_highlight(prev_emp, "construction") or {"label": "Construction & Mining", "value": "—"}
+
+    try:
+        govt_rows = fetch_fred_series("OGDE249GOVT")
+        if not govt_rows:
+            raise RuntimeError("Empty OGDE249GOVT series.")
+        _, govt_val = govt_rows[-1]
+        g_base = govt_rows[-13][1] if len(govt_rows) >= 13 else govt_val
+        g_yoy = (govt_val - g_base) / g_base * 100
+        emp_card_govt = {
+            "label": "Government Sector",
+            "value": f"{govt_val:.1f}k",
+            "delta": f"{'+' if g_yoy > 0 else ''}{g_yoy:.1f}% YoY",
+            "trend": "up" if g_yoy > 0.1 else ("down" if g_yoy < -0.1 else "flat"),
+            "note": "Federal, state & local",
+        }
+        emp_hl_govt = {"label": "Public-Sector Jobs", "value": f"{govt_val:.1f}k"}
+    except Exception as exc:
+        print(f"  Warning: Government sector fetch failed ({exc}); carrying forward prior data.", flush=True)
+        degraded_feeds.append("fred_government")
+        emp_card_govt = get_prev_card(prev_emp, index=3, label_contains="government") or {
+            "label": "Government Sector",
+            "value": "—",
+            "delta": "Data unavailable",
+            "trend": "flat",
+            "note": "Federal, state & local",
+        }
+        emp_hl_govt = get_prev_highlight(prev_emp, "public-sector") or {"label": "Public-Sector Jobs", "value": "—"}
+
+    tab_employment = {
+        "sources": [
+            {"label": "U.S. Bureau of Labor Statistics (FRED Ogden-Clearfield MSA)", "url": "https://fred.stlouisfed.org/series/OGDE249UR"},
+        ],
+        "cards": [emp_card_ur, emp_card_nf, emp_card_const, emp_card_govt],
+        "headline": emp_headline,
+        "paragraphs": emp_paragraphs,
+        "highlights": [
+            emp_hl_ur,
+            emp_hl_nf,
+            emp_hl_const,
+            emp_hl_govt,
+            {"label": "Leisure & Hospitality", "value": ed_emp.get("leisure_hospitality", "Pending release")},
+        ],
     }
+    if emp_chart1:
+        tab_employment["chart"] = emp_chart1
+    if emp_chart2:
+        tab_employment["chart2"] = emp_chart2
 
     # =========================================================================
     # TAB 3: LICENSING (OGDEN VALLEY CITY MUNICIPAL RECORDS)
@@ -859,12 +1022,17 @@ def main():
     # =========================================================================
     # TAB 5: CANYON & PASS TRAFFIC COUNTS (UDOT LIVE AADT)
     # =========================================================================
+    prev_traf = prev_tabs.get("traffic", {})
     ed_traf = ed.get("traffic", {})
     udot_corridors = {}
     try:
         udot_corridors = fetch_udot_aadt()
     except Exception as exc:
-        print(f"  Warning: UDOT live AADT fetch failed ({exc}); using fallback values.", flush=True)
+        print(f"  Warning: UDOT live AADT fetch failed ({exc}); carrying forward prior traffic data.", flush=True)
+
+    missing_routes = [r for r in ("39", "167", "158", "226") if r not in udot_corridors]
+    if missing_routes:
+        degraded_feeds.append("udot_aadt")
 
     def corridor_card(rt_num, label, default_note, ed_val_key, ed_delta_key, ed_trend_key):
         live = udot_corridors.get(rt_num)
@@ -876,6 +1044,9 @@ def main():
                 "trend": live["trend"],
                 "note": live["mp_note"],
             }
+        prev_c = get_prev_card(prev_traf, label_contains=f"SR-{rt_num}")
+        if prev_c:
+            return prev_c
         return {
             "label": label,
             "value": ed_traf.get(ed_val_key, "—"),
@@ -883,6 +1054,18 @@ def main():
             "trend": ed_traf.get(ed_trend_key, "flat"),
             "note": default_note,
         }
+
+    def corridor_highlight(rt_num, label, ed_val_key):
+        live = udot_corridors.get(rt_num)
+        if live:
+            return {
+                "label": f"{label} ({live['latest_year']})",
+                "value": f"{live['aadt']:,} ({live['delta']})",
+            }
+        prev_h = get_prev_highlight(prev_traf, f"SR-{rt_num}")
+        if prev_h:
+            return prev_h
+        return {"label": label, "value": ed_traf.get(ed_val_key, "—")}
 
     sr39 = udot_corridors.get("39")
     sr167 = udot_corridors.get("167")
@@ -925,19 +1108,30 @@ def main():
             ),
             " ".join(p2_parts),
         ]
+        combined_hl = {"label": "Combined Gateway Flow", "value": f"{combined_gateway:,} / day"}
     else:
-        default_traf_headline = "Canyon & Mountain Pass Traffic Volumes (SR-39, SR-167, SR-158 & SR-226)"
-        default_traf_paragraphs = [
-            (
-                "UDOT continuous count stations and Annual Average Daily Traffic (AADT) datasets measure "
-                "vehicle inflow across Ogden Valley's four primary corridors: Ogden Canyon (SR-39), "
-                "Trappers Loop (SR-167), Powder Mountain Road (SR-158), and Snowbasin Road (SR-226)."
-            ),
-            (
-                "Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, "
-                "concentrating non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
-            ),
-        ]
+        default_traf_headline = prev_traf.get(
+            "headline",
+            "Canyon & Mountain Pass Traffic Volumes (SR-39, SR-167, SR-158 & SR-226)",
+        )
+        default_traf_paragraphs = prev_traf.get(
+            "paragraphs",
+            [
+                (
+                    "UDOT continuous count stations and Annual Average Daily Traffic (AADT) datasets measure "
+                    "vehicle inflow across Ogden Valley's four primary corridors: Ogden Canyon (SR-39), "
+                    "Trappers Loop (SR-167), Powder Mountain Road (SR-158), and Snowbasin Road (SR-226)."
+                ),
+                (
+                    "Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, "
+                    "concentrating non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+                ),
+            ],
+        )
+        combined_hl = get_prev_highlight(prev_traf, "combined gateway") or {
+            "label": "Combined Gateway Flow",
+            "value": "—",
+        }
 
     tab_traffic = {
         "sources": [
@@ -955,26 +1149,11 @@ def main():
         "headline": ed_traf.get("headline", default_traf_headline),
         "paragraphs": ed_traf.get("paragraphs", default_traf_paragraphs),
         "highlights": [
-            {
-                "label": f"SR-39 Ogden Canyon ({sr39['latest_year']})" if sr39 else "SR-39 Ogden Canyon",
-                "value": f"{sr39['aadt']:,} ({sr39['delta']})" if sr39 else ed_traf.get("sr39_aadt", "—"),
-            },
-            {
-                "label": f"SR-167 Trappers Loop ({sr167['latest_year']})" if sr167 else "SR-167 Trappers Loop",
-                "value": f"{sr167['aadt']:,} ({sr167['delta']})" if sr167 else ed_traf.get("sr167_aadt", "—"),
-            },
-            {
-                "label": f"SR-158 Powder Mtn Rd ({sr158['latest_year']})" if sr158 else "SR-158 Powder Mtn Rd",
-                "value": f"{sr158['aadt']:,} ({sr158['delta']})" if sr158 else ed_traf.get("sr158_aadt", "—"),
-            },
-            {
-                "label": f"SR-226 Snowbasin Rd ({sr226['latest_year']})" if sr226 else "SR-226 Snowbasin Rd",
-                "value": f"{sr226['aadt']:,} ({sr226['delta']})" if sr226 else ed_traf.get("sr226_aadt", "—"),
-            },
-            {
-                "label": "Combined Gateway Flow",
-                "value": f"{(sr39['aadt'] + sr167['aadt']):,} / day" if (sr39 and sr167) else "—",
-            },
+            corridor_highlight("39",  "SR-39 Ogden Canyon",   "sr39_aadt"),
+            corridor_highlight("167", "SR-167 Trappers Loop", "sr167_aadt"),
+            corridor_highlight("158", "SR-158 Powder Mtn Rd", "sr158_aadt"),
+            corridor_highlight("226", "SR-226 Snowbasin Rd",  "sr226_aadt"),
+            combined_hl,
         ],
     }
 
@@ -989,6 +1168,9 @@ def main():
                 "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
             },
         }
+    elif get_prev_chart(prev_traf, "chart"):
+        tab_traffic["chart"] = get_prev_chart(prev_traf, "chart")
+
     if sr167 and len(sr167["series_10yr"]) >= 2:
         tab_traffic["chart2"] = {
             "title": "SR-167 Trappers Loop Daily Traffic (10-Yr AADT)",
@@ -1000,46 +1182,63 @@ def main():
                 "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
             },
         }
+    elif get_prev_chart(prev_traf, "chart2"):
+        tab_traffic["chart2"] = get_prev_chart(prev_traf, "chart2")
 
     # =========================================================================
     # TAB 6: SNOWPACK, PINEVIEW RESERVOIR & UTAH WATER RESOURCES / WATER RIGHTS
     # =========================================================================
+    prev_water = prev_tabs.get("water", {})
+    ed_water = ed.get("water", {})
+
+    ben_ok = False
     ben_swe, ben_med, ben_pct, ben_depth = 0.0, 0.0, 0.0, 0.0
     ben_history = []
     try:
         ben_rows = fetch_nrcs_station("332:UT:SNTL", "WTEQ::value,WTEQ::median_1991,SNWD::value")
         if ben_rows:
             last = ben_rows[-1]
-            ben_swe = safe_float(last.get("Snow Water Equivalent (in) Start of Day Values"), 0.0)
-            ben_med = safe_float(last.get("Snow Water Equivalent (in) Median (1991-2020)"), 0.0)
-            ben_depth = safe_float(last.get("Snow Depth (in) Start of Day Values"), 0.0)
-            ben_pct = (ben_swe / ben_med * 100) if ben_med else 0.0
+            swe_val = safe_float(last.get("Snow Water Equivalent (in) Start of Day Values"))
+            med_val = safe_float(last.get("Snow Water Equivalent (in) Median (1991-2020)"), 0.0)
+            depth_val = safe_float(last.get("Snow Depth (in) Start of Day Values"), 0.0)
             for r in ben_rows[-365:]:
                 v = safe_float(r.get("Snow Water Equivalent (in) Start of Day Values"))
                 if v is not None:
                     ben_history.append({"date": r["Date"], "value": v})
+            if swe_val is not None and ben_history:
+                ben_swe, ben_med, ben_depth = swe_val, med_val, depth_val
+                ben_pct = (ben_swe / ben_med * 100) if ben_med else 0.0
+                ben_ok = True
     except Exception as exc:
-        print(f"  Warning: Ben Lomond SNOTEL fetch failed: {exc}", flush=True)
+        print(f"  Warning: Ben Lomond SNOTEL fetch failed ({exc}); carrying forward prior data.", flush=True)
+    if not ben_ok:
+        degraded_feeds.append("nrcs_ben_lomond")
 
+    mc_ok = False
     mc_swe, mc_med, mc_pct, mc_depth = 0.0, 0.0, 0.0, 0.0
     mc_history = []
     try:
         mc_rows = fetch_nrcs_station("634:UT:SNTL", "WTEQ::value,WTEQ::median_1991,SNWD::value")
         if mc_rows:
             last = mc_rows[-1]
-            mc_swe = safe_float(last.get("Snow Water Equivalent (in) Start of Day Values"), 0.0)
-            mc_med = safe_float(last.get("Snow Water Equivalent (in) Median (1991-2020)"), 0.0)
-            mc_depth = safe_float(last.get("Snow Depth (in) Start of Day Values"), 0.0)
-            mc_pct = (mc_swe / mc_med * 100) if mc_med else 0.0
+            swe_val = safe_float(last.get("Snow Water Equivalent (in) Start of Day Values"))
+            med_val = safe_float(last.get("Snow Water Equivalent (in) Median (1991-2020)"), 0.0)
+            depth_val = safe_float(last.get("Snow Depth (in) Start of Day Values"), 0.0)
             for r in mc_rows[-365:]:
                 v = safe_float(r.get("Snow Water Equivalent (in) Start of Day Values"))
                 if v is not None:
                     mc_history.append({"date": r["Date"], "value": v})
+            if swe_val is not None and mc_history:
+                mc_swe, mc_med, mc_depth = swe_val, med_val, depth_val
+                mc_pct = (mc_swe / mc_med * 100) if mc_med else 0.0
+                mc_ok = True
     except Exception as exc:
-        print(f"  Warning: Monte Cristo SNOTEL fetch failed: {exc}", flush=True)
+        print(f"  Warning: Monte Cristo SNOTEL fetch failed ({exc}); carrying forward prior data.", flush=True)
+    if not mc_ok:
+        degraded_feeds.append("nrcs_monte_cristo")
 
-    pv_storage_af = 0.0
-    pv_pct_cap = 0.0
+    pv_ok = False
+    pv_storage_af, pv_pct_cap = 0.0, 0.0
     pv_history = []
     try:
         pv_rows = fetch_nrcs_station("10139000:UT:BOR", "RESC::value")
@@ -1053,114 +1252,240 @@ def main():
             if pv_history:
                 pv_storage_af = pv_history[-1]["value"]
                 pv_pct_cap = (pv_storage_af / PINEVIEW_CAPACITY_AF) * 100
+                pv_ok = True
     except Exception as exc:
-        print(f"  Warning: Pineview BOR/NRCS storage fetch failed: {exc}", flush=True)
+        print(f"  Warning: Pineview BOR/NRCS storage fetch failed ({exc}); carrying forward prior data.", flush=True)
+    if not pv_ok:
+        degraded_feeds.append("usbr_pineview")
 
+    sf_ok = False
     sf_ogden_cfs = 0.0
     try:
         usgs_map = fetch_usgs_daily("10137500")
         sf_pts = usgs_map.get("10137500:00060", [])
         if sf_pts:
             _, sf_ogden_cfs = sf_pts[-1]
+            sf_ok = True
     except Exception as exc:
-        print(f"  Warning: USGS SF Ogden River fetch failed: {exc}", flush=True)
+        print(f"  Warning: USGS SF Ogden River fetch failed ({exc}); carrying forward prior data.", flush=True)
+    if not sf_ok:
+        degraded_feeds.append("usgs_sf_ogden")
 
-    ed_water = ed.get("water", {})
+    pv_card = (
+        {
+            "label": "Pineview Storage",
+            "value": f"{int(pv_storage_af):,} AF",
+            "delta": f"{pv_pct_cap:.1f}% of capacity",
+            "trend": "up" if pv_pct_cap >= 65 else ("down" if pv_pct_cap < 40 else "flat"),
+            "note": "USBR / NRCS Station 10139000",
+        }
+        if pv_ok
+        else (
+            get_prev_card(prev_water, index=0, label_contains="pineview")
+            or {
+                "label": "Pineview Storage",
+                "value": ed_water.get("pineview_af", "—"),
+                "delta": "110,150 AF full",
+                "trend": "flat",
+                "note": "USBR / NRCS Station 10139000",
+            }
+        )
+    )
+
+    ben_card = (
+        {
+            "label": "Ben Lomond SWE",
+            "value": f'{ben_swe:.1f}"',
+            "delta": f"{ben_pct:.0f}% of 1991-2020 med" if ben_med else "7,690 ft SNOTEL",
+            "trend": "up" if ben_pct >= 100 else ("down" if ben_med and ben_pct < 80 else "flat"),
+            "note": f'Snow depth: {int(ben_depth)}"' if ben_depth else "NRCS SNOTEL #332",
+        }
+        if ben_ok
+        else (
+            get_prev_card(prev_water, index=1, label_contains="ben lomond")
+            or {
+                "label": "Ben Lomond SWE",
+                "value": "—",
+                "delta": "7,690 ft SNOTEL",
+                "trend": "flat",
+                "note": "NRCS SNOTEL #332",
+            }
+        )
+    )
+
+    mc_card = (
+        {
+            "label": "Monte Cristo SWE",
+            "value": f'{mc_swe:.1f}"',
+            "delta": f"{mc_pct:.0f}% of 1991-2020 med" if mc_med else "8,930 ft SNOTEL",
+            "trend": "up" if mc_pct >= 100 else ("down" if mc_med and mc_pct < 80 else "flat"),
+            "note": f'Snow depth: {int(mc_depth)}"' if mc_depth else "NRCS SNOTEL #634",
+        }
+        if mc_ok
+        else (
+            get_prev_card(prev_water, index=2, label_contains="monte cristo")
+            or {
+                "label": "Monte Cristo SWE",
+                "value": "—",
+                "delta": "8,930 ft SNOTEL",
+                "trend": "flat",
+                "note": "NRCS SNOTEL #634",
+            }
+        )
+    )
+
+    sf_card = (
+        {
+            "label": "S. Fork Ogden River",
+            "value": f"{sf_ogden_cfs:.1f} cfs",
+            "delta": "Near Huntsville",
+            "trend": "flat",
+            "note": "USGS Gauge 10137500",
+        }
+        if sf_ok
+        else (
+            get_prev_card(prev_water, index=3, label_contains="ogden river")
+            or {
+                "label": "S. Fork Ogden River",
+                "value": "—",
+                "delta": "Near Huntsville",
+                "trend": "flat",
+                "note": "USGS Gauge 10137500",
+            }
+        )
+    )
+
+    if ben_ok and mc_ok and pv_ok and sf_ok:
+        default_water_paragraphs = [
+            (
+                f"Ben Lomond Peak SNOTEL (7,690 ft) currently holds {ben_swe:.1f} inches of snow water "
+                f"equivalent ({ben_pct:.0f}% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) "
+                f"stands at {mc_swe:.1f} inches ({mc_pct:.0f}% of median)—key benchmarks tracked by the "
+                f"Utah Division of Water Resources for Weber Basin runoff forecasts."
+            ),
+            (
+                f"Pineview Reservoir holds {int(pv_storage_af):,} acre-feet ({pv_pct_cap:.1f}% of its "
+                f"110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near "
+                f"Huntsville ({sf_ogden_cfs:.1f} cfs). Under Utah Division of Water Rights Ogden River "
+                f"Distribution System accounting, natural flow and storage releases are apportioned "
+                f"between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
+            ),
+        ]
+    else:
+        default_water_paragraphs = prev_water.get(
+            "paragraphs",
+            [
+                (
+                    "Ben Lomond Peak SNOTEL (7,690 ft) and Monte Cristo SNOTEL (8,930 ft) track mountain "
+                    "snow water equivalent across the upper Ogden River watershed for Weber Basin runoff forecasts."
+                ),
+                (
+                    "Pineview Reservoir (110,150 AF conservation pool) and South Fork Ogden River streamflows "
+                    "near Huntsville are monitored alongside Utah Division of Water Rights distribution accounting."
+                ),
+            ],
+        )
+
     tab_water = {
         "sources": [
             {"label": "NRCS SNOTEL (#332 & #634)", "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332"},
             {"label": "USBR / Utah Div. of Water Resources", "url": "https://water.utah.gov/reservoirlevels/"},
             {"label": "USGS / Utah Div. of Water Rights", "url": "https://waterrights.utah.gov/"},
         ],
-        "cards": [
-            {
-                "label": "Pineview Storage",
-                "value": f"{int(pv_storage_af):,} AF" if pv_storage_af else ed_water.get("pineview_af", "—"),
-                "delta": f"{pv_pct_cap:.1f}% of capacity" if pv_storage_af else "110,150 AF full",
-                "trend": "up" if pv_pct_cap >= 65 else ("down" if pv_pct_cap and pv_pct_cap < 40 else "flat"),
-                "note": "USBR / NRCS Station 10139000",
-            },
-            {
-                "label": "Ben Lomond SWE",
-                "value": f'{ben_swe:.1f}"' if ben_swe else "—",
-                "delta": f"{ben_pct:.0f}% of 1991-2020 med" if ben_med else "7,690 ft SNOTEL",
-                "trend": "up" if ben_pct >= 100 else ("down" if ben_pct and ben_pct < 80 else "flat"),
-                "note": f'Snow depth: {int(ben_depth)}"' if ben_depth else "NRCS SNOTEL #332",
-            },
-            {
-                "label": "Monte Cristo SWE",
-                "value": f'{mc_swe:.1f}"' if mc_swe else "—",
-                "delta": f"{mc_pct:.0f}% of 1991-2020 med" if mc_med else "8,930 ft SNOTEL",
-                "trend": "up" if mc_pct >= 100 else ("down" if mc_pct and mc_pct < 80 else "flat"),
-                "note": f'Snow depth: {int(mc_depth)}"' if mc_depth else "NRCS SNOTEL #634",
-            },
-            {
-                "label": "S. Fork Ogden River",
-                "value": f"{sf_ogden_cfs:.1f} cfs" if sf_ogden_cfs else "—",
-                "delta": "Near Huntsville",
-                "trend": "flat",
-                "note": "USGS Gauge 10137500",
-            },
-        ],
+        "cards": [pv_card, ben_card, mc_card, sf_card],
         "headline": ed_water.get(
             "headline",
             "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting",
         ),
-        "paragraphs": ed_water.get(
-            "paragraphs",
-            [
-                (
-                    f"Ben Lomond Peak SNOTEL (7,690 ft) currently holds {ben_swe:.1f} inches of snow water "
-                    f"equivalent ({ben_pct:.0f}% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) "
-                    f"stands at {mc_swe:.1f} inches ({mc_pct:.0f}% of median)—key benchmarks tracked by the "
-                    f"Utah Division of Water Resources for Weber Basin runoff forecasts."
-                ),
-                (
-                    f"Pineview Reservoir holds {int(pv_storage_af):,} acre-feet ({pv_pct_cap:.1f}% of its "
-                    f"110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near "
-                    f"Huntsville ({sf_ogden_cfs:.1f} cfs). Under Utah Division of Water Rights Ogden River "
-                    f"Distribution System accounting, natural flow and storage releases are apportioned "
-                    f"between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
-                ),
-            ],
-        ),
+        "paragraphs": ed_water.get("paragraphs", default_water_paragraphs),
         "highlights": [
             {"label": "Pineview Full Pool Capacity", "value": "110,150 AF"},
-            {"label": "Current Pineview Storage", "value": f"{int(pv_storage_af):,} AF ({pv_pct_cap:.1f}%)" if pv_storage_af else "—"},
-            {"label": "Ben Lomond Peak SWE", "value": f'{ben_swe:.1f}" ({ben_pct:.0f}% med)' if ben_swe else "—"},
-            {"label": "Monte Cristo SWE", "value": f'{mc_swe:.1f}" ({mc_pct:.0f}% med)' if mc_swe else "—"},
+            (
+                {"label": "Current Pineview Storage", "value": f"{int(pv_storage_af):,} AF ({pv_pct_cap:.1f}%)"}
+                if pv_ok
+                else (get_prev_highlight(prev_water, "current pineview") or {"label": "Current Pineview Storage", "value": "—"})
+            ),
+            (
+                {"label": "Ben Lomond Peak SWE", "value": f'{ben_swe:.1f}" ({ben_pct:.0f}% med)'}
+                if ben_ok
+                else (get_prev_highlight(prev_water, "ben lomond") or {"label": "Ben Lomond Peak SWE", "value": "—"})
+            ),
+            (
+                {"label": "Monte Cristo SWE", "value": f'{mc_swe:.1f}" ({mc_pct:.0f}% med)'}
+                if mc_ok
+                else (get_prev_highlight(prev_water, "monte cristo") or {"label": "Monte Cristo SWE", "value": "—"})
+            ),
             {"label": "Div. Water Resources Outlook", "value": ed_water.get("dwre_outlook", "Weber Basin Supply Report")},
             {"label": "Div. Water Rights Accounting", "value": ed_water.get("dwri_accounting", "Ogden River Distribution System")},
         ],
-        "chart": {
+    }
+
+    if ben_ok:
+        tab_water["chart"] = {
             "title": "Ben Lomond Peak Snow Water Equivalent (12-Mo Daily, Inches)",
             "series": ben_history,
             "color": "#3b5fc0",
             "format": "in",
             "source": {"label": "NRCS SNOTEL (Ben Lomond Peak #332)", "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332"},
-        },
-        "chart2": {
+        }
+    elif get_prev_chart(prev_water, "chart"):
+        tab_water["chart"] = get_prev_chart(prev_water, "chart")
+
+    if mc_ok:
+        tab_water["chart2"] = {
             "title": "Monte Cristo Snow Water Equivalent (12-Mo Daily, Inches)",
             "series": mc_history,
             "color": "#2e7d32",
             "format": "in",
             "source": {"label": "NRCS SNOTEL (Monte Cristo #634)", "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=634"},
-        },
-        "chart3": {
+        }
+    elif get_prev_chart(prev_water, "chart2"):
+        tab_water["chart2"] = get_prev_chart(prev_water, "chart2")
+
+    if pv_ok:
+        tab_water["chart3"] = {
             "title": "Pineview Reservoir Storage (12-Mo Daily, Acre-Feet)",
             "series": pv_history,
             "color": "#6d3ea8",
             "format": "af",
             "source": {"label": "USBR / NRCS (Pineview Reservoir 10139000)", "url": "https://water.utah.gov/reservoirlevels/"},
-        },
-    }
+        }
+    elif get_prev_chart(prev_water, "chart3"):
+        tab_water["chart3"] = get_prev_chart(prev_water, "chart3")
 
     # =========================================================================
     # ASSEMBLE COMPLETE MULTI-TAB PAYLOAD
     # =========================================================================
+    if ed.get("takeaway"):
+        takeaway_text = ed["takeaway"]
+    elif re_core_ok and emp_core_ok and pv_ok:
+        takeaway_text = (
+            f"ZIP {TARGET_ZIP} active inventory sits at {active_cnt:,} listings ({dom} median days on market) "
+            f"while regional unemployment holds at {ur_val:.1f}% and Pineview Reservoir stands at {pv_pct_cap:.1f}% capacity."
+        )
+    elif prev_data.get("takeaway"):
+        takeaway_text = prev_data["takeaway"]
+    else:
+        takeaway_text = (
+            "Ogden Valley's local economy reflects seasonal shifts in residential inventory, regional metro "
+            "employment, canyon traffic volumes, and Weber Basin water supply."
+        )
+
+    prev_meta = prev_data.get("_meta", {})
+    last_full_success_utc = (
+        now_utc.isoformat()
+        if not degraded_feeds
+        else prev_meta.get("last_full_success_utc", "")
+    )
+
     payload = {
         "updated": now_str,
         "subtitle": ed.get("subtitle", "Ogden Valley City & Weber Basin Economic Indicators"),
+        "_meta": {
+            "last_run_utc": now_utc.isoformat(),
+            "last_full_success_utc": last_full_success_utc,
+            "degraded_feeds": degraded_feeds,
+        },
         "tabs": {
             "real_estate": tab_real_estate,
             "employment": tab_employment,
@@ -1169,13 +1494,7 @@ def main():
             "traffic": tab_traffic,
             "water": tab_water,
         },
-        "takeaway": ed.get(
-            "takeaway",
-            (
-                f"ZIP {TARGET_ZIP} active inventory sits at {active_cnt:,} listings ({dom} median days on market) "
-                f"while regional unemployment holds at {ur_val:.1f}% and Pineview Reservoir stands at {pv_pct_cap:.1f}% capacity."
-            ),
-        ),
+        "takeaway": takeaway_text,
         "sources": (
             "Sources: Realtor.com Economic Research (ZIP 84310), Federal Reserve Bank of St. Louis (FRED / BLS "
             "Ogden-Clearfield MSA & U.S. Census Building Permits), Ogden Valley City Municipal Records, "
@@ -1188,7 +1507,13 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"Updated {OUTPUT_FILE} successfully with all 6 tabs.", flush=True)
+    if degraded_feeds:
+        print(
+            f"Updated {OUTPUT_FILE} with carried-forward fallback data for: {', '.join(degraded_feeds)}.",
+            flush=True,
+        )
+    else:
+        print(f"Updated {OUTPUT_FILE} cleanly across all 6 tabs.", flush=True)
 
 
 if __name__ == "__main__":
