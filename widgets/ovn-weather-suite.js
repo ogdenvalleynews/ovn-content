@@ -8,10 +8,6 @@
     const container = document.getElementById("ovn-full-weather-container");
     if (!container) return;
 
-    // Optional free EPA AirNow API key (https://docs.airnowapi.org/account/request/)
-    // Leave blank ("") to use the automatic Open-Meteo US AQI forecast fallback with no API key required.
-    const AIRNOW_API_KEY = "";
-
     // Prevent duplicate style injection
     if (!document.getElementById("ovn-weather-suite-styles")) {
       const style = document.createElement("style");
@@ -268,6 +264,13 @@
           padding: 7px 10px;
           font-size: 12px;
           color: #334155;
+          line-height: 1.45;
+        }
+
+        .ovn-aqi-advisory--action {
+          background: #fffbeb;
+          border-color: #fcd34d;
+          color: #78350f;
         }
 
         /* Discussion Box Styling (Blue Border) */
@@ -982,42 +985,7 @@
       return "aqi-c-flat";
     }
 
-    // 1. Current Readings from OVN Air Quality JSON (Utah DEQ Harrisville)
-    fetch(`${OVN_AIR_DATA_URL}?v=${Math.floor(Date.now() / 300000)}`)
-      .then(res => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then(airJson => {
-        const tab = airJson && airJson.tab;
-        const cards = (tab && tab.cards) || [];
-        const currentGrid = document.getElementById("ovn-aqi-current-grid");
-        if (!cards.length) throw new Error("No AQI cards");
-
-        if (airJson.updated) {
-          document.getElementById("ovn-aqi-subtitle").textContent =
-            `Harrisville Compliance Monitor (Utah DEQ) • Observed ${airJson.updated}`;
-        }
-
-        currentGrid.innerHTML = cards.map(c => {
-          const cls = mapTrendClass(c.trend);
-          return `
-            <div class="ovn-aqi-card">
-              <div class="ovn-aqi-card-label">${c.label}</div>
-              <div class="ovn-aqi-card-val ${cls}">${c.value}</div>
-              <div class="ovn-aqi-card-badge ${cls}">${c.delta}</div>
-              <div class="ovn-aqi-card-note">${c.note}</div>
-            </div>
-          `;
-        }).join("");
-      })
-      .catch(() => {
-        document.getElementById("ovn-aqi-current-grid").innerHTML =
-          `<div class="ovn-telemetry-loading">Current Harrisville AQI readings temporarily unavailable.</div>`;
-      });
-
-    // 2. Multi-Day AQI Forecast (EPA AirNow API if key provided, else Open-Meteo US AQI Forecast)
-    function renderAqiForecastDays(days, advisoryText, sourceHtml) {
+    function renderAqiForecastDays(days, advisoryText, isActionDay, sourceHtml) {
       const fGrid = document.getElementById("ovn-aqi-forecast-grid");
       fGrid.innerHTML = days.slice(0, 3).map(d => {
         const meta = classifyAqi(d.aqi);
@@ -1034,7 +1002,9 @@
 
       if (advisoryText) {
         const advEl = document.getElementById("ovn-aqi-advisory");
-        advEl.innerHTML = `<strong>Air Quality Outlook:</strong> ${advisoryText}`;
+        advEl.classList.toggle("ovn-aqi-advisory--action", Boolean(isActionDay));
+        const label = isActionDay ? "Utah DEQ Action Advisory:" : "Air Quality Outlook:";
+        advEl.innerHTML = `<strong>${label}</strong> ${advisoryText}`;
         advEl.hidden = false;
       }
       if (sourceHtml) {
@@ -1093,6 +1063,7 @@
           renderAqiForecastDays(
             dayList,
             "",
+            false,
             `Source: <a href="https://air.utah.gov/currentconditions.php?id=hv" target="_blank" rel="noopener noreferrer">Utah DEQ (Harrisville)</a> &middot; <a href="https://www.airnow.gov/?zip=84310" target="_blank" rel="noopener noreferrer">EPA AirNow (ZIP 84310)</a> &middot; <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener noreferrer">Open-Meteo AQI Model</a>`
           );
         })
@@ -1102,56 +1073,72 @@
         });
     }
 
-    if (AIRNOW_API_KEY) {
-      const todayIso = new Date().toISOString().slice(0, 10);
-      const airNowUrl =
-        `https://www.airnowapi.org/aq/forecast/zipCode/?format=application/json` +
-        `&zipCode=84310&date=${todayIso}&distance=25&API_KEY=${encodeURIComponent(AIRNOW_API_KEY)}`;
+    // Fetch current readings + cached AirNow/Utah DEQ forecast from ovn-air-quality.json
+    fetch(`${OVN_AIR_DATA_URL}?v=${Math.floor(Date.now() / 300000)}`)
+      .then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(airJson => {
+        const tab = airJson && airJson.tab;
+        const cards = (tab && tab.cards) || [];
+        const currentGrid = document.getElementById("ovn-aqi-current-grid");
+        if (!cards.length) throw new Error("No AQI cards");
 
-      fetch(airNowUrl)
-        .then(res => {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(rows => {
-          if (!Array.isArray(rows) || !rows.length) throw new Error("Empty AirNow forecast");
-          const byDate = {};
-          let discussion = "";
-          rows.forEach(r => {
-            const dKey = (r.DateForecast || "").trim();
-            if (!dKey) return;
-            if (!discussion && r.Discussion) discussion = r.Discussion.trim();
-            const val = Number(r.AQI);
-            if (!byDate[dKey] || (!isNaN(val) && val > (byDate[dKey].aqi || -1))) {
-              byDate[dKey] = {
-                dateKey: dKey,
-                aqi: isNaN(val) ? null : val,
-                category: r.Category && r.Category.Name,
-                note: r.ParameterName ? `Primary: ${r.ParameterName}` : ""
-              };
-            }
-          });
+        if (airJson.updated) {
+          document.getElementById("ovn-aqi-subtitle").textContent =
+            `Harrisville Compliance Monitor (Utah DEQ) • Observed ${airJson.updated}`;
+        }
 
-          const dayList = Object.values(byDate).slice(0, 3).map((d, idx) => {
-            const [y, m, dayNum] = d.dateKey.split("-").map(Number);
+        currentGrid.innerHTML = cards.map(c => {
+          const cls = mapTrendClass(c.trend);
+          return `
+            <div class="ovn-aqi-card">
+              <div class="ovn-aqi-card-label">${c.label}</div>
+              <div class="ovn-aqi-card-val ${cls}">${c.value}</div>
+              <div class="ovn-aqi-card-badge ${cls}">${c.delta}</div>
+              <div class="ovn-aqi-card-note">${c.note}</div>
+            </div>
+          `;
+        }).join("");
+
+        // Render official EPA AirNow / Utah DEQ forecast cached in ovn-air-quality.json
+        const fc = airJson && airJson.forecast;
+        if (fc && Array.isArray(fc.days) && fc.days.length) {
+          const dayList = fc.days.slice(0, 3).map((d, idx) => {
+            const [y, m, dayNum] = String(d.date).split("-").map(Number);
             const dt = new Date(y, m - 1, dayNum);
             const dayLabel = idx === 0
               ? "Today"
               : (idx === 1 ? "Tomorrow" : dt.toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric" }));
-            return Object.assign({}, d, { dayLabel });
+            return {
+              dayLabel,
+              aqi: d.aqi,
+              category: d.category,
+              note: d.primary ? `Primary: ${d.primary}` : ""
+            };
           });
 
-          if (!dayList.length) throw new Error("No parsed AirNow days");
+          let outlookText = fc.discussion || "";
+          if (fc.action_day && !outlookText) {
+            outlookText = "Utah DEQ Action Day / Wood-Burning Restriction is in effect for Weber County.";
+          }
+
           renderAqiForecastDays(
             dayList,
-            discussion,
+            outlookText,
+            Boolean(fc.action_day),
             `Source: <a href="https://air.utah.gov/currentconditions.php?id=hv" target="_blank" rel="noopener noreferrer">Utah DEQ (Harrisville)</a> &middot; <a href="https://www.airnow.gov/?zip=84310" target="_blank" rel="noopener noreferrer">EPA AirNow Forecast (ZIP 84310)</a>`
           );
-        })
-        .catch(() => loadOpenMeteoAqiForecast());
-    } else {
-      loadOpenMeteoAqiForecast();
-    }
+        } else {
+          loadOpenMeteoAqiForecast();
+        }
+      })
+      .catch(() => {
+        document.getElementById("ovn-aqi-current-grid").innerHTML =
+          `<div class="ovn-telemetry-loading">Current Harrisville AQI readings temporarily unavailable.</div>`;
+        loadOpenMeteoAqiForecast();
+      });
 
     // ---------------------------------------------------------
     // PART 1 & 2: FETCH LIVE NOAA FORECAST (NARRATIVE + GRID + 24H MODAL)
