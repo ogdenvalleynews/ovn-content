@@ -2,10 +2,8 @@ name: Update OVN Snowpack & Water
 
 on:
   schedule:
-    # 1st run (Primary): Daily at 14:00 UTC (7:00 AM MST / 8:00 AM MDT)
-    - cron: "0 14 * * *"
-    # 2nd run (+1 hour safety-net retry): Daily at 15:00 UTC (8:00 AM MST / 9:00 AM MDT)
-    - cron: "0 15 * * *"
+    # Runs hourly at :05 past the hour (live SNOTEL & USGS; daily USBR Pineview)
+    - cron: "5 * * * *"
   push:
     branches:
       - main
@@ -32,9 +30,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run daily snowpack & reservoir builder
-        env:
-          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
+      - name: Run hourly snowpack & watershed builder
         run: python scripts/update_water.py
 
       - name: Commit and push if changed
@@ -43,7 +39,7 @@ jobs:
           git config user.email "actions@github.com"
           if [ -n "$(git status --porcelain ovn-water.json)" ]; then
             git add ovn-water.json
-            git commit -m "chore: daily automated update to ovn-water.json"
+            git commit -m "chore: hourly automated update to ovn-water.json"
             git pull --rebase origin main
             git push
           else
