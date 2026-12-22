@@ -1,14 +1,15 @@
 {
-  "updated": "Dec 22, 2026 4:00 AM",
+  "updated": "Dec 22, 2026 6:00 AM",
   "updated_date": "December 22, 2026",
   "station": "Harrisville (hv)",
   "_meta": {
-    "last_success_utc": "2026-12-22T13:06:27.322342+00:00",
+    "last_success_utc": "2026-12-22T14:42:54.736265+00:00",
     "degraded_sensors": [],
     "last_aqi_pm": 12,
-    "last_aqi_o3": 14
+    "last_aqi_o3": 11
   },
   "tab": {
+    "banner": "Current Readings — Live hourly observations at Utah DEQ's Harrisville Station (Observed Dec 22, 2026 6:00 AM • Refreshes every 2 hours)",
     "sources": [
       {
         "label": "Utah Division of Air Quality (Harrisville Station)",
@@ -22,58 +23,58 @@
     "cards": [
       {
         "label": "Weber County US AQI",
-        "value": "14",
+        "value": "12",
         "delta": "Good",
         "trend": "aqi-good",
-        "note": "Primary: Ozone (Dec 22, 2026 4:00 AM)"
+        "note": "Primary: PM2.5 (Dec 22, 2026 6:00 AM)"
       },
       {
         "label": "PM2.5 (24-Hr Avg)",
-        "value": "2.2 µg/m³",
+        "value": "2.1 µg/m³",
         "delta": "Good",
         "trend": "aqi-good",
-        "note": "1-hr reading: 1.4 µg/m³"
+        "note": "1-hr reading: 3.0 µg/m³"
       },
       {
         "label": "Ozone (8-Hr Avg)",
-        "value": "15 ppb",
+        "value": "12 ppb",
         "delta": "Good",
         "trend": "aqi-good",
-        "note": "1-hr reading: 25 ppb"
+        "note": "1-hr reading: 16 ppb"
       },
       {
         "label": "Nitrogen Oxides (NOx)",
-        "value": "0.012 ppm",
+        "value": "0.019 ppm",
         "delta": "Hourly reading",
         "trend": "flat",
         "note": "Harrisville Station (hv)"
       }
     ],
-    "headline": "Weber County Air Quality Rated Good (AQI 14) at Harrisville Monitor",
+    "headline": "Weber County Air Quality Rated Good (AQI 12) at Harrisville Monitor",
     "paragraphs": [
-      "As of Dec 22, 2026 4:00 AM, the Utah Division of Air Quality's Harrisville monitoring station (EPA AIRS 490571003) recorded a 24-hour average fine particulate (PM2.5) concentration of 2.2 µg/m³ and an 8-hour average ozone level of 15 ppb, placing the regional U.S. Air Quality Index at 14 (Good). Air quality is satisfactory.",
+      "As of Dec 22, 2026 6:00 AM, the Utah Division of Air Quality's Harrisville monitoring station (EPA AIRS 490571003) recorded a 24-hour average fine particulate (PM2.5) concentration of 2.1 µg/m³ and an 8-hour average ozone level of 12 ppb, placing the regional U.S. Air Quality Index at 12 (Good). Air quality is satisfactory.",
       "Utah DEQ does not maintain a permanent regulatory air-monitoring station on the Ogden Valley floor; Harrisville is Weber County's official compliance monitor just west of Ogden Canyon. Because Ogden Valley sits roughly 700 feet higher than the Wasatch Front bench, localized wood-smoke trapping or winter temperature inversions can cause Valley-floor conditions to differ from Harrisville readings."
     ],
     "highlights": [
       {
         "label": "Station Observed",
-        "value": "Dec 22, 2026 4:00 AM"
+        "value": "Dec 22, 2026 6:00 AM"
       },
       {
         "label": "Overall US AQI",
-        "value": "14 (Good)"
+        "value": "12 (Good)"
       },
       {
         "label": "PM2.5 (1-Hr / 24-Hr)",
-        "value": "1.4 µg/m³ / 2.2 µg/m³"
+        "value": "3.0 µg/m³ / 2.1 µg/m³"
       },
       {
         "label": "Ozone (8-Hr Avg)",
-        "value": "15 ppb"
+        "value": "12 ppb"
       },
       {
         "label": "NOx (1-Hr)",
-        "value": "0.012 ppm"
+        "value": "0.019 ppm"
       },
       {
         "label": "Monitoring Station",
@@ -81,16 +82,307 @@
       }
     ],
     "chart": {
-      "title": "Weber County PM2.5 Hourly Trend (Last 72 Hours, µg/m³)",
+      "title": "Weber County US AQI Hourly Trend (Last 72 Hours)",
       "series": [
         {
-          "date": "2026-12-19T05:00",
-          "value": 6.5
+          "date": "2026-12-19T07:00",
+          "value": 54
         },
         {
-          "date": "2026-12-19T06:00",
-          "value": 5.3
+          "date": "2026-12-19T08:00",
+          "value": 54
         },
+        {
+          "date": "2026-12-19T09:00",
+          "value": 53
+        },
+        {
+          "date": "2026-12-19T10:00",
+          "value": 52
+        },
+        {
+          "date": "2026-12-19T11:00",
+          "value": 52
+        },
+        {
+          "date": "2026-12-19T12:00",
+          "value": 51
+        },
+        {
+          "date": "2026-12-19T13:00",
+          "value": 51
+        },
+        {
+          "date": "2026-12-19T14:00",
+          "value": 51
+        },
+        {
+          "date": "2026-12-19T15:00",
+          "value": 50
+        },
+        {
+          "date": "2026-12-19T16:00",
+          "value": 49
+        },
+        {
+          "date": "2026-12-19T17:00",
+          "value": 47
+        },
+        {
+          "date": "2026-12-19T18:00",
+          "value": 46
+        },
+        {
+          "date": "2026-12-19T19:00",
+          "value": 46
+        },
+        {
+          "date": "2026-12-19T20:00",
+          "value": 44
+        },
+        {
+          "date": "2026-12-19T21:00",
+          "value": 43
+        },
+        {
+          "date": "2026-12-19T22:00",
+          "value": 41
+        },
+        {
+          "date": "2026-12-19T23:00",
+          "value": 39
+        },
+        {
+          "date": "2026-12-20T00:00",
+          "value": 37
+        },
+        {
+          "date": "2026-12-20T01:00",
+          "value": 36
+        },
+        {
+          "date": "2026-12-20T02:00",
+          "value": 33
+        },
+        {
+          "date": "2026-12-20T03:00",
+          "value": 32
+        },
+        {
+          "date": "2026-12-20T04:00",
+          "value": 30
+        },
+        {
+          "date": "2026-12-20T05:00",
+          "value": 29
+        },
+        {
+          "date": "2026-12-20T06:00",
+          "value": 28
+        },
+        {
+          "date": "2026-12-20T07:00",
+          "value": 28
+        },
+        {
+          "date": "2026-12-20T08:00",
+          "value": 27
+        },
+        {
+          "date": "2026-12-20T09:00",
+          "value": 25
+        },
+        {
+          "date": "2026-12-20T10:00",
+          "value": 24
+        },
+        {
+          "date": "2026-12-20T11:00",
+          "value": 24
+        },
+        {
+          "date": "2026-12-20T12:00",
+          "value": 23
+        },
+        {
+          "date": "2026-12-20T13:00",
+          "value": 23
+        },
+        {
+          "date": "2026-12-20T14:00",
+          "value": 23
+        },
+        {
+          "date": "2026-12-20T15:00",
+          "value": 23
+        },
+        {
+          "date": "2026-12-20T16:00",
+          "value": 23
+        },
+        {
+          "date": "2026-12-20T17:00",
+          "value": 22
+        },
+        {
+          "date": "2026-12-20T18:00",
+          "value": 21
+        },
+        {
+          "date": "2026-12-20T19:00",
+          "value": 21
+        },
+        {
+          "date": "2026-12-20T20:00",
+          "value": 23
+        },
+        {
+          "date": "2026-12-20T21:00",
+          "value": 24
+        },
+        {
+          "date": "2026-12-20T22:00",
+          "value": 25
+        },
+        {
+          "date": "2026-12-20T23:00",
+          "value": 29
+        },
+        {
+          "date": "2026-12-21T00:00",
+          "value": 30
+        },
+        {
+          "date": "2026-12-21T01:00",
+          "value": 32
+        },
+        {
+          "date": "2026-12-21T02:00",
+          "value": 34
+        },
+        {
+          "date": "2026-12-21T03:00",
+          "value": 34
+        },
+        {
+          "date": "2026-12-21T04:00",
+          "value": 34
+        },
+        {
+          "date": "2026-12-21T05:00",
+          "value": 34
+        },
+        {
+          "date": "2026-12-21T06:00",
+          "value": 35
+        },
+        {
+          "date": "2026-12-21T07:00",
+          "value": 35
+        },
+        {
+          "date": "2026-12-21T08:00",
+          "value": 35
+        },
+        {
+          "date": "2026-12-21T09:00",
+          "value": 35
+        },
+        {
+          "date": "2026-12-21T10:00",
+          "value": 36
+        },
+        {
+          "date": "2026-12-21T11:00",
+          "value": 36
+        },
+        {
+          "date": "2026-12-21T12:00",
+          "value": 36
+        },
+        {
+          "date": "2026-12-21T13:00",
+          "value": 36
+        },
+        {
+          "date": "2026-12-21T14:00",
+          "value": 35
+        },
+        {
+          "date": "2026-12-21T15:00",
+          "value": 34
+        },
+        {
+          "date": "2026-12-21T16:00",
+          "value": 33
+        },
+        {
+          "date": "2026-12-21T17:00",
+          "value": 30
+        },
+        {
+          "date": "2026-12-21T18:00",
+          "value": 27
+        },
+        {
+          "date": "2026-12-21T19:00",
+          "value": 25
+        },
+        {
+          "date": "2026-12-21T20:00",
+          "value": 24
+        },
+        {
+          "date": "2026-12-21T21:00",
+          "value": 22
+        },
+        {
+          "date": "2026-12-21T22:00",
+          "value": 21
+        },
+        {
+          "date": "2026-12-21T23:00",
+          "value": 19
+        },
+        {
+          "date": "2026-12-22T00:00",
+          "value": 17
+        },
+        {
+          "date": "2026-12-22T01:00",
+          "value": 16
+        },
+        {
+          "date": "2026-12-22T02:00",
+          "value": 15
+        },
+        {
+          "date": "2026-12-22T03:00",
+          "value": 14
+        },
+        {
+          "date": "2026-12-22T04:00",
+          "value": 14
+        },
+        {
+          "date": "2026-12-22T05:00",
+          "value": 13
+        },
+        {
+          "date": "2026-12-22T06:00",
+          "value": 12
+        }
+      ],
+      "color": "#6d3ea8",
+      "format": "aqi",
+      "source": {
+        "label": "Utah DEQ — Harrisville Station (hv)",
+        "url": "https://air.utah.gov/currentconditions.php?id=hv"
+      }
+    },
+    "chart2": {
+      "title": "Weber County PM2.5 Hourly Trend (Last 72 Hours, µg/m³)",
+      "series": [
         {
           "date": "2026-12-19T07:00",
           "value": 5.9
@@ -370,6 +662,14 @@
         {
           "date": "2026-12-22T04:00",
           "value": 1.4
+        },
+        {
+          "date": "2026-12-22T05:00",
+          "value": 2.4
+        },
+        {
+          "date": "2026-12-22T06:00",
+          "value": 3.0
         }
       ],
       "color": "#3b5fc0",
@@ -379,17 +679,9 @@
         "url": "https://air.utah.gov/currentconditions.php?id=hv"
       }
     },
-    "chart2": {
+    "chart3": {
       "title": "Weber County Ozone Hourly Trend (Last 72 Hours, ppb)",
       "series": [
-        {
-          "date": "2026-12-19T05:00",
-          "value": -0.0
-        },
-        {
-          "date": "2026-12-19T06:00",
-          "value": 0.0
-        },
         {
           "date": "2026-12-19T07:00",
           "value": -0.0
@@ -669,10 +961,313 @@
         {
           "date": "2026-12-22T04:00",
           "value": 25.0
+        },
+        {
+          "date": "2026-12-22T05:00",
+          "value": 9.0
+        },
+        {
+          "date": "2026-12-22T06:00",
+          "value": 16.0
         }
       ],
       "color": "#2e7d32",
       "format": "ppb",
+      "source": {
+        "label": "Utah DEQ — Harrisville Station (hv)",
+        "url": "https://air.utah.gov/currentconditions.php?id=hv"
+      }
+    },
+    "chart4": {
+      "title": "Weber County Nitrogen Oxides (NOx) Hourly Trend (Last 72 Hours, ppm)",
+      "series": [
+        {
+          "date": "2026-12-19T07:00",
+          "value": 0.04
+        },
+        {
+          "date": "2026-12-19T08:00",
+          "value": 0.048
+        },
+        {
+          "date": "2026-12-19T09:00",
+          "value": 0.042
+        },
+        {
+          "date": "2026-12-19T10:00",
+          "value": 0.028
+        },
+        {
+          "date": "2026-12-19T11:00",
+          "value": 0.027
+        },
+        {
+          "date": "2026-12-19T12:00",
+          "value": 0.014
+        },
+        {
+          "date": "2026-12-19T13:00",
+          "value": 0.013
+        },
+        {
+          "date": "2026-12-19T14:00",
+          "value": 0.012
+        },
+        {
+          "date": "2026-12-19T15:00",
+          "value": 0.014
+        },
+        {
+          "date": "2026-12-19T16:00",
+          "value": 0.021
+        },
+        {
+          "date": "2026-12-19T17:00",
+          "value": 0.027
+        },
+        {
+          "date": "2026-12-19T18:00",
+          "value": 0.043
+        },
+        {
+          "date": "2026-12-19T19:00",
+          "value": 0.049
+        },
+        {
+          "date": "2026-12-19T20:00",
+          "value": 0.043
+        },
+        {
+          "date": "2026-12-19T21:00",
+          "value": 0.029
+        },
+        {
+          "date": "2026-12-19T22:00",
+          "value": 0.027
+        },
+        {
+          "date": "2026-12-19T23:00",
+          "value": 0.018
+        },
+        {
+          "date": "2026-12-20T00:00",
+          "value": 0.013
+        },
+        {
+          "date": "2026-12-20T01:00",
+          "value": 0.018
+        },
+        {
+          "date": "2026-12-20T02:00",
+          "value": 0.015
+        },
+        {
+          "date": "2026-12-20T03:00",
+          "value": 0.018
+        },
+        {
+          "date": "2026-12-20T05:00",
+          "value": 0.022
+        },
+        {
+          "date": "2026-12-20T06:00",
+          "value": 0.013
+        },
+        {
+          "date": "2026-12-20T07:00",
+          "value": 0.014
+        },
+        {
+          "date": "2026-12-20T08:00",
+          "value": 0.015
+        },
+        {
+          "date": "2026-12-20T09:00",
+          "value": 0.014
+        },
+        {
+          "date": "2026-12-20T10:00",
+          "value": 0.022
+        },
+        {
+          "date": "2026-12-20T11:00",
+          "value": 0.028
+        },
+        {
+          "date": "2026-12-20T12:00",
+          "value": 0.019
+        },
+        {
+          "date": "2026-12-20T13:00",
+          "value": 0.011
+        },
+        {
+          "date": "2026-12-20T14:00",
+          "value": 0.017
+        },
+        {
+          "date": "2026-12-20T15:00",
+          "value": 0.027
+        },
+        {
+          "date": "2026-12-20T16:00",
+          "value": 0.016
+        },
+        {
+          "date": "2026-12-20T17:00",
+          "value": 0.025
+        },
+        {
+          "date": "2026-12-20T18:00",
+          "value": 0.012
+        },
+        {
+          "date": "2026-12-20T19:00",
+          "value": 0.009
+        },
+        {
+          "date": "2026-12-20T20:00",
+          "value": 0.007
+        },
+        {
+          "date": "2026-12-20T21:00",
+          "value": 0.003
+        },
+        {
+          "date": "2026-12-20T22:00",
+          "value": 0.002
+        },
+        {
+          "date": "2026-12-20T23:00",
+          "value": 0.002
+        },
+        {
+          "date": "2026-12-21T00:00",
+          "value": 0.001
+        },
+        {
+          "date": "2026-12-21T01:00",
+          "value": 0.001
+        },
+        {
+          "date": "2026-12-21T02:00",
+          "value": 0.002
+        },
+        {
+          "date": "2026-12-21T03:00",
+          "value": 0.003
+        },
+        {
+          "date": "2026-12-21T04:00",
+          "value": 0.004
+        },
+        {
+          "date": "2026-12-21T05:00",
+          "value": 0.003
+        },
+        {
+          "date": "2026-12-21T06:00",
+          "value": 0.002
+        },
+        {
+          "date": "2026-12-21T07:00",
+          "value": 0.002
+        },
+        {
+          "date": "2026-12-21T08:00",
+          "value": 0.005
+        },
+        {
+          "date": "2026-12-21T09:00",
+          "value": 0.006
+        },
+        {
+          "date": "2026-12-21T10:00",
+          "value": 0.005
+        },
+        {
+          "date": "2026-12-21T11:00",
+          "value": 0.005
+        },
+        {
+          "date": "2026-12-21T12:00",
+          "value": 0.004
+        },
+        {
+          "date": "2026-12-21T13:00",
+          "value": 0.008
+        },
+        {
+          "date": "2026-12-21T14:00",
+          "value": 0.01
+        },
+        {
+          "date": "2026-12-21T15:00",
+          "value": 0.01
+        },
+        {
+          "date": "2026-12-21T16:00",
+          "value": 0.013
+        },
+        {
+          "date": "2026-12-21T17:00",
+          "value": 0.027
+        },
+        {
+          "date": "2026-12-21T18:00",
+          "value": 0.027
+        },
+        {
+          "date": "2026-12-21T19:00",
+          "value": 0.012
+        },
+        {
+          "date": "2026-12-21T20:00",
+          "value": 0.012
+        },
+        {
+          "date": "2026-12-21T21:00",
+          "value": 0.019
+        },
+        {
+          "date": "2026-12-21T22:00",
+          "value": 0.012
+        },
+        {
+          "date": "2026-12-21T23:00",
+          "value": 0.016
+        },
+        {
+          "date": "2026-12-22T00:00",
+          "value": 0.03
+        },
+        {
+          "date": "2026-12-22T01:00",
+          "value": 0.025
+        },
+        {
+          "date": "2026-12-22T02:00",
+          "value": 0.032
+        },
+        {
+          "date": "2026-12-22T03:00",
+          "value": 0.02
+        },
+        {
+          "date": "2026-12-22T04:00",
+          "value": 0.012
+        },
+        {
+          "date": "2026-12-22T05:00",
+          "value": 0.027
+        },
+        {
+          "date": "2026-12-22T06:00",
+          "value": 0.019
+        }
+      ],
+      "color": "#b45309",
+      "format": "ppm",
       "source": {
         "label": "Utah DEQ — Harrisville Station (hv)",
         "url": "https://air.utah.gov/currentconditions.php?id=hv"
