@@ -278,7 +278,7 @@ def main():
             get_prev_card(prev_water, index=0, label_contains="pineview")
             or {
                 "label": "Pineview Storage",
-                "value": ed_water.get("pineview_af", "—"),
+                "value": ed_water.get("pineview_af") or "—",
                 "delta": "110,150 AF full",
                 "trend": "flat",
                 "note": "USBR / NRCS Station 10139000",
@@ -387,11 +387,11 @@ def main():
             {"label": "USGS / Utah Div. of Water Rights", "url": "https://waterrights.utah.gov/"},
         ],
         "cards": [pv_card, ben_card, mc_card, sf_card],
-        "headline": ed_water.get(
-            "headline",
-            "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting",
+        "headline": ed_water.get("headline") or (
+            "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting"
         ),
-        "paragraphs": ed_water.get("paragraphs", default_water_paragraphs),
+        "paragraphs": ed_water.get("paragraphs") or default_water_paragraphs,
+        "takeaway": (ed_water.get("takeaway") or "").strip(),
         "highlights": [
             {"label": "Pineview Full Pool Capacity", "value": "110,150 AF"},
             (
@@ -409,8 +409,8 @@ def main():
                 if mc_ok
                 else (get_prev_highlight(prev_water, "monte cristo") or {"label": "Monte Cristo SWE", "value": "—"})
             ),
-            {"label": "Div. Water Resources Outlook", "value": ed_water.get("dwre_outlook", "Weber Basin Supply Report")},
-            {"label": "Div. Water Rights Accounting", "value": ed_water.get("dwri_accounting", "Ogden River Distribution System")},
+            {"label": "Div. Water Resources Outlook", "value": ed_water.get("dwre_outlook") or "Weber Basin Supply Report"},
+            {"label": "Div. Water Rights Accounting", "value": ed_water.get("dwri_accounting") or "Ogden River Distribution System"},
         ],
     }
 
