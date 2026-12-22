@@ -1291,6 +1291,14 @@ def main():
                 "concentrating all non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
             )
         default_traf_paragraphs = [p1_traf, " ".join(p2_parts)]
+        aadt_year_int = int(aadt_year) if str(aadt_year).isdigit() else 0
+        if aadt_year_int < 2025:
+            default_traf_paragraphs.append(
+                "UDOT's 2025 Annual Average Daily Traffic (AADT) data is currently pending release. "
+                "Annual traffic counts are finalized after statewide seasonal adjustments and federal "
+                "reporting reviews are completed, and this dashboard will automatically update to "
+                "2025 figures once UDOT publishes the new dataset."
+            )
     else:
         default_traf_headline = prev_traf.get(
             "headline",
