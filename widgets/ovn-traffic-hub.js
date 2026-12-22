@@ -34,10 +34,10 @@
     const container = document.getElementById("ovn-traffic-hub");
     if (!container) return;
 
-    // Load Google Fonts & Leaflet CSS if not already present
+    // Load Merriweather & Leaflet CSS if not already present
     injectStylesheet(
       "ovn-traffic-fonts",
-      "https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap"
+      "https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&display=swap"
     );
     injectStylesheet(
       "ovn-leaflet-css",
@@ -49,79 +49,45 @@
       const style = document.createElement("style");
       style.id = "ovn-traffic-hub-styles";
       style.textContent = `
+        /* Container Styling (Matches Weather Suite) */
         #ovn-traffic-hub {
-          --ovn-black: #0a0a0a;
-          --ovn-ink: #1f2937;
-          --ovn-muted: #525252;
-          --ovn-bg: #f5f5f5;
-          --ovn-card: #ffffff;
-          --ovn-border: #d4d4d4;
-          --ovn-surface: #f4f4f5;
-          --ovn-green: #16a34a;
-          --ovn-green-bg: #bbf7d0;
-          --ovn-amber: #d97706;
-          --ovn-amber-bg: #fde68a;
-          --ovn-red: #dc2626;
-          --ovn-red-bg: #fecaca;
-          font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
-          color: var(--ovn-ink);
-          background: var(--ovn-bg);
-          border: 1px solid var(--ovn-border);
-          border-radius: 10px;
-          overflow: hidden;
-          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-          max-width: 1140px;
+          max-width: 1100px;
           margin: 0 auto 24px auto;
-          line-height: 1.45;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          color: #222;
+          line-height: 1.55;
         }
         #ovn-traffic-hub * { box-sizing: border-box; }
-        #ovn-traffic-hub h1, #ovn-traffic-hub h2, #ovn-traffic-hub h3 { font-family: 'Merriweather', Georgia, serif; margin: 0; }
 
-        /* Alert Banner */
-        #ovn-traffic-hub .ovn-t-alert {
-          padding: 10px 18px; font-size: 14px; font-weight: 700;
-          display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-          background: var(--ovn-green-bg); color: #15803d; border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
-        #ovn-traffic-hub .ovn-t-alert.warn { background: var(--ovn-amber-bg); color: #92400e; }
-        #ovn-traffic-hub .ovn-t-alert.danger { background: var(--ovn-red-bg); color: #b91c1c; }
-
-        /* Header */
-        #ovn-traffic-hub .ovn-t-header {
-          background: #111111; color: #ffffff; padding: 18px 22px; border-bottom: 4px solid #404040;
-          display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
-        }
-        #ovn-traffic-hub .ovn-t-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #d4d4d4; font-weight: 700; margin-bottom: 3px; }
-        #ovn-traffic-hub .ovn-t-header h1 { color: #ffffff; font-size: 22px; line-height: 1.2; }
-        #ovn-traffic-hub .ovn-t-sub { color: #d4d4d4; font-size: 13px; margin-top: 4px; }
-        #ovn-traffic-hub .ovn-t-meta { font-size: 12px; color: #e5e5e5; white-space: nowrap; }
-
-        /* Top-Level Tabs */
-        #ovn-traffic-hub .ovn-t-tabs {
+        /* Top-Level Navigation Tabs (Matches Weather Suite) */
+        #ovn-traffic-hub .ovn-t-nav {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
           gap: 10px;
-          padding: 14px 20px 0 20px;
-          background: var(--ovn-bg);
+          background: #f4f7f9;
+          padding: 12px 14px;
+          border-radius: 6px;
+          border: 1px solid #dde3ea;
+          margin-bottom: 20px;
         }
         #ovn-traffic-hub .ovn-t-tab-btn {
           width: 100%;
-          padding: 10px 14px;
-          font-family: inherit;
+          padding: 11px 12px;
           font-size: 14px;
           font-weight: 700;
-          color: #1f2937;
-          background: #ffffff;
-          border: 1px solid #cbd5e1;
-          border-radius: 6px;
-          cursor: pointer;
+          font-family: inherit;
           text-align: center;
+          background: #ffffff;
+          color: #1f2937;
+          border: 1px solid #cbd5e1;
+          border-radius: 5px;
+          cursor: pointer;
           line-height: 1.25;
-          transition: background 0.15s, color 0.15s, border-color 0.15s;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         #ovn-traffic-hub .ovn-t-tab-btn:hover {
-          background: #e5e7eb;
-          border-color: #9ca3af;
+          background: #eef2f6;
+          border-color: #94a3b8;
         }
         #ovn-traffic-hub .ovn-t-tab-btn.active {
           background: #111111;
@@ -132,34 +98,144 @@
         #ovn-traffic-hub .ovn-t-panel { display: none; }
         #ovn-traffic-hub .ovn-t-panel.active { display: block; }
 
-        /* Body */
-        #ovn-traffic-hub .ovn-t-body { padding: 16px 20px 20px 20px; }
+        /* Shared Section Cards (Matches Weather & Environment Suite) */
+        #ovn-traffic-hub .ovn-t-section {
+          background: #f4f7f9;
+          border-radius: 4px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+          border-left: 5px solid #28a745;
+          padding: 18px 20px 14px 20px;
+          margin-bottom: 22px;
+          color: #1f2933;
+        }
+        #ovn-traffic-hub .ovn-t-section:last-child { margin-bottom: 0; }
+        #ovn-traffic-hub .ovn-t-section--green  { border-left-color: #28a745; }
+        #ovn-traffic-hub .ovn-t-section--blue   { border-left-color: #3b5fc0; }
+        #ovn-traffic-hub .ovn-t-section--purple { border-left-color: #6d3ea8; }
+        #ovn-traffic-hub .ovn-t-section--slate  { border-left-color: #243b53; }
+
+        #ovn-traffic-hub .ovn-t-sec-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 12px;
+        }
+        #ovn-traffic-hub .ovn-t-sec-title {
+          font-family: 'Merriweather', Georgia, serif;
+          font-size: 20px;
+          font-weight: 700;
+          color: #111827;
+          margin: 0 0 2px 0;
+          line-height: 1.25;
+        }
+        #ovn-traffic-hub .ovn-t-sec-sub {
+          font-size: 13.5px;
+          color: #4b5563;
+          margin: 0 0 14px 0;
+        }
+        #ovn-traffic-hub .ovn-t-sec-head .ovn-t-sec-sub {
+          margin-bottom: 0;
+        }
+        #ovn-traffic-hub .ovn-t-updated-pill {
+          font-size: 12px;
+          font-weight: 600;
+          color: #334155;
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 4px;
+          padding: 4px 10px;
+          white-space: nowrap;
+        }
+
+        /* Live Status Banner (Matches Weather/Env Live Banner) */
+        #ovn-traffic-hub .ovn-t-alert {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          background: #ecfdf5;
+          border: 1px solid #a7f3d0;
+          color: #064e3b;
+          border-radius: 5px;
+          padding: 8px 12px;
+          margin-bottom: 12px;
+          font-size: 12.5px;
+          font-weight: 600;
+          line-height: 1.35;
+        }
+        #ovn-traffic-hub .ovn-t-alert-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #16a34a;
+          flex-shrink: 0;
+          box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+        }
+        #ovn-traffic-hub .ovn-t-alert.warn {
+          background: #fffbeb;
+          border-color: #fcd34d;
+          color: #78350f;
+        }
+        #ovn-traffic-hub .ovn-t-alert.warn .ovn-t-alert-dot {
+          background: #d97706;
+          box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+        }
+        #ovn-traffic-hub .ovn-t-alert.danger {
+          background: #fef2f2;
+          border-color: #fecaca;
+          color: #991b1b;
+        }
+        #ovn-traffic-hub .ovn-t-alert.danger .ovn-t-alert-dot {
+          background: #dc2626;
+          box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+        }
 
         /* Map */
         #ovn-traffic-hub .ovn-t-map {
-          width: 100%; height: 480px; border: 1px solid var(--ovn-border); border-radius: 8px;
-          background: #e5e5e5; z-index: 1; margin-bottom: 12px;
+          width: 100%;
+          height: 480px;
+          border: 1px solid #cbd5e1;
+          border-radius: 5px;
+          background: #e5e7eb;
+          z-index: 1;
+          margin-bottom: 12px;
         }
 
-        /* Toolbar Grid */
+        /* Map Toolbar Grid */
         #ovn-traffic-hub .ovn-t-btn-grid {
-          display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 12px;
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+          gap: 8px;
+          margin-bottom: 12px;
         }
         #ovn-traffic-hub .ovn-t-btn {
-          padding: 7px 8px; min-height: 38px; border-radius: 6px; border: 1px solid var(--ovn-border);
-          background: #ffffff; font-family: inherit; font-size: 12px; font-weight: 700; color: var(--ovn-ink);
-          cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2;
-          transition: background 0.15s, color 0.15s;
+          padding: 8px 8px;
+          min-height: 36px;
+          border-radius: 4px;
+          border: 1px solid #cbd5e1;
+          background: #ffffff;
+          font-family: inherit;
+          font-size: 12px;
+          font-weight: 600;
+          color: #1f2937;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          line-height: 1.2;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
-        #ovn-traffic-hub .ovn-t-btn:hover { background: #f4f4f5; }
-        #ovn-traffic-hub .ovn-t-btn.reset-btn { background: var(--ovn-black); color: #ffffff; border-color: var(--ovn-black); }
+        #ovn-traffic-hub .ovn-t-btn:hover { background: #e9ecef; }
+        #ovn-traffic-hub .ovn-t-btn.reset-btn { background: #111111; color: #ffffff; border-color: #111111; }
         #ovn-traffic-hub .ovn-t-btn.reset-btn:hover { background: #262626; }
         #ovn-traffic-hub #ovn-t-toggle-flow { border: 2px solid #16a34a; }
         #ovn-traffic-hub #ovn-t-toggle-flow.on { background: #16a34a; color: #ffffff; }
         #ovn-traffic-hub #ovn-t-toggle-events { border: 2px solid #dc2626; }
         #ovn-traffic-hub #ovn-t-toggle-events.on { background: #dc2626; color: #ffffff; }
-        #ovn-traffic-hub #ovn-t-toggle-cams { border: 2px solid #0a0a0a; }
-        #ovn-traffic-hub #ovn-t-toggle-cams.on { background: #0a0a0a; color: #ffffff; }
+        #ovn-traffic-hub #ovn-t-toggle-cams { border: 2px solid #111111; }
+        #ovn-traffic-hub #ovn-t-toggle-cams.on { background: #111111; color: #ffffff; }
         #ovn-traffic-hub #ovn-t-toggle-rwis { border: 2px solid #0284c7; }
         #ovn-traffic-hub #ovn-t-toggle-rwis.on { background: #0284c7; color: #ffffff; }
         #ovn-traffic-hub #ovn-t-toggle-plows { border: 2px solid #ea580c; }
@@ -167,89 +243,117 @@
 
         /* Legend */
         #ovn-traffic-hub .ovn-t-legend {
-          display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
-          background: #ffffff; border: 1px solid var(--ovn-border); border-radius: 8px;
-          padding: 8px 12px; margin-bottom: 14px; font-size: 12px; font-weight: 600;
-        }
-        #ovn-traffic-hub .ovn-t-swatch { display: inline-block; width: 16px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
-
-        /* Corridor Speed Cards */
-        #ovn-traffic-hub .ovn-t-section-title {
-          font-size: 16px; margin: 16px 0 10px 0; padding-bottom: 6px;
-          border-bottom: 2px solid var(--ovn-black); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
-        }
-        #ovn-traffic-hub .ovn-t-section-note { font-family: 'Source Sans 3', sans-serif; font-size: 12px; font-weight: 400; color: var(--ovn-muted); }
-        #ovn-traffic-hub .ovn-t-corridors {
-          display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-        }
-        #ovn-traffic-hub .ovn-t-corr-card {
-          background: #ffffff; border: 1px solid var(--ovn-border); border-left: 5px solid #16a34a;
-          border-radius: 6px; padding: 10px 12px; cursor: pointer; transition: box-shadow 0.15s;
-        }
-        #ovn-traffic-hub .ovn-t-corr-card:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
-        #ovn-traffic-hub .ovn-t-corr-name { font-size: 13px; font-weight: 700; color: var(--ovn-black); margin-bottom: 4px; }
-        #ovn-traffic-hub .ovn-t-corr-speed { font-size: 18px; font-weight: 700; color: var(--ovn-black); line-height: 1.2; }
-        #ovn-traffic-hub .ovn-t-corr-meta { font-size: 11px; color: var(--ovn-muted); margin-top: 2px; }
-
-        /* Incidents List */
-        #ovn-traffic-hub .ovn-t-events-list { display: flex; flex-direction: column; gap: 8px; }
-        #ovn-traffic-hub .ovn-t-event-item {
-          background: #ffffff; border: 1px solid var(--ovn-border); border-left: 5px solid #d97706;
-          border-radius: 6px; padding: 10px 12px; font-size: 13px;
-        }
-        #ovn-traffic-hub .ovn-t-event-item.closure { border-left-color: #dc2626; }
-        #ovn-traffic-hub .ovn-t-event-head { font-weight: 700; color: var(--ovn-black); margin-bottom: 2px; }
-
-        /* Pins */
-        #ovn-traffic-hub .ovn-pin { display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); cursor: pointer; }
-
-        /* =========================================================
-           TAB 2: TRAFFIC TRENDS (UDOT AADT)
-           ========================================================= */
-        #ovn-traffic-hub .ovn-aadt-section {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 10px 14px;
           background: #ffffff;
           border: 1px solid #e2e8f0;
-          border-left: 5px solid #2e7d32;
-          border-radius: 8px;
-          padding: 18px 20px 14px 20px;
-          margin-bottom: 18px;
-          line-height: 1.55;
+          border-radius: 5px;
+          padding: 8px 12px;
+          font-size: 12px;
+          font-weight: 600;
+          color: #334155;
         }
-        #ovn-traffic-hub .ovn-aadt-section:last-child { margin-bottom: 0; }
-        #ovn-traffic-hub .ovn-aadt-section--green  { border-left-color: #2e7d32; }
-        #ovn-traffic-hub .ovn-aadt-section--blue   { border-left-color: #3b5fc0; }
-        #ovn-traffic-hub .ovn-aadt-section--purple { border-left-color: #6d3ea8; }
-        #ovn-traffic-hub .ovn-aadt-section--slate  { border-left-color: #243b53; }
+        #ovn-traffic-hub .ovn-t-swatch {
+          display: inline-block;
+          width: 16px;
+          height: 4px;
+          border-radius: 2px;
+          vertical-align: middle;
+          margin-right: 5px;
+        }
 
-        #ovn-traffic-hub .ovn-aadt-sec-title {
-          font-family: 'Merriweather', Georgia, serif;
-          font-size: 19px;
+        /* Corridor Speed Cards */
+        #ovn-traffic-hub .ovn-t-corridors {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 10px;
+        }
+        #ovn-traffic-hub .ovn-t-corr-card {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-left: 4px solid #16a34a;
+          border-radius: 5px;
+          padding: 12px 12px;
+          cursor: pointer;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+          transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        #ovn-traffic-hub .ovn-t-corr-card:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+        }
+        #ovn-traffic-hub .ovn-t-corr-name {
+          font-size: 12px;
           font-weight: 700;
-          color: #111827;
-          margin: 0 0 2px 0;
+          color: #334155;
+          margin-bottom: 4px;
           line-height: 1.25;
         }
-        #ovn-traffic-hub .ovn-aadt-sec-sub {
-          font-size: 13.5px;
-          color: #4b5563;
-          margin: 0 0 14px 0;
+        #ovn-traffic-hub .ovn-t-corr-speed {
+          font-size: 20px;
+          font-weight: 700;
+          color: #111827;
+          line-height: 1.2;
+        }
+        #ovn-traffic-hub .ovn-t-corr-meta {
+          font-size: 11px;
+          color: #64748b;
+          margin-top: 3px;
         }
 
+        /* Incidents List */
+        #ovn-traffic-hub .ovn-t-events-list {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        #ovn-traffic-hub .ovn-t-event-item {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-left: 4px solid #d97706;
+          border-radius: 5px;
+          padding: 10px 14px;
+          font-size: 13.5px;
+          color: #1f2937;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        #ovn-traffic-hub .ovn-t-event-item.closure { border-left-color: #dc2626; }
+        #ovn-traffic-hub .ovn-t-event-head {
+          font-weight: 700;
+          color: #111827;
+          margin-bottom: 2px;
+        }
+
+        /* Map Pins */
+        #ovn-traffic-hub .ovn-pin {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+          cursor: pointer;
+        }
+
+        /* =========================================================
+           TAB 2: TRAFFIC TRENDS (UDOT AADT) — MATCHES ENV PANELS
+           ========================================================= */
         #ovn-traffic-hub .ovn-aadt-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
           gap: 10px;
         }
         #ovn-traffic-hub .ovn-aadt-card {
-          background: #f8fafc;
+          background: #ffffff;
           border: 1px solid #e2e8f0;
-          border-radius: 6px;
+          border-radius: 5px;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
           padding: 14px 10px;
           text-align: center;
         }
         #ovn-traffic-hub .ovn-aadt-card-label {
-          font-size: 11px;
-          font-weight: 700;
+          font-size: 10.5px;
+          font-weight: 600;
           color: #64748b;
           text-transform: uppercase;
           letter-spacing: 0.4px;
@@ -267,16 +371,16 @@
         #ovn-traffic-hub .ovn-aadt-card-value.val-flat { color: #111827; }
 
         #ovn-traffic-hub .ovn-aadt-card-delta {
-          font-size: 12px;
-          font-weight: 700;
-          margin-bottom: 4px;
+          font-size: 11.5px;
+          font-weight: 600;
+          margin-bottom: 3px;
         }
         #ovn-traffic-hub .ovn-aadt-card-delta.delta-up   { color: #1d4ed8; }
         #ovn-traffic-hub .ovn-aadt-card-delta.delta-down { color: #b91c1c; }
         #ovn-traffic-hub .ovn-aadt-card-delta.delta-flat { color: #4b5563; }
 
         #ovn-traffic-hub .ovn-aadt-card-note {
-          font-size: 11px;
+          font-size: 10.5px;
           color: #6b7280;
           line-height: 1.35;
         }
@@ -287,17 +391,17 @@
           gap: 14px;
         }
         #ovn-traffic-hub .ovn-aadt-chart-box {
-          background: #f8fafc;
+          background: #ffffff;
           border: 1px solid #e2e8f0;
-          border-radius: 6px;
+          border-radius: 5px;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
           padding: 14px 16px 12px 16px;
         }
         #ovn-traffic-hub .ovn-aadt-chart-box.full-width {
           grid-column: 1 / -1;
         }
         #ovn-traffic-hub .ovn-aadt-chart-title {
-          font-family: 'Source Sans 3', sans-serif;
-          font-size: 12px;
+          font-size: 11.5px;
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.4px;
@@ -306,7 +410,7 @@
         }
         #ovn-traffic-hub .ovn-aadt-chart-wrap {
           position: relative;
-          height: 205px;
+          height: 195px;
           width: 100%;
         }
 
@@ -320,21 +424,22 @@
           font-family: 'Merriweather', Georgia, serif;
           font-size: 18px;
           font-weight: 700;
-          line-height: 1.35;
+          line-height: 1.3;
           margin: 0 0 10px 0;
           color: #111827;
         }
         #ovn-traffic-hub .ovn-aadt-prose p {
           margin: 0 0 12px 0;
-          font-size: 14.5px;
+          font-size: 14px;
           color: #1f2937;
         }
         #ovn-traffic-hub .ovn-aadt-prose p:last-child { margin-bottom: 0; }
 
         #ovn-traffic-hub .ovn-aadt-sidebar {
-          background: #f8fafc;
+          background: #ffffff;
           border: 1px solid #e2e8f0;
-          border-radius: 6px;
+          border-radius: 5px;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
           padding: 14px 16px;
         }
         #ovn-traffic-hub .ovn-aadt-sidebar-title {
@@ -363,39 +468,67 @@
           text-align: right;
         }
 
-        #ovn-traffic-hub .ovn-aadt-source {
-          margin-top: 12px;
+        /* Citations (Matches Weather Suite) */
+        #ovn-traffic-hub .ovn-t-citation {
+          font-size: 11px;
+          color: #666;
           text-align: right;
-          font-size: 11.5px;
-          color: #64748b;
+          margin-top: 10px;
         }
-        #ovn-traffic-hub .ovn-aadt-source a {
-          color: #2563eb;
+        #ovn-traffic-hub .ovn-t-citation a {
+          color: #5b72dc;
           text-decoration: none;
           font-weight: 600;
         }
-        #ovn-traffic-hub .ovn-aadt-source a:hover {
+        #ovn-traffic-hub .ovn-t-citation a:hover {
           text-decoration: underline;
         }
 
         /* Lightbox */
         #ovn-traffic-hub .ovn-t-lb {
-          display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.88);
-          align-items: center; justify-content: center; padding: 20px;
+          display: none;
+          position: fixed;
+          inset: 0;
+          z-index: 99999;
+          background: rgba(0, 0, 0, 0.85);
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
         }
         #ovn-traffic-hub .ovn-t-lb.open { display: flex; }
         #ovn-traffic-hub .ovn-t-lb-inner {
-          background: #ffffff; border-radius: 8px; max-width: 820px; width: 100%; overflow: hidden; display: flex; flex-direction: column;
+          background: #ffffff;
+          border-radius: 6px;
+          max-width: 820px;
+          width: 100%;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
         }
         #ovn-traffic-hub .ovn-t-lb.card-mode .ovn-t-lb-inner { max-width: 460px; }
         #ovn-traffic-hub .ovn-t-lb-stage { background: #000000; text-align: center; }
-        #ovn-traffic-hub .ovn-t-lb.card-mode .ovn-t-lb-stage { background: var(--ovn-bg); padding: 16px; text-align: left; }
+        #ovn-traffic-hub .ovn-t-lb.card-mode .ovn-t-lb-stage { background: #f4f7f9; padding: 16px; text-align: left; }
         #ovn-traffic-hub .ovn-t-lb-stage img { width: 100%; max-height: 70vh; object-fit: contain; display: block; margin: 0 auto; }
         #ovn-traffic-hub .ovn-t-lb-bar {
-          padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-          background: #ffffff; border-top: 1px solid var(--ovn-border);
+          padding: 12px 16px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          background: #ffffff;
+          border-top: 1px solid #e2e8f0;
         }
-        #ovn-traffic-hub .ovn-t-close { background: var(--ovn-black); color: #ffffff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+        #ovn-traffic-hub .ovn-t-close {
+          background: #111111;
+          color: #ffffff;
+          border: none;
+          padding: 6px 14px;
+          border-radius: 4px;
+          cursor: pointer;
+          font-weight: 700;
+          font-family: inherit;
+        }
 
         @media (max-width: 900px) {
           #ovn-traffic-hub .ovn-t-btn-grid { grid-template-columns: repeat(3, 1fr); }
@@ -406,9 +539,8 @@
           #ovn-traffic-hub .ovn-aadt-charts-grid,
           #ovn-traffic-hub .ovn-aadt-body { grid-template-columns: 1fr; }
         }
-        @media (max-width: 600px) {
-          #ovn-traffic-hub .ovn-t-tabs { padding: 12px 12px 0 12px; grid-template-columns: 1fr; }
-          #ovn-traffic-hub .ovn-t-body { padding: 12px; }
+        @media (max-width: 540px) {
+          #ovn-traffic-hub .ovn-t-nav { grid-template-columns: 1fr; }
           #ovn-traffic-hub .ovn-t-map { height: 360px; }
           #ovn-traffic-hub .ovn-t-btn-grid { grid-template-columns: repeat(2, 1fr); }
           #ovn-traffic-hub .ovn-t-corridors,
@@ -420,27 +552,27 @@
 
     // Inject Widget HTML
     container.innerHTML = `
-      <div id="ovn-t-alert" class="ovn-t-alert">
-        <span id="ovn-t-alert-text">Loading live Ogden Valley traffic &amp; canyon conditions...</span>
-      </div>
-
-      <div class="ovn-t-header">
-        <div>
-          <div class="ovn-t-kicker">The Ogden Valley News &bull; Live Traffic Center</div>
-          <h1>Ogden Valley Live Traffic &amp; Canyon Cams</h1>
-          <div class="ovn-t-sub">Live Corridor Speeds &bull; UDOT Incidents, Cameras, Road Weather, Snowplows &amp; Historical AADT Trends</div>
-        </div>
-        <div class="ovn-t-meta" id="ovn-t-updated">Updating...</div>
-      </div>
-
-      <nav class="ovn-t-tabs" aria-label="Traffic Hub Views">
+      <nav class="ovn-t-nav" aria-label="Traffic Hub Views">
         <button type="button" class="ovn-t-tab-btn active" data-t-tab="live">Live Traffic &amp; Cams</button>
         <button type="button" class="ovn-t-tab-btn" data-t-tab="trends">Traffic Trends (UDOT AADT)</button>
       </nav>
 
       <!-- TAB 1: LIVE TRAFFIC & CAMS -->
       <div class="ovn-t-panel active" data-t-panel="live">
-        <div class="ovn-t-body">
+        <div class="ovn-t-section ovn-t-section--green">
+          <div class="ovn-t-sec-head">
+            <div>
+              <h2 class="ovn-t-sec-title">Ogden Valley Live Traffic &amp; Canyon Cams</h2>
+              <p class="ovn-t-sec-sub">Live Corridor Speeds &bull; UDOT Incidents, Cameras, Road Weather &amp; Snowplows</p>
+            </div>
+            <div class="ovn-t-updated-pill" id="ovn-t-updated">Updating...</div>
+          </div>
+
+          <div id="ovn-t-alert" class="ovn-t-alert">
+            <span class="ovn-t-alert-dot" aria-hidden="true"></span>
+            <span id="ovn-t-alert-text">Loading live Ogden Valley traffic &amp; canyon conditions...</span>
+          </div>
+
           <div id="ovn-t-map" class="ovn-t-map"></div>
 
           <div class="ovn-t-btn-grid">
@@ -460,26 +592,38 @@
             <span><span class="ovn-t-swatch" style="background:#dc2626;"></span>Congested / Closed</span>
           </div>
 
-          <h2 class="ovn-t-section-title">
-            Live Corridor Speeds
-            <span class="ovn-t-section-note">Click any corridor to zoom on the map &bull; Powered by TomTom</span>
-          </h2>
-          <div id="ovn-t-corridors" class="ovn-t-corridors"></div>
+          <div class="ovn-t-citation">
+            Source: <a href="https://udottraffic.utah.gov/" target="_blank" rel="noopener noreferrer">UDOT Traffic</a> &middot; <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+          </div>
+        </div>
 
-          <h2 class="ovn-t-section-title">
-            Active UDOT Incidents &amp; Closures
-            <span class="ovn-t-section-note">Ogden Valley, Ogden Canyon, Weber Canyon &amp; I-15 approaches</span>
-          </h2>
-          <div id="ovn-t-events" class="ovn-t-events-list"></div>
+        <div class="ovn-t-section ovn-t-section--blue">
+          <h3 class="ovn-t-sec-title">Live Corridor Speeds</h3>
+          <p class="ovn-t-sec-sub">Click any corridor to zoom on the map</p>
+          <div id="ovn-t-corridors" class="ovn-t-corridors">
+            <div style="grid-column:1/-1;font-size:13px;color:#64748b;background:#fff;padding:12px;border-radius:5px;text-align:center;">Loading live corridor speeds...</div>
+          </div>
+          <div class="ovn-t-citation">
+            Source: <a href="https://www.tomtom.com/traffic-index/" target="_blank" rel="noopener noreferrer">TomTom Traffic Flow</a>
+          </div>
+        </div>
+
+        <div class="ovn-t-section ovn-t-section--purple">
+          <h3 class="ovn-t-sec-title">Active UDOT Incidents &amp; Closures</h3>
+          <p class="ovn-t-sec-sub">Ogden Valley, Ogden Canyon, Weber Canyon &amp; I-15 approaches</p>
+          <div id="ovn-t-events" class="ovn-t-events-list">
+            <div style="font-size:13px;color:#64748b;background:#fff;padding:12px;border-radius:5px;text-align:center;">Checking UDOT incident reports...</div>
+          </div>
+          <div class="ovn-t-citation">
+            Source: <a href="https://udottraffic.utah.gov/" target="_blank" rel="noopener noreferrer">UDOT Traffic</a>
+          </div>
         </div>
       </div>
 
       <!-- TAB 2: TRAFFIC TRENDS (UDOT AADT) -->
-      <div class="ovn-t-panel" data-t-panel="trends">
-        <div class="ovn-t-body" id="ovn-t-trends-body">
-          <div class="ovn-aadt-section ovn-aadt-section--green">
-            <p style="margin:0;font-size:14px;color:#525252;">Loading UDOT Annual Average Daily Traffic (AADT) trends...</p>
-          </div>
+      <div class="ovn-t-panel" data-t-panel="trends" id="ovn-t-trends-body">
+        <div class="ovn-t-section ovn-t-section--green">
+          <p style="margin:0;font-size:14px;color:#64748b;background:#fff;padding:14px;border-radius:5px;text-align:center;">Loading UDOT Annual Average Daily Traffic (AADT) trends...</p>
         </div>
       </div>
 
@@ -554,7 +698,7 @@
           ? `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`
           : `<span>${s.label}</span>`
       ).join(" &middot; ");
-      return `<div class="ovn-aadt-source">Source: ${links}</div>`;
+      return `<div class="ovn-t-citation">Source: ${links}</div>`;
     }
 
     function drawAadtChart(canvasId, chartObj) {
@@ -621,8 +765,8 @@
 
       if (!sec) {
         target.innerHTML = `
-          <div class="ovn-aadt-section ovn-aadt-section--green">
-            <h2 class="ovn-aadt-sec-title">Canyon &amp; Pass Traffic Volumes (UDOT AADT)</h2>
+          <div class="ovn-t-section ovn-t-section--green">
+            <h2 class="ovn-t-sec-title">Canyon &amp; Pass Traffic Volumes (UDOT AADT)</h2>
             <p style="margin:8px 0 0 0;font-size:14px;color:#525252;">Historical UDOT traffic volume data is temporarily unavailable. Please check back shortly.</p>
           </div>
         `;
@@ -650,9 +794,9 @@
 
       const charts = getTrendCharts(sec);
       const chartsHtml = charts.length ? `
-        <div class="ovn-aadt-section ovn-aadt-section--blue">
-          <h3 class="ovn-aadt-sec-title">10-Year Corridor Volume Trends</h3>
-          <p class="ovn-aadt-sec-sub">Annual Average Daily Traffic (Vehicles Per Day)</p>
+        <div class="ovn-t-section ovn-t-section--blue">
+          <h3 class="ovn-t-sec-title">10-Year Corridor Volume Trends</h3>
+          <p class="ovn-t-sec-sub">Annual Average Daily Traffic (Vehicles Per Day)</p>
           <div class="ovn-aadt-charts-grid">
             ${charts.map((ch, i) => {
               const isFullWidth = charts.length % 2 === 1 && i === charts.length - 1;
@@ -679,29 +823,29 @@
 
       const takeawayText = (sec.takeaway || "").trim();
       const takeawayHtml = takeawayText ? `
-        <div class="ovn-aadt-section ovn-aadt-section--slate">
-          <h3 class="ovn-aadt-sec-title">What It Means Locally</h3>
-          <p class="ovn-aadt-sec-sub">Canyon &amp; Pass Traffic &bull; Ogden Valley News Takeaway</p>
+        <div class="ovn-t-section ovn-t-section--slate">
+          <h3 class="ovn-t-sec-title">What It Means Locally</h3>
+          <p class="ovn-t-sec-sub">Canyon &amp; Pass Traffic &bull; Ogden Valley News Takeaway</p>
           <div class="ovn-aadt-prose">
             ${takeawayText.split(/\n\s*\n/).map((p) => `<p>${p.trim()}</p>`).join("")}
           </div>
-          <div class="ovn-aadt-source">Compiled by <a href="https://www.ogdenvalleynews.com" target="_blank" rel="noopener noreferrer">The Ogden Valley News</a></div>
+          <div class="ovn-t-citation">Compiled by <a href="https://www.ogdenvalleynews.com" target="_blank" rel="noopener noreferrer">The Ogden Valley News</a></div>
         </div>
       ` : "";
 
       target.innerHTML = `
-        <div class="ovn-aadt-section ovn-aadt-section--green">
-          <h2 class="ovn-aadt-sec-title">Canyon &amp; Pass Traffic Volumes</h2>
-          <p class="ovn-aadt-sec-sub">${subText}</p>
+        <div class="ovn-t-section ovn-t-section--green">
+          <h2 class="ovn-t-sec-title">Canyon &amp; Pass Traffic Volumes</h2>
+          <p class="ovn-t-sec-sub">${subText}</p>
           <div class="ovn-aadt-grid">${cardsHtml}</div>
           ${renderAadtSources(tabSources)}
         </div>
 
         ${chartsHtml}
 
-        <div class="ovn-aadt-section ovn-aadt-section--purple">
-          <h3 class="ovn-aadt-sec-title">Corridor Traffic Update</h3>
-          <p class="ovn-aadt-sec-sub">Ogden Valley Gateways &amp; Resort Corridors</p>
+        <div class="ovn-t-section ovn-t-section--purple">
+          <h3 class="ovn-t-sec-title">Corridor Traffic Update</h3>
+          <p class="ovn-t-sec-sub">Ogden Valley Gateways &amp; Resort Corridors</p>
           <div class="ovn-aadt-body">
             <div class="ovn-aadt-prose">
               <h4 class="ovn-aadt-headline">${sec.headline || ""}</h4>
@@ -895,7 +1039,7 @@
       const rwis = udot.rwis || [];
       const plows = udot.plows || [];
 
-      // Alert Banner
+      // Status Banner
       const alertBox = $("ovn-t-alert"), alertTxt = $("ovn-t-alert-text");
       alertBox.className = "ovn-t-alert";
       const closures = events.filter((e) => e.is_full_closure);
@@ -925,7 +1069,7 @@
       // 1. TomTom Traffic Flow Polylines & Corridor Cards
       const corrEl = $("ovn-t-corridors");
       if (!flow.length) {
-        corrEl.innerHTML = '<div style="grid-column:1/-1;font-size:13px;color:#525252;">Live corridor speeds will appear after the next GitHub Action run with TOMTOM_API_KEY configured.</div>';
+        corrEl.innerHTML = '<div style="grid-column:1/-1;font-size:13px;color:#525252;background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:12px;">Live corridor speeds will appear after the next GitHub Action run with TOMTOM_API_KEY configured.</div>';
       } else {
         corrEl.innerHTML = flow.map((seg, idx) => {
           const color = flowColor(seg);
@@ -952,6 +1096,8 @@
             const seg = flow[Number(card.dataset.corrIdx)];
             if (seg && seg.coordinates && seg.coordinates.length && map) {
               map.fitBounds(window.L.latLngBounds(seg.coordinates), { padding: [50, 50], maxZoom: 13 });
+              const mapEl = $("ovn-t-map");
+              if (mapEl) mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
             }
           });
         });
@@ -960,7 +1106,7 @@
       // 2. UDOT Traffic Events (Pins & List)
       const evEl = $("ovn-t-events");
       if (!events.length) {
-        evEl.innerHTML = '<div style="font-size:13px;color:#525252;background:#fff;border:1px solid #d4d4d4;border-radius:6px;padding:12px;">No active UDOT incidents or closures reported right now.</div>';
+        evEl.innerHTML = '<div style="font-size:13px;color:#525252;background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:12px;">No active UDOT incidents or closures reported right now.</div>';
       } else {
         evEl.innerHTML = events.map((ev) => `
           <div class="ovn-t-event-item ${ev.is_full_closure ? "closure" : ""}">
@@ -980,7 +1126,7 @@
           const marker = window.L.marker([ev.lat, ev.lon], { icon }).addTo(eventLayer);
           marker.bindTooltip(`${ev.roadway || "Incident"}: ${ev.type}`, { direction: "top" });
           marker.on("click", () => openLightboxCard(
-            `<div style="background:#fff;border:1px solid #d4d4d4;border-radius:6px;padding:14px;">
+            `<div style="background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:14px;">
               <div style="font-weight:700;font-size:15px;margin-bottom:6px;color:${bg};">${ev.is_full_closure ? "ROAD CLOSURE" : ev.type}</div>
               <div style="font-size:14px;margin-bottom:6px;"><strong>${ev.roadway || ""} ${ev.direction || ""}</strong></div>
               <div style="font-size:13px;color:#333;">${ev.description || "No additional details."}</div>
@@ -1016,7 +1162,7 @@
         const marker = window.L.marker([Number(w.lat), Number(w.lon)], { icon }).addTo(rwisLayer);
         marker.bindTooltip(`${w.station || "RWIS"} — Air ${w.air_temp ?? "--"}°F • Road ${w.surface_temp ?? "--"}°F`, { direction: "top" });
         marker.on("click", () => openLightboxCard(
-          `<div style="background:#fff;border:1px solid #d4d4d4;border-radius:6px;padding:14px;font-size:14px;">
+          `<div style="background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:14px;font-size:14px;">
             <div style="font-weight:700;margin-bottom:8px;">${w.station || "RWIS Station"}</div>
             <div>Air Temp: <strong>${w.air_temp ?? "--"}°F</strong></div>
             <div>Road Temp: <strong>${w.surface_temp ?? "--"}°F</strong></div>
