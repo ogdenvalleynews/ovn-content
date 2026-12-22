@@ -229,8 +229,10 @@ def _pick_field(field_lookup, names):
 
 
 def discover_udot_aadt_layer():
-    """Find the newest public UDOT AADT FeatureServer/MapServer layer."""
+    """Find the newest historical UDOT AADT FeatureServer/MapServer layer (excluding forecasts)."""
     candidates = []
+    exclude_terms = ("FORECAST", "PROJECT", "IMPACT", "FUTURE", "MODEL", "SCENARIO")
+    max_historical_yr = datetime.now().year
 
     for search_url in UDOT_AADT_SEARCH_URLS:
         try:
@@ -240,6 +242,8 @@ def discover_udot_aadt_layer():
                 svc_url = (item.get("url") or "").rstrip("/")
                 title = (item.get("title") or "").upper()
                 if not svc_url or ("FeatureServer" not in svc_url and "MapServer" not in svc_url):
+                    continue
+                if any(term in title or term in svc_url.upper() for term in exclude_terms):
                     continue
                 is_udot = "pA2nEVnB6tquxgOW" in svc_url or "udot.utah.gov" in svc_url
                 if title in ("AADT UNROUNDED", "AADT ROUNDED") and is_udot:
@@ -260,10 +264,13 @@ def discover_udot_aadt_layer():
         for svc in folder.get("services", []):
             name = svc.get("name", "")
             stype = svc.get("type", "")
-            if stype in ("FeatureServer", "MapServer") and "AADT" in name.upper():
+            up_name = name.upper()
+            if any(term in up_name for term in exclude_terms):
+                continue
+            if stype in ("FeatureServer", "MapServer") and "AADT" in up_name:
                 svc_url = f"https://maps.udot.utah.gov/central/rest/services/{name}/{stype}"
-                priority = 0 if "UNROUNDED" in name.upper() else 1
-                candidates.append((priority, name.upper(), svc_url))
+                priority = 0 if "UNROUNDED" in up_name else 1
+                candidates.append((priority, up_name, svc_url))
     except Exception as exc:
         print(f"  UDOT central directory note: {exc}", flush=True)
 
@@ -288,6 +295,10 @@ def discover_udot_aadt_layer():
                     lyr_meta = json.loads(resp.read().decode("utf-8"))
                 if "error" in lyr_meta:
                     continue
+                lyr_name = (lyr_meta.get("name") or "").upper()
+                if any(term in lyr_name for term in exclude_terms):
+                    continue
+
                 fields = lyr_meta.get("fields", [])
                 field_lookup = {f["name"].upper(): f for f in fields}
                 route_field = _pick_field(
@@ -302,7 +313,7 @@ def discover_udot_aadt_layer():
                         (int(m.group(1)), f["name"])
                         for f in fields
                         for m in [re.match(r"^AADT_?((?:19|20)\d{2})$", f["name"], re.IGNORECASE)]
-                        if m
+                        if m and int(m.group(1)) <= max_historical_yr
                     ]
                 )
                 if not year_fields:
@@ -311,7 +322,7 @@ def discover_udot_aadt_layer():
                             (int(m.group(1)), f["name"])
                             for f in fields
                             for m in [re.match(r"^[FY]?((?:19|20)\d{2})$", f["name"], re.IGNORECASE)]
-                            if m
+                            if m and int(m.group(1)) <= max_historical_yr
                         ]
                     )
                 if not year_fields:
@@ -319,10 +330,9 @@ def discover_udot_aadt_layer():
 
                 latest_yr = year_fields[-1][0]
                 is_unrounded = 1 if "UNROUNDED" in title or "UNROUNDED" in lyr_url.upper() else 0
-                score = (latest_yr, -priority, is_unrounded, len(year_fields))
+                score = (-priority, latest_yr, is_unrounded, len(year_fields))
                 if best_match is None or score > best_match[0]:
                     best_match = (score, lyr_url, fields, year_fields)
-
         except Exception:
             continue
 
