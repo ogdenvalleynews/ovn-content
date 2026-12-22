@@ -2,8 +2,12 @@ name: Update OVN Economic Pulse
 
 on:
   schedule:
-    # Runs every Monday at 13:00 UTC (6:00 AM MST / 7:00 AM MDT)
+    # 1st run (Primary): Monday 13:00 UTC (6:00 AM MST / 7:00 AM MDT)
     - cron: "0 13 * * 1"
+    # 2nd run (+1 hour safety-net retry): Monday 14:00 UTC (7:00 AM MST / 8:00 AM MDT)
+    - cron: "0 14 * * 1"
+    # 3rd run (Next-day safety-net retry): Tuesday 13:00 UTC (6:00 AM MST / 7:00 AM MDT)
+    - cron: "0 13 * * 2"
   push:
     branches:
       - main
@@ -33,6 +37,8 @@ jobs:
       - name: Run economy data builder
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: python scripts/auto_update_economy.py
 
       - name: Commit and push if changed
@@ -42,6 +48,7 @@ jobs:
           if [ -n "$(git status --porcelain ovn-economy.json)" ]; then
             git add ovn-economy.json
             git commit -m "chore: automated update to ovn-economy.json"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to ovn-economy.json."
