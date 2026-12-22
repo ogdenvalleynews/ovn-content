@@ -381,6 +381,10 @@ def main():
         )
 
     tab_water = {
+        "banner": (
+            f"Current Readings — Daily observations from NRCS SNOTEL, USBR Pineview & USGS Gauges "
+            f"(Updated {now_str} • Refreshes daily)"
+        ),
         "sources": [
             {"label": "NRCS SNOTEL (#332 & #634)", "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332"},
             {"label": "USBR / Utah Div. of Water Resources", "url": "https://water.utah.gov/reservoirlevels/"},
