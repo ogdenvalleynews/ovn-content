@@ -51,6 +51,7 @@ UDOT_AADT_SEARCH_URLS = [
 
 TARGET_ZIP = "84310"
 PINEVIEW_CAPACITY_AF = 110150.0  # Full conservation pool (acre-feet)
+MONTE_CRISTO_OPEN_DAYS = 210.0   # ~7 months open; ratio = 365 / 210
 
 # Corridor milepost windows: (target_midpoint_mp, min_mp, max_mp, fallback_keywords)
 OV_CORRIDORS = {
@@ -565,45 +566,79 @@ def fetch_udot_aadt():
         else:
             delta, trend = f"UDOT {latest['date']}", "flat"
 
+        raw_aadt = latest["value"]
+        has_mp = best["beg_mp"] is not None and best["end_mp"] is not None
+
         if rt_key == "divide":
             m_fa = re.search(r"(\d{4})", best["cleaned"])
             route_label = f"FA-{m_fa.group(1)}" if m_fa else best["route"]
-            mp_note = (
+            mp_part = (
                 f"{route_label} MP {best['beg_mp']:.1f}–{best['end_mp']:.1f} ({latest['date']})"
-                if best["beg_mp"] is not None and best["end_mp"] is not None
+                if has_mp
                 else f"{route_label} ({latest['date']})"
             )
+            display_aadt = raw_aadt
+            aadt_str = f"{display_aadt:,} AADT"
+            tile_delta = delta
+            mp_note = f"(Annual Average Daily Traffic) • {mp_part}"
+            chart_source_note = mp_part
+            series_10yr = best["series"][-10:]
             log_tag = f"North Ogden Divide ({route_label})"
         elif rt_key == "39_upper":
             route_label = "SR-39"
-            mp_note = (
-                f"Seasonal • MP {best['beg_mp']:.1f}–{best['end_mp']:.1f} ({latest['date']})"
-                if best["beg_mp"] is not None and best["end_mp"] is not None
-                else f"Seasonal • UDOT ({latest['date']})"
+            ratio = 365.0 / MONTE_CRISTO_OPEN_DAYS
+            display_aadt = int(round(raw_aadt * ratio))
+            mp_part = (
+                f"MP {best['beg_mp']:.1f}–{best['end_mp']:.1f} ({latest['date']})"
+                if has_mp
+                else f"UDOT ({latest['date']})"
             )
-            log_tag = "SR-39 Monte Cristo (Seasonal)"
+            aadt_str = f"~{display_aadt:,} AADT"
+            tile_delta = f"{delta} • 7-Mo Open Est."
+            mp_note = (
+                f"(Annual Average Daily Traffic) • Est. 7-month AADT (×365/210) based on UDOT's "
+                f"{latest['date']} annual AADT ({raw_aadt:,}), which averages over the winter closure period • {mp_part}"
+            )
+            chart_source_note = (
+                f"Est. 7-month AADT (×365/210) from UDOT annual AADT ({raw_aadt:,}), "
+                f"which averages over the winter closure • {mp_part}"
+            )
+            series_10yr = [
+                {"date": pt["date"], "value": int(round(pt["value"] * ratio))}
+                for pt in best["series"][-10:]
+            ]
+            log_tag = f"SR-39 Monte Cristo (7-Mo Est. from {raw_aadt:,} annual)"
         else:
             route_label = f"SR-{rt_key}"
-            mp_note = (
+            mp_part = (
                 f"MP {best['beg_mp']:.1f}–{best['end_mp']:.1f} ({latest['date']})"
-                if best["beg_mp"] is not None and best["end_mp"] is not None
+                if has_mp
                 else f"UDOT AADT ({latest['date']})"
             )
+            display_aadt = raw_aadt
+            aadt_str = f"{display_aadt:,} AADT"
+            tile_delta = delta
+            mp_note = f"(Annual Average Daily Traffic) • {mp_part}"
+            chart_source_note = mp_part
+            series_10yr = best["series"][-10:]
             log_tag = route_label
 
         selected[rt_key] = {
             "route_label": route_label,
             "latest_year": latest["date"],
-            "aadt": latest["value"],
-            "aadt_str": f"{latest['value']:,} AADT",
+            "aadt": display_aadt,
+            "raw_aadt": raw_aadt,
+            "aadt_str": aadt_str,
             "delta": delta,
+            "tile_delta": tile_delta,
             "trend": trend,
             "mp_note": mp_note,
+            "chart_source_note": chart_source_note,
             "desc": best["desc"],
-            "series_10yr": best["series"][-10:],
+            "series_10yr": series_10yr,
         }
         print(
-            f"  ✓ {log_tag}: {latest['value']:,} AADT ({delta}) [{mp_note}] {best['desc']}",
+            f"  ✓ {log_tag}: {display_aadt:,} AADT ({delta}) [{chart_source_note}] {best['desc']}",
             flush=True,
         )
 
@@ -1156,7 +1191,7 @@ def main():
             return {
                 "label": label,
                 "value": live["aadt_str"],
-                "delta": live["delta"],
+                "delta": live["tile_delta"],
                 "trend": live["trend"],
                 "note": live["mp_note"],
             }
@@ -1168,12 +1203,17 @@ def main():
             "value": ed_traf.get(ed_val_key, "—"),
             "delta": ed_traf.get(ed_delta_key, "UDOT AADT"),
             "trend": ed_traf.get(ed_trend_key, "flat"),
-            "note": default_note,
+            "note": f"(Annual Average Daily Traffic) • {default_note}",
         }
 
     def corridor_highlight(rt_key, label, match_hint, ed_val_key):
         live = udot_corridors.get(rt_key)
         if live:
+            if rt_key == "39_upper":
+                return {
+                    "label": f"{label} ({live['latest_year']})",
+                    "value": f"~{live['aadt']:,} (UDOT annual: {live['raw_aadt']:,})",
+                }
             return {
                 "label": f"{label} ({live['latest_year']})",
                 "value": f"{live['aadt']:,} ({live['delta']})",
@@ -1240,10 +1280,12 @@ def main():
 
         if sr39_upper:
             p2_parts.append(
-                f"Upper SR-39 over Monte Cristo averaged {sr39_upper['aadt']:,} vehicles per day "
-                f"annualized ({sr39_upper['delta']}), though the high-elevation pass between Huntsville "
-                f"(MP 37) and Woodruff closes seasonally each winter, concentrating all non-resident "
-                f"Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+                f"Upper SR-39 over Monte Cristo carries an estimated 7-month open-season AADT of "
+                f"{sr39_upper['aadt']:,} vehicles per day ({sr39_upper['delta']}), calculated by "
+                f"ratioing UDOT's {sr39_upper['latest_year']} annual AADT ({sr39_upper['raw_aadt']:,}) "
+                f"by 365/210 to account for the roughly 5-month winter closure period included in the "
+                f"annualized figure. While Monte Cristo (MP 37–56) is closed each winter, non-resident "
+                f"Valley access concentrates through Ogden Canyon, Trappers Loop, and North Ogden Divide."
             )
         else:
             p2_parts.append(
@@ -1289,7 +1331,7 @@ def main():
             corridor_card("divide",   "North Ogden Divide",   "North Ogden Divide", "North Ogden Canyon Rd",      "divide_aadt",     "divide_delta",     "divide_trend"),
             corridor_card("158",      "SR-158 Powder Mtn Rd", "SR-158",             "Eden to Powder Mountain",    "sr158_aadt",      "sr158_delta",      "sr158_trend"),
             corridor_card("226",      "SR-226 Snowbasin Rd",  "SR-226",             "Trappers Loop to Snowbasin", "sr226_aadt",      "sr226_delta",      "sr226_trend"),
-            corridor_card("39_upper", "SR-39 Monte Cristo",   "Monte Cristo",       "Seasonal • MP 37.0–56.0",    "sr39_upper_aadt", "sr39_upper_delta", "sr39_upper_trend"),
+            corridor_card("39_upper", "SR-39 Monte Cristo",   "Monte Cristo",       "Est. 7-month AADT (×365/210) based on annual UDOT AADT averaging over winter closure • MP 37.0–56.0", "sr39_upper_aadt", "sr39_upper_delta", "sr39_upper_trend"),
         ],
         "headline": ed_traf.get("headline", default_traf_headline),
         "paragraphs": ed_traf.get("paragraphs", default_traf_paragraphs),
@@ -1299,7 +1341,7 @@ def main():
             corridor_highlight("divide",   "North Ogden Divide",            "North Ogden Divide", "divide_aadt"),
             corridor_highlight("158",      "SR-158 Powder Mtn Rd",          "SR-158",             "sr158_aadt"),
             corridor_highlight("226",      "SR-226 Snowbasin Rd",           "SR-226",             "sr226_aadt"),
-            corridor_highlight("39_upper", "SR-39 Monte Cristo (Seasonal)", "Monte Cristo",       "sr39_upper_aadt"),
+            corridor_highlight("39_upper", "SR-39 Monte Cristo (7-Mo Est.)", "Monte Cristo",      "sr39_upper_aadt"),
             combined_hl,
         ],
     }
@@ -1311,7 +1353,7 @@ def main():
             "color": "#3b5fc0",
             "format": "vpd",
             "source": {
-                "label": f"UDOT AADT ({sr39['mp_note']})",
+                "label": f"UDOT AADT ({sr39['chart_source_note']})",
                 "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
             },
         }
@@ -1325,7 +1367,7 @@ def main():
             "color": "#2e7d32",
             "format": "vpd",
             "source": {
-                "label": f"UDOT AADT ({sr167['mp_note']})",
+                "label": f"UDOT AADT ({sr167['chart_source_note']})",
                 "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
             },
         }
@@ -1339,7 +1381,7 @@ def main():
             "color": "#6d3ea8",
             "format": "vpd",
             "source": {
-                "label": f"UDOT AADT ({divide['mp_note']})",
+                "label": f"UDOT AADT ({divide['chart_source_note']})",
                 "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
             },
         }
@@ -1348,12 +1390,12 @@ def main():
 
     if sr39_upper and len(sr39_upper["series_10yr"]) >= 2:
         tab_traffic["chart4"] = {
-            "title": "SR-39 Monte Cristo Daily Traffic (10-Yr AADT, Seasonal)",
+            "title": "SR-39 Monte Cristo Daily Traffic (10-Yr Est. 7-Mo AADT)",
             "series": sr39_upper["series_10yr"],
             "color": "#b45309",
             "format": "vpd",
             "source": {
-                "label": f"UDOT AADT ({sr39_upper['mp_note']})",
+                "label": f"UDOT AADT — {sr39_upper['chart_source_note']}",
                 "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/",
             },
         }
