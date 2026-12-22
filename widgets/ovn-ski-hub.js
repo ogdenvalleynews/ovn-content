@@ -34,10 +34,10 @@
     const container = document.getElementById("ovn-ski-hub");
     if (!container) return;
 
-    // Load Google Fonts & Leaflet CSS if not already present
+    // Load Merriweather & Leaflet CSS if not already present
     injectStylesheet(
       "ovn-ski-fonts",
-      "https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap"
+      "https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&display=swap"
     );
     injectStylesheet(
       "ovn-leaflet-css",
@@ -49,191 +49,351 @@
       const style = document.createElement("style");
       style.id = "ovn-ski-hub-styles";
       style.textContent = `
+        /* Container Styling (Matches Weather & Traffic Suites) */
         #ovn-ski-hub {
-          --ovn-black: #0a0a0a;
-          --ovn-charcoal: #262626;
+          --ovn-black: #111111;
+          --ovn-charcoal: #334155;
           --ovn-ink: #1f2937;
-          --ovn-muted: #525252;
-          --ovn-bg: #f5f5f5;
+          --ovn-muted: #52606d;
+          --ovn-bg: #f4f7f9;
           --ovn-card: #ffffff;
-          --ovn-border: #d4d4d4;
-          --ovn-surface: #f4f4f5;
-          --ovn-green: #00a63e;
-          --ovn-green-bg: #bbf7d0;
-          --ovn-amber: #e67700;
-          --ovn-amber-bg: #fde68a;
-          --ovn-red: #e01e1e;
-          --ovn-red-bg: #fecaca;
-          font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
-          color: var(--ovn-ink);
-          background: var(--ovn-bg);
-          border: 1px solid var(--ovn-border);
-          border-radius: 10px;
-          overflow: hidden;
-          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-          max-width: 1140px;
-          margin: 0 auto 28px auto;
-          line-height: 1.5;
+          --ovn-border: #e2e8f0;
+          --ovn-surface: #f8fafc;
+          --ovn-green: #15803d;
+          --ovn-green-bg: #ecfdf5;
+          --ovn-amber: #b45309;
+          --ovn-amber-bg: #fffbeb;
+          --ovn-red: #b91c1c;
+          --ovn-red-bg: #fef2f2;
+          max-width: 1100px;
+          margin: 0 auto 24px auto;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          color: #222;
+          line-height: 1.55;
         }
         #ovn-ski-hub * { box-sizing: border-box; }
-        #ovn-ski-hub h1, #ovn-ski-hub h2, #ovn-ski-hub h3 { font-family: 'Merriweather', Georgia, serif; margin: 0; color: var(--ovn-black); }
-
-        /* Alert Banner */
-        #ovn-ski-hub .ovn-alert {
-          padding: 10px 18px; font-size: 14px; font-weight: 700;
-          display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-          background: var(--ovn-green-bg); color: var(--ovn-green); border-bottom: 1px solid rgba(0,0,0,0.08);
+        #ovn-ski-hub h1, #ovn-ski-hub h2, #ovn-ski-hub h3 {
+          font-family: 'Merriweather', Georgia, serif;
+          margin: 0;
+          color: #111827;
         }
-        #ovn-ski-hub .ovn-alert.warn { background: var(--ovn-amber-bg); color: var(--ovn-amber); }
-        #ovn-ski-hub .ovn-alert.danger { background: var(--ovn-red-bg); color: var(--ovn-red); }
 
-        /* Header */
-        #ovn-ski-hub .ovn-header { background: #111111; color: #ffffff; padding: 22px 24px 18px 24px; border-bottom: 4px solid #404040; }
-        #ovn-ski-hub .ovn-header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-        #ovn-ski-hub .ovn-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: #d4d4d4; font-weight: 700; margin-bottom: 4px; }
-        #ovn-ski-hub .ovn-header h1 { color: #ffffff; font-size: 26px; line-height: 1.2; }
-        #ovn-ski-hub .ovn-sub { color: #d4d4d4; font-size: 14px; margin-top: 6px; }
-        #ovn-ski-hub .ovn-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #e5e5e5; }
-
-        /* Tabs */
-        #ovn-ski-hub .ovn-tabs { display: flex; background: var(--ovn-bg); border-bottom: 2px solid var(--ovn-black); padding: 10px 16px 0 16px; gap: 6px; overflow-x: auto; }
-        #ovn-ski-hub .ovn-tab { background: #ffffff; color: var(--ovn-black); border: 1px solid var(--ovn-border); border-bottom: none; border-radius: 8px 8px 0 0; padding: 10px 18px; font-family: 'Source Sans 3', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s; }
-        #ovn-ski-hub .ovn-tab:hover { background: #e5e5e5; color: var(--ovn-black); }
-        #ovn-ski-hub .ovn-tab.active { background: var(--ovn-black); color: #ffffff; border-color: var(--ovn-black); }
+        /* Top-Level Navigation Tabs (Matches Weather & Traffic Suites) */
+        #ovn-ski-hub .ovn-tabs {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 10px;
+          background: #f4f7f9;
+          padding: 12px 14px;
+          border-radius: 6px;
+          border: 1px solid #dde3ea;
+          margin-bottom: 20px;
+        }
+        #ovn-ski-hub .ovn-tab {
+          width: 100%;
+          padding: 11px 12px;
+          font-size: 14px;
+          font-weight: 700;
+          font-family: inherit;
+          text-align: center;
+          background: #ffffff;
+          color: #1f2937;
+          border: 1px solid #cbd5e1;
+          border-radius: 5px;
+          cursor: pointer;
+          line-height: 1.25;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        #ovn-ski-hub .ovn-tab:hover {
+          background: #eef2f6;
+          border-color: #94a3b8;
+        }
+        #ovn-ski-hub .ovn-tab.active {
+          background: #111111;
+          color: #ffffff;
+          border-color: #111111;
+        }
 
         /* Panels */
-        #ovn-ski-hub .ovn-panel { display: none; position: relative; z-index: 0; clip-path: inset(0); padding: 20px 24px 26px 24px; }
-        #ovn-ski-hub .ovn-panel::before {
-          content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-          background-image: linear-gradient(rgba(245, 245, 245, 0.20), rgba(245, 245, 245, 0.30)), url("https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/background/page-background.png");
-          background-size: cover; background-position: center; background-repeat: no-repeat;
-        }
+        #ovn-ski-hub .ovn-panel { display: none; }
         #ovn-ski-hub .ovn-panel.active { display: block; }
 
-        /* Section Titles */
-        #ovn-ski-hub .ovn-section-title {
-          font-size: 18px; margin: 22px 0 12px 0; padding: 8px 14px;
-          background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-          border: 1px solid rgba(212, 212, 212, 0.8); border-bottom: 2px solid var(--ovn-black); border-radius: 6px;
-          display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+        /* Shared Section Cards (Matches Weather & Traffic Suites) */
+        #ovn-ski-hub .ovn-ski-section {
+          background: #f4f7f9;
+          border-radius: 4px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+          border-left: 5px solid #28a745;
+          padding: 18px 20px 14px 20px;
+          margin-bottom: 22px;
+          color: #1f2933;
         }
-        #ovn-ski-hub .ovn-section-title:first-child { margin-top: 0; }
-        #ovn-ski-hub .ovn-section-note { font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 400; color: var(--ovn-muted); }
+        #ovn-ski-hub .ovn-ski-section--green  { border-left-color: #28a745; }
+        #ovn-ski-hub .ovn-ski-section--blue   { border-left-color: #3b5fc0; }
+        #ovn-ski-hub .ovn-ski-section--purple { border-left-color: #6d3ea8; }
+        #ovn-ski-hub .ovn-ski-section--slate  { border-left-color: #243b53; }
+
+        #ovn-ski-hub .ovn-sec-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 12px;
+        }
+        #ovn-ski-hub .ovn-sec-title {
+          font-family: 'Merriweather', Georgia, serif;
+          font-size: 20px;
+          font-weight: 700;
+          color: #111827;
+          margin: 0 0 2px 0;
+          line-height: 1.25;
+        }
+        #ovn-ski-hub .ovn-sec-sub {
+          font-size: 13.5px;
+          color: #4b5563;
+          margin: 0 0 14px 0;
+        }
+        #ovn-ski-hub .ovn-sec-head .ovn-sec-sub {
+          margin-bottom: 0;
+        }
+        #ovn-ski-hub .ovn-updated-pill {
+          font-size: 12px;
+          font-weight: 600;
+          color: #334155;
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 4px;
+          padding: 4px 10px;
+          white-space: nowrap;
+        }
+
+        /* Live Status Banner (Matches Weather & Traffic Live Banner) */
+        #ovn-ski-hub .ovn-alert {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          background: #ecfdf5;
+          border: 1px solid #a7f3d0;
+          color: #064e3b;
+          border-radius: 5px;
+          padding: 8px 12px;
+          margin-bottom: 14px;
+          font-size: 12.5px;
+          font-weight: 600;
+          line-height: 1.35;
+        }
+        #ovn-ski-hub .ovn-alert-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #16a34a;
+          flex-shrink: 0;
+          box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+        }
+        #ovn-ski-hub .ovn-alert.warn {
+          background: #fffbeb;
+          border-color: #fcd34d;
+          color: #78350f;
+        }
+        #ovn-ski-hub .ovn-alert.warn .ovn-alert-dot {
+          background: #d97706;
+          box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+        }
+        #ovn-ski-hub .ovn-alert.danger {
+          background: #fef2f2;
+          border-color: #fecaca;
+          color: #991b1b;
+        }
+        #ovn-ski-hub .ovn-alert.danger .ovn-alert-dot {
+          background: #dc2626;
+          box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+        }
 
         /* Grids & Cards */
-        #ovn-ski-hub .ovn-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-        #ovn-ski-hub .ovn-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-        #ovn-ski-hub .ovn-card { display: flex; flex-direction: column; height: 100%; background: var(--ovn-card); border: 1px solid var(--ovn-border); border-radius: 8px; padding: 16px 18px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); }
+        #ovn-ski-hub .ovn-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+        #ovn-ski-hub .ovn-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+        #ovn-ski-hub .ovn-card {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 5px;
+          padding: 16px 18px;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        }
 
         /* SNOTEL */
-        #ovn-ski-hub .ovn-snotel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-        #ovn-ski-hub .ovn-snotel-card { background: #ffffff; border: 1px solid var(--ovn-border); border-radius: 8px; padding: 14px 16px; }
+        #ovn-ski-hub .ovn-snotel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+        #ovn-ski-hub .ovn-snotel-card {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 5px;
+          padding: 14px 16px;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        }
         #ovn-ski-hub .ovn-snotel-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
-        #ovn-ski-hub .ovn-metric-box { background: var(--ovn-surface); border: 1px solid #e5e5e5; border-radius: 6px; padding: 8px 6px; }
-        #ovn-ski-hub .ovn-metric-val { font-size: 19px; font-weight: 700; color: var(--ovn-black); }
-        #ovn-ski-hub .ovn-metric-lbl { font-size: 11px; text-transform: uppercase; color: var(--ovn-muted); }
+        #ovn-ski-hub .ovn-metric-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 8px 6px; }
+        #ovn-ski-hub .ovn-metric-val { font-size: 19px; font-weight: 700; color: #111827; }
+        #ovn-ski-hub .ovn-metric-lbl { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: #64748b; }
 
         /* Resort Cards */
         #ovn-ski-hub .ovn-resort-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
         #ovn-ski-hub .ovn-resort-title-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-        #ovn-ski-hub .ovn-resort-head h3 { font-size: 18px; line-height: 1.25; }
+        #ovn-ski-hub .ovn-resort-head h3 { font-size: 17px; line-height: 1.25; }
         #ovn-ski-hub .ovn-resort-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-        #ovn-ski-hub .ovn-resort-status { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-        #ovn-ski-hub .ovn-resort-status.open { background: var(--ovn-green-bg); color: var(--ovn-green); border: 1px solid rgba(0, 166, 62, 0.35); }
-        #ovn-ski-hub .ovn-resort-status.closed { background: var(--ovn-red-bg); color: var(--ovn-red); border: 1px solid rgba(224, 30, 30, 0.35); }
-        #ovn-ski-hub .ovn-resort-status.upcoming { background: var(--ovn-amber-bg); color: var(--ovn-amber); border: 1px solid rgba(230, 119, 0, 0.35); }
-        #ovn-ski-hub .ovn-resort-tag { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--ovn-surface); color: var(--ovn-charcoal); border: 1px solid var(--ovn-border); white-space: nowrap; }
+        #ovn-ski-hub .ovn-resort-status { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+        #ovn-ski-hub .ovn-resort-status.open { background: #ecfdf5; color: #15803d; border: 1px solid #a7f3d0; }
+        #ovn-ski-hub .ovn-resort-status.closed { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+        #ovn-ski-hub .ovn-resort-status.upcoming { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+        #ovn-ski-hub .ovn-resort-tag { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #f8fafc; color: #334155; border: 1px solid #e2e8f0; white-space: nowrap; }
         #ovn-ski-hub .ovn-resort-logo { max-width: calc(120px * var(--logo-scale, 1)); max-height: calc(68px * var(--logo-scale, 1)); width: auto; height: auto; object-fit: contain; flex-shrink: 0; }
         #ovn-ski-hub .ovn-logo-link { display: inline-flex; align-items: center; flex-shrink: 0; text-decoration: none; transition: opacity 0.15s; }
         #ovn-ski-hub .ovn-logo-link:hover { opacity: 0.8; }
 
         #ovn-ski-hub .ovn-snow-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; text-align: center; }
-        #ovn-ski-hub .ovn-snow-stat { background: var(--ovn-surface); border: 1px solid #e5e5e5; border-radius: 6px; padding: 6px 4px; }
-        #ovn-ski-hub .ovn-snow-val { font-size: 16px; font-weight: 700; color: var(--ovn-black); line-height: 1.2; }
-        #ovn-ski-hub .ovn-snow-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ovn-muted); margin-top: 2px; }
-        #ovn-ski-hub .ovn-wx-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 6px; padding: 10px 12px; margin: 8px 0 12px 0; font-size: 14px; }
-        #ovn-ski-hub .ovn-wx-temp { font-size: 20px; font-weight: 700; color: var(--ovn-black); }
-        #ovn-ski-hub .ovn-pws-link { font-size: 12px; font-weight: 700; color: var(--ovn-black); text-decoration: underline; white-space: nowrap; }
-        #ovn-ski-hub .ovn-pws-link:hover { color: var(--ovn-muted); }
+        #ovn-ski-hub .ovn-snow-stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px 4px; }
+        #ovn-ski-hub .ovn-snow-val { font-size: 16px; font-weight: 700; color: #111827; line-height: 1.2; }
+        #ovn-ski-hub .ovn-snow-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; margin-top: 2px; }
+        #ovn-ski-hub .ovn-wx-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 10px 12px; margin: 8px 0 12px 0; font-size: 13.5px; }
+        #ovn-ski-hub .ovn-wx-temp { font-size: 19px; font-weight: 700; color: #111827; }
+        #ovn-ski-hub .ovn-pws-link { font-size: 12px; font-weight: 600; color: #5b72dc; text-decoration: none; white-space: nowrap; }
+        #ovn-ski-hub .ovn-pws-link:hover { text-decoration: underline; }
 
-        #ovn-ski-hub .ovn-fc-drawer { margin: 0 0 12px 0; border: 1px solid var(--ovn-border); border-radius: 6px; background: var(--ovn-surface); overflow: hidden; }
-        #ovn-ski-hub .ovn-fc-drawer summary { list-style: none; cursor: pointer; padding: 8px 12px; font-size: 13px; font-weight: 700; color: var(--ovn-black); display: flex; justify-content: space-between; align-items: center; user-select: none; }
+        #ovn-ski-hub .ovn-fc-drawer { margin: 0 0 12px 0; border: 1px solid #e2e8f0; border-radius: 5px; background: #f8fafc; overflow: hidden; }
+        #ovn-ski-hub .ovn-fc-drawer summary { list-style: none; cursor: pointer; padding: 8px 12px; font-size: 13px; font-weight: 700; color: #1f2937; display: flex; justify-content: space-between; align-items: center; user-select: none; }
         #ovn-ski-hub .ovn-fc-drawer summary::-webkit-details-marker { display: none; }
         #ovn-ski-hub .ovn-fc-drawer summary::after { content: "▾"; font-size: 14px; transition: transform 0.2s ease; }
         #ovn-ski-hub .ovn-fc-drawer[open] summary::after { transform: rotate(180deg); }
-        #ovn-ski-hub .ovn-fc-drawer[open] summary { border-bottom: 1px solid var(--ovn-border); }
+        #ovn-ski-hub .ovn-fc-drawer[open] summary { border-bottom: 1px solid #e2e8f0; }
         #ovn-ski-hub .ovn-fc-list { background: #ffffff; padding: 4px 12px 10px 12px; max-height: 280px; overflow-y: auto; overscroll-behavior: contain; }
-        #ovn-ski-hub .ovn-fc-item { padding: 9px 0; border-bottom: 1px solid #e5e5e5; }
+        #ovn-ski-hub .ovn-fc-item { padding: 9px 0; border-bottom: 1px solid #e2e8f0; }
         #ovn-ski-hub .ovn-fc-item:last-child { border-bottom: none; padding-bottom: 2px; }
-        #ovn-ski-hub .ovn-fc-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ovn-black); }
-        #ovn-ski-hub .ovn-fc-temp { color: var(--ovn-charcoal); white-space: nowrap; }
-        #ovn-ski-hub .ovn-fc-short { font-size: 12px; font-weight: 600; color: #404040; margin-top: 2px; }
-        #ovn-ski-hub .ovn-fc-detail { font-size: 12px; color: var(--ovn-muted); margin-top: 4px; line-height: 1.45; }
+        #ovn-ski-hub .ovn-fc-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 700; color: #111827; }
+        #ovn-ski-hub .ovn-fc-temp { color: #334155; white-space: nowrap; }
+        #ovn-ski-hub .ovn-fc-short { font-size: 12px; font-weight: 600; color: #475569; margin-top: 2px; }
+        #ovn-ski-hub .ovn-fc-detail { font-size: 12px; color: #52606d; margin-top: 4px; line-height: 1.45; }
 
         /* Action Buttons */
         #ovn-ski-hub .ovn-links { display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; margin-top: auto; padding-top: 10px; width: 100%; }
-        #ovn-ski-hub .ovn-link-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 6px 8px; border-radius: 6px; font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; white-space: nowrap; text-decoration: none; background: var(--ovn-black); color: #ffffff; border: none; cursor: pointer; transition: background 0.15s; }
+        #ovn-ski-hub .ovn-link-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 7px 10px;
+          border-radius: 4px;
+          font-family: inherit;
+          font-size: 12px;
+          font-weight: 600;
+          white-space: nowrap;
+          text-decoration: none;
+          background: #111111;
+          color: #ffffff;
+          border: 1px solid #111111;
+          cursor: pointer;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
         #ovn-ski-hub .ovn-links .ovn-link-btn { flex: 1 1 0; min-width: 0; padding: 6px 4px; }
         #ovn-ski-hub #ovn-resort-grid .ovn-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
         #ovn-ski-hub #ovn-resort-grid .ovn-links .ovn-link-btn { padding: 7px 6px; font-size: 12px; }
-        #ovn-ski-hub .ovn-link-btn:hover { background: #333333; }
-        #ovn-ski-hub .ovn-link-btn.secondary { background: #ffffff; color: var(--ovn-black); border: 1px solid var(--ovn-border); }
-        #ovn-ski-hub .ovn-link-btn.secondary:hover { background: var(--ovn-surface); }
+        #ovn-ski-hub .ovn-link-btn:hover { background: #333333; border-color: #333333; }
+        #ovn-ski-hub .ovn-link-btn.secondary { background: #ffffff; color: #1f2937; border: 1px solid #cbd5e1; }
+        #ovn-ski-hub .ovn-link-btn.secondary:hover { background: #eef2f6; border-color: #94a3b8; }
 
         /* UTA Transit Buttons & Disclaimer */
         #ovn-ski-hub .ovn-bus-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
         #ovn-ski-hub .ovn-bus-btns .ovn-link-btn { padding: 8px 6px; font-size: 12px; width: 100%; white-space: normal; line-height: 1.25; }
         #ovn-ski-hub .ovn-bus-btns .ovn-link-btn.secondary { grid-column: 1 / -1; }
-        #ovn-ski-hub .ovn-bus-disclaimer { margin: 10px 0 0 0; font-size: 12px; color: var(--ovn-muted); }
-        #ovn-ski-hub .ovn-bus-disclaimer a { color: var(--ovn-black); font-weight: 600; text-decoration: underline; }
+        #ovn-ski-hub .ovn-bus-disclaimer { margin: 10px 0 0 0; font-size: 12px; color: #52606d; }
+        #ovn-ski-hub .ovn-bus-disclaimer a,
+        #ovn-ski-hub .ovn-bus-list a { color: #5b72dc; font-weight: 600; text-decoration: none; }
+        #ovn-ski-hub .ovn-bus-disclaimer a:hover,
+        #ovn-ski-hub .ovn-bus-list a:hover { text-decoration: underline; }
 
         /* Directory */
-        #ovn-ski-hub .ovn-dir-cat { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; color: var(--ovn-black); margin-bottom: 10px; }
+        #ovn-ski-hub .ovn-dir-cat {
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          font-weight: 700;
+          color: #475569;
+          border-bottom: 1px solid #e2e8f0;
+          padding-bottom: 7px;
+          margin-bottom: 10px;
+        }
         #ovn-ski-hub .ovn-biz-list { list-style: none; margin: 0; padding: 0; }
-        #ovn-ski-hub .ovn-biz-item { padding: 10px 0; border-bottom: 1px solid #e5e5e5; }
+        #ovn-ski-hub .ovn-biz-item { padding: 10px 0; border-bottom: 1px dashed #e2e8f0; }
         #ovn-ski-hub .ovn-biz-item:first-child { padding-top: 0; }
         #ovn-ski-hub .ovn-biz-item:last-child { border-bottom: none; padding-bottom: 0; }
         #ovn-ski-hub .ovn-biz-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
         #ovn-ski-hub .ovn-biz-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
         #ovn-ski-hub .ovn-biz-logo-link { display: inline-flex; align-items: center; flex-shrink: 0; text-decoration: none; }
         #ovn-ski-hub .ovn-biz-logo { max-width: 110px; max-height: 48px; width: auto; height: auto; object-fit: contain; display: block; border-radius: 4px; }
-        #ovn-ski-hub .ovn-biz-name { font-size: 15px; font-weight: 700; color: var(--ovn-black); text-decoration: none; }
+        #ovn-ski-hub .ovn-biz-name { font-size: 15px; font-weight: 700; color: #111827; text-decoration: none; }
         #ovn-ski-hub .ovn-biz-name:hover { text-decoration: underline; }
-        #ovn-ski-hub .ovn-biz-desc { font-size: 13px; color: var(--ovn-muted); margin: 6px 0 0 0; }
-        #ovn-ski-hub .ovn-biz-meta { margin-top: 6px; font-size: 12px; color: var(--ovn-ink); display: flex; flex-direction: column; gap: 2px; }
-        #ovn-ski-hub .ovn-biz-meta strong { color: var(--ovn-muted); font-weight: 600; }
-        #ovn-ski-hub .ovn-biz-meta a { color: var(--ovn-black); text-decoration: underline; word-break: break-word; }
-        #ovn-ski-hub .ovn-biz-meta a:hover { color: var(--ovn-muted); }
-        #ovn-ski-hub .ovn-sponsor-cta { margin-top: 16px; background: #ffffff; border: 1px dashed #737373; border-radius: 8px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-        #ovn-ski-hub .ovn-sponsor-cta p { margin: 0; font-size: 14px; color: var(--ovn-black); }
+        #ovn-ski-hub .ovn-biz-desc { font-size: 13px; color: #52606d; margin: 6px 0 0 0; }
+        #ovn-ski-hub .ovn-biz-meta { margin-top: 6px; font-size: 12px; color: #1f2937; display: flex; flex-direction: column; gap: 2px; }
+        #ovn-ski-hub .ovn-biz-meta strong { color: #64748b; font-weight: 600; }
+        #ovn-ski-hub .ovn-biz-meta a { color: #5b72dc; text-decoration: none; font-weight: 600; word-break: break-word; }
+        #ovn-ski-hub .ovn-biz-meta a:hover { text-decoration: underline; }
+        #ovn-ski-hub .ovn-sponsor-cta {
+          margin-top: 14px;
+          background: #ffffff;
+          border: 1px dashed #94a3b8;
+          border-radius: 5px;
+          padding: 14px 18px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+        #ovn-ski-hub .ovn-sponsor-cta p { margin: 0; font-size: 13.5px; color: #1f2937; }
 
         /* VMS Card (used inside Lightbox) */
         #ovn-ski-hub .ovn-vms { background: #111111; border: 3px solid #404040; border-radius: 8px; padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #fbbf24; text-shadow: 0 0 8px rgba(251, 191, 36, 0.45); }
         #ovn-ski-hub .ovn-vms-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-        #ovn-ski-hub .ovn-vms-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 4px; background: #d97706; color: #ffffff; font-family: 'Source Sans 3', sans-serif; font-size: 12px; font-weight: 700; text-shadow: none; flex-shrink: 0; }
-        #ovn-ski-hub .ovn-vms-loc { font-family: 'Source Sans 3', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #d4d4d4; text-shadow: none; line-height: 1.25; }
+        #ovn-ski-hub .ovn-vms-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 4px; background: #d97706; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 700; text-shadow: none; flex-shrink: 0; }
+        #ovn-ski-hub .ovn-vms-loc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #d4d4d4; text-shadow: none; line-height: 1.25; }
         #ovn-ski-hub .ovn-vms-msg { font-size: 14px; font-weight: 700; line-height: 1.4; }
 
         /* RWIS & Plow Cards (used inside Lightbox) */
-        #ovn-ski-hub .ovn-rwis-card { background: #ffffff; border: 1px solid var(--ovn-border); border-radius: 8px; padding: 14px 16px; }
-        #ovn-ski-hub .ovn-rwis-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 700; color: var(--ovn-black); line-height: 1.25; }
+        #ovn-ski-hub .ovn-rwis-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px; }
+        #ovn-ski-hub .ovn-rwis-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 700; color: #111827; line-height: 1.25; }
         #ovn-ski-hub .ovn-rwis-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: #64748b; color: #ffffff; font-size: 12px; font-weight: 700; flex-shrink: 0; }
         #ovn-ski-hub .ovn-rwis-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        #ovn-ski-hub .ovn-rwis-stat { background: var(--ovn-surface); border: 1px solid #e5e5e5; border-radius: 6px; padding: 8px 10px; }
-        #ovn-ski-hub .ovn-rwis-val { font-size: 15px; font-weight: 700; color: var(--ovn-black); line-height: 1.25; }
-        #ovn-ski-hub .ovn-rwis-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ovn-muted); margin-top: 2px; }
+        #ovn-ski-hub .ovn-rwis-stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 8px 10px; }
+        #ovn-ski-hub .ovn-rwis-val { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.25; }
+        #ovn-ski-hub .ovn-rwis-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; margin-top: 2px; }
 
         /* Map, 3-Step Resort/Route Selector & Toolbar */
         #ovn-ski-hub .ovn-resort-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-        #ovn-ski-hub .ovn-resort-picker .ovn-filter-btn { justify-content: center; text-align: center; padding: 10px 8px; font-size: 14px; font-weight: 700; }
+        #ovn-ski-hub .ovn-resort-picker .ovn-filter-btn { justify-content: center; text-align: center; padding: 9px 8px; font-size: 13.5px; font-weight: 700; }
         #ovn-ski-hub .ovn-route-groups { display: block; margin-bottom: 12px; }
-        #ovn-ski-hub .ovn-route-group { background: rgba(255, 255, 255, 0.92); border: 1px solid var(--ovn-border); border-radius: 8px; padding: 12px 14px; }
-        #ovn-ski-hub .ovn-route-group-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ovn-muted); margin-bottom: 8px; }
+        #ovn-ski-hub .ovn-route-group { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 12px 14px; }
+        #ovn-ski-hub .ovn-route-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin-bottom: 8px; }
         #ovn-ski-hub .ovn-route-group-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
         #ovn-ski-hub .ovn-route-group-btns .ovn-filter-btn { justify-content: center; text-align: center; width: 100%; padding: 8px 6px; }
-        #ovn-ski-hub .ovn-filter-btn { padding: 6px 11px; border-radius: 6px; border: 1px solid var(--ovn-border); background: #ffffff; font-size: 12px; font-weight: 600; color: var(--ovn-ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-        #ovn-ski-hub .ovn-filter-btn:hover { background: #f4f4f5; }
-        #ovn-ski-hub .ovn-filter-btn.active, #ovn-ski-hub .ovn-filter-btn.cam-on { background: var(--ovn-black); color: #ffffff; border-color: var(--ovn-black); }
+        #ovn-ski-hub .ovn-filter-btn {
+          padding: 6px 11px;
+          border-radius: 4px;
+          border: 1px solid #cbd5e1;
+          background: #ffffff;
+          font-family: inherit;
+          font-size: 12px;
+          font-weight: 600;
+          color: #1f2937;
+          cursor: pointer;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        #ovn-ski-hub .ovn-filter-btn:hover { background: #e9ecef; }
+        #ovn-ski-hub .ovn-filter-btn.active, #ovn-ski-hub .ovn-filter-btn.cam-on { background: #111111; color: #ffffff; border-color: #111111; }
         #ovn-ski-hub .ovn-filter-btn.cam-on:hover { background: #262626; }
         #ovn-ski-hub .ovn-filter-btn.rwis-on { background: #0284c7; color: #ffffff; border-color: #0284c7; }
         #ovn-ski-hub .ovn-filter-btn.rwis-on:hover { background: #0369a1; }
@@ -242,9 +402,22 @@
         #ovn-ski-hub .ovn-filter-btn.plow-on { background: #ea580c; color: #ffffff; border-color: #ea580c; }
         #ovn-ski-hub .ovn-filter-btn.plow-on:hover { background: #c2410c; }
 
-        #ovn-ski-hub .ovn-map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; background: rgba(255, 255, 255, 0.92); border: 1px solid var(--ovn-border); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; font-size: 12px; font-weight: 600; color: var(--ovn-ink); }
+        #ovn-ski-hub .ovn-map-legend {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 10px 14px;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 5px;
+          padding: 8px 12px;
+          margin-bottom: 12px;
+          font-size: 12px;
+          font-weight: 600;
+          color: #334155;
+        }
         #ovn-ski-hub .ovn-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-        #ovn-ski-hub .ovn-road-key { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid #e5e5e5; width: 100%; }
+        #ovn-ski-hub .ovn-road-key { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid #e2e8f0; width: 100%; }
         #ovn-ski-hub .ovn-road-swatch { display: inline-block; width: 16px; height: 4px; border-radius: 2px; }
         #ovn-ski-hub .ovn-map-toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 
@@ -252,93 +425,127 @@
         #ovn-ski-hub .ovn-map-btn-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; }
 
         /* Colored borders when pins are hidden (inactive state) */
-        #ovn-ski-hub #ovn-toggle-cams { border: 2px solid #0a0a0a; }
+        #ovn-ski-hub #ovn-toggle-cams { border: 2px solid #111111; }
         #ovn-ski-hub #ovn-toggle-rwis { border: 2px solid #0284c7; }
         #ovn-ski-hub #ovn-toggle-vms { border: 2px solid #d97706; }
         #ovn-ski-hub #ovn-toggle-plows { border: 2px solid #ea580c; }
 
         #ovn-ski-hub .ovn-map-btn-grid button,
         #ovn-ski-hub .ovn-map-btn-grid .ovn-map-updated {
-          width: 100%; min-height: 38px; padding: 6px 8px;
-          display: inline-flex; align-items: center; justify-content: center;
-          text-align: center; line-height: 1.2; box-sizing: border-box;
+          width: 100%;
+          min-height: 36px;
+          padding: 6px 8px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          line-height: 1.2;
         }
 
         #ovn-ski-hub .ovn-map-updated {
-          font-size: 12px; font-weight: 600; color: var(--ovn-muted);
-          background: rgba(255, 255, 255, 0.9); border: 1px solid var(--ovn-border); border-radius: 6px;
+          font-size: 12px;
+          font-weight: 600;
+          color: #475569;
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 4px;
           white-space: nowrap;
         }
 
-        /* Tablets: 3 columns x 2 rows */
-        @media (max-width: 900px) {
-          #ovn-ski-hub .ovn-map-btn-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        }
-
-        /* Phones: 2 columns x 3 rows */
-        @media (max-width: 640px) {
-          #ovn-ski-hub .ovn-map-btn-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-          #ovn-ski-hub .ovn-map-btn-grid button,
-          #ovn-ski-hub .ovn-map-btn-grid .ovn-map-updated { min-height: 42px; }
-        }
-
         /* Turn-by-Turn Directions Drawer */
-        #ovn-ski-hub .ovn-dir-drawer { margin: 0 0 14px 0; background: #ffffff; border: 1px solid var(--ovn-border); border-radius: 8px; overflow: hidden; }
-        #ovn-ski-hub .ovn-dir-drawer summary { list-style: none; cursor: pointer; padding: 10px 14px; font-size: 13px; font-weight: 700; color: var(--ovn-black); background: var(--ovn-surface); display: flex; justify-content: space-between; align-items: center; user-select: none; }
+        #ovn-ski-hub .ovn-dir-drawer { margin: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; overflow: hidden; }
+        #ovn-ski-hub .ovn-dir-drawer summary { list-style: none; cursor: pointer; padding: 10px 14px; font-size: 13px; font-weight: 700; color: #111827; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; user-select: none; }
         #ovn-ski-hub .ovn-dir-drawer summary::-webkit-details-marker { display: none; }
         #ovn-ski-hub .ovn-dir-drawer summary::after { content: "▾"; font-size: 14px; transition: transform 0.2s ease; }
         #ovn-ski-hub .ovn-dir-drawer[open] summary::after { transform: rotate(180deg); }
-        #ovn-ski-hub .ovn-dir-drawer[open] summary { border-bottom: 1px solid var(--ovn-border); }
-        #ovn-ski-hub .ovn-dir-steps { margin: 0; padding: 12px 18px 12px 32px; font-size: 14px; color: var(--ovn-ink); line-height: 1.5; }
+        #ovn-ski-hub .ovn-dir-drawer[open] summary { border-bottom: 1px solid #e2e8f0; }
+        #ovn-ski-hub .ovn-dir-steps { margin: 0; padding: 12px 18px 12px 32px; font-size: 13.5px; color: #1f2937; line-height: 1.5; }
         #ovn-ski-hub .ovn-dir-steps li { margin-bottom: 6px; }
         #ovn-ski-hub .ovn-dir-steps li:last-child { margin-bottom: 0; }
         #ovn-ski-hub .ovn-dir-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px 16px; }
         #ovn-ski-hub .ovn-dir-actions .ovn-link-btn { padding: 7px 14px; font-size: 12px; }
 
-        #ovn-ski-hub .ovn-plow-btn { background: #0a0a0a; color: #ffffff; border: 1px solid #0a0a0a; padding: 7px 13px; border-radius: 6px; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background 0.15s; }
+        #ovn-ski-hub .ovn-plow-btn {
+          background: #111111;
+          color: #ffffff;
+          border: 1px solid #111111;
+          padding: 7px 13px;
+          border-radius: 4px;
+          font-family: inherit;
+          font-size: 12px;
+          font-weight: 600;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          cursor: pointer;
+          transition: background 0.15s;
+        }
         #ovn-ski-hub .ovn-plow-btn:hover { background: #333333; }
-        #ovn-ski-hub .ovn-route-map { width: 100%; height: 410px; border: 1px solid var(--ovn-border); border-radius: 8px; margin-bottom: 10px; z-index: 1; background: #e5e5e5; }
+        #ovn-ski-hub .ovn-route-map { width: 100%; height: 420px; border: 1px solid #cbd5e1; border-radius: 5px; margin-bottom: 10px; z-index: 1; background: #e5e7eb; }
         #ovn-ski-hub .ovn-cam-pin { width: 34px; height: 28px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); cursor: pointer; }
         #ovn-ski-hub .ovn-dest-pin { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); }
         #ovn-ski-hub .ovn-rwis-pin { width: 32px; height: 42px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4)); cursor: pointer; }
         #ovn-ski-hub .ovn-vms-pin { width: 36px; height: 28px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); cursor: pointer; }
         #ovn-ski-hub .ovn-plow-pin { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); cursor: pointer; }
 
+        /* Citations (Matches Weather & Traffic Suites) */
+        #ovn-ski-hub .ovn-citation {
+          font-size: 11px;
+          color: #666;
+          text-align: right;
+          margin-top: 10px;
+        }
+        #ovn-ski-hub .ovn-citation a {
+          color: #5b72dc;
+          text-decoration: none;
+          font-weight: 600;
+        }
+        #ovn-ski-hub .ovn-citation a:hover {
+          text-decoration: underline;
+        }
+
         /* Lightbox */
-        #ovn-ski-hub .ovn-lightbox { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, 0.88); align-items: center; justify-content: center; padding: 20px; }
+        #ovn-ski-hub .ovn-lightbox { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, 0.85); align-items: center; justify-content: center; padding: 20px; }
         #ovn-ski-hub .ovn-lightbox.open { display: flex; }
-        #ovn-ski-hub .ovn-lightbox-inner { background: #ffffff; border-radius: 8px; max-width: 960px; width: 100%; overflow: hidden; display: flex; flex-direction: column; }
+        #ovn-ski-hub .ovn-lightbox-inner { background: #ffffff; border-radius: 6px; max-width: 960px; width: 100%; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3); }
         #ovn-ski-hub .ovn-lb-stage { position: relative; min-height: 220px; background: #000000; text-align: center; overflow: hidden; }
         #ovn-ski-hub .ovn-lb-stage img { width: 100%; height: auto; min-height: 180px; max-height: 70vh; object-fit: contain; display: block; margin: 0 auto; transform: translateZ(0); }
-        #ovn-ski-hub .ovn-lb-content { display: none; padding: 16px; background: var(--ovn-bg); text-align: left; }
+        #ovn-ski-hub .ovn-lb-content { display: none; padding: 16px; background: #f4f7f9; text-align: left; }
         #ovn-ski-hub .ovn-lb-content.show { display: block; }
         #ovn-ski-hub .ovn-lb-content .ovn-rwis-card,
         #ovn-ski-hub .ovn-lb-content .ovn-vms,
         #ovn-ski-hub .ovn-lb-content .ovn-plow-card { max-width: 460px; margin: 0 auto; }
         #ovn-ski-hub .ovn-lightbox.card-mode .ovn-lightbox-inner { max-width: 480px; }
-        #ovn-ski-hub .ovn-lightbox.card-mode .ovn-lb-stage { min-height: 0; background: var(--ovn-bg); }
-        #ovn-ski-hub .ovn-lb-content .ovn-plow-card { background: #ffffff; border: 1px solid var(--ovn-border); border-radius: 8px; padding: 14px 16px; }
-        #ovn-ski-hub .ovn-lb-content .ovn-plow-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 700; color: var(--ovn-black); }
+        #ovn-ski-hub .ovn-lightbox.card-mode .ovn-lb-stage { min-height: 0; background: #f4f7f9; }
+        #ovn-ski-hub .ovn-lb-content .ovn-plow-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px; }
+        #ovn-ski-hub .ovn-lb-content .ovn-plow-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 700; color: #111827; }
         #ovn-ski-hub .ovn-lb-content .ovn-plow-badge { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 999px; background: #ea580c; color: #ffffff; font-size: 11px; font-weight: 700; text-transform: uppercase; }
         #ovn-ski-hub .ovn-lb-spinner { display: none; position: absolute; top: 50%; left: 50%; margin: -19px 0 0 -19px; z-index: 2; width: 38px; height: 38px; border: 4px solid rgba(255, 255, 255, 0.25); border-top-color: #ffffff; border-radius: 50%; animation: ovn-spin 0.8s linear infinite; }
         #ovn-ski-hub .ovn-lb-stage.loading .ovn-lb-spinner { display: block; }
         @keyframes ovn-spin { to { transform: rotate(360deg); } }
-        #ovn-ski-hub .ovn-lightbox-bar { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #ffffff; border-top: 1px solid var(--ovn-border); flex-shrink: 0; }
+        #ovn-ski-hub .ovn-lightbox-bar { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #ffffff; border-top: 1px solid #e2e8f0; flex-shrink: 0; }
         #ovn-ski-hub .ovn-lb-pages { display: none; align-items: center; gap: 6px; flex-wrap: wrap; }
         #ovn-ski-hub .ovn-lb-pages.show { display: flex; }
-        #ovn-ski-hub .ovn-lb-disclaimer { display: none; padding: 9px 16px; background: var(--ovn-amber-bg); color: #78350f; font-size: 12px; font-weight: 600; border-top: 1px solid rgba(230, 119, 0, 0.35); flex-shrink: 0; line-height: 1.4; }
+        #ovn-ski-hub .ovn-lb-disclaimer { display: none; padding: 9px 16px; background: #fffbeb; color: #78350f; font-size: 12px; font-weight: 600; border-top: 1px solid #fcd34d; flex-shrink: 0; line-height: 1.4; }
         #ovn-ski-hub .ovn-lb-disclaimer.show { display: block; }
         #ovn-ski-hub .ovn-lb-disclaimer a { color: #78350f; font-weight: 700; text-decoration: underline; }
-        #ovn-ski-hub .ovn-close-btn { background: var(--ovn-black); color: #fff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        #ovn-ski-hub .ovn-close-btn { background: #111111; color: #fff; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: 600; font-family: inherit; }
         #ovn-ski-hub .ovn-lightbox.fullsize { padding: 0; }
         #ovn-ski-hub .ovn-lightbox.fullsize .ovn-lightbox-inner { max-width: 100vw; width: 100vw; height: 100vh; border-radius: 0; }
         #ovn-ski-hub .ovn-lightbox.fullsize .ovn-lb-stage { flex: 1; display: block; overflow: auto; text-align: center; }
         #ovn-ski-hub .ovn-lightbox.fullsize .ovn-lb-stage img { width: auto; max-width: none; max-height: none; display: inline-block; }
 
-        /* App Banner */
-        #ovn-ski-hub .ovn-app-banner { background: #111111; color: #ffffff; border-top: 3px solid #404040; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-        #ovn-ski-hub .ovn-app-copy { font-size: 14px; color: #d4d4d4; line-height: 1.4; }
-        #ovn-ski-hub .ovn-app-copy strong { display: block; font-family: 'Merriweather', Georgia, serif; font-size: 15px; color: #ffffff; margin-bottom: 2px; }
+        /* App Banner (Slate Section Card matching Weather/Traffic/Economy) */
+        #ovn-ski-hub .ovn-app-banner {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 16px;
+          flex-wrap: wrap;
+        }
+        #ovn-ski-hub .ovn-app-copy { font-size: 13.5px; color: #4b5563; line-height: 1.45; }
+        #ovn-ski-hub .ovn-app-copy strong { display: block; font-family: 'Merriweather', Georgia, serif; font-size: 16px; color: #111827; margin-bottom: 2px; }
         #ovn-ski-hub .ovn-app-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         #ovn-ski-hub .ovn-badge-link { display: inline-flex; align-items: center; text-decoration: none; transition: opacity 0.15s, transform 0.15s; }
         #ovn-ski-hub .ovn-badge-link:hover { opacity: 0.88; transform: translateY(-1px); }
@@ -348,18 +555,16 @@
         @media (max-width: 900px) {
           #ovn-ski-hub .ovn-grid-2, #ovn-ski-hub .ovn-grid-3 { grid-template-columns: minmax(0, 1fr); }
           #ovn-ski-hub .ovn-card, #ovn-ski-hub .ovn-resort-title-wrap { min-width: 0; max-width: 100%; }
+          #ovn-ski-hub .ovn-map-btn-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
         }
         @media (max-width: 640px) {
           #ovn-ski-hub #ovn-lb-full { display: none; }
-          #ovn-ski-hub .ovn-header { padding: 18px 16px; }
-          #ovn-ski-hub .ovn-panel { padding: 14px; }
+          #ovn-ski-hub .ovn-ski-section { padding: 16px 14px 12px 14px; }
           #ovn-ski-hub .ovn-card { padding: 14px; }
-          #ovn-ski-hub .ovn-header h1 { font-size: 22px; }
-          #ovn-ski-hub .ovn-app-banner { padding: 16px; }
           #ovn-ski-hub .ovn-route-map { height: 320px; }
-          #ovn-ski-hub .ovn-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px 14px; overflow-x: visible; }
-          #ovn-ski-hub .ovn-tab { border: 1px solid var(--ovn-border); border-radius: 6px; padding: 9px 8px; font-size: 13px; text-align: center; white-space: normal; line-height: 1.2; }
-          #ovn-ski-hub .ovn-tab.active { border-color: var(--ovn-black); }
+          #ovn-ski-hub .ovn-map-btn-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+          #ovn-ski-hub .ovn-map-btn-grid button,
+          #ovn-ski-hub .ovn-map-btn-grid .ovn-map-updated { min-height: 40px; }
           #ovn-ski-hub .ovn-resort-head { gap: 8px; }
           #ovn-ski-hub .ovn-resort-logo { max-width: calc(84px * var(--logo-scale, 1)); max-height: calc(52px * var(--logo-scale, 1)); }
           #ovn-ski-hub .ovn-resort-tag { white-space: normal; line-height: 1.3; }
@@ -369,126 +574,157 @@
           #ovn-ski-hub .ovn-resort-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           #ovn-ski-hub .ovn-route-group-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
+        @media (max-width: 540px) {
+          #ovn-ski-hub .ovn-tabs { grid-template-columns: 1fr; }
+        }
       `;
       document.head.appendChild(style);
     }
 
     // Inject Widget HTML
     container.innerHTML = `
-      <div id="ovn-alert-banner" class="ovn-alert">
-        <span id="ovn-alert-text">Loading live Ogden Valley road &amp; weather status...</span>
-      </div>
-
-      <div class="ovn-header">
-        <div class="ovn-header-top">
-          <div>
-            <div class="ovn-kicker">The Ogden Valley News &bull; Winter Travel Hub</div>
-            <h1>Ski Ogden Valley Live Dashboard</h1>
-            <div class="ovn-sub">Snowbasin &bull; Powder Mountain &bull; Nordic Valley &bull; Ogden Nordic &bull; UDOT Cams &amp; SNOTEL</div>
-          </div>
-          <div class="ovn-meta">
-            <span id="ovn-updated">Updating...</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="ovn-tabs" role="tablist">
-        <button type="button" class="ovn-tab active" data-tab="overview">Destinations</button>
-        <button type="button" class="ovn-tab" data-tab="roads">Getting There</button>
-        <button type="button" class="ovn-tab" data-tab="guide">Valley Guide</button>
-      </div>
+      <nav class="ovn-tabs" role="tablist" aria-label="Ski Ogden Valley Sections">
+        <button type="button" class="ovn-tab active" data-tab="overview" role="tab">Destinations</button>
+        <button type="button" class="ovn-tab" data-tab="roads" role="tab">Getting There</button>
+        <button type="button" class="ovn-tab" data-tab="guide" role="tab">Valley Guide</button>
+      </nav>
 
       <!-- TAB 1: DESTINATIONS -->
       <div id="ovn-panel-overview" class="ovn-panel active">
-        <h2 class="ovn-section-title">Automated Mountain Snowpack (NRCS SNOTEL)<span class="ovn-section-note">Hourly snow depth &amp; 24-hour change</span></h2>
-        <div id="ovn-snotel-grid" class="ovn-snotel-grid"></div>
+        <div class="ovn-ski-section ovn-ski-section--green">
+          <div class="ovn-sec-head">
+            <div>
+              <h2 class="ovn-sec-title">Ski Ogden Valley &amp; Mountain Snowpack</h2>
+              <p class="ovn-sec-sub">Snowbasin &bull; Powder Mountain &bull; Nordic Valley &bull; Ogden Nordic &bull; Hourly NRCS SNOTEL</p>
+            </div>
+            <div class="ovn-updated-pill" id="ovn-updated">Updating...</div>
+          </div>
 
-        <h2 class="ovn-section-title">Ogden Valley Ski Resorts<span class="ovn-section-note">Official snow reports, live weather &amp; direct resort links</span></h2>
-        <div id="ovn-resort-grid" class="ovn-grid-2"></div>
+          <div id="ovn-alert-banner" class="ovn-alert">
+            <span class="ovn-alert-dot" aria-hidden="true"></span>
+            <span id="ovn-alert-text">Loading live Ogden Valley road &amp; weather status...</span>
+          </div>
+
+          <div id="ovn-snotel-grid" class="ovn-snotel-grid"></div>
+
+          <div class="ovn-citation">
+            Source: <a href="https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332" target="_blank" rel="noopener noreferrer">NRCS SNOTEL (#332 &amp; #634)</a> &middot; <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">NOAA / NWS</a> &middot; <a href="https://udottraffic.utah.gov/" target="_blank" rel="noopener noreferrer">UDOT Traffic</a>
+          </div>
+        </div>
+
+        <div class="ovn-ski-section ovn-ski-section--blue">
+          <h2 class="ovn-sec-title">Ogden Valley Ski Resorts</h2>
+          <p class="ovn-sec-sub">Official snow reports, live weather, 7-day forecasts &amp; direct resort links</p>
+          <div id="ovn-resort-grid" class="ovn-grid-2"></div>
+          <div class="ovn-citation">
+            Source: Official Resort Reports &middot; <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a>
+          </div>
+        </div>
       </div>
 
       <!-- TAB 2: GETTING THERE -->
       <div id="ovn-panel-roads" class="ovn-panel">
-        <h2 class="ovn-section-title">Interactive Route Camera, Weather &amp; Sign Map<span class="ovn-section-note">Choose a destination, then select a route</span></h2>
-        <div id="ovn-resort-picker" class="ovn-resort-picker"></div>
-        <div id="ovn-route-tabs" class="ovn-route-groups" style="display:none;"></div>
+        <div class="ovn-ski-section ovn-ski-section--green">
+          <h2 class="ovn-sec-title">Interactive Route Camera, Weather &amp; Sign Map</h2>
+          <p class="ovn-sec-sub">Choose a destination, then select a route to view UDOT cameras, road conditions, RWIS stations, VMS signs &amp; active plows</p>
 
-        <div id="ovn-route-details" style="display:none;">
-          <div id="ovn-route-map" class="ovn-route-map"></div>
+          <div id="ovn-resort-picker" class="ovn-resort-picker"></div>
+          <div id="ovn-route-tabs" class="ovn-route-groups" style="display:none;"></div>
 
-          <div class="ovn-map-legend" aria-label="Map legend">
-            <span class="ovn-legend-item"><svg viewBox="0 0 34 28" width="20" height="16"><path d="M5 7h5l2-3h10l2 3h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#0a0a0a"/></svg>UDOT Camera</span>
-            <span class="ovn-legend-item"><svg viewBox="0 0 32 42" width="14" height="18"><path d="M12 5a4 4 0 0 1 8 0v15.4a10.5 10.5 0 1 1-8 0V5z" fill="#0284c7"/><circle cx="16" cy="30" r="7" fill="#0369a1"/></svg>RWIS Road &le;32&deg;F</span>
-            <span class="ovn-legend-item"><svg viewBox="0 0 32 42" width="14" height="18"><path d="M12 5a4 4 0 0 1 8 0v15.4a10.5 10.5 0 1 1-8 0V5z" fill="#16a34a"/><circle cx="16" cy="30" r="7" fill="#15803d"/></svg>RWIS Road &gt;32&deg;F</span>
-            <span class="ovn-legend-item"><svg viewBox="0 0 36 28" width="20" height="16"><rect x="2" y="2" width="32" height="18" rx="3" fill="#111111" stroke="#d97706" stroke-width="3"/><rect x="15" y="20" width="6" height="6" fill="#d97706"/></svg>VMS Sign</span>
-            <span class="ovn-legend-item"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M4 20h15v-6h-4l-3-4H4v10zm16-3l6 3v3h-6v-6z" fill="#ea580c" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8.5" cy="22" r="2.2" fill="#111111" stroke="#ffffff" stroke-width="1"/><circle cx="15.5" cy="22" r="2.2" fill="#111111" stroke="#ffffff" stroke-width="1"/></svg>UDOT Snowplow</span>
-            <span class="ovn-legend-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="#e01e1e"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Resort</span>
-            <div class="ovn-road-key">
-              <span>Road:</span>
-              <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#16a34a;"></span>Clear</span>
-              <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#0284c7;"></span>Wet</span>
-              <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#d97706;"></span>Snow / Slush</span>
-              <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#dc2626;"></span>Ice / Closed</span>
-              <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#64748b;"></span>Local / Unmonitored</span>
+          <div id="ovn-route-details" style="display:none;">
+            <div id="ovn-route-map" class="ovn-route-map"></div>
+
+            <div class="ovn-map-legend" aria-label="Map legend">
+              <span class="ovn-legend-item"><svg viewBox="0 0 34 28" width="20" height="16"><path d="M5 7h5l2-3h10l2 3h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#0a0a0a"/></svg>UDOT Camera</span>
+              <span class="ovn-legend-item"><svg viewBox="0 0 32 42" width="14" height="18"><path d="M12 5a4 4 0 0 1 8 0v15.4a10.5 10.5 0 1 1-8 0V5z" fill="#0284c7"/><circle cx="16" cy="30" r="7" fill="#0369a1"/></svg>RWIS Road &le;32&deg;F</span>
+              <span class="ovn-legend-item"><svg viewBox="0 0 32 42" width="14" height="18"><path d="M12 5a4 4 0 0 1 8 0v15.4a10.5 10.5 0 1 1-8 0V5z" fill="#16a34a"/><circle cx="16" cy="30" r="7" fill="#15803d"/></svg>RWIS Road &gt;32&deg;F</span>
+              <span class="ovn-legend-item"><svg viewBox="0 0 36 28" width="20" height="16"><rect x="2" y="2" width="32" height="18" rx="3" fill="#111111" stroke="#d97706" stroke-width="3"/><rect x="15" y="20" width="6" height="6" fill="#d97706"/></svg>VMS Sign</span>
+              <span class="ovn-legend-item"><svg viewBox="0 0 32 32" width="26" height="26"><path d="M4 20h15v-6h-4l-3-4H4v10zm16-3l6 3v3h-6v-6z" fill="#ea580c" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8.5" cy="22" r="2.2" fill="#111111" stroke="#ffffff" stroke-width="1"/><circle cx="15.5" cy="22" r="2.2" fill="#111111" stroke="#ffffff" stroke-width="1"/></svg>UDOT Snowplow</span>
+              <span class="ovn-legend-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="#e01e1e"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Resort</span>
+              <div class="ovn-road-key">
+                <span>Road:</span>
+                <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#16a34a;"></span>Clear</span>
+                <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#0284c7;"></span>Wet</span>
+                <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#d97706;"></span>Snow / Slush</span>
+                <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#dc2626;"></span>Ice / Closed</span>
+                <span class="ovn-legend-item"><span class="ovn-road-swatch" style="background:#64748b;"></span>Local / Unmonitored</span>
+              </div>
             </div>
+
+            <div class="ovn-map-toolbar">
+              <div class="ovn-map-btn-grid">
+                <button type="button" class="ovn-plow-btn" id="ovn-reset-zoom">Reset Zoom</button>
+                <button type="button" class="ovn-filter-btn cam-on" id="ovn-toggle-cams">Hide Camera Pins</button>
+                <button type="button" class="ovn-filter-btn" id="ovn-toggle-rwis">Show RWIS Pins</button>
+                <button type="button" class="ovn-filter-btn" id="ovn-toggle-vms">Show VMS Pins</button>
+                <button type="button" class="ovn-filter-btn" id="ovn-toggle-plows">No Active Plows</button>
+                <span class="ovn-map-updated" id="ovn-map-updated">UDOT: Updating...</span>
+              </div>
+            </div>
+
+            <details class="ovn-dir-drawer" id="ovn-dir-drawer" open>
+              <summary id="ovn-dir-summary">Turn-by-Turn Directions</summary>
+              <ol class="ovn-dir-steps" id="ovn-dir-steps"></ol>
+              <div class="ovn-dir-actions" id="ovn-dir-actions"></div>
+            </details>
           </div>
 
-          <div class="ovn-map-toolbar">
-            <div class="ovn-map-btn-grid">
-              <button type="button" class="ovn-plow-btn" id="ovn-reset-zoom">Reset Zoom</button>
-              <button type="button" class="ovn-filter-btn cam-on" id="ovn-toggle-cams">Hide Camera Pins</button>
-              <button type="button" class="ovn-filter-btn" id="ovn-toggle-rwis">Show RWIS Pins</button>
-              <button type="button" class="ovn-filter-btn" id="ovn-toggle-vms">Show VMS Pins</button>
-              <button type="button" class="ovn-filter-btn" id="ovn-toggle-plows">No Active Plows</button>
-              <span class="ovn-map-updated" id="ovn-map-updated">UDOT: Updating...</span>
-            </div>
+          <div class="ovn-citation">
+            Source: <a href="https://udottraffic.utah.gov/" target="_blank" rel="noopener noreferrer">UDOT Traffic</a> &middot; <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
           </div>
-
-          <details class="ovn-dir-drawer" id="ovn-dir-drawer" open>
-            <summary id="ovn-dir-summary">Turn-by-Turn Directions</summary>
-            <ol class="ovn-dir-steps" id="ovn-dir-steps"></ol>
-            <div class="ovn-dir-actions" id="ovn-dir-actions"></div>
-          </details>
         </div>
 
-        <h2 class="ovn-section-title">UTA Ski Bus &amp; Valley Transit</h2>
-        <div class="ovn-card">
-          <p style="margin:0 0 8px 0; font-size:14px;">Skip canyon traffic on powder days by riding the <strong>UTA Ski Bus</strong>:</p>
-          <ul style="margin:0 0 10px 0; padding-left:20px; font-size:14px;">
-            <li><strong>Route 675:</strong> Ogden Station &amp; Ogden Canyon Park-and-Ride to <strong>Snowbasin</strong> — <a target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/675-Snowbasin-Ski-Service">Official 675 Schedule &nearr;</a></li>
-            <li><strong>Route 677:</strong> Layton FrontRunner, South Weber &amp; Mountain Green to <strong>Snowbasin</strong> — <a target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/677-Layton-Snowbasin-Ski-Service">Official 677 Schedule &nearr;</a></li>
-            <li><strong>Route 674:</strong> Ogden Station, Ogden Canyon &amp; Eden to <strong>Powder Mountain</strong> — <a target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/674-Powder-Mountain">Official 674 Schedule &nearr;</a></li>
-          </ul>
-          <div class="ovn-bus-btns">
-            <button type="button" class="ovn-link-btn ovn-bus-btn" data-bus="674-675" data-page="0">674 &amp; 675 Route Map</button>
-            <button type="button" class="ovn-link-btn ovn-bus-btn" data-bus="674-675" data-page="1">674 &amp; 675 Schedule</button>
-            <button type="button" class="ovn-link-btn ovn-bus-btn" data-bus="677" data-page="0">677 Route Map</button>
-            <button type="button" class="ovn-link-btn ovn-bus-btn" data-bus="677" data-page="1">677 Schedule</button>
-            <a class="ovn-link-btn secondary" target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Info/Ski-Service">All UTA Ski Service &amp; Live Tracking &nearr;</a>
+        <div class="ovn-ski-section ovn-ski-section--blue">
+          <h2 class="ovn-sec-title">UTA Ski Bus &amp; Valley Transit</h2>
+          <p class="ovn-sec-sub">Skip canyon traffic on powder days with direct transit to Snowbasin and Powder Mountain</p>
+          <div class="ovn-card">
+            <ul class="ovn-bus-list" style="margin:0 0 10px 0; padding-left:20px; font-size:14px;">
+              <li><strong>Route 675:</strong> Ogden Station &amp; Ogden Canyon Park-and-Ride to <strong>Snowbasin</strong> — <a target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/675-Snowbasin-Ski-Service">Official 675 Schedule &nearr;</a></li>
+              <li><strong>Route 677:</strong> Layton FrontRunner, South Weber &amp; Mountain Green to <strong>Snowbasin</strong> — <a target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/677-Layton-Snowbasin-Ski-Service">Official 677 Schedule &nearr;</a></li>
+              <li><strong>Route 674:</strong> Ogden Station, Ogden Canyon &amp; Eden to <strong>Powder Mountain</strong> — <a target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/674-Powder-Mountain">Official 674 Schedule &nearr;</a></li>
+            </ul>
+            <div class="ovn-bus-btns">
+              <button type="button" class="ovn-link-btn ovn-bus-btn" data-bus="674-675" data-page="0">674 &amp; 675 Route Map</button>
+              <button type="button" class="ovn-link-btn ovn-bus-btn" data-bus="674-675" data-page="1">674 &amp; 675 Schedule</button>
+              <button type="button" class="ovn-link-btn ovn-bus-btn" data-bus="677" data-page="0">677 Route Map</button>
+              <button type="button" class="ovn-link-btn ovn-bus-btn" data-bus="677" data-page="1">677 Schedule</button>
+              <a class="ovn-link-btn secondary" target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Info/Ski-Service">All UTA Ski Service &amp; Live Tracking &nearr;</a>
+            </div>
+            <p class="ovn-bus-disclaimer"><strong>Disclaimer:</strong> Bus route maps and schedules displayed here are for reference only. Always verify current schedules, seasonal operating dates, and routing directly with <a target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Info/Ski-Service">UTA Ski Service &nearr;</a>.</p>
           </div>
-          <p class="ovn-bus-disclaimer"><strong>Disclaimer:</strong> Bus route maps and schedules displayed here are for reference only. Always verify current schedules, seasonal operating dates, and routing directly with <a target="_blank" rel="noopener" href="https://www.rideuta.com/Rider-Info/Ski-Service">UTA Ski Service &nearr;</a>.</p>
+          <div class="ovn-citation">
+            Source: <a href="https://www.rideuta.com/Rider-Info/Ski-Service" target="_blank" rel="noopener noreferrer">Utah Transit Authority (UTA)</a>
+          </div>
         </div>
       </div>
 
       <!-- TAB 3: VALLEY GUIDE -->
       <div id="ovn-panel-guide" class="ovn-panel">
-        <h2 class="ovn-section-title">Ogden Valley Essentials<span class="ovn-section-note">Local rentals, coffee &amp; après-ski in Eden and Huntsville</span></h2>
-        <div id="ovn-sponsors-grid" class="ovn-grid-3"></div>
-        <div class="ovn-sponsor-cta">
-          <p><strong>Own a local shop, cafe, or restaurant in Ogden Valley?</strong> Feature your business in this winter guide seen by daily skiers and valley residents.</p>
-          <a class="ovn-link-btn" href="mailto:contact@ogdenvalleynews.com?subject=Ski%20Ogden%20Valley%20Sponsorship">Inquire About Sponsorship</a>
+        <div class="ovn-ski-section ovn-ski-section--green">
+          <h2 class="ovn-sec-title">Ogden Valley Essentials</h2>
+          <p class="ovn-sec-sub">Local rentals, coffee &amp; apr&egrave;s-ski in Eden, Huntsville &amp; Liberty</p>
+          <div id="ovn-sponsors-grid" class="ovn-grid-3"></div>
+          <div class="ovn-sponsor-cta">
+            <p><strong>Own a local shop, cafe, or restaurant in Ogden Valley?</strong> Feature your business in this winter guide seen by daily skiers and valley residents.</p>
+            <a class="ovn-link-btn" href="mailto:contact@ogdenvalleynews.com?subject=Ski%20Ogden%20Valley%20Sponsorship">Inquire About Sponsorship</a>
+          </div>
+          <div class="ovn-citation">
+            Compiled by <a href="https://www.ogdenvalleynews.com" target="_blank" rel="noopener noreferrer">The Ogden Valley News</a>
+          </div>
         </div>
       </div>
 
-      <!-- App Banner -->
-      <div class="ovn-app-banner">
-        <div class="ovn-app-copy">
-          <strong>Take The Ogden Valley News With You</strong>
-          Local news, canyon alerts, and winter valley updates on your phone.
-        </div>
-        <div class="ovn-app-actions">
-          <a class="ovn-badge-link" target="_blank" rel="noopener" href="https://apps.apple.com/us/app/the-ogden-valley-news/id6830200125"><img class="ovn-badge-apple" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
-          <a class="ovn-badge-link" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.ogdenvalleynews.ovn"><img class="ovn-badge-google" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
+      <!-- App Banner (Slate Section Card) -->
+      <div class="ovn-ski-section ovn-ski-section--slate" style="margin-bottom:0;">
+        <div class="ovn-app-banner">
+          <div class="ovn-app-copy">
+            <strong>Take The Ogden Valley News With You</strong>
+            Local news, canyon alerts, and winter valley updates on your phone.
+          </div>
+          <div class="ovn-app-actions">
+            <a class="ovn-badge-link" target="_blank" rel="noopener" href="https://apps.apple.com/us/app/the-ogden-valley-news/id6830200125"><img class="ovn-badge-apple" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+            <a class="ovn-badge-link" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.ogdenvalleynews.ovn"><img class="ovn-badge-google" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
+          </div>
         </div>
       </div>
 
@@ -676,18 +912,35 @@
     let activeResort = "Snowbasin", activeRouteId = "sb-12th", activeReqVmsCoords = [];
     const $ = (id) => document.getElementById(id);
 
-    document.querySelectorAll("#ovn-ski-hub .ovn-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#ovn-ski-hub .ovn-tab").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll("#ovn-ski-hub .ovn-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        $("ovn-panel-" + btn.dataset.tab).classList.add("active");
-        if (btn.dataset.tab === "roads") {
-          renderRouteMap();
-          if (routeMap && activeRouteId) setTimeout(() => { routeMap.invalidateSize(); fitActiveRouteBounds(); }, 150);
-        }
+    function activateSkiTab(tabKey) {
+      document.querySelectorAll("#ovn-ski-hub .ovn-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabKey);
       });
+      document.querySelectorAll("#ovn-ski-hub .ovn-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === "ovn-panel-" + tabKey);
+      });
+      if (tabKey === "roads") {
+        renderRouteMap();
+        if (routeMap && activeRouteId) {
+          setTimeout(() => { routeMap.invalidateSize(); fitActiveRouteBounds(); }, 150);
+        }
+      }
+    }
+
+    document.querySelectorAll("#ovn-ski-hub .ovn-tab").forEach((btn) => {
+      btn.addEventListener("click", () => activateSkiTab(btn.dataset.tab));
     });
+
+    // Honor URL ?tab= or #hash deep links (#roads, #getting-there, #guide, #valley-guide)
+    const rawTarget = (
+      new URLSearchParams(window.location.search).get("tab") ||
+      window.location.hash.replace(/^#/, "")
+    ).toLowerCase().replace(/-/g, "_");
+    if (rawTarget === "roads" || rawTarget === "getting_there" || rawTarget === "directions" || rawTarget === "routes") {
+      activateSkiTab("roads");
+    } else if (rawTarget === "guide" || rawTarget === "valley_guide" || rawTarget === "essentials") {
+      activateSkiTab("guide");
+    }
 
     $("ovn-reset-zoom").addEventListener("click", () => { fitActiveRouteBounds(); });
 
@@ -874,8 +1127,8 @@
         const temp = s.temp_f != null ? Math.round(s.temp_f) + "°F" : "--";
         return `<div class="ovn-snotel-card">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:15px;color:#0a0a0a;">${s.name} (${s.elevation_ft.toLocaleString()} ft)</strong>
-            <span style="font-size:12px;color:#525252;font-weight:600;">${s.reference_for}</span>
+            <strong style="font-size:15px;color:#111827;">${s.name} (${s.elevation_ft.toLocaleString()} ft)</strong>
+            <span style="font-size:12px;color:#52606d;font-weight:600;">${s.reference_for}</span>
           </div>
           <div class="ovn-snotel-metrics">
             <div class="ovn-metric-box"><div class="ovn-metric-val">${s24}</div><div class="ovn-metric-lbl">24-Hr Snow</div></div>
@@ -915,19 +1168,19 @@
         let tempHtml = "";
         if (rwx && rwx.temp_f != null) {
           const condText = rwx.condition || (cur && cur.shortForecast) || "";
-          tempHtml = `<div class="ovn-wx-temp">${Math.round(rwx.temp_f)}°F <span style="font-size:14px;font-weight:600;color:#404040;">${condText ? " &bull; " + condText : ""}</span></div>
-            <div style="font-size:13px;color:#525252;margin-top:3px;">${rwx.wind ? "Wind " + rwx.wind : "Reported by resort"} &bull; Resort Report</div>`;
+          tempHtml = `<div class="ovn-wx-temp">${Math.round(rwx.temp_f)}°F <span style="font-size:14px;font-weight:600;color:#475569;">${condText ? " &bull; " + condText : ""}</span></div>
+            <div style="font-size:12.5px;color:#52606d;margin-top:3px;">${rwx.wind ? "Wind " + rwx.wind : "Reported by resort"} &bull; Resort Report</div>`;
         } else if (pws && pws.temp_f != null) {
           const condText = (cur && cur.shortForecast) ? cur.shortForecast : "Live Station";
           const windStr = pws.wind_mph != null ? `Wind ${Math.round(pws.wind_mph)} mph${pws.wind_gust_mph ? " (G " + Math.round(pws.wind_gust_mph) + ")" : ""}` : "";
           const humStr = pws.humidity != null ? `Humidity ${pws.humidity}%` : "";
           const metaLine = [windStr, humStr, pwsInlineHtml].filter(Boolean).join(" &bull; ");
-          tempHtml = `<div class="ovn-wx-temp">${Math.round(pws.temp_f)}°F <span style="font-size:14px;font-weight:600;color:#404040;">&bull; ${condText}</span></div>${metaLine ? `<div style="font-size:13px;color:#525252;margin-top:3px;">${metaLine}</div>` : ""}`;
+          tempHtml = `<div class="ovn-wx-temp">${Math.round(pws.temp_f)}°F <span style="font-size:14px;font-weight:600;color:#475569;">&bull; ${condText}</span></div>${metaLine ? `<div style="font-size:12.5px;color:#52606d;margin-top:3px;">${metaLine}</div>` : ""}`;
         } else if (cur) {
           const nwsMeta = [`${cur.name}: Wind ${cur.windSpeed} ${cur.windDirection || ""}`.trim(), pwsInlineHtml].filter(Boolean).join(" &bull; ");
-          tempHtml = `<div class="ovn-wx-temp">${cur.temperature}°${cur.temperatureUnit} <span style="font-size:14px;font-weight:600;color:#404040;">&bull; ${cur.shortForecast}</span></div><div style="font-size:13px;color:#525252;margin-top:3px;">${nwsMeta}</div>`;
+          tempHtml = `<div class="ovn-wx-temp">${cur.temperature}°${cur.temperatureUnit} <span style="font-size:14px;font-weight:600;color:#475569;">&bull; ${cur.shortForecast}</span></div><div style="font-size:12.5px;color:#52606d;margin-top:3px;">${nwsMeta}</div>`;
         } else {
-          tempHtml = `<div style="font-size:13px;color:#525252;">Forecast loading...${pwsInlineHtml ? " &bull; " + pwsInlineHtml : ""}</div>`;
+          tempHtml = `<div style="font-size:12.5px;color:#52606d;">Forecast loading...${pwsInlineHtml ? " &bull; " + pwsInlineHtml : ""}</div>`;
         }
 
         const drawerHtml = upcoming.length ? `<details class="ovn-fc-drawer"><summary>Upcoming Forecast (7-day)</summary><div class="ovn-fc-list">${upcoming.map((p) => `<div class="ovn-fc-item"><div class="ovn-fc-item-head"><span>${p.name}</span><span class="ovn-fc-temp">${p.temp}°${p.unit} &bull; ${p.wind}</span></div><div class="ovn-fc-short">${p.short}</div><div class="ovn-fc-detail">${p.detail}</div></div>`).join("")}</div></details>` : "";
@@ -960,8 +1213,7 @@
       el.querySelectorAll(".ovn-dir-jump-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const targetResort = btn.dataset.resort;
-          const roadsTab = document.querySelector('#ovn-ski-hub .ovn-tab[data-tab="roads"]');
-          if (roadsTab) roadsTab.click();
+          activateSkiTab("roads");
           const resortBtn = document.querySelector(`#ovn-resort-picker button[data-resort="${targetResort}"]`);
           if (resortBtn) resortBtn.click();
           const hub = $("ovn-ski-hub");
@@ -1094,12 +1346,12 @@
     }
 
     function buildCameraPinHtml(num) {
-      return `<div class="ovn-cam-pin"><svg viewBox="0 0 34 28" width="34" height="28" xmlns="http://www.w3.org/2000/svg"><path d="M5 7h5l2-3h10l2 3h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#0a0a0a" stroke="#ffffff" stroke-width="2"/><text x="17" y="20.5" text-anchor="middle" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700">${num}</text></svg></div>`;
+      return `<div class="ovn-cam-pin"><svg viewBox="0 0 34 28" width="34" height="28" xmlns="http://www.w3.org/2000/svg"><path d="M5 7h5l2-3h10l2 3h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#0a0a0a" stroke="#ffffff" stroke-width="2"/><text x="17" y="20.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="700">${num}</text></svg></div>`;
     }
 
     function buildThermometerPinHtml(num, w) {
       const c = getRwisColor(w);
-      return `<div class="ovn-rwis-pin"><svg viewBox="0 0 32 42" width="32" height="42" xmlns="http://www.w3.org/2000/svg"><path d="M12 5a4 4 0 0 1 8 0v15.4a10.5 10.5 0 1 1-8 0V5z" fill="${c.main}" stroke="#ffffff" stroke-width="2.2"/><rect x="14.5" y="7" width="3" height="12" rx="1.5" fill="${c.stem}"/><circle cx="16" cy="30" r="8" fill="${c.bulb}"/><text x="16" y="34" text-anchor="middle" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700">${num}</text></svg></div>`;
+      return `<div class="ovn-rwis-pin"><svg viewBox="0 0 32 42" width="32" height="42" xmlns="http://www.w3.org/2000/svg"><path d="M12 5a4 4 0 0 1 8 0v15.4a10.5 10.5 0 1 1-8 0V5z" fill="${c.main}" stroke="#ffffff" stroke-width="2.2"/><rect x="14.5" y="7" width="3" height="12" rx="1.5" fill="${c.stem}"/><circle cx="16" cy="30" r="8" fill="${c.bulb}"/><text x="16" y="34" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">${num}</text></svg></div>`;
     }
 
     function buildVmsPinHtml(num) {
@@ -1337,7 +1589,7 @@
 
     function renderSponsors(data) {
       const el = $("ovn-sponsors-grid"), cats = (data && Array.isArray(data.categories)) ? data.categories : [];
-      if (!cats.length) { el.innerHTML = '<div class="ovn-card" style="grid-column:1/-1;font-size:14px;color:#525252;">Sponsor directory updating...</div>'; return; }
+      if (!cats.length) { el.innerHTML = '<div class="ovn-card" style="grid-column:1/-1;font-size:14px;color:#52606d;">Sponsor directory updating...</div>'; return; }
       el.innerHTML = cats.map((cat) => {
         const validItems = (cat.items || []).filter((item) => item && item.name && item.name.trim() !== "");
         const listHtml = validItems.length ? validItems.map((item) => {
@@ -1353,7 +1605,7 @@
           if (item.email && item.email.trim() !== "") metaLines.push(`<div><strong>Email:</strong> <a href="mailto:${item.email.trim()}">${item.email.trim()}</a></div>`);
           if (item.url) metaLines.push(`<div><strong>Website:</strong> <a href="${item.url}" target="_blank" rel="noopener">${item.url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "")}</a></div>`);
           return `<li class="ovn-biz-item"><div class="ovn-biz-head"><div class="ovn-biz-title-wrap">${logoHtml}${nameHtml}</div></div>${item.description ? `<p class="ovn-biz-desc">${item.description}</p>` : ""}${metaLines.length ? `<div class="ovn-biz-meta">${metaLines.join("")}</div>` : ""}</li>`;
-        }).join("") : '<li class="ovn-biz-item" style="font-size:13px;color:#525252;">Listings coming soon.</li>';
+        }).join("") : '<li class="ovn-biz-item" style="font-size:13px;color:#52606d;">Listings coming soon.</li>';
         return `<div class="ovn-card"><div class="ovn-dir-cat">${cat.title}</div><ul class="ovn-biz-list">${listHtml}</ul></div>`;
       }).join("");
     }
@@ -1386,7 +1638,7 @@
         const resp = await fetch(SPONSORS_URL + "?t=" + Date.now(), { cache: "no-store" });
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         renderSponsors(await resp.json());
-      } catch { $("ovn-sponsors-grid").innerHTML = '<div class="ovn-card" style="grid-column:1/-1;font-size:14px;color:#525252;">Unable to load Ogden Valley Essentials right now.</div>'; }
+      } catch { $("ovn-sponsors-grid").innerHTML = '<div class="ovn-card" style="grid-column:1/-1;font-size:14px;color:#52606d;">Unable to load Ogden Valley Essentials right now.</div>'; }
     }
 
     async function loadDashboard() {
