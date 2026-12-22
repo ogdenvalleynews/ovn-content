@@ -1,16 +1,16 @@
 {
-  "updated": "Dec 22, 2026 8:00 AM",
+  "updated": "Dec 22, 2026 12:00 PM",
   "updated_date": "December 22, 2026",
   "station": "Harrisville (hv)",
   "_meta": {
-    "last_success_utc": "2026-12-22T17:05:07.398505+00:00",
+    "last_success_utc": "2026-12-22T20:25:33.254705+00:00",
     "degraded_sensors": [],
-    "last_aqi_pm": 14,
-    "last_aqi_o3": 11
+    "last_aqi_pm": 18,
+    "last_aqi_o3": 16
   },
   "forecast": null,
   "tab": {
-    "banner": "Current Readings — Live hourly observations at Utah DEQ's Harrisville Station (Observed Dec 22, 2026 8:00 AM • Refreshes every 2 hours)",
+    "banner": "Current Readings — Live hourly observations at Utah DEQ's Harrisville Station (Observed Dec 22, 2026 12:00 PM • Refreshes every 2 hours)",
     "sources": [
       {
         "label": "Utah Division of Air Quality (Harrisville Station)",
@@ -24,58 +24,59 @@
     "cards": [
       {
         "label": "Weber County US AQI",
-        "value": "14",
+        "value": "18",
         "delta": "Good",
         "trend": "aqi-good",
-        "note": "Primary: PM2.5 (Dec 22, 2026 8:00 AM)"
+        "note": "Primary: PM2.5 (Dec 22, 2026 12:00 PM)"
       },
       {
         "label": "PM2.5 (24-Hr Avg)",
-        "value": "2.5 µg/m³",
+        "value": "3.3 µg/m³",
         "delta": "Good",
         "trend": "aqi-good",
-        "note": "1-hr reading: 5.4 µg/m³"
+        "note": "1-hr reading: 6.2 µg/m³"
       },
       {
         "label": "Ozone (8-Hr Avg)",
-        "value": "12 ppb",
+        "value": "17 ppb",
         "delta": "Good",
         "trend": "aqi-good",
-        "note": "1-hr reading: 9 ppb"
+        "note": "1-hr reading: 29 ppb"
       },
       {
         "label": "Nitrogen Oxides (NOx)",
-        "value": "0.036 ppm",
+        "value": "0.016 ppm",
         "delta": "EPA AQI score not assigned",
         "trend": "flat",
-        "note": "1-hr reading: 0.036 ppm"
+        "note": "1-hr reading: 0.016 ppm"
       }
     ],
-    "headline": "Weber County Air Quality Rated Good (AQI 14) at Harrisville Monitor",
+    "headline": "Weber County Air Quality Rated Good (AQI 18) at Harrisville Monitor",
     "paragraphs": [
-      "As of Dec 22, 2026 8:00 AM, the Utah Division of Air Quality's Harrisville monitoring station (EPA AIRS 490571003) recorded a 24-hour average fine particulate (PM2.5) concentration of 2.5 µg/m³ and an 8-hour average ozone level of 12 ppb, placing the regional U.S. Air Quality Index at 14 (Good). Air quality is satisfactory.",
+      "As of Dec 22, 2026 12:00 PM, the Utah Division of Air Quality's Harrisville monitoring station (EPA AIRS 490571003) recorded a 24-hour average fine particulate (PM2.5) concentration of 3.3 µg/m³ and an 8-hour average ozone level of 17 ppb, placing the regional U.S. Air Quality Index at 18 (Good). Air quality is satisfactory.",
       "Utah DEQ does not maintain a permanent regulatory air-monitoring station on the Ogden Valley floor; Harrisville is Weber County's official compliance monitor just west of Ogden Canyon. Because Ogden Valley sits roughly 700 feet higher than the Wasatch Front bench, localized wood-smoke trapping or winter temperature inversions can cause Valley-floor conditions to differ from Harrisville readings."
     ],
+    "takeaway": "",
     "highlights": [
       {
         "label": "Station Observed",
-        "value": "Dec 22, 2026 8:00 AM"
+        "value": "Dec 22, 2026 12:00 PM"
       },
       {
         "label": "Overall US AQI",
-        "value": "14 (Good)"
+        "value": "18 (Good)"
       },
       {
         "label": "PM2.5 (1-Hr / 24-Hr)",
-        "value": "5.4 µg/m³ / 2.5 µg/m³"
+        "value": "6.2 µg/m³ / 3.3 µg/m³"
       },
       {
         "label": "Ozone (8-Hr Avg)",
-        "value": "12 ppb"
+        "value": "17 ppb"
       },
       {
         "label": "NOx (1-Hr)",
-        "value": "0.036 ppm"
+        "value": "0.016 ppm"
       },
       {
         "label": "Monitoring Station",
@@ -85,22 +86,6 @@
     "chart": {
       "title": "Weber County US AQI Hourly Trend (Last 72 Hours)",
       "series": [
-        {
-          "date": "2026-12-19T09:00",
-          "value": 53
-        },
-        {
-          "date": "2026-12-19T10:00",
-          "value": 52
-        },
-        {
-          "date": "2026-12-19T11:00",
-          "value": 52
-        },
-        {
-          "date": "2026-12-19T12:00",
-          "value": 51
-        },
         {
           "date": "2026-12-19T13:00",
           "value": 51
@@ -372,6 +357,22 @@
         {
           "date": "2026-12-22T08:00",
           "value": 14
+        },
+        {
+          "date": "2026-12-22T09:00",
+          "value": 14
+        },
+        {
+          "date": "2026-12-22T10:00",
+          "value": 15
+        },
+        {
+          "date": "2026-12-22T11:00",
+          "value": 17
+        },
+        {
+          "date": "2026-12-22T12:00",
+          "value": 18
         }
       ],
       "color": "#6d3ea8",
@@ -384,22 +385,6 @@
     "chart2": {
       "title": "Weber County PM2.5 Hourly Trend (Last 72 Hours, µg/m³)",
       "series": [
-        {
-          "date": "2026-12-19T09:00",
-          "value": 7.0
-        },
-        {
-          "date": "2026-12-19T10:00",
-          "value": 6.5
-        },
-        {
-          "date": "2026-12-19T11:00",
-          "value": 6.0
-        },
-        {
-          "date": "2026-12-19T12:00",
-          "value": 3.8
-        },
         {
           "date": "2026-12-19T13:00",
           "value": 3.7
@@ -671,6 +656,22 @@
         {
           "date": "2026-12-22T08:00",
           "value": 5.4
+        },
+        {
+          "date": "2026-12-22T09:00",
+          "value": 4.1
+        },
+        {
+          "date": "2026-12-22T10:00",
+          "value": 4.7
+        },
+        {
+          "date": "2026-12-22T11:00",
+          "value": 7.7
+        },
+        {
+          "date": "2026-12-22T12:00",
+          "value": 6.2
         }
       ],
       "color": "#3b5fc0",
@@ -683,22 +684,6 @@
     "chart3": {
       "title": "Weber County Ozone Hourly Trend (Last 72 Hours, ppb)",
       "series": [
-        {
-          "date": "2026-12-19T09:00",
-          "value": 10.0
-        },
-        {
-          "date": "2026-12-19T10:00",
-          "value": 19.0
-        },
-        {
-          "date": "2026-12-19T11:00",
-          "value": 24.0
-        },
-        {
-          "date": "2026-12-19T12:00",
-          "value": 32.0
-        },
         {
           "date": "2026-12-19T13:00",
           "value": 31.0
@@ -970,6 +955,22 @@
         {
           "date": "2026-12-22T08:00",
           "value": 9.0
+        },
+        {
+          "date": "2026-12-22T09:00",
+          "value": 17.0
+        },
+        {
+          "date": "2026-12-22T10:00",
+          "value": 25.0
+        },
+        {
+          "date": "2026-12-22T11:00",
+          "value": 24.0
+        },
+        {
+          "date": "2026-12-22T12:00",
+          "value": 29.0
         }
       ],
       "color": "#2e7d32",
@@ -982,22 +983,6 @@
     "chart4": {
       "title": "Weber County Nitrogen Oxides (NOx) Hourly Trend (Last 72 Hours, ppm)",
       "series": [
-        {
-          "date": "2026-12-19T09:00",
-          "value": 0.042
-        },
-        {
-          "date": "2026-12-19T10:00",
-          "value": 0.028
-        },
-        {
-          "date": "2026-12-19T11:00",
-          "value": 0.027
-        },
-        {
-          "date": "2026-12-19T12:00",
-          "value": 0.014
-        },
         {
           "date": "2026-12-19T13:00",
           "value": 0.013
@@ -1265,6 +1250,22 @@
         {
           "date": "2026-12-22T08:00",
           "value": 0.036
+        },
+        {
+          "date": "2026-12-22T09:00",
+          "value": 0.028
+        },
+        {
+          "date": "2026-12-22T10:00",
+          "value": 0.021
+        },
+        {
+          "date": "2026-12-22T11:00",
+          "value": 0.024
+        },
+        {
+          "date": "2026-12-22T12:00",
+          "value": 0.016
         }
       ],
       "color": "#b45309",
