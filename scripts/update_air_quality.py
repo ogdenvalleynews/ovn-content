@@ -398,13 +398,13 @@ def main():
     nox_row = latest_sensor_row(ordered, ("nox",), latest_dt)
     if nox_row and nox_row["nox"] is not None:
         nox_str = f"{nox_row['nox']:.3f} ppm"
-        nox_note = "Harrisville Station (hv)"
+        nox_note = f"1-hr reading: {nox_str}"
         if nox_row["dt"] < latest_dt:
-            nox_note = f"Observed {nox_row['dt'].strftime('%I:%M %p').lstrip('0')}"
+            nox_note += f" ({nox_row['dt'].strftime('%I:%M %p').lstrip('0')})"
         nox_card = {
             "label": "Nitrogen Oxides (NOx)",
             "value": nox_str,
-            "delta": "Hourly reading",
+            "delta": "EPA AQI score not assigned",
             "trend": "flat",
             "note": nox_note,
         }
@@ -414,9 +414,9 @@ def main():
         nox_card = get_prev_card(prev_tab, index=3, label_contains="nox") or {
             "label": "Nitrogen Oxides (NOx)",
             "value": "—",
-            "delta": "Sensor calibrating",
+            "delta": "EPA AQI score not assigned",
             "trend": "flat",
-            "note": "Harrisville Station (hv)",
+            "note": "1-hr reading: —",
         }
         nox_hl = get_prev_highlight(prev_tab, "nox") or {"label": "NOx (1-Hr)", "value": "—"}
 
