@@ -413,6 +413,7 @@ def main():
         degraded_sensors.append("nox")
         nox_card = get_prev_card(prev_tab, index=3, label_contains="nox") or {
             "label": "Nitrogen Oxides (NOx)",
+            "value": "-"
             "delta": "EPA AQI score not assigned",
             "trend": "flat",
             "note": "1-hr reading: —",
