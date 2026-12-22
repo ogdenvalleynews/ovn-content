@@ -1,0 +1,42 @@
+name: Update OVN Air Quality
+
+on:
+  schedule:
+    # Runs every 2 hours at :15 past the hour
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ovn-air-quality
+  cancel-in-progress: false
+
+jobs:
+  update-air-quality-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run air quality data builder
+        run: python scripts/update_air_quality.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "OVN Economy Bot"
+          git config user.email "actions@github.com"
+          if [ -n "$(git status --porcelain ovn-air-quality.json)" ]; then
+            git add ovn-air-quality.json
+            git commit -m "chore: automated update to ovn-air-quality.json"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes to ovn-air-quality.json."
+          fi
