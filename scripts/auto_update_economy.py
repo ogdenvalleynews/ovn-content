@@ -770,25 +770,21 @@ def main():
                 "note": f"ZIP {TARGET_ZIP} ({re_month})",
             },
         ]
-        re_headline = ed_re.get(
-            "headline",
-            f"ZIP {TARGET_ZIP} Inventory Stands at {active_cnt:,} Listings ({valley_premium:.2f}x Weber County Median)",
+        re_headline = ed_re.get("headline") or (
+            f"ZIP {TARGET_ZIP} Inventory Stands at {active_cnt:,} Listings ({valley_premium:.2f}x Weber County Median)"
         )
-        re_paragraphs = ed_re.get(
-            "paragraphs",
-            [
-                (
-                    f"Ogden Valley residential inventory (ZIP {TARGET_ZIP}) recorded {active_cnt:,} active "
-                    f"listings in the {re_month} Realtor.com dataset ({active_delta}), with a median list "
-                    f"price of ${med_price:,} ({price_delta}) and ${int(ppsf):,}/sq. ft."
-                ),
-                (
-                    f"Roughly {cut_share:.1f}% of active listings ({int(price_cut_cnt)}) carried a price reduction, "
-                    f"while pending listings equaled {pending_ratio:.1f}% of active inventory. Ogden Valley's "
-                    f"median price remains {valley_premium:.2f}x the Weber County median of ${int(weber_med_price):,}."
-                ),
-            ],
-        )
+        re_paragraphs = ed_re.get("paragraphs") or [
+            (
+                f"Ogden Valley residential inventory (ZIP {TARGET_ZIP}) recorded {active_cnt:,} active "
+                f"listings in the {re_month} Realtor.com dataset ({active_delta}), with a median list "
+                f"price of ${med_price:,} ({price_delta}) and ${int(ppsf):,}/sq. ft."
+            ),
+            (
+                f"Roughly {cut_share:.1f}% of active listings ({int(price_cut_cnt)}) carried a price reduction, "
+                f"while pending listings equaled {pending_ratio:.1f}% of active inventory. Ogden Valley's "
+                f"median price remains {valley_premium:.2f}x the Weber County median of ${int(weber_med_price):,}."
+            ),
+        ]
         re_highlights_core = [
             {"label": "Weber County Median List", "value": f"${int(weber_med_price):,}"},
             {"label": f"ZIP {TARGET_ZIP} Price / Sq Ft", "value": f"${int(ppsf):,}"},
@@ -808,8 +804,8 @@ def main():
         degraded_feeds.append("real_estate_core")
         if prev_re:
             re_cards_core = (prev_re.get("cards") or [])[:3]
-            re_headline = ed_re.get("headline", prev_re.get("headline", ""))
-            re_paragraphs = ed_re.get("paragraphs", prev_re.get("paragraphs", []))
+            re_headline = ed_re.get("headline") or prev_re.get("headline", "")
+            re_paragraphs = ed_re.get("paragraphs") or prev_re.get("paragraphs", [])
             re_highlights_core = (prev_re.get("highlights") or [])[:4]
             re_chart1 = get_prev_chart(prev_re, "chart")
         else:
@@ -857,6 +853,7 @@ def main():
         "cards": re_cards_core + [permits_card],
         "headline": re_headline,
         "paragraphs": re_paragraphs,
+        "takeaway": (ed_re.get("takeaway") or "").strip(),
         "highlights": re_highlights_core + [
             {"label": "OVC Building Permits (MTD)", "value": ed_re.get("ovc_permits_mtd", "Pending release")},
             {"label": "OVC Housing Starts (YTD)", "value": ed_re.get("ovc_starts_ytd", "Pending release")},
@@ -907,25 +904,21 @@ def main():
             "trend": "up" if nf_yoy_pct > 0.1 else ("down" if nf_yoy_pct < -0.1 else "flat"),
             "note": f"BLS CES ({nf_month})",
         }
-        emp_headline = ed_emp.get(
-            "headline",
-            f"Ogden-Clearfield Unemployment at {ur_val:.1f}% as Metro Payrolls Reach {nf_val:.1f}k",
+        emp_headline = ed_emp.get("headline") or (
+            f"Ogden-Clearfield Unemployment at {ur_val:.1f}% as Metro Payrolls Reach {nf_val:.1f}k"
         )
-        emp_paragraphs = ed_emp.get(
-            "paragraphs",
-            [
-                (
-                    f"The U.S. Bureau of Labor Statistics reported an Ogden-Clearfield metro unemployment "
-                    f"rate of {ur_val:.1f}% for {ur_month} ({ur_delta}), alongside {nf_val:.1f}k total "
-                    f"nonfarm jobs ({'+' if nf_yoy_pct > 0 else ''}{nf_yoy_pct:.1f}% year-over-year)."
-                ),
-                (
-                    "While regional job totals reflect Weber, Davis, Morgan, and Box Elder counties—including "
-                    "Hill Air Force Base commuters—Ogden Valley's on-valley workforce is heavily concentrated "
-                    "in winter ski resorts, summer recreation, hospitality, and residential construction."
-                ),
-            ],
-        )
+        emp_paragraphs = ed_emp.get("paragraphs") or [
+            (
+                f"The U.S. Bureau of Labor Statistics reported an Ogden-Clearfield metro unemployment "
+                f"rate of {ur_val:.1f}% for {ur_month} ({ur_delta}), alongside {nf_val:.1f}k total "
+                f"nonfarm jobs ({'+' if nf_yoy_pct > 0 else ''}{nf_yoy_pct:.1f}% year-over-year)."
+            ),
+            (
+                "While regional job totals reflect Weber, Davis, Morgan, and Box Elder counties—including "
+                "Hill Air Force Base commuters—Ogden Valley's on-valley workforce is heavily concentrated "
+                "in winter ski resorts, summer recreation, hospitality, and residential construction."
+            ),
+        ]
         emp_hl_ur = {"label": "Metro Unemployment", "value": f"{ur_val:.1f}% ({ur_month})"}
         emp_hl_nf = {"label": "Total Nonfarm Jobs", "value": f"{nf_val:.1f}k"}
         emp_chart1 = {
@@ -949,8 +942,8 @@ def main():
         if prev_emp:
             emp_card_ur = get_prev_card(prev_emp, index=0, label_contains="unemployment") or {"label": "MSA Unemployment Rate", "value": "—", "delta": "Unavailable", "trend": "flat", "note": "Ogden-Clearfield"}
             emp_card_nf = get_prev_card(prev_emp, index=1, label_contains="nonfarm") or {"label": "Total Nonfarm Jobs", "value": "—", "delta": "Unavailable", "trend": "flat", "note": "BLS CES"}
-            emp_headline = ed_emp.get("headline", prev_emp.get("headline", ""))
-            emp_paragraphs = ed_emp.get("paragraphs", prev_emp.get("paragraphs", []))
+            emp_headline = ed_emp.get("headline") or prev_emp.get("headline", "")
+            emp_paragraphs = ed_emp.get("paragraphs") or prev_emp.get("paragraphs", [])
             emp_hl_ur = get_prev_highlight(prev_emp, "unemployment") or {"label": "Metro Unemployment", "value": "—"}
             emp_hl_nf = get_prev_highlight(prev_emp, "nonfarm") or {"label": "Total Nonfarm Jobs", "value": "—"}
             emp_chart1 = get_prev_chart(prev_emp, "chart")
@@ -1027,6 +1020,7 @@ def main():
         "cards": [emp_card_ur, emp_card_nf, emp_card_const, emp_card_govt],
         "headline": emp_headline,
         "paragraphs": emp_paragraphs,
+        "takeaway": (ed_emp.get("takeaway") or "").strip(),
         "highlights": [
             emp_hl_ur,
             emp_hl_nf,
@@ -1078,34 +1072,28 @@ def main():
                 "note": "Pending & approved filings",
             },
         ],
-        "headline": ed_lic.get(
-            "headline",
-            "Ogden Valley City Business & Short-Term Rental Licensing Tracker",
+        "headline": ed_lic.get("headline") or (
+            "Ogden Valley City Business & Short-Term Rental Licensing Tracker"
         ),
-        "paragraphs": ed_lic.get(
-            "paragraphs",
-            [
-                (
-                    "Following Ogden Valley City's incorporation in January 2026, municipal business licensing "
-                    "and short-term rental (STR) permitting transitioned from Weber County to city administration "
-                    "across Eden, Liberty, and the surrounding valley."
-                ),
-                (
-                    "Active license totals and monthly application figures are updated as Ogden Valley City "
-                    "publishes new municipal records."
-                ),
-            ],
-        ),
-        "highlights": ed_lic.get(
-            "highlights",
-            [
-                {"label": "Reporting Period", "value": ed_lic.get("period", "Pending release")},
-                {"label": "Active STR Permits", "value": ed_lic.get("active_str", "—")},
-                {"label": "Commercial Business Licenses", "value": ed_lic.get("commercial_active", "—")},
-                {"label": "Home-Occupation Licenses", "value": ed_lic.get("home_occ_active", "—")},
-                {"label": "STR Administration", "value": ed_lic.get("cap_notes", "Ogden Valley City")},
-            ],
-        ),
+        "paragraphs": ed_lic.get("paragraphs") or [
+            (
+                "Following Ogden Valley City's incorporation in January 2026, municipal business licensing "
+                "and short-term rental (STR) permitting transitioned from Weber County to city administration "
+                "across Eden, Liberty, and the surrounding valley."
+            ),
+            (
+                "Active license totals and monthly application figures are updated as Ogden Valley City "
+                "publishes new municipal records."
+            ),
+        ],
+        "takeaway": (ed_lic.get("takeaway") or "").strip(),
+        "highlights": ed_lic.get("highlights") or [
+            {"label": "Reporting Period", "value": ed_lic.get("period", "Pending release")},
+            {"label": "Active STR Permits", "value": ed_lic.get("active_str", "—")},
+            {"label": "Commercial Business Licenses", "value": ed_lic.get("commercial_active", "—")},
+            {"label": "Home-Occupation Licenses", "value": ed_lic.get("home_occ_active", "—")},
+            {"label": "STR Administration", "value": ed_lic.get("cap_notes", "Ogden Valley City")},
+        ],
     }
 
     # =========================================================================
@@ -1147,35 +1135,29 @@ def main():
                 "note": "Weber County / OVC",
             },
         ],
-        "headline": ed_tax.get(
-            "headline",
-            "Ogden Valley City Sales Tax, 1% Municipal TRT & Property Tax Ledger",
+        "headline": ed_tax.get("headline") or (
+            "Ogden Valley City Sales Tax, 1% Municipal TRT & Property Tax Ledger"
         ),
-        "paragraphs": ed_tax.get(
-            "paragraphs",
-            [
-                (
-                    "The Utah State Tax Commission's Financial Operations Division distributes local option "
-                    "sales and use taxes and transient room taxes monthly. In January 2026, the Ogden Valley "
-                    "City Council adopted Ordinance 2026-04 imposing a 1% municipal transient room tax on "
-                    "hotels, lodges, resorts, and short-term rentals within city boundaries."
-                ),
-                (
-                    "Property tax rates and municipal general fund revenue benchmarks are updated from "
-                    "Weber County Clerk/Auditor certified tax rate tables and Ogden Valley City budget filings."
-                ),
-            ],
-        ),
-        "highlights": ed_tax.get(
-            "highlights",
-            [
-                {"label": "Tax Commission Period", "value": ed_tax.get("period", "Pending release")},
-                {"label": "OVC Sales & Use Payout", "value": ed_tax.get("sales_tax_dist", "—")},
-                {"label": "OVC Municipal TRT (1%)", "value": ed_tax.get("municipal_trt", "—")},
-                {"label": "Huntsville Sales Tax Payout", "value": ed_tax.get("huntsville_sales_tax", "—")},
-                {"label": "OVC Certified Property Rate", "value": ed_tax.get("property_tax_rate", "—")},
-            ],
-        ),
+        "paragraphs": ed_tax.get("paragraphs") or [
+            (
+                "The Utah State Tax Commission's Financial Operations Division distributes local option "
+                "sales and use taxes and transient room taxes monthly. In January 2026, the Ogden Valley "
+                "City Council adopted Ordinance 2026-04 imposing a 1% municipal transient room tax on "
+                "hotels, lodges, resorts, and short-term rentals within city boundaries."
+            ),
+            (
+                "Property tax rates and municipal general fund revenue benchmarks are updated from "
+                "Weber County Clerk/Auditor certified tax rate tables and Ogden Valley City budget filings."
+            ),
+        ],
+        "takeaway": (ed_tax.get("takeaway") or "").strip(),
+        "highlights": ed_tax.get("highlights") or [
+            {"label": "Tax Commission Period", "value": ed_tax.get("period", "Pending release")},
+            {"label": "OVC Sales & Use Payout", "value": ed_tax.get("sales_tax_dist", "—")},
+            {"label": "OVC Municipal TRT (1%)", "value": ed_tax.get("municipal_trt", "—")},
+            {"label": "Huntsville Sales Tax Payout", "value": ed_tax.get("huntsville_sales_tax", "—")},
+            {"label": "OVC Certified Property Rate", "value": ed_tax.get("property_tax_rate", "—")},
+        ],
     }
 
     # =========================================================================
@@ -1349,8 +1331,9 @@ def main():
             corridor_card("226",      "SR-226 Snowbasin Rd",  "SR-226",             "Trappers Loop to Snowbasin", "sr226_aadt",      "sr226_delta",      "sr226_trend"),
             corridor_card("39_upper", "SR-39 Monte Cristo",   "Monte Cristo",       "Est. 7-month AADT (×365/210) based on annual UDOT AADT averaging over winter closure • MP 37.0–56.0", "sr39_upper_aadt", "sr39_upper_delta", "sr39_upper_trend"),
         ],
-        "headline": ed_traf.get("headline", default_traf_headline),
-        "paragraphs": ed_traf.get("paragraphs", default_traf_paragraphs),
+        "headline": ed_traf.get("headline") or default_traf_headline,
+        "paragraphs": ed_traf.get("paragraphs") or default_traf_paragraphs,
+        "takeaway": (ed_traf.get("takeaway") or "").strip(),
         "highlights": [
             corridor_highlight("39",       "SR-39 Ogden Canyon",            "Ogden Canyon",       "sr39_aadt"),
             corridor_highlight("167",      "SR-167 Trappers Loop",          "SR-167",             "sr167_aadt"),
@@ -1493,11 +1476,17 @@ def main():
 
     sf_ok = False
     sf_ogden_cfs = 0.0
+    sf_history = []
     try:
         usgs_map = fetch_usgs_daily("10137500")
         sf_pts = usgs_map.get("10137500:00060", [])
         if sf_pts:
             _, sf_ogden_cfs = sf_pts[-1]
+            sf_history = [
+                {"date": d, "value": round(v, 1)}
+                for d, v in sf_pts[-365:]
+                if v >= 0
+            ]
             sf_ok = True
     except Exception as exc:
         print(f"  Warning: USGS SF Ogden River fetch failed ({exc}); carrying forward prior data.", flush=True)
@@ -1626,11 +1615,11 @@ def main():
             {"label": "USGS / Utah Div. of Water Rights", "url": "https://waterrights.utah.gov/"},
         ],
         "cards": [pv_card, ben_card, mc_card, sf_card],
-        "headline": ed_water.get(
-            "headline",
-            "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting",
+        "headline": ed_water.get("headline") or (
+            "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting"
         ),
-        "paragraphs": ed_water.get("paragraphs", default_water_paragraphs),
+        "paragraphs": ed_water.get("paragraphs") or default_water_paragraphs,
+        "takeaway": (ed_water.get("takeaway") or "").strip(),
         "highlights": [
             {"label": "Pineview Full Pool Capacity", "value": "110,150 AF"},
             (
@@ -1686,24 +1675,20 @@ def main():
     elif get_prev_chart(prev_water, "chart3"):
         tab_water["chart3"] = get_prev_chart(prev_water, "chart3")
 
+    if sf_ok and len(sf_history) >= 2:
+        tab_water["chart4"] = {
+            "title": "South Fork Ogden River Daily Flow (12-Mo Daily, cfs)",
+            "series": sf_history,
+            "color": "#0d9488",
+            "format": "cfs",
+            "source": {"label": "USGS Water Data (South Fork Ogden River #10137500)", "url": "https://waterdata.usgs.gov/monitoring-location/USGS-10137500/"},
+        }
+    elif get_prev_chart(prev_water, "chart4"):
+        tab_water["chart4"] = get_prev_chart(prev_water, "chart4")
+
     # =========================================================================
     # ASSEMBLE COMPLETE MULTI-TAB PAYLOAD
     # =========================================================================
-    if ed.get("takeaway"):
-        takeaway_text = ed["takeaway"]
-    elif re_core_ok and emp_core_ok and pv_ok:
-        takeaway_text = (
-            f"ZIP {TARGET_ZIP} active inventory sits at {active_cnt:,} listings ({dom} median days on market) "
-            f"while regional unemployment holds at {ur_val:.1f}% and Pineview Reservoir stands at {pv_pct_cap:.1f}% capacity."
-        )
-    elif prev_data.get("takeaway"):
-        takeaway_text = prev_data["takeaway"]
-    else:
-        takeaway_text = (
-            "Ogden Valley's local economy reflects seasonal shifts in residential inventory, regional metro "
-            "employment, canyon traffic volumes, and Weber Basin water supply."
-        )
-
     prev_meta = prev_data.get("_meta", {})
     last_full_success_utc = (
         now_utc.isoformat()
@@ -1727,7 +1712,6 @@ def main():
             "traffic": tab_traffic,
             "water": tab_water,
         },
-        "takeaway": takeaway_text,
         "sources": (
             "Sources: Realtor.com Economic Research (ZIP 84310), Federal Reserve Bank of St. Louis (FRED / BLS "
             "Ogden-Clearfield MSA & U.S. Census Building Permits), Ogden Valley City Municipal Records, "
