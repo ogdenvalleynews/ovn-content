@@ -2,8 +2,8 @@
   "updated": "December 22, 2026",
   "subtitle": "Ogden Valley City & Weber Basin Economic Indicators",
   "_meta": {
-    "last_run_utc": "2026-12-22T12:53:19.876657+00:00",
-    "last_full_success_utc": "2026-12-22T12:53:19.876657+00:00",
+    "last_run_utc": "2026-12-22T13:16:23.658107+00:00",
+    "last_full_success_utc": "2026-12-22T13:16:23.658107+00:00",
     "degraded_feeds": []
   },
   "tabs": {
@@ -538,6 +538,13 @@
           "note": "MP 1.6–7.1 (2024)"
         },
         {
+          "label": "North Ogden Divide",
+          "value": "3,329 AADT",
+          "delta": "+0.6% YoY",
+          "trend": "up",
+          "note": "FA-3464 MP 0.0–1.4 (2024)"
+        },
+        {
           "label": "SR-158 Powder Mtn Rd",
           "value": "6,044 AADT",
           "delta": "+0.6% YoY",
@@ -552,10 +559,10 @@
           "note": "MP 0.0–3.0 (2024)"
         }
       ],
-      "headline": "Ogden Canyon (9,316) & Trappers Loop (4,724) Carry 14,040 Vehicles Daily (2024 AADT)",
+      "headline": "Valley Gateways Carry 17,369 Vehicles Daily Across Ogden Canyon, Trappers Loop & North Ogden Divide (2024 AADT)",
       "paragraphs": [
-        "UDOT's 2024 Annual Average Daily Traffic (AADT) dataset recorded 9,316 vehicles per day through Ogden Canyon on SR-39 (+0.6% YoY) and 4,724 vehicles per day along Trappers Loop on SR-167 (+0.6% YoY), accounting for 14,040 combined daily vehicle trips across Ogden Valley's two primary year-round gateways.",
-        "Resort corridor volumes measured 6,044 AADT on Powder Mountain Road (SR-158, +0.6% YoY) and 323 AADT on Snowbasin Road (SR-226, +1.3% YoY). Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, concentrating non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+        "UDOT's 2024 Annual Average Daily Traffic (AADT) dataset recorded 9,316 vehicles per day through Ogden Canyon on SR-39 (+0.6% YoY), 4,724 vehicles per day along Trappers Loop on SR-167 (+0.6% YoY), and 3,329 vehicles per day over North Ogden Divide (FA-3464, +0.6% YoY)—a combined 17,369 daily vehicle trips across Ogden Valley's three primary access corridors.",
+        "Resort corridor volumes measured 6,044 AADT on Powder Mountain Road (SR-158, +0.6% YoY) and 323 AADT on Snowbasin Road (SR-226, +1.3% YoY). Upper Monte Cristo Highway (SR-39 east of Huntsville) closes seasonally each winter, concentrating all non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
       ],
       "highlights": [
         {
@@ -567,6 +574,10 @@
           "value": "4,724 (+0.6% YoY)"
         },
         {
+          "label": "North Ogden Divide (2024)",
+          "value": "3,329 (+0.6% YoY)"
+        },
+        {
           "label": "SR-158 Powder Mtn Rd (2024)",
           "value": "6,044 (+0.6% YoY)"
         },
@@ -575,8 +586,8 @@
           "value": "323 (+1.3% YoY)"
         },
         {
-          "label": "Combined Gateway Flow",
-          "value": "14,040 / day"
+          "label": "Combined 3-Gateway Flow",
+          "value": "17,369 / day"
         }
       ],
       "chart": {
@@ -678,6 +689,57 @@
         "format": "vpd",
         "source": {
           "label": "UDOT AADT (MP 1.6–7.1 (2024))",
+          "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/"
+        }
+      },
+      "chart3": {
+        "title": "North Ogden Divide Daily Traffic (10-Yr AADT)",
+        "series": [
+          {
+            "date": "2015",
+            "value": 5680
+          },
+          {
+            "date": "2016",
+            "value": 5957
+          },
+          {
+            "date": "2017",
+            "value": 2846
+          },
+          {
+            "date": "2018",
+            "value": 2960
+          },
+          {
+            "date": "2019",
+            "value": 2996
+          },
+          {
+            "date": "2020",
+            "value": 2993
+          },
+          {
+            "date": "2021",
+            "value": 3208
+          },
+          {
+            "date": "2022",
+            "value": 3173
+          },
+          {
+            "date": "2023",
+            "value": 3309
+          },
+          {
+            "date": "2024",
+            "value": 3329
+          }
+        ],
+        "color": "#6d3ea8",
+        "format": "vpd",
+        "source": {
+          "label": "UDOT AADT (FA-3464 MP 0.0–1.4 (2024))",
           "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/"
         }
       }
