@@ -2,8 +2,8 @@
   "updated": "December 22, 2026",
   "subtitle": "Ogden Valley City & Weber Basin Economic Indicators",
   "_meta": {
-    "last_run_utc": "2026-12-22T14:35:07.197672+00:00",
-    "last_full_success_utc": "2026-12-22T14:35:07.197672+00:00",
+    "last_run_utc": "2026-12-22T15:53:37.205788+00:00",
+    "last_full_success_utc": "2026-12-22T15:53:37.205788+00:00",
     "degraded_feeds": []
   },
   "tabs": {
@@ -469,7 +469,7 @@
           "label": "Municipal TRT (1.0%)",
           "value": "1.0% Active",
           "delta": "Adopted Jan 2026 (Ord. 2026-04)",
-          "trend": "up",
+          "trend": "flat",
           "note": "1% city lodging & STR tax"
         },
         {
@@ -5298,6 +5298,6 @@
       }
     }
   },
-  "takeaway": "test",
+  "takeaway": "ZIP 84310 active inventory sits at 88 listings (118 median days on market) while regional unemployment holds at 3.4% and Pineview Reservoir stands at 3.0% capacity.",
   "sources": "Sources: Realtor.com Economic Research (ZIP 84310), Federal Reserve Bank of St. Louis (FRED / BLS Ogden-Clearfield MSA & U.S. Census Building Permits), Ogden Valley City Municipal Records, Utah State Tax Commission, UDOT Traffic Statistics, NRCS SNOTEL (#332 Ben Lomond Peak & #634 Monte Cristo), U.S. Bureau of Reclamation / NRCS (#10139000 Pineview), USGS (#10137500 SF Ogden River), Utah Division of Water Resources, and Utah Division of Water Rights."
 }
