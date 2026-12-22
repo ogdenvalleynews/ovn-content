@@ -1,11 +1,12 @@
 {
   "updated": "December 22, 2026",
   "_meta": {
-    "last_run_utc": "2026-12-22T20:18:52.219255+00:00",
-    "last_full_success_utc": "2026-12-22T20:18:52.219255+00:00",
+    "last_run_utc": "2026-12-22T22:41:38.886190+00:00",
+    "last_full_success_utc": "2026-12-22T22:41:38.886190+00:00",
     "degraded_feeds": []
   },
   "tab": {
+    "banner": "Current Readings — Daily observations from NRCS SNOTEL, USBR Pineview & USGS Gauges (Updated December 22, 2026 • Refreshes daily)",
     "sources": [
       {
         "label": "NRCS SNOTEL (#332 & #634)",
