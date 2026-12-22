@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
 
       - name: Run air quality data builder
+        env:
+          AIRNOW_API_KEY: ${{ secrets.AIRNOW_API_KEY }}
         run: python scripts/update_air_quality.py
 
       - name: Commit and push if changed
