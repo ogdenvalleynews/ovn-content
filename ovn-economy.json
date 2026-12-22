@@ -2,8 +2,8 @@
   "updated": "December 22, 2026",
   "subtitle": "Ogden Valley City & Weber Basin Economic Indicators",
   "_meta": {
-    "last_run_utc": "2026-12-22T13:43:28.021112+00:00",
-    "last_full_success_utc": "2026-12-22T13:43:28.021112+00:00",
+    "last_run_utc": "2026-12-22T14:01:19.090529+00:00",
+    "last_full_success_utc": "2026-12-22T14:01:19.090529+00:00",
     "degraded_feeds": []
   },
   "tabs": {
@@ -528,48 +528,48 @@
           "value": "9,316 AADT",
           "delta": "+0.6% YoY",
           "trend": "up",
-          "note": "MP 8.7–13.8 (2024)"
+          "note": "(Annual Average Daily Traffic) • MP 8.7–13.8 (2024)"
         },
         {
           "label": "SR-167 Trappers Loop",
           "value": "4,724 AADT",
           "delta": "+0.6% YoY",
           "trend": "up",
-          "note": "MP 1.6–7.1 (2024)"
+          "note": "(Annual Average Daily Traffic) • MP 1.6–7.1 (2024)"
         },
         {
           "label": "North Ogden Divide",
           "value": "3,329 AADT",
           "delta": "+0.6% YoY",
           "trend": "up",
-          "note": "FA-3464 MP 0.0–1.4 (2024)"
+          "note": "(Annual Average Daily Traffic) • FA-3464 MP 0.0–1.4 (2024)"
         },
         {
           "label": "SR-158 Powder Mtn Rd",
           "value": "6,044 AADT",
           "delta": "+0.6% YoY",
           "trend": "up",
-          "note": "MP 3.8–4.3 (2024)"
+          "note": "(Annual Average Daily Traffic) • MP 3.8–4.3 (2024)"
         },
         {
           "label": "SR-226 Snowbasin Rd",
           "value": "323 AADT",
           "delta": "+1.3% YoY",
           "trend": "up",
-          "note": "MP 0.0–3.0 (2024)"
+          "note": "(Annual Average Daily Traffic) • MP 0.0–3.0 (2024)"
         },
         {
           "label": "SR-39 Monte Cristo",
-          "value": "314 AADT",
-          "delta": "+2.6% YoY",
+          "value": "~546 AADT",
+          "delta": "+2.6% YoY • 7-Mo Open Est.",
           "trend": "up",
-          "note": "Seasonal • MP 47.7–47.9 (2024)"
+          "note": "(Annual Average Daily Traffic) • Est. 7-month AADT (×365/210) based on UDOT's 2024 annual AADT (314), which averages over the winter closure period • MP 47.7–47.9 (2024)"
         }
       ],
       "headline": "Valley Gateways Carry 17,369 Vehicles Daily Across Ogden Canyon, Trappers Loop & North Ogden Divide (2024 AADT)",
       "paragraphs": [
         "UDOT's 2024 Annual Average Daily Traffic (AADT) dataset recorded 9,316 vehicles per day through Ogden Canyon on SR-39 (+0.6% YoY), 4,724 vehicles per day along Trappers Loop on SR-167 (+0.6% YoY), and 3,329 vehicles per day over North Ogden Divide (FA-3464, +0.6% YoY)—a combined 17,369 daily vehicle trips across Ogden Valley's three primary year-round access corridors.",
-        "Resort corridor volumes measured 6,044 AADT on Powder Mountain Road (SR-158, +0.6% YoY) and 323 AADT on Snowbasin Road (SR-226, +1.3% YoY). Upper SR-39 over Monte Cristo averaged 314 vehicles per day annualized (+2.6% YoY), though the high-elevation pass between Huntsville (MP 37) and Woodruff closes seasonally each winter, concentrating all non-resident Valley access through Ogden Canyon, Trappers Loop, and North Ogden Divide."
+        "Resort corridor volumes measured 6,044 AADT on Powder Mountain Road (SR-158, +0.6% YoY) and 323 AADT on Snowbasin Road (SR-226, +1.3% YoY). Upper SR-39 over Monte Cristo carries an estimated 7-month open-season AADT of 546 vehicles per day (+2.6% YoY), calculated by ratioing UDOT's 2024 annual AADT (314) by 365/210 to account for the roughly 5-month winter closure period included in the annualized figure. While Monte Cristo (MP 37–56) is closed each winter, non-resident Valley access concentrates through Ogden Canyon, Trappers Loop, and North Ogden Divide."
       ],
       "highlights": [
         {
@@ -593,8 +593,8 @@
           "value": "323 (+1.3% YoY)"
         },
         {
-          "label": "SR-39 Monte Cristo (Seasonal) (2024)",
-          "value": "314 (+2.6% YoY)"
+          "label": "SR-39 Monte Cristo (7-Mo Est.) (2024)",
+          "value": "~546 (UDOT annual: 314)"
         },
         {
           "label": "Combined 3-Gateway Flow",
@@ -755,53 +755,53 @@
         }
       },
       "chart4": {
-        "title": "SR-39 Monte Cristo Daily Traffic (10-Yr AADT, Seasonal)",
+        "title": "SR-39 Monte Cristo Daily Traffic (10-Yr Est. 7-Mo AADT)",
         "series": [
           {
             "date": "2015",
-            "value": 220
+            "value": 382
           },
           {
             "date": "2016",
-            "value": 227
+            "value": 395
           },
           {
             "date": "2017",
-            "value": 237
+            "value": 412
           },
           {
             "date": "2018",
-            "value": 246
+            "value": 428
           },
           {
             "date": "2019",
-            "value": 235
+            "value": 408
           },
           {
             "date": "2020",
-            "value": 304
+            "value": 528
           },
           {
             "date": "2021",
-            "value": 323
+            "value": 561
           },
           {
             "date": "2022",
-            "value": 310
+            "value": 539
           },
           {
             "date": "2023",
-            "value": 306
+            "value": 532
           },
           {
             "date": "2024",
-            "value": 314
+            "value": 546
           }
         ],
         "color": "#b45309",
         "format": "vpd",
         "source": {
-          "label": "UDOT AADT (Seasonal • MP 47.7–47.9 (2024))",
+          "label": "UDOT AADT — Est. 7-month AADT (×365/210) from UDOT annual AADT (314), which averages over the winter closure • MP 47.7–47.9 (2024)",
           "url": "https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/"
         }
       }
