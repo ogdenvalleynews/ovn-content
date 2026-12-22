@@ -1,6 +1,11 @@
 name: Update OVN Air Quality
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "ovn-economy-editorial.json"
   schedule:
     # Runs every 2 hours at :15 past the hour
     - cron: "15 */2 * * *"
