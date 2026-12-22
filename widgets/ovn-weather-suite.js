@@ -1,7 +1,7 @@
 /*
-- OVN Complete Weather Suite
-- Copyright (c) 2026 S R Communications, Corp. / The Ogden Valley News.
-- All rights reserved. Unauthorized copying or redistribution is prohibited.
+ * OVN Complete Weather & Environment Suite
+ * Copyright (c) 2026 S R Communications, Corp. / The Ogden Valley News.
+ * All rights reserved. Unauthorized copying or redistribution is prohibited.
  */
 (function () {
   function initWeatherSuite() {
@@ -20,6 +20,49 @@
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
           color: #222;
         }
+        #ovn-full-weather-container * { box-sizing: border-box; }
+
+        /* Top-Level Suite Navigation Tabs */
+        .ovn-suite-nav {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 10px;
+          background: #f4f7f9;
+          padding: 12px 14px;
+          border-radius: 6px;
+          border: 1px solid #dde3ea;
+          margin-bottom: 20px;
+        }
+
+        .ovn-suite-tab {
+          width: 100%;
+          padding: 11px 12px;
+          font-size: 14px;
+          font-weight: 700;
+          font-family: inherit;
+          text-align: center;
+          background: #ffffff;
+          color: #1f2937;
+          border: 1px solid #cbd5e1;
+          border-radius: 5px;
+          cursor: pointer;
+          line-height: 1.25;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .ovn-suite-tab:hover {
+          background: #eef2f6;
+          border-color: #94a3b8;
+        }
+
+        .ovn-suite-tab.active {
+          background: #111111;
+          color: #ffffff;
+          border-color: #111111;
+        }
+
+        .ovn-suite-panel { display: none; }
+        .ovn-suite-panel.active { display: block; }
 
         /* Personal Weather Station Section (Green Border) */
         .ovn-station-section {
@@ -145,6 +188,7 @@
         .ovn-aqi-env-link {
           font-size: 12px;
           font-weight: 600;
+          font-family: inherit;
           color: #0f766e;
           text-decoration: none;
           background: #ffffff;
@@ -152,6 +196,7 @@
           border-radius: 4px;
           padding: 5px 10px;
           white-space: nowrap;
+          cursor: pointer;
         }
 
         .ovn-aqi-env-link:hover {
@@ -637,6 +682,202 @@
           text-decoration: underline;
         }
 
+        /* =========================================================
+           ENVIRONMENT PANELS (SNOWPACK & WATER / AIR QUALITY)
+           ========================================================= */
+        .ovn-env-section {
+          background: #f4f7f9;
+          border-radius: 4px;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+          border-left: 5px solid #2e7d32;
+          padding: 18px 20px 14px 20px;
+          margin-bottom: 22px;
+          color: #1f2933;
+          line-height: 1.55;
+        }
+        .ovn-env-section--green  { border-left-color: #2e7d32; }
+        .ovn-env-section--blue   { border-left-color: #3b5fc0; }
+        .ovn-env-section--purple { border-left-color: #6d3ea8; }
+        .ovn-env-section--slate  { border-left-color: #243b53; }
+
+        .ovn-env-sec-title {
+          font-family: 'Merriweather', Georgia, serif;
+          font-size: 20px;
+          font-weight: 700;
+          color: #111827;
+          margin: 0 0 2px 0;
+          line-height: 1.25;
+        }
+        .ovn-env-sec-sub {
+          font-size: 13.5px;
+          color: #4b5563;
+          margin: 0 0 14px 0;
+        }
+
+        .ovn-env-live-banner {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          background: #ecfdf5;
+          border: 1px solid #a7f3d0;
+          color: #064e3b;
+          border-radius: 5px;
+          padding: 8px 12px;
+          margin-bottom: 12px;
+          font-size: 12.5px;
+          font-weight: 600;
+          line-height: 1.35;
+        }
+        .ovn-env-live-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #16a34a;
+          flex-shrink: 0;
+          box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+        }
+
+        .ovn-env-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 10px;
+        }
+        .ovn-env-card {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 5px;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+          padding: 14px 10px;
+          text-align: center;
+        }
+        .ovn-env-card-label {
+          font-size: 10.5px;
+          font-weight: 600;
+          color: #64748b;
+          text-transform: uppercase;
+          letter-spacing: 0.4px;
+          margin-bottom: 6px;
+        }
+        .ovn-env-card-value {
+          font-size: 21px;
+          font-weight: 700;
+          color: #111827;
+          margin-bottom: 4px;
+          line-height: 1.2;
+        }
+        .ovn-env-card-value.val-up                 { color: #1d4ed8; }
+        .ovn-env-card-value.val-down               { color: #b91c1c; }
+        .ovn-env-card-value.val-flat               { color: #111827; }
+        .ovn-env-card-value.val-aqi-good           { color: #15803d; }
+        .ovn-env-card-value.val-aqi-moderate       { color: #b45309; }
+        .ovn-env-card-value.val-aqi-usg            { color: #c2410c; }
+        .ovn-env-card-value.val-aqi-unhealthy      { color: #b91c1c; }
+        .ovn-env-card-value.val-aqi-very-unhealthy { color: #7e22ce; }
+        .ovn-env-card-value.val-aqi-hazardous      { color: #7f1d1d; }
+
+        .ovn-env-card-delta {
+          font-size: 11.5px;
+          font-weight: 600;
+          margin-bottom: 3px;
+        }
+        .ovn-env-card-delta.delta-up                 { color: #1d4ed8; }
+        .ovn-env-card-delta.delta-down               { color: #b91c1c; }
+        .ovn-env-card-delta.delta-flat               { color: #4b5563; }
+        .ovn-env-card-delta.delta-aqi-good           { color: #15803d; }
+        .ovn-env-card-delta.delta-aqi-moderate       { color: #b45309; }
+        .ovn-env-card-delta.delta-aqi-usg            { color: #c2410c; }
+        .ovn-env-card-delta.delta-aqi-unhealthy      { color: #b91c1c; }
+        .ovn-env-card-delta.delta-aqi-very-unhealthy { color: #7e22ce; }
+        .ovn-env-card-delta.delta-aqi-hazardous      { color: #7f1d1d; }
+
+        .ovn-env-card-note {
+          font-size: 10.5px;
+          color: #6b7280;
+        }
+
+        .ovn-env-charts-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 14px;
+        }
+        .ovn-env-chart-box {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 5px;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+          padding: 14px 16px 12px 16px;
+        }
+        .ovn-env-chart-box.full-width {
+          grid-column: 1 / -1;
+        }
+        .ovn-env-chart-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.4px;
+          color: #475569;
+          margin: 0 0 10px 0;
+        }
+        .ovn-env-chart-wrap {
+          position: relative;
+          height: 195px;
+          width: 100%;
+        }
+
+        .ovn-env-body {
+          display: grid;
+          grid-template-columns: 1.65fr 1.1fr;
+          gap: 20px;
+          align-items: start;
+        }
+        .ovn-env-headline {
+          font-family: 'Merriweather', Georgia, serif;
+          font-size: 18px;
+          font-weight: 700;
+          line-height: 1.3;
+          margin: 0 0 10px 0;
+          color: #111827;
+        }
+        .ovn-env-prose p {
+          margin: 0 0 12px 0;
+          font-size: 14px;
+          color: #1f2937;
+        }
+        .ovn-env-prose p:last-child { margin-bottom: 0; }
+
+        .ovn-env-sidebar {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 5px;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+          padding: 14px 16px;
+        }
+        .ovn-env-sidebar-title {
+          font-size: 11px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.4px;
+          color: #475569;
+          border-bottom: 1px solid #e2e8f0;
+          padding-bottom: 7px;
+          margin: 0 0 8px 0;
+        }
+        .ovn-env-stat-row {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 6px 0;
+          border-bottom: 1px dashed #e2e8f0;
+          font-size: 13px;
+          color: #374151;
+        }
+        .ovn-env-stat-row:last-child { border-bottom: none; }
+        .ovn-env-stat-val {
+          font-weight: 700;
+          color: #111827;
+          text-align: right;
+        }
+
         /* Responsive Grids for Tablet & Mobile */
         @media (max-width: 960px) {
           .ovn-aqi-layout {
@@ -654,6 +895,21 @@
           }
           .ovn-station-tabs {
             grid-template-columns: repeat(3, 1fr);
+          }
+          .ovn-env-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 720px) {
+          .ovn-env-charts-grid,
+          .ovn-env-body {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 540px) {
+          .ovn-suite-nav,
+          .ovn-env-grid {
+            grid-template-columns: 1fr;
           }
         }
         @media (max-width: 480px) {
@@ -677,111 +933,134 @@
       document.head.appendChild(style);
     }
 
-    // Inject Widget HTML
+    // Inject Widget HTML with 3 Top-Level Tabs
     container.innerHTML = `
-      <!-- CUSTOM EMBEDDED TELEMETRY PANEL (MULTI-STATION TABS) -->
-      <div class="ovn-station-section">
-        <div class="ovn-station-header">
-          <div class="ovn-station-title-row">
+      <nav class="ovn-suite-nav" aria-label="Weather & Environment Sections">
+        <button type="button" class="ovn-suite-tab active" data-suite-tab="weather">Weather &amp; Radar</button>
+        <button type="button" class="ovn-suite-tab" data-suite-tab="water">Snowpack &amp; Pineview</button>
+        <button type="button" class="ovn-suite-tab" data-suite-tab="air_quality">Air Quality</button>
+      </nav>
+
+      <!-- TAB 1: WEATHER & RADAR -->
+      <div class="ovn-suite-panel active" data-suite-panel="weather">
+        <!-- CUSTOM EMBEDDED TELEMETRY PANEL (MULTI-STATION TABS) -->
+        <div class="ovn-station-section">
+          <div class="ovn-station-header">
+            <div class="ovn-station-title-row">
+              <div>
+                <h3 style="margin: 0 0 4px 0; font-family: 'Merriweather', Georgia, serif; font-size: 19px; color: #111;">Current Weather Conditions</h3>
+                <p id="ovn-station-subtitle" style="margin: 0; font-size: 13px; color: #555;">Eden, UT</p>
+              </div>
+            </div>
+
+            <!-- Station Tabs (Alphabetical) -->
+            <div class="ovn-station-tabs" id="ovn-station-tabs" role="tablist">
+              <button type="button" class="ovn-station-tab active" data-station="eden" role="tab" aria-selected="true">Eden</button>
+              <button type="button" class="ovn-station-tab" data-station="huntsville" role="tab" aria-selected="false">Huntsville</button>
+              <button type="button" class="ovn-station-tab" data-station="liberty" role="tab" aria-selected="false">Liberty</button>
+              <button type="button" class="ovn-station-tab" data-station="nordic_valley" role="tab" aria-selected="false">Nordic Valley</button>
+              <button type="button" class="ovn-station-tab" data-station="north_fork" role="tab" aria-selected="false">North Fork</button>
+              <button type="button" class="ovn-station-tab" data-station="ogden_canyon" role="tab" aria-selected="false">Ogden Canyon</button>
+            </div>
+          </div>
+
+          <!-- Live Data Grid -->
+          <div class="ovn-telemetry-grid" id="ovn-telemetry-grid">
+            <div class="ovn-telemetry-loading">Connecting to KUTEDEN87 sensors...</div>
+          </div>
+
+          <!-- Station Source Citation -->
+          <div class="ovn-citation" id="ovn-station-citation" style="border-top: none; padding-top: 0; margin-top: 14px;">
+            Source: <a href="https://www.wunderground.com/dashboard/pws/KUTEDEN87" target="_blank" rel="noopener noreferrer">Weather Underground (Station KUTEDEN87)</a>
+          </div>
+        </div>
+
+        <!-- WEBER COUNTY AIR QUALITY & FORECAST SECTION (Teal Border) -->
+        <div class="ovn-aqi-section">
+          <div class="ovn-aqi-header">
             <div>
-              <h3 style="margin: 0 0 4px 0; font-family: 'Merriweather', Georgia, serif; font-size: 19px; color: #111;">Current Weather Conditions</h3>
-              <p id="ovn-station-subtitle" style="margin: 0; font-size: 13px; color: #555;">Eden, UT</p>
+              <h3 class="ovn-aqi-title">Weber County Air Quality &amp; Forecast</h3>
+              <p class="ovn-aqi-subtitle" id="ovn-aqi-subtitle">Harrisville Compliance Monitor (Utah DEQ) &amp; Ogden Valley Outlook</p>
+            </div>
+            <button type="button" id="ovn-aqi-charts-btn" class="ovn-aqi-env-link">72-Hr Charts &rarr;</button>
+          </div>
+
+          <div class="ovn-aqi-layout">
+            <div class="ovn-aqi-col">
+              <div class="ovn-aqi-subhead">Current Readings</div>
+              <div class="ovn-aqi-current-grid" id="ovn-aqi-current-grid">
+                <div class="ovn-telemetry-loading">Loading Utah DEQ Harrisville readings...</div>
+              </div>
+            </div>
+
+            <div class="ovn-aqi-divider" aria-hidden="true"></div>
+
+            <div class="ovn-aqi-col">
+              <div class="ovn-aqi-subhead">Multi-Day AQI Forecast</div>
+              <div class="ovn-aqi-forecast-grid" id="ovn-aqi-forecast-grid">
+                <div class="ovn-telemetry-loading">Loading AQI forecast...</div>
+              </div>
             </div>
           </div>
 
-          <!-- Station Tabs (Alphabetical) -->
-          <div class="ovn-station-tabs" id="ovn-station-tabs" role="tablist">
-            <button type="button" class="ovn-station-tab active" data-station="eden" role="tab" aria-selected="true">Eden</button>
-            <button type="button" class="ovn-station-tab" data-station="huntsville" role="tab" aria-selected="false">Huntsville</button>
-            <button type="button" class="ovn-station-tab" data-station="liberty" role="tab" aria-selected="false">Liberty</button>
-            <button type="button" class="ovn-station-tab" data-station="nordic_valley" role="tab" aria-selected="false">Nordic Valley</button>
-            <button type="button" class="ovn-station-tab" data-station="north_fork" role="tab" aria-selected="false">North Fork</button>
-            <button type="button" class="ovn-station-tab" data-station="ogden_canyon" role="tab" aria-selected="false">Ogden Canyon</button>
+          <div class="ovn-aqi-advisory" id="ovn-aqi-advisory" hidden></div>
+
+          <div class="ovn-citation" id="ovn-aqi-citation">
+            Source: <a href="https://air.utah.gov/currentconditions.php?id=hv" target="_blank" rel="noopener noreferrer">Utah Division of Air Quality (Harrisville)</a> &middot; <a href="https://www.airnow.gov/?zip=84310" target="_blank" rel="noopener noreferrer">EPA AirNow (ZIP 84310)</a>
           </div>
         </div>
 
-        <!-- Live Data Grid -->
-        <div class="ovn-telemetry-grid" id="ovn-telemetry-grid">
-          <div class="ovn-telemetry-loading">Connecting to KUTEDEN87 sensors...</div>
-        </div>
-
-        <!-- Station Source Citation -->
-        <div class="ovn-citation" id="ovn-station-citation" style="border-top: none; padding-top: 0; margin-top: 14px;">
-          Source: <a href="https://www.wunderground.com/dashboard/pws/KUTEDEN87" target="_blank" rel="noopener noreferrer">Weather Underground (Station KUTEDEN87)</a>
-        </div>
-      </div>
-
-      <!-- WEBER COUNTY AIR QUALITY & FORECAST SECTION (Teal Border) -->
-      <div class="ovn-aqi-section">
-        <div class="ovn-aqi-header">
-          <div>
-            <h3 class="ovn-aqi-title">Weber County Air Quality &amp; Forecast</h3>
-            <p class="ovn-aqi-subtitle" id="ovn-aqi-subtitle">Harrisville Compliance Monitor (Utah DEQ) &amp; Ogden Valley Outlook</p>
+        <!-- THE LIVE NARRATIVE FORECAST SECTION -->
+        <div class="ovn-discussion-box">
+          <h3>Local Weather Update</h3>
+          <div id="ovn-discussion-text"><em>Fetching latest forecast narrative from the National Weather Service...</em></div>
+          <div class="ovn-citation">
+            Source: <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a>
           </div>
-          <a href="/environment.html#air-quality" class="ovn-aqi-env-link">72-Hr Charts &rarr;</a>
         </div>
 
-        <div class="ovn-aqi-layout">
-          <div class="ovn-aqi-col">
-            <div class="ovn-aqi-subhead">Current Readings</div>
-            <div class="ovn-aqi-current-grid" id="ovn-aqi-current-grid">
-              <div class="ovn-telemetry-loading">Loading Utah DEQ Harrisville readings...</div>
+        <!-- 7-DAY FORECAST SECTION (Purple Border) -->
+        <div class="ovn-forecast-section">
+          <h2 class="ovn-forecast-title">7-Day Forecast for Ogden Valley</h2>
+          <p class="ovn-forecast-hint">Click any day for the detailed 24-hour forecast</p>
+
+          <!-- Single-line container wrapper -->
+          <div class="ovn-forecast-scroll-wrapper">
+            <div class="ovn-forecast-grid" id="ovn-forecast-grid">
+              <div class="ovn-loading">Loading NOAA forecast data...</div>
             </div>
           </div>
 
-          <div class="ovn-aqi-divider" aria-hidden="true"></div>
-
-          <div class="ovn-aqi-col">
-            <div class="ovn-aqi-subhead">Multi-Day AQI Forecast</div>
-            <div class="ovn-aqi-forecast-grid" id="ovn-aqi-forecast-grid">
-              <div class="ovn-telemetry-loading">Loading AQI forecast...</div>
-            </div>
+          <!-- Forecast Source Citation -->
+          <div class="ovn-citation">
+            Source: <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a>
           </div>
         </div>
 
-        <div class="ovn-aqi-advisory" id="ovn-aqi-advisory" hidden></div>
-
-        <div class="ovn-citation" id="ovn-aqi-citation">
-          Source: <a href="https://air.utah.gov/currentconditions.php?id=hv" target="_blank" rel="noopener noreferrer">Utah Division of Air Quality (Harrisville)</a> &middot; <a href="https://www.airnow.gov/?zip=84310" target="_blank" rel="noopener noreferrer">EPA AirNow (ZIP 84310)</a>
-        </div>
-      </div>
-
-      <!-- THE LIVE NARRATIVE FORECAST SECTION -->
-      <div class="ovn-discussion-box">
-        <h3>Local Weather Update</h3>
-        <div id="ovn-discussion-text"><em>Fetching latest forecast narrative from the National Weather Service...</em></div>
-        <div class="ovn-citation">
-          Source: <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a>
-        </div>
-      </div>
-
-      <!-- 7-DAY FORECAST SECTION (Purple Border) -->
-      <div class="ovn-forecast-section">
-        <h2 class="ovn-forecast-title">7-Day Forecast for Ogden Valley</h2>
-        <p class="ovn-forecast-hint">Click any day for the detailed 24-hour forecast</p>
-
-        <!-- Single-line container wrapper -->
-        <div class="ovn-forecast-scroll-wrapper">
-          <div class="ovn-forecast-grid" id="ovn-forecast-grid">
-            <div class="ovn-loading">Loading NOAA forecast data...</div>
+        <!-- LIVE RADAR SECTION (Pink Border) -->
+        <div class="ovn-radar-section">
+          <h2 class="ovn-forecast-title" style="border-bottom: none; margin-bottom: 0;">Live Northern Utah Radar</h2>
+          <p class="ovn-radar-subtitle">Direct feed from the Salt Lake City NWS Doppler Radar (KMTX)</p>
+          <div class="ovn-radar-frame-wrapper">
+            <img src="https://radar.weather.gov/ridge/standard/KMTX_loop.gif" alt="Live Utah Weather Radar Loop" class="ovn-radar-img" />
+          </div>
+          <div class="ovn-citation" style="margin-top: 12px;">
+            Radar Feed: <a href="https://radar.weather.gov/station/kmtx/standard" target="_blank" rel="noopener noreferrer">NOAA / NWS Radar Center</a>
           </div>
         </div>
+      </div>
 
-        <!-- Forecast Source Citation -->
-        <div class="ovn-citation">
-          Source: <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a>
+      <!-- TAB 2: SNOWPACK & PINEVIEW -->
+      <div class="ovn-suite-panel" data-suite-panel="water" id="ovn-panel-water">
+        <div class="ovn-env-section ovn-env-section--green">
+          <div class="ovn-telemetry-loading">Loading Ogden Valley snowpack, Pineview Reservoir &amp; river flow data...</div>
         </div>
       </div>
 
-      <!-- LIVE RADAR SECTION (Pink Border) -->
-      <div class="ovn-radar-section">
-        <h2 class="ovn-forecast-title" style="border-bottom: none; margin-bottom: 0;">Live Northern Utah Radar</h2>
-        <p class="ovn-radar-subtitle">Direct feed from the Salt Lake City NWS Doppler Radar (KMTX)</p>
-        <div class="ovn-radar-frame-wrapper">
-          <img src="https://radar.weather.gov/ridge/standard/KMTX_loop.gif" alt="Live Utah Weather Radar Loop" class="ovn-radar-img" />
-        </div>
-        <div class="ovn-citation" style="margin-top: 12px;">
-          Radar Feed: <a href="https://radar.weather.gov/station/kmtx/standard" target="_blank" rel="noopener noreferrer">NOAA / NWS Radar Center</a>
+      <!-- TAB 3: AIR QUALITY -->
+      <div class="ovn-suite-panel" data-suite-panel="air_quality" id="ovn-panel-air-quality">
+        <div class="ovn-env-section ovn-env-section--green">
+          <div class="ovn-telemetry-loading">Loading Weber County 72-hour air quality data...</div>
         </div>
       </div>
 
@@ -804,11 +1083,444 @@
     `;
 
     // ---------------------------------------------------------
+    // SHARED DATA URLS & FETCH HELPERS
+    // ---------------------------------------------------------
+    const OVN_SKI_DATA_URL   = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-data.json";
+    const OVN_AIR_DATA_URL   = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-air-quality.json";
+    const OVN_WATER_DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-water.json";
+    const cacheBust = Math.floor(Date.now() / 300000);
+
+    function fetchJsonWithTimeout(url, ms) {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), ms) : null;
+      return fetch(`${url}?v=${cacheBust}`, controller ? { signal: controller.signal } : {})
+        .then(res => {
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .catch(err => {
+          if (timer) clearTimeout(timer);
+          throw err;
+        });
+    }
+
+    // Shared promises so ovn-air-quality.json is only fetched once
+    const airDataPromise   = fetchJsonWithTimeout(OVN_AIR_DATA_URL, 15000);
+    const waterDataPromise = fetchJsonWithTimeout(OVN_WATER_DATA_URL, 15000);
+
+    // ---------------------------------------------------------
+    // ENVIRONMENT TAB RENDERING & LAZY CHART.JS LOADER
+    // ---------------------------------------------------------
+    const ENV_META = {
+      water: {
+        title: "Snowpack & Pineview Reservoir",
+        label: "Snowpack & Pineview",
+        subtitle: "SNOTEL, Pineview Reservoir & Watershed Accounting",
+        chartHeading: "Historical Trends",
+        sources: [
+          { label: "NRCS SNOTEL (#332 & #634)", url: "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332" },
+          { label: "Utah Div. of Water Resources", url: "https://water.utah.gov/reservoirlevels/" },
+          { label: "Utah Div. of Water Rights", url: "https://waterrights.utah.gov/" }
+        ]
+      },
+      air_quality: {
+        title: "Weber County Air Quality",
+        label: "Air Quality",
+        subtitle: "Weber County US AQI, PM2.5, Ozone & NOx (Utah DEQ)",
+        chartHeading: "72-Hour Pollutant Trends",
+        sources: [
+          { label: "Utah Division of Air Quality (Harrisville Station)", url: "https://air.utah.gov/currentconditions.php?id=hv" },
+          { label: "EPA AirNow (ZIP 84310)", url: "https://www.airnow.gov/?zip=84310" }
+        ]
+      }
+    };
+
+    const arrows = { up: "▲", down: "▼" };
+    const envTabsData = {};
+    const renderedCharts = {};
+    let activeSuiteTab = "weather";
+    let chartLibPromise = null;
+
+    function loadChartJs() {
+      if (typeof window.Chart !== "undefined") return Promise.resolve();
+      if (chartLibPromise) return chartLibPromise;
+      chartLibPromise = new Promise(resolve => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => resolve();
+        document.head.appendChild(s);
+      });
+      return chartLibPromise;
+    }
+
+    function getCharts(sec) {
+      return [sec.chart, sec.chart2, sec.chart3, sec.chart4].filter(
+        c => c && c.series && c.series.length
+      );
+    }
+
+    function inferChartSource(chartObj, tabKey) {
+      if (chartObj && chartObj.source && chartObj.source.label) return [chartObj.source];
+      const t = ((chartObj && chartObj.title) || "").toLowerCase();
+      if (t.includes("ben lomond")) return [{ label: "NRCS SNOTEL (Ben Lomond Peak #332)", url: "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332" }];
+      if (t.includes("monte cristo")) return [{ label: "NRCS SNOTEL (Monte Cristo #634)", url: "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=634" }];
+      if (t.includes("pineview")) return [{ label: "USBR / NRCS (Pineview Reservoir 10139000)", url: "https://water.utah.gov/reservoirlevels/" }];
+      if (t.includes("ogden river") || t.includes("10137500")) return [{ label: "USGS Water Data (South Fork Ogden River #10137500)", url: "https://waterdata.usgs.gov/monitoring-location/USGS-10137500/" }];
+      if (t.includes("aqi") || t.includes("pm2.5") || t.includes("ozone") || t.includes("nox") || t.includes("nitrogen")) {
+        return [{ label: "Utah DEQ — Harrisville Station (hv)", url: "https://air.utah.gov/currentconditions.php?id=hv" }];
+      }
+      return (ENV_META[tabKey] && ENV_META[tabKey].sources) || [];
+    }
+
+    function renderSourceFooter(sources) {
+      if (!sources || !sources.length) return "";
+      const links = sources.map(s =>
+        s.url
+          ? `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`
+          : `<span>${s.label}</span>`
+      ).join(" &middot; ");
+      return `<div class="ovn-citation">Source: ${links}</div>`;
+    }
+
+    function formatChartValue(val, fmt) {
+      const num = Number(val);
+      if (fmt === "in") return `${num.toFixed(1)}"`;
+      if (fmt === "af") return `${Math.round(num).toLocaleString()} AF`;
+      if (fmt === "cfs") return `${Math.round(num).toLocaleString()} cfs`;
+      if (fmt === "aqi") return `AQI ${Math.round(num)}`;
+      if (fmt === "ugm3") return `${num.toFixed(1)} µg/m³`;
+      if (fmt === "ppb") return `${Math.round(num)} ppb`;
+      if (fmt === "ppm") return `${num.toFixed(3)} ppm`;
+      return Math.round(num).toLocaleString();
+    }
+
+    function fmtDateLabel(isoDate) {
+      const s = String(isoDate);
+      if (/^\d{4}$/.test(s)) return s;
+      if (s.includes("T")) {
+        const [datePart, timePart] = s.split("T");
+        const [y, m, d] = datePart.split("-").map(Number);
+        const [hh] = timePart.split(":").map(Number);
+        const dt = new Date(y, m - 1, d, hh, 0);
+        return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) +
+          " · " + dt.toLocaleTimeString("en-US", { hour: "numeric" });
+      }
+      const parts = s.split("-");
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2] || 1));
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+
+    function buildDayGroups(series) {
+      const groups = [];
+      series.forEach((pt, idx) => {
+        const datePart = String(pt.date).split("T")[0];
+        if (!groups.length || groups[groups.length - 1].datePart !== datePart) {
+          const [y, m, d] = datePart.split("-").map(Number);
+          const dt = new Date(y, m - 1, d);
+          const dayAbbr = dt.toLocaleDateString("en-US", { weekday: "short" });
+          groups.push({ datePart, dayAbbr, startIdx: idx, endIdx: idx });
+        } else {
+          groups[groups.length - 1].endIdx = idx;
+        }
+      });
+      groups.forEach(g => {
+        g.midIdx = Math.floor((g.startIdx + g.endIdx) / 2);
+      });
+      return groups;
+    }
+
+    function drawEnvChart(canvasId, chartObj) {
+      if (renderedCharts[canvasId] || !chartObj || !chartObj.series || !chartObj.series.length) return;
+      const ctx = document.getElementById(canvasId);
+      if (!ctx || typeof window.Chart === "undefined") return;
+
+      const isHourly = chartObj.series.some(pt => String(pt.date).includes("T"));
+      const dayGroups = isHourly ? buildDayGroups(chartObj.series) : [];
+      const labelGroups = dayGroups.filter(
+        g => dayGroups.length <= 3 || (g.endIdx - g.startIdx + 1) >= 4
+      );
+
+      const dayBandsPlugin = {
+        id: "ovnDayBands",
+        beforeDatasetsDraw(chart) {
+          const { ctx: c, chartArea, scales } = chart;
+          const xScale = scales.x;
+          if (!chartArea || !xScale || !dayGroups.length) return;
+
+          const bandColors = [
+            "rgba(59, 95, 192, 0.10)",
+            "rgba(46, 125, 50, 0.09)"
+          ];
+
+          c.save();
+          dayGroups.forEach((g, idx) => {
+            const xLeft = idx === 0
+              ? chartArea.left
+              : (xScale.getPixelForValue(g.startIdx - 1) + xScale.getPixelForValue(g.startIdx)) / 2;
+            const xRight = idx === dayGroups.length - 1
+              ? chartArea.right
+              : (xScale.getPixelForValue(g.endIdx) + xScale.getPixelForValue(g.endIdx + 1)) / 2;
+
+            c.fillStyle = bandColors[idx % bandColors.length];
+            c.fillRect(xLeft, chartArea.top, xRight - xLeft, chartArea.bottom - chartArea.top);
+
+            if (idx > 0) {
+              c.strokeStyle = "rgba(100, 116, 139, 0.28)";
+              c.lineWidth = 1;
+              c.beginPath();
+              c.moveTo(xLeft, chartArea.top);
+              c.lineTo(xLeft, chartArea.bottom);
+              c.stroke();
+            }
+          });
+          c.restore();
+        }
+      };
+
+      const xScaleConfig = isHourly
+        ? {
+            grid: { display: false },
+            afterBuildTicks: axis => {
+              axis.ticks = labelGroups.map(g => ({ value: g.midIdx, dayAbbr: g.dayAbbr }));
+            },
+            ticks: {
+              autoSkip: false,
+              maxRotation: 0,
+              font: { size: 11, weight: "600" },
+              color: "#334155",
+              callback: (_, idx, ticks) => (ticks[idx] && ticks[idx].dayAbbr) ? ticks[idx].dayAbbr : ""
+            }
+          }
+        : {
+            grid: { display: false },
+            ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 11 } }
+          };
+
+      renderedCharts[canvasId] = new window.Chart(ctx, {
+        type: "line",
+        data: {
+          labels: chartObj.series.map(pt => fmtDateLabel(pt.date)),
+          datasets: [{
+            data: chartObj.series.map(pt => pt.value),
+            borderColor: chartObj.color || "#3b5fc0",
+            backgroundColor: (chartObj.color || "#3b5fc0") + "18",
+            borderWidth: isHourly ? 2.2 : 2,
+            pointRadius: chartObj.series.length > 40 ? 0 : 2.5,
+            pointHoverRadius: 4,
+            fill: !isHourly,
+            tension: 0.2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: item => formatChartValue(item.parsed.y, chartObj.format)
+              }
+            }
+          },
+          scales: {
+            x: xScaleConfig,
+            y: {
+              ticks: {
+                font: { size: 11 },
+                callback: v => formatChartValue(v, chartObj.format)
+              }
+            }
+          }
+        },
+        plugins: isHourly ? [dayBandsPlugin] : []
+      });
+    }
+
+    function drawChartsForEnvTab(tabKey) {
+      const sec = envTabsData[tabKey];
+      if (!sec) return;
+      const charts = getCharts(sec);
+      if (!charts.length) return;
+      loadChartJs().then(() => {
+        charts.forEach((ch, idx) => {
+          drawEnvChart(`ovn-env-chart-${tabKey}-${idx + 1}`, ch);
+        });
+      });
+    }
+
+    function renderEnvPanel(tabKey, panelEl, sec, updatedStr) {
+      const meta = ENV_META[tabKey];
+      if (!panelEl || !meta) return;
+
+      if (!sec) {
+        panelEl.innerHTML = `
+          <div class="ovn-env-section ovn-env-section--green">
+            <h2 class="ovn-env-sec-title">${meta.title}</h2>
+            <p class="ovn-env-sec-sub">${meta.subtitle}</p>
+            <p style="margin:0;color:#64748b;font-size:14px;">Data is temporarily unavailable. Please check back shortly.</p>
+          </div>
+        `;
+        return;
+      }
+
+      envTabsData[tabKey] = sec;
+      const tabSources = (sec.sources && sec.sources.length) ? sec.sources : meta.sources;
+      const subText = updatedStr ? `${meta.subtitle} — Updated ${updatedStr}` : meta.subtitle;
+
+      const bannerText = sec.banner || (
+        tabKey === "air_quality"
+          ? `Current Readings — Live hourly observations at Utah DEQ's Harrisville Station${updatedStr ? ` (Observed ${updatedStr})` : ""}`
+          : ""
+      );
+      const bannerHtml = bannerText
+        ? `<div class="ovn-env-live-banner"><span class="ovn-env-live-dot"></span><span>${bannerText}</span></div>`
+        : "";
+
+      const cardsHtml = (sec.cards || []).map(c => {
+        const trend = c.trend || "flat";
+        const arrowPrefix = arrows[trend] ? `${arrows[trend]} ` : "";
+        return `
+          <div class="ovn-env-card">
+            <div class="ovn-env-card-label">${c.label}</div>
+            <div class="ovn-env-card-value val-${trend}">${c.value}</div>
+            <div class="ovn-env-card-delta delta-${trend}">${arrowPrefix}${c.delta}</div>
+            <div class="ovn-env-card-note">${c.note}</div>
+          </div>
+        `;
+      }).join("");
+
+      const charts = getCharts(sec);
+      const chartsSectionHtml = charts.length ? `
+        <div class="ovn-env-section ovn-env-section--blue">
+          <h3 class="ovn-env-sec-title">${meta.chartHeading}</h3>
+          <p class="ovn-env-sec-sub">${meta.subtitle}</p>
+          <div class="ovn-env-charts-grid">
+            ${charts.map((ch, i) => {
+              const isFullWidth = charts.length % 2 === 1 && i === charts.length - 1;
+              return `
+                <div class="ovn-env-chart-box ${isFullWidth ? "full-width" : ""}">
+                  <h4 class="ovn-env-chart-title">${ch.title}</h4>
+                  <div class="ovn-env-chart-wrap"><canvas id="ovn-env-chart-${tabKey}-${i + 1}"></canvas></div>
+                  ${renderSourceFooter(inferChartSource(ch, tabKey))}
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      const proseHtml = (sec.paragraphs || []).map(p => `<p>${p}</p>`).join("");
+      const highlightsHtml = (sec.highlights || []).map(h => `
+        <div class="ovn-env-stat-row">
+          <span>${h.label}</span>
+          <span class="ovn-env-stat-val">${h.value}</span>
+        </div>
+      `).join("");
+
+      const takeawayText = (sec.takeaway || "").trim();
+      const takeawayHtml = takeawayText ? `
+        <div class="ovn-env-section ovn-env-section--slate">
+          <h3 class="ovn-env-sec-title">What It Means Locally</h3>
+          <p class="ovn-env-sec-sub">${meta.label} &bull; Ogden Valley News Takeaway</p>
+          <div class="ovn-env-prose">
+            ${takeawayText.split(/\n\s*\n/).map(p => `<p>${p.trim()}</p>`).join("")}
+          </div>
+          <div class="ovn-citation">Compiled by <a href="https://www.ogdenvalleynews.com" target="_blank" rel="noopener noreferrer">The Ogden Valley News</a></div>
+        </div>
+      ` : "";
+
+      panelEl.innerHTML = `
+        <div class="ovn-env-section ovn-env-section--green">
+          <h2 class="ovn-env-sec-title">${meta.title}</h2>
+          <p class="ovn-env-sec-sub">${subText}</p>
+          ${bannerHtml}
+          <div class="ovn-env-grid">${cardsHtml}</div>
+          ${renderSourceFooter(tabSources)}
+        </div>
+
+        ${chartsSectionHtml}
+
+        <div class="ovn-env-section ovn-env-section--purple">
+          <h3 class="ovn-env-sec-title">Environmental Update</h3>
+          <p class="ovn-env-sec-sub">${meta.label} &bull; Ogden Valley, UT</p>
+          <div class="ovn-env-body">
+            <div class="ovn-env-prose">
+              <h4 class="ovn-env-headline">${sec.headline || ""}</h4>
+              ${proseHtml}
+            </div>
+            <aside class="ovn-env-sidebar">
+              <div class="ovn-env-sidebar-title">Category Breakdown</div>
+              ${highlightsHtml}
+            </aside>
+          </div>
+          ${renderSourceFooter(tabSources)}
+        </div>
+
+        ${takeawayHtml}
+      `;
+
+      if (activeSuiteTab === tabKey) {
+        drawChartsForEnvTab(tabKey);
+      }
+    }
+
+    function activateSuiteTab(tabKey, scrollToTop) {
+      activeSuiteTab = tabKey;
+      container.querySelectorAll(".ovn-suite-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.suiteTab === tabKey);
+      });
+      container.querySelectorAll(".ovn-suite-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.dataset.suitePanel === tabKey);
+      });
+
+      if (tabKey === "water" || tabKey === "air_quality") {
+        drawChartsForEnvTab(tabKey);
+      }
+
+      if (scrollToTop) {
+        container.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    container.querySelectorAll(".ovn-suite-tab").forEach(btn => {
+      btn.addEventListener("click", () => activateSuiteTab(btn.dataset.suiteTab, false));
+    });
+
+    const aqiJumpBtn = document.getElementById("ovn-aqi-charts-btn");
+    if (aqiJumpBtn) {
+      aqiJumpBtn.addEventListener("click", () => activateSuiteTab("air_quality", true));
+    }
+
+    // Honor URL ?tab= or #hash deep links (#snowpack, #water, #air-quality)
+    const rawTarget = (
+      new URLSearchParams(window.location.search).get("tab") ||
+      window.location.hash.replace(/^#/, "")
+    ).toLowerCase().replace(/-/g, "_");
+    if (rawTarget === "water" || rawTarget === "snowpack" || rawTarget === "pineview") {
+      activateSuiteTab("water", false);
+    } else if (rawTarget === "air_quality" || rawTarget === "air" || rawTarget === "aqi") {
+      activateSuiteTab("air_quality", false);
+    }
+
+    // Populate Tab 2 (Snowpack & Pineview)
+    waterDataPromise
+      .then(waterJson => {
+        renderEnvPanel(
+          "water",
+          document.getElementById("ovn-panel-water"),
+          waterJson && waterJson.tab,
+          waterJson && waterJson.updated
+        );
+      })
+      .catch(() => {
+        renderEnvPanel("water", document.getElementById("ovn-panel-water"), null, "");
+      });
+
+    // ---------------------------------------------------------
     // PART 0: MULTI-STATION TELEMETRY (OVN GITHUB JSON / PWS)
     // ---------------------------------------------------------
-    const OVN_SKI_DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-data.json";
-    const OVN_AIR_DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-air-quality.json";
-
     const STATIONS = {
       eden: {
         name: "Eden",
@@ -967,7 +1679,7 @@
     loadStation("eden");
 
     // ---------------------------------------------------------
-    // PART 0B: WEBER COUNTY CURRENT AQI & MULTI-DAY FORECAST
+    // PART 0B: WEBER COUNTY CURRENT AQI, FORECAST & AIR QUALITY TAB
     // ---------------------------------------------------------
     function classifyAqi(aqi) {
       if (aqi == null || isNaN(aqi)) return { label: "Unavailable", cls: "aqi-c-flat" };
@@ -1073,14 +1785,16 @@
         });
     }
 
-    // Fetch current readings + cached AirNow/Utah DEQ forecast from ovn-air-quality.json
-    fetch(`${OVN_AIR_DATA_URL}?v=${Math.floor(Date.now() / 300000)}`)
-      .then(res => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
+    airDataPromise
       .then(airJson => {
         const tab = airJson && airJson.tab;
+        renderEnvPanel(
+          "air_quality",
+          document.getElementById("ovn-panel-air-quality"),
+          tab,
+          airJson && airJson.updated
+        );
+
         const cards = (tab && tab.cards) || [];
         const currentGrid = document.getElementById("ovn-aqi-current-grid");
         if (!cards.length) throw new Error("No AQI cards");
@@ -1102,7 +1816,6 @@
           `;
         }).join("");
 
-        // Render official EPA AirNow / Utah DEQ forecast cached in ovn-air-quality.json
         const fc = airJson && airJson.forecast;
         if (fc && Array.isArray(fc.days) && fc.days.length) {
           const dayList = fc.days.slice(0, 3).map((d, idx) => {
@@ -1135,6 +1848,7 @@
         }
       })
       .catch(() => {
+        renderEnvPanel("air_quality", document.getElementById("ovn-panel-air-quality"), null, "");
         document.getElementById("ovn-aqi-current-grid").innerHTML =
           `<div class="ovn-telemetry-loading">Current Harrisville AQI readings temporarily unavailable.</div>`;
         loadOpenMeteoAqiForecast();
