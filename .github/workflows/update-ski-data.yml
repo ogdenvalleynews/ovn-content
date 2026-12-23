@@ -1,4 +1,4 @@
-name: Update Ogden Valley Ski Data
+name: Update OVN Ski Data
 
 on:
   workflow_dispatch:
