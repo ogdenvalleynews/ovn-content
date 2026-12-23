@@ -217,7 +217,7 @@
       emailIntro: 'shared an OVC News article with you from The Ogden Valley News:'
     },
     huntsvillenews: {
-      file: 'ovn-huntsvillenews.json',
+      file: 'ovn-huntsville-news.json',
       displayName: 'Huntsville News',
       group: 'City',
       hashPrefix: 'huntsvillenews:',
