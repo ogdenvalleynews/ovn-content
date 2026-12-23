@@ -9,7 +9,7 @@
           "address": "2429 N Hwy 158, Eden, UT 84310",
           "phone": "(801) 745-0101",
           "email": "info@diamondpeak.biz",
-          "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/logos/diamond-peak.png",
+          "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/diamond-peak.png",
           "description": "Full ski, snowboard & backcountry sales, rentals, tuning, and boot fitting."
         },
         {
@@ -18,7 +18,7 @@
           "address": "834 Washington Blvd, Ogden, UT 84404",
           "phone": "(801) 394-7700",
           "email": "info@skylinecyclery.com",
-          "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/logos/skyline-cycle.png",
+          "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/skyline-cycle.png",
           "description": "Ski and Snowboard Tuning."
         },
         {
@@ -27,7 +27,7 @@
           "address": "Eden, UT 84310",
           "phone": "(801) 555-0199",
           "email": "",
-          "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/logos/powderpups.png",
+          "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/powderpups.png",
           "description": "Premium dog grooming and spa care while you ski."
         }
       ]
