@@ -1,13 +1,574 @@
 {
-  "updated_utc": "2026-12-22 19:51 UTC",
+  "updated_at": "2026-12-23T13:23:15Z",
+  "source": "api",
   "android": {
     "status": "ok",
     "total_installs": 36,
     "active_devices": 29,
-    "latest_date": "2026-12-18"
+    "latest_date": "2026-12-18",
+    "package_name": "com.ogdenvalleynews.ovn",
+    "last_30_days": 21,
+    "last_7_days": 2,
+    "synced_at": "2026-12-23"
   },
   "ios": {
     "status": "not_configured",
-    "total_downloads": 0
-  }
+    "total_downloads": 0,
+    "bundle_id": "com.ogdenvalleynews.ovn",
+    "total_installs": 100,
+    "last_30_days": 69,
+    "last_7_days": 5,
+    "updates_30d": 337,
+    "synced_at": "2026-12-23"
+  },
+  "daily": [
+    {
+      "date": "2026-09-24",
+      "android": 1,
+      "ios": 0,
+      "total": 1
+    },
+    {
+      "date": "2026-09-25",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-09-26",
+      "android": 1,
+      "ios": 0,
+      "total": 1
+    },
+    {
+      "date": "2026-09-27",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-09-28",
+      "android": 1,
+      "ios": 0,
+      "total": 1
+    },
+    {
+      "date": "2026-09-29",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-09-30",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-01",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-02",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-03",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-04",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-05",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-06",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-07",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-08",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-09",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-10",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-11",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-12",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-13",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-14",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-15",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-16",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-17",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-18",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-19",
+      "android": 1,
+      "ios": 0,
+      "total": 1
+    },
+    {
+      "date": "2026-10-20",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-21",
+      "android": 2,
+      "ios": 0,
+      "total": 2
+    },
+    {
+      "date": "2026-10-22",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-23",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-24",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-25",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-26",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-27",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-28",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-29",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-30",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-10-31",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-01",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-02",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-03",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-04",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-05",
+      "android": 1,
+      "ios": 0,
+      "total": 1
+    },
+    {
+      "date": "2026-11-06",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-07",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-08",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-09",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-10",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-11",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-12",
+      "android": 1,
+      "ios": 0,
+      "total": 1
+    },
+    {
+      "date": "2026-11-13",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-14",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-15",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-16",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-17",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-18",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-19",
+      "android": 0,
+      "ios": 1,
+      "total": 1
+    },
+    {
+      "date": "2026-11-20",
+      "android": 5,
+      "ios": 11,
+      "total": 16
+    },
+    {
+      "date": "2026-11-21",
+      "android": 1,
+      "ios": 13,
+      "total": 14
+    },
+    {
+      "date": "2026-11-22",
+      "android": 1,
+      "ios": 6,
+      "total": 7
+    },
+    {
+      "date": "2026-11-23",
+      "android": 0,
+      "ios": 3,
+      "total": 3
+    },
+    {
+      "date": "2026-11-24",
+      "android": 0,
+      "ios": 1,
+      "total": 1
+    },
+    {
+      "date": "2026-11-25",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-26",
+      "android": 0,
+      "ios": 2,
+      "total": 2
+    },
+    {
+      "date": "2026-11-27",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-11-28",
+      "android": 1,
+      "ios": 1,
+      "total": 2
+    },
+    {
+      "date": "2026-11-29",
+      "android": 0,
+      "ios": 5,
+      "total": 5
+    },
+    {
+      "date": "2026-11-30",
+      "android": 1,
+      "ios": 8,
+      "total": 9
+    },
+    {
+      "date": "2026-12-01",
+      "android": 3,
+      "ios": 5,
+      "total": 8
+    },
+    {
+      "date": "2026-12-02",
+      "android": 1,
+      "ios": 6,
+      "total": 7
+    },
+    {
+      "date": "2026-12-03",
+      "android": 0,
+      "ios": 4,
+      "total": 4
+    },
+    {
+      "date": "2026-12-04",
+      "android": 3,
+      "ios": 5,
+      "total": 8
+    },
+    {
+      "date": "2026-12-05",
+      "android": 1,
+      "ios": 2,
+      "total": 3
+    },
+    {
+      "date": "2026-12-06",
+      "android": 0,
+      "ios": 1,
+      "total": 1
+    },
+    {
+      "date": "2026-12-07",
+      "android": 3,
+      "ios": 1,
+      "total": 4
+    },
+    {
+      "date": "2026-12-08",
+      "android": 2,
+      "ios": 0,
+      "total": 2
+    },
+    {
+      "date": "2026-12-09",
+      "android": 1,
+      "ios": 0,
+      "total": 1
+    },
+    {
+      "date": "2026-12-10",
+      "android": 2,
+      "ios": 2,
+      "total": 4
+    },
+    {
+      "date": "2026-12-11",
+      "android": 0,
+      "ios": 1,
+      "total": 1
+    },
+    {
+      "date": "2026-12-12",
+      "android": 0,
+      "ios": 7,
+      "total": 7
+    },
+    {
+      "date": "2026-12-13",
+      "android": 1,
+      "ios": 4,
+      "total": 5
+    },
+    {
+      "date": "2026-12-14",
+      "android": 0,
+      "ios": 3,
+      "total": 3
+    },
+    {
+      "date": "2026-12-15",
+      "android": 0,
+      "ios": 3,
+      "total": 3
+    },
+    {
+      "date": "2026-12-16",
+      "android": 1,
+      "ios": 2,
+      "total": 3
+    },
+    {
+      "date": "2026-12-17",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-12-18",
+      "android": 1,
+      "ios": 1,
+      "total": 2
+    },
+    {
+      "date": "2026-12-19",
+      "android": 0,
+      "ios": 1,
+      "total": 1
+    },
+    {
+      "date": "2026-12-20",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-12-21",
+      "android": 0,
+      "ios": 1,
+      "total": 1
+    },
+    {
+      "date": "2026-12-22",
+      "android": 0,
+      "ios": 0,
+      "total": 0
+    }
+  ],
+  "snapshots": [
+    {
+      "date": "2026-12-23",
+      "android_total": 36,
+      "ios_total": 100,
+      "combined_total": 136
+    }
+  ]
 }
