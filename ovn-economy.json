@@ -1,9 +1,9 @@
 {
   "updated": "December 23, 2026",
-  "subtitle": "Ogden Valley City & Weber Basin Economic Indicators",
+  "subtitle": "Ogden Valley City & Weber County Economic Indicators",
   "_meta": {
-    "last_run_utc": "2026-12-23T12:08:05.929425+00:00",
-    "last_full_success_utc": "2026-12-23T12:08:05.929425+00:00",
+    "last_run_utc": "2026-12-23T12:18:44.248741+00:00",
+    "last_full_success_utc": "2026-12-23T12:18:44.248741+00:00",
     "degraded_feeds": []
   },
   "tabs": {
@@ -401,21 +401,21 @@
         {
           "label": "Commercial Licenses",
           "value": "—",
-          "delta": "Active retail & lodging",
+          "delta": "Ogden Valley City",
           "trend": "flat",
           "note": "Retail, dining & lodging"
         },
         {
           "label": "Home Occupations",
           "value": "—",
-          "delta": "Home-based businesses",
+          "delta": "Ogden Valley City",
           "trend": "flat",
           "note": "Registered home businesses"
         },
         {
           "label": "New Applications (MTD)",
           "value": "—",
-          "delta": "Current month filings",
+          "delta": "Current month",
           "trend": "flat",
           "note": "Pending & approved filings"
         }
@@ -470,8 +470,8 @@
         },
         {
           "label": "Municipal TRT (1.0%)",
-          "value": "1.0% Active",
-          "delta": "Adopted Jan 2026 (Ord. 2026-04)",
+          "value": "—",
+          "delta": "Ordinance 2026-04",
           "trend": "flat",
           "note": "1% city lodging & STR tax"
         },
@@ -507,7 +507,7 @@
         },
         {
           "label": "OVC Municipal TRT (1%)",
-          "value": "1.0% Active"
+          "value": "—"
         },
         {
           "label": "Huntsville Sales Tax Payout",
