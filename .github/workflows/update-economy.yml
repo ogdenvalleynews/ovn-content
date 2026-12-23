@@ -39,7 +39,7 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
-        run: python scripts/auto_update_economy.py
+        run: python scripts/update_economy.py
 
       - name: Commit and push if changed
         run: |
