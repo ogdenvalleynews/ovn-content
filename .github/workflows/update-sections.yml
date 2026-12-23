@@ -1,4 +1,4 @@
-name: Mirror ovn-sections.json to Legacy Repo
+name: Update OVN Sections (Legacy Mirror from apollux57/ovn-content)
 
 on:
   push:
