@@ -31,7 +31,7 @@ jobs:
           UDOT_API_KEY: ${{ secrets.UDOT_API_KEY }}
           WU_API_KEY: ${{ secrets.WU_API_KEY }}
           TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
-        run: python fetch_ski_data.py
+        run: python scripts/update_ski_data.py
 
       - name: Commit updated JSON
         run: |
