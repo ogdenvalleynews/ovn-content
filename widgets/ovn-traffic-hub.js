@@ -640,7 +640,7 @@
     `;
 
     const DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-data.json";
-    const ECON_DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-economy.json";
+    const TRAFFIC_AADT_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-traffic-aadt.json";
     const DEFAULT_CENTER = [41.289146, -111.787485];
     const DEFAULT_ZOOM = 11.5;
     const $ = (id) => document.getElementById(id);
@@ -869,13 +869,13 @@
 
     function loadTrendsData() {
       const cacheBust = Math.floor(Date.now() / 300000);
-      fetch(`${ECON_DATA_URL}?v=${cacheBust}`)
+      fetch(`${TRAFFIC_AADT_URL}?v=${cacheBust}`)
         .then((res) => {
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.json();
         })
         .then((data) => {
-          renderTrendsTab(data && data.tabs ? data.tabs.traffic : null, data && data.updated ? data.updated : "");
+          renderTrendsTab(data && data.tab ? data.tab : null, data && data.updated ? data.updated : "");
         })
         .catch(() => {
           renderTrendsTab(null, "");
