@@ -7,7 +7,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 OUTPUT_FILE = "ovn-traffic-aadt.json"
-EDITORIAL_OVERRIDE_FILE = "ovn-economy-editorial.json"
+EDITORIAL_OVERRIDE_FILE = "ovn-page-comments.json"
 
 # Retry schedules that skip automatically if the Monday primary run succeeded cleanly
 RETRY_CRONS = {"5 14 * * 1", "5 13 * * 2"}
