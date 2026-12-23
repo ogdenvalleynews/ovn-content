@@ -53,7 +53,7 @@
       backArchive: 'Back to All Articles',
       searchPlaceholder: 'Search articles by headline, author, or keyword...',
       emailSubjectPrefix: '',
-      emailIntro: 'shared an article with you from The Ogden Valley News:'
+      emailIntro: 'shared an article with you from The  Valley News:'
     },
     featured: {
       file: 'ovn-featured.json',
@@ -76,7 +76,7 @@
       backArchive: 'Back to All Featured Articles',
       searchPlaceholder: 'Search featured articles by headline, author, or keyword...',
       emailSubjectPrefix: '',
-      emailIntro: 'shared a featured article with you from The Ogden Valley News:'
+      emailIntro: 'shared a featured article with you from The  Valley News:'
     },
     'business-highlights': {
       file: 'ovn-business-highlights.json',
@@ -99,7 +99,7 @@
       backArchive: 'Back to All Business Highlights',
       searchPlaceholder: 'Search business highlights by title, business, or keyword...',
       emailSubjectPrefix: 'Business Highlight: ',
-      emailIntro: 'shared a Business Highlight with you from The Ogden Valley News:'
+      emailIntro: 'shared a Business Highlight with you from The  Valley News:'
     },
     'business-news': {
       file: 'ovn-business-news.json',
@@ -122,7 +122,7 @@
       backArchive: 'Back to All Business News',
       searchPlaceholder: 'Search business news by headline, author, or keyword...',
       emailSubjectPrefix: 'Business News: ',
-      emailIntro: 'shared a Business News article with you from The Ogden Valley News:'
+      emailIntro: 'shared a Business News article with you from The  Valley News:'
     },
     council: {
       file: 'ovn-councilcorner.json',
@@ -145,7 +145,7 @@
       backArchive: 'Back to All Updates',
       searchPlaceholder: 'Search updates by headline, date, or keyword...',
       emailSubjectPrefix: 'Council Corner: ',
-      emailIntro: 'shared a Council Corner update with you from The Ogden Valley News:'
+      emailIntro: 'shared a Council Corner update with you from The  Valley News:'
     },
     mayor: {
       file: 'ovn-mayorsmessage.json',
@@ -168,7 +168,7 @@
       backArchive: 'Back to All Messages',
       searchPlaceholder: 'Search messages by headline, date, or keyword...',
       emailSubjectPrefix: "Mayor's Message: ",
-      emailIntro: "shared a Mayor's Message with you from The Ogden Valley News:"
+      emailIntro: "shared a Mayor's Message with you from The  Valley News:"
     },
     hmayor: {
       file: 'ovn-huntsvillemayor.json',
@@ -191,10 +191,10 @@
       backArchive: 'Back to All Messages',
       searchPlaceholder: 'Search messages by headline, date, or keyword...',
       emailSubjectPrefix: "Huntsville Mayor's Message: ",
-      emailIntro: "shared a Huntsville Mayor's Message with you from The Ogden Valley News:"
+      emailIntro: "shared a Huntsville Mayor's Message with you from The  Valley News:"
     },
     ovcgen: {
-      file: 'ovn-ogden-valley-city-news.json',
+      file: 'ovn-ogden-valley-news.json',
       displayName: 'OVC News',
       group: 'City',
       hashPrefix: 'ovcgen:',
