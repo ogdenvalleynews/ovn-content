@@ -753,7 +753,7 @@
     const ROUTES_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-routes.json";
     const DIRECTIONS_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-directions.json";
     const SPONSORS_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-sponsors.json";
-    const MAPS_BASE = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/maps/";
+    const MAPS_BASE = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/maps/";
 
     const UTA_BUS_SCHEDULES = {
       "674-675": {
@@ -860,7 +860,7 @@
     const RESORT_META = [
       {
         key: "snowbasin", name: "Snowbasin Resort", tag: "3,000 Acres • 3,000' Vert",
-        logo: "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/logos/snowbasin.png", logoScale: 1.3,
+        logo: "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/snowbasin.png", logoScale: 1.3,
         home: "https://www.snowbasin.com/",
         tickets: "https://www.snowbasin.com/tickets-passes/lift-tickets/",
         report: "https://www.snowbasin.com/the-mountain/mountain-report/",
@@ -870,7 +870,7 @@
       },
       {
         key: "powder_mountain", name: "Powder Mountain", tag: "5,000+ Acres • Night Skiing",
-        logo: "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/logos/powder-mountain.png", logoScale: 1.0,
+        logo: "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/powder-mountain.png", logoScale: 1.0,
         home: "https://powdermountain.com/",
         tickets: "https://powdermountain.com/lift-tickets",
         report: "https://powdermountain.com/conditions",
@@ -880,7 +880,7 @@
       },
       {
         key: "nordic_valley", name: "Nordic Valley", tag: "Family & Night Skiing",
-        logo: "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/logos/nordic-valley.png", logoScale: 0.8,
+        logo: "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/nordic-valley.png", logoScale: 0.8,
         home: "https://www.nordicvalley.ski/",
         tickets: "https://www.skiutah.com/go/contact/service/1072138972/buytickets?_ct=Member+Page",
         report: "https://www.nordicvalley.ski/nordic-valley-weather-conditions-webcams/",
@@ -895,7 +895,7 @@
         key: "ogden_nordic", fallbackWx: "nordic_valley", pwsId: "KUTLIBER14",
         pwsUrl: "https://www.wunderground.com/dashboard/pws/KUTLIBER14",
         name: "Ogden Nordic", tag: "Cross-Country - Snowshoeing - Fat Biking",
-        logo: "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/logos/ogden-nordic.png", logoScale: 1.1,
+        logo: "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/ogden-nordic.png", logoScale: 1.1,
         home: "https://www.ogdennordic.com/",
         tickets: "https://www.ogdennordic.com/passes",
         report: "https://www.ogdennordic.com/",
