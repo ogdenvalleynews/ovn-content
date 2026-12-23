@@ -1,0 +1,49 @@
+name: Update OVN Traffic AADT
+
+on:
+  schedule:
+    # Weekly Monday primary run + automatic +1 hr and next-day retries
+    - cron: "5 13 * * 1"
+    - cron: "5 14 * * 1"
+    - cron: "5 13 * * 2"
+  push:
+    branches:
+      - main
+    paths:
+      - "ovn-economy-editorial.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ovn-traffic-aadt
+  cancel-in-progress: false
+
+jobs:
+  update-traffic-aadt-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run UDOT AADT builder
+        run: python scripts/update_traffic_aadt.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "OVN Economy Bot"
+          git config user.email "actions@github.com"
+          if [ -n "$(git status --porcelain ovn-traffic-aadt.json)" ]; then
+            git add ovn-traffic-aadt.json
+            git commit -m "chore: automated update to ovn-traffic-aadt.json"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes to ovn-traffic-aadt.json."
+          fi
