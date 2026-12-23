@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "ovn-economy-editorial.json"
+      - "ovn-page-comments.json"
   schedule:
     # Runs every 2 hours at :15 past the hour
     - cron: "15 */2 * * *"
