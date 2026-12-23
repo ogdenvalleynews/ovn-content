@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 OUTPUT_FILE = "ovn-air-quality.json"
-EDITORIAL_OVERRIDE_FILE = "ovn-economy-editorial.json"
+EDITORIAL_OVERRIDE_FILE = "ovn-page-comments.json"
 DEQ_CSV_URL = "https://air.utah.gov/csvFeed.php?id=hv"
 DEQ_XML_URL = "https://air.utah.gov/xmlFeed.php?id=hv"
 AIRNOW_FORECAST_URL = (
