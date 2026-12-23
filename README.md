@@ -11,10 +11,7 @@ ovn-content/
 ├── .github/workflows/      # Scheduled & push-triggered GitHub Actions pipelines
 ├── scripts/                # Python data-collection and JSON-builder scripts
 ├── widgets/                # Standalone self-contained Weebly hub & daily widgets
-├── background/             # Site & app background assets
 ├── images/                 # Article, gallery, and feature photography (WebP/JPG)
-├── logos/                  # Publication, resort, and sponsor logos
-├── maps/                   # Interactive 3D terrain & ski map assets
 ├── ovn-engine.css          # Unified Weebly feed engine stylesheet (GitHub Pages)
 ├── ovn-engine.js           # Unified Weebly feed engine & site-wide search (GitHub Pages)
 ├── ovn-page-comments.json  # Shared editorial commentary & local takeaways (triggers rebuilds)
