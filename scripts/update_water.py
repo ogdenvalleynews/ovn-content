@@ -12,7 +12,7 @@ except ImportError:
     ZoneInfo = None
 
 OUTPUT_FILE = "ovn-water.json"
-EDITORIAL_OVERRIDE_FILE = "ovn-economy-editorial.json"
+EDITORIAL_OVERRIDE_FILE = "ovn-page-comments.json"
 
 NRCS_DAILY_CSV_URL = (
     "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/"
