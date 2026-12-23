@@ -68,7 +68,7 @@ def parse_int(val):
 
 
 def sync_google_play():
-    bucket_name = os.environ.get("GOOGLE_PLAY_BUCKET", "").strip()
+    bucket_name = os.environ.get("GOOGLE_PLAY_BUCKET", "").strip().replace("gs://", "").strip("/")
     sa_json_str = os.environ.get("GOOGLE_PLAY_SA_JSON", "").strip()
     if not bucket_name or not sa_json_str:
         print("Google Play secrets not configured — skipping Android sync.")
