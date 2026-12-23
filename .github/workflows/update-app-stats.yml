@@ -35,7 +35,7 @@ jobs:
           APPLE_VENDOR_NUMBER: ${{ secrets.APPLE_VENDOR_NUMBER }}
           APPLE_SKU: ${{ secrets.APPLE_SKU }}
           APPLE_BUNDLE_ID: "com.ogdenvalleynews.ovn"
-        run: python scripts/sync_app_stats.py
+        run: python scripts/update_app_stats.py
 
       - name: Commit updated ovn-app-stats.json
         run: |
