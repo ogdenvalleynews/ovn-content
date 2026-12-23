@@ -194,7 +194,7 @@
       emailIntro: "shared a Huntsville Mayor's Message with you from The Ogden Valley News:"
     },
     ovcgen: {
-      file: 'ovn-ovcgeneral.json',
+      file: 'ovn-ogden-valley-city-news.json',
       displayName: 'OVC News',
       group: 'City',
       hashPrefix: 'ovcgen:',
