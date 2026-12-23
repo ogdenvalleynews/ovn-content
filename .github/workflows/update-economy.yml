@@ -1,4 +1,4 @@
-name: Update OVN Economic Pulse
+name: Update OVN Economy
 
 on:
   schedule:
