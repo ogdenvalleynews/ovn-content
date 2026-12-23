@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-23T07:20:42.858197+00:00",
+  "updated_utc": "2026-12-23T07:40:38.404241+00:00",
   "udot": {
     "cameras": [
       {
@@ -5790,7 +5790,7 @@
         "name": "I-80 EB @ Milepost 140.37, SU",
         "roadway": "I-80",
         "messages": [
-          "65"
+          "60"
         ],
         "lat": 40.750543,
         "lon": -111.597932
@@ -5862,7 +5862,7 @@
         "name": "I-15 SB @ I-70 / Cove Fort / MP 135.25, MD",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t1hr 2min\nST GEORGE\t1hr 40min"
+          "TIME TO\nCEDAR CITY\t58min\nST GEORGE\t1hr 39min"
         ],
         "lat": 38.600974,
         "lon": -112.608983
@@ -5880,7 +5880,7 @@
         "name": "I-15 SB @ 200 N / 1700 W / MP 274.52, LDN",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nUS-6\t16min\nPAYSON\t21min"
+          "TIME TO\nUS-6\t15min\nPAYSON\t20min"
         ],
         "lat": 40.341762,
         "lon": -111.75664
@@ -5981,7 +5981,7 @@
         "name": "I-15 NB @ Beaver / MP 106, BV",
         "roadway": "I-15",
         "messages": [
-          "I-70\n21min"
+          "I-70\n20min"
         ],
         "lat": 38.209103,
         "lon": -112.646606
@@ -6017,7 +6017,7 @@
         "name": "I-15 NB @ 3200 N / MP 350.3, PLV",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nTREMONTON\t24min\nBRIGHAM CY\t10min"
+          "TIME TO\nTREMONTON\t23min\nBRIGHAM CY\t10min"
         ],
         "lat": 41.320558,
         "lon": -112.026625
@@ -6071,7 +6071,7 @@
         "name": "I-15 SB @ 950 N / MP 280.8, LHI",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nPG BLVD\t6min"
+          "TIME TO\nPG BLVD\t5min"
         ],
         "lat": 40.398915,
         "lon": -111.847431
@@ -6089,7 +6089,7 @@
         "name": "I-15 SB @ Milepost 246.48, STQ",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nNEPHI\t17min\nST GEORGE\t3hr 6min"
+          "TIME TO\nNEPHI\t17min\nST GEORGE\t3hr 4min"
         ],
         "lat": 39.997945,
         "lon": -111.763864
@@ -6098,7 +6098,7 @@
         "name": "I-15 NB @ Milepost 246.48, STQ",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nPROVO\t17min\nSLC\t59min"
+          "TIME TO\nPROVO\t17min\nSLC\t57min"
         ],
         "lat": 39.997945,
         "lon": -111.762672
@@ -6116,7 +6116,7 @@
         "name": "I-15 NB @ 8050 S / MP 296.85, MDV",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nI-80 EAST\t8min\nAIRPORT\t15min"
+          "TIME TO\nI-80 EAST\t8min\nAIRPORT\t14min"
         ],
         "lat": 40.603771,
         "lon": -111.904463
@@ -6134,7 +6134,7 @@
         "name": "I-15 NB @ 11450 S / MP 292.46, DPR",
         "roadway": "I-15",
         "messages": [
-          "AIRPORT\nVIA I-215\t19min\nVIA I-15\t19min"
+          "AIRPORT\nVIA I-215\t19min\nVIA I-15\t18min"
         ],
         "lat": 40.542126,
         "lon": -111.893833
@@ -6143,7 +6143,7 @@
         "name": "I-15 NB @ 9800 S / MP 294.59, SND",
         "roadway": "I-15",
         "messages": [
-          "AIRPORT\nVIA I-215\t17min\nVIA I-15\t18min"
+          "AIRPORT\nVIA I-215\t18min\nVIA I-15\t18min"
         ],
         "lat": 40.571166,
         "lon": -111.899561
@@ -6170,7 +6170,7 @@
         "name": "I-80 WB @ Echo Canyon / Rest Stop / MP 170.44, SU",
         "roadway": "I-80",
         "messages": [
-          "TIME TO\nPARK CITY\t24min\nOGDEN\t41min"
+          "TIME TO\nPARK CITY\t24min\nOGDEN\t40min"
         ],
         "lat": 41.004062,
         "lon": -111.385188
@@ -6198,7 +6198,7 @@
         "name": "I-15 NB @ Milepos 24.35, LED",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nCEDAR CITY\t25min\nBEAVER\t1hr 7min"
+          "TIME TO\nCEDAR CITY\t25min\nBEAVER\t1hr 5min"
         ],
         "lat": 37.244814,
         "lon": -113.351955
@@ -6216,7 +6216,7 @@
         "name": "I-80 WB @ 3400 W / MP 116.21, SLC",
         "roadway": "I-80",
         "messages": [
-          "TOOELE\nVIA I-80\t18min\nVIA SR-201\t25min"
+          "TOOELE\nVIA I-80\t18min\nVIA SR-201\t24min"
         ],
         "lat": 40.765981,
         "lon": -111.970596
@@ -6432,7 +6432,7 @@
         "name": "I-80 EB @ Milepost 135.69, SL",
         "roadway": "I-80",
         "messages": [
-          "65"
+          "60"
         ],
         "lat": 40.742444,
         "lon": -111.683921
@@ -6450,7 +6450,7 @@
         "name": "I-80 EB @ Milepost 136.6, SL",
         "roadway": "I-80",
         "messages": [
-          "60"
+          "55"
         ],
         "lat": 40.7405,
         "lon": -111.664342
@@ -6468,7 +6468,7 @@
         "name": "I-15 SB @ 4800 S / MP 301.15, MUR",
         "roadway": "I-15",
         "messages": [
-          "TIME TO\nBANGERTER HWY\t10min\nTIMP HWY\t16min"
+          "TIME TO\nBANGERTER HWY\t10min\nTIMP HWY\t15min"
         ],
         "lat": 40.667325,
         "lon": -111.901867
@@ -6477,7 +6477,7 @@
         "name": "I-15 Collector NB @ 8450 S / MP 296.32, MDV",
         "roadway": "I-15",
         "messages": [
-          "7200 S OFFRAMP\nCLOSED\nUSE CAUTION"
+          "NO_MESSAGE"
         ],
         "lat": 40.598183,
         "lon": -111.902918
@@ -6600,8 +6600,8 @@
         "air_temp": "22.25",
         "surface_temp": "25.9",
         "surface_status": "Damp",
-        "wind_speed": "4.32",
-        "wind_gust": "6.36"
+        "wind_speed": "2.56",
+        "wind_gust": "5.92"
       },
       {
         "station": "I-15 @ Alpine Pt of Mtn",
@@ -6609,21 +6609,21 @@
         "lat": 40.4497,
         "lon": -111.9116,
         "air_temp": "19.18",
-        "surface_temp": "21.6",
+        "surface_temp": "22.1",
         "surface_status": "Wet",
-        "wind_speed": "9.75",
-        "wind_gust": "18.19"
+        "wind_speed": "9.70",
+        "wind_gust": "13.81"
       },
       {
         "station": "I-15 @ Dog Valley SB",
         "roadway": "",
         "lat": 38.6358,
         "lon": -112.6101,
-        "air_temp": "12.43",
-        "surface_temp": "18.7",
+        "air_temp": "12.41",
+        "surface_temp": "18.1",
         "surface_status": "Damp",
-        "wind_speed": "9.88",
-        "wind_gust": "13.15"
+        "wind_speed": "9.54",
+        "wind_gust": "12.49"
       },
       {
         "station": "I-80 @ Grassy",
@@ -6641,66 +6641,66 @@
         "roadway": "",
         "lat": 40.6924,
         "lon": -112.2644,
-        "air_temp": "24.63",
-        "surface_temp": "26.2",
+        "air_temp": "24.55",
+        "surface_temp": "26.1",
         "surface_status": "Damp",
-        "wind_speed": "4.55",
-        "wind_gust": "12.06"
+        "wind_speed": "2.44",
+        "wind_gust": "5.92"
       },
       {
         "station": "I-15 @ Centerville",
         "roadway": "",
         "lat": 40.9497,
         "lon": -111.8916,
-        "air_temp": "21.57",
-        "surface_temp": "24.1",
+        "air_temp": "21.46",
+        "surface_temp": "23.7",
         "surface_status": "Dry",
-        "wind_speed": "2.18",
-        "wind_gust": "3.73"
+        "wind_speed": "2.81",
+        "wind_gust": "3.95"
       },
       {
         "station": "I-15 @ MP 200 Sevier River",
         "roadway": "",
         "lat": 39.4097,
         "lon": -112.0517,
-        "air_temp": "9.04",
-        "surface_temp": "16.9",
+        "air_temp": "10.20",
+        "surface_temp": "17.6",
         "surface_status": "Dry",
-        "wind_speed": "3.35",
-        "wind_gust": "5.04"
+        "wind_speed": "4.16",
+        "wind_gust": "6.80"
       },
       {
         "station": "I-15 @ Plymouth",
         "roadway": "",
         "lat": 41.8861,
         "lon": -112.1692,
-        "air_temp": "13.10",
-        "surface_temp": "17.4",
+        "air_temp": "12.38",
+        "surface_temp": "17.6",
         "surface_status": "Wet",
-        "wind_speed": "8.34",
-        "wind_gust": "9.86"
+        "wind_speed": "7.47",
+        "wind_gust": "8.99"
       },
       {
         "station": "I-15 @ Tremonton",
         "roadway": "",
         "lat": 41.6904,
         "lon": -112.1629,
-        "air_temp": "14.77",
-        "surface_temp": "18.7",
+        "air_temp": "12.54",
+        "surface_temp": "16.9",
         "surface_status": "Damp",
-        "wind_speed": "2.69",
-        "wind_gust": "4.38"
+        "wind_speed": "4.04",
+        "wind_gust": "5.92"
       },
       {
         "station": "I-15 @ Willard POE",
         "roadway": "",
         "lat": 41.4402,
         "lon": -112.0564,
-        "air_temp": "14.94",
-        "surface_temp": "21",
+        "air_temp": "13.82",
+        "surface_temp": "20.3",
         "surface_status": "Dry",
-        "wind_speed": "2.91",
-        "wind_gust": "6.14"
+        "wind_speed": "3.62",
+        "wind_gust": "5.48"
       },
       {
         "station": "I-15 @ Bluffdale",
@@ -6718,43 +6718,43 @@
         "roadway": "",
         "lat": 37.4821,
         "lon": -113.22,
-        "air_temp": "16.07",
+        "air_temp": "15.95",
         "surface_temp": "17.8",
         "surface_status": "Damp",
-        "wind_speed": "9.42",
-        "wind_gust": "18.19"
+        "wind_speed": "12.94",
+        "wind_gust": "19.95"
       },
       {
         "station": "I-15 @ Scipio Summit",
         "roadway": "",
         "lat": 39.2033,
         "lon": -112.1734,
-        "air_temp": "10.63",
-        "surface_temp": "18",
+        "air_temp": "9.06",
+        "surface_temp": "17.1",
         "surface_status": "Damp",
-        "wind_speed": "2.73",
-        "wind_gust": "4.82"
+        "wind_speed": "2.99",
+        "wind_gust": "7.67"
       },
       {
         "station": "I-80 @ Wendover POE",
         "roadway": "",
         "lat": 40.746,
         "lon": -113.9908,
-        "air_temp": "23.65",
+        "air_temp": "24.31",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "10.72",
-        "wind_gust": "14.25"
+        "wind_speed": "12.77",
+        "wind_gust": "20.60"
       },
       {
         "station": "I-80 @ Parleys Summit",
         "roadway": "",
         "lat": 40.7528,
         "lon": -111.6248,
-        "air_temp": "7.47",
+        "air_temp": "7.24",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "5.08",
+        "wind_speed": "4.58",
         "wind_gust": "7.08"
       },
       {
@@ -6762,220 +6762,220 @@
         "roadway": "",
         "lat": 40.7275,
         "lon": -111.5426,
-        "air_temp": "6.38",
-        "surface_temp": "8.6",
+        "air_temp": "5.79",
+        "surface_temp": "8.1",
         "surface_status": "Snow",
-        "wind_speed": "6.30",
-        "wind_gust": "8.77"
+        "wind_speed": "7.17",
+        "wind_gust": "10.30"
       },
       {
         "station": "I-84 @ MP 14 Chaulk Hill",
         "roadway": "",
         "lat": 41.9113,
         "lon": -112.6052,
-        "air_temp": "15.58",
-        "surface_temp": "16.5",
+        "air_temp": "15.10",
+        "surface_temp": "16",
         "surface_status": "Damp",
-        "wind_speed": "13.31",
-        "wind_gust": "16.00"
+        "wind_speed": "15.42",
+        "wind_gust": "16.88"
       },
       {
         "station": "I-84 @ Weber Canyon",
         "roadway": "",
         "lat": 41.1379,
         "lon": -111.8868,
-        "air_temp": "9.94",
-        "surface_temp": "15.8",
+        "air_temp": "9.29",
+        "surface_temp": "14.7",
         "surface_status": "Slushy",
-        "wind_speed": "7.47",
-        "wind_gust": "12.49"
+        "wind_speed": "3.53",
+        "wind_gust": "7.01"
       },
       {
         "station": "I-80 @ mp 78",
         "roadway": "",
         "lat": 40.7404,
         "lon": -112.624,
-        "air_temp": "24.25",
+        "air_temp": "23.81",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "10.57",
-        "wind_gust": "18.63"
+        "wind_speed": "12.16",
+        "wind_gust": "16.66"
       },
       {
         "station": "I-84 @ MP 112 Devils Slide",
         "roadway": "",
         "lat": 41.06194,
         "lon": -111.5477,
-        "air_temp": "3.68",
-        "surface_temp": "11.7",
+        "air_temp": "3.84",
+        "surface_temp": "11.3",
         "surface_status": "Dry",
-        "wind_speed": "1.56",
-        "wind_gust": "4.82"
+        "wind_speed": "2.05",
+        "wind_gust": "5.26"
       },
       {
         "station": "I-15 @ Beaver Ridge",
         "roadway": "",
         "lat": 38.14989,
         "lon": -112.61045,
-        "air_temp": "13.45",
-        "surface_temp": "15.8",
+        "air_temp": "11.86",
+        "surface_temp": "15.6",
         "surface_status": "Wet",
-        "wind_speed": "8.23",
-        "wind_gust": "18.19"
+        "wind_speed": "5.16",
+        "wind_gust": "16.22"
       },
       {
         "station": "Riverdale Rd",
         "roadway": "",
         "lat": 41.1748,
         "lon": -112.0092,
-        "air_temp": "19.07",
-        "surface_temp": "19",
+        "air_temp": "17.90",
+        "surface_temp": "18.3",
         "surface_status": "Wet",
-        "wind_speed": "2.01",
-        "wind_gust": "4.82"
+        "wind_speed": "4.12",
+        "wind_gust": "7.23"
       },
       {
         "station": "I-15 @ Wildcat Ridge",
         "roadway": "",
         "lat": 38.4212,
         "lon": -112.6492,
-        "air_temp": "13.19",
+        "air_temp": "13.37",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "13.29",
-        "wind_gust": "21.70"
+        "wind_speed": "14.54",
+        "wind_gust": "23.45"
       },
       {
         "station": "I-70 @ I-15",
         "roadway": "",
         "lat": 38.5771,
         "lon": -112.6038,
-        "air_temp": "13.52",
-        "surface_temp": "14.9",
+        "air_temp": "13.48",
+        "surface_temp": "15.3",
         "surface_status": "Slushy",
-        "wind_speed": "7.80",
-        "wind_gust": "12.93"
+        "wind_speed": "7.74",
+        "wind_gust": "11.84"
       },
       {
         "station": "I-15 @ MP 169",
         "roadway": "",
         "lat": 39.0202,
         "lon": -112.3047,
-        "air_temp": "12.66",
-        "surface_temp": "19.8",
+        "air_temp": "14.45",
+        "surface_temp": "19.9",
         "surface_status": "Damp",
-        "wind_speed": "1.81",
-        "wind_gust": "4.60"
+        "wind_speed": "2.52",
+        "wind_gust": "4.82"
       },
       {
         "station": "I-15 @ Paragonah",
         "roadway": "",
         "lat": 37.9292,
         "lon": -112.7657,
-        "air_temp": "17.06",
-        "surface_temp": "17.1",
+        "air_temp": "15.26",
+        "surface_temp": "15.6",
         "surface_status": "Wet",
-        "wind_speed": "12.70",
-        "wind_gust": "17.76"
+        "wind_speed": "9.81",
+        "wind_gust": "13.37"
       },
       {
         "station": "I-80 @ MP 68 West Delle",
         "roadway": "",
         "lat": 40.7729,
         "lon": -112.801,
-        "air_temp": "21.51",
+        "air_temp": "21.13",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "9.54",
-        "wind_gust": "13.37"
+        "wind_speed": "8.60",
+        "wind_gust": "12.28"
       },
       {
         "station": "I-80 @ MP 136 Lambs Canyon WB",
         "roadway": "",
         "lat": 40.7397,
         "lon": -111.673,
-        "air_temp": "10.04",
-        "surface_temp": "12.7",
+        "air_temp": "6.80",
+        "surface_temp": "11.5",
         "surface_status": "Wet",
-        "wind_speed": "1.20",
-        "wind_gust": "3.07"
+        "wind_speed": "4.26",
+        "wind_gust": "7.67"
       },
       {
         "station": "I-15 @ MP 398 Portage",
         "roadway": "",
         "lat": 41.9675,
         "lon": -112.1808,
-        "air_temp": "13.10",
-        "surface_temp": "18.7",
+        "air_temp": "11.09",
+        "surface_temp": "17.8",
         "surface_status": "Dry",
-        "wind_speed": "2.49",
-        "wind_gust": "6.36"
+        "wind_speed": "0.76",
+        "wind_gust": "1.75"
       },
       {
         "station": "I-15 @ MP 62.5 North Cedar City",
         "roadway": "",
         "lat": 37.7275,
         "lon": -113.0511,
-        "air_temp": "16.68",
+        "air_temp": "14.68",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "11.67",
-        "wind_gust": "18.19"
+        "wind_speed": "8.75",
+        "wind_gust": "11.84"
       },
       {
         "station": "I-84 @ MP 108 Taggarts WB",
         "roadway": "",
         "lat": 41.0534,
         "lon": -111.599,
-        "air_temp": "8.78",
-        "surface_temp": "13.8",
+        "air_temp": "8.17",
+        "surface_temp": "13.5",
         "surface_status": "Dry",
-        "wind_speed": "5.66",
-        "wind_gust": "10.08"
+        "wind_speed": "7.00",
+        "wind_gust": "9.86"
       },
       {
         "station": "I-15 @ MP 37 Ash Creek",
         "roadway": "",
         "lat": 37.4116,
         "lon": -113.2348,
-        "air_temp": "21.55",
-        "surface_temp": "21.6",
+        "air_temp": "20.28",
+        "surface_temp": "20.7",
         "surface_status": "Damp",
-        "wind_speed": "11.72",
-        "wind_gust": "16.88"
+        "wind_speed": "11.86",
+        "wind_gust": "18.63"
       },
       {
         "station": "I-15 @ MP 333 Antelope Drive",
         "roadway": "",
         "lat": 41.09,
         "lon": -111.9906,
-        "air_temp": "21.10",
-        "surface_temp": "24.1",
+        "air_temp": "20.85",
+        "surface_temp": "23.7",
         "surface_status": "Dry",
-        "wind_speed": "3.75",
-        "wind_gust": "5.70"
+        "wind_speed": "2.58",
+        "wind_gust": "4.38"
       },
       {
         "station": "I-15 @ MP 140 Baker Canyon NB",
         "roadway": "",
         "lat": 38.682,
         "lon": -112.597,
-        "air_temp": "14.91",
-        "surface_temp": "19.2",
+        "air_temp": "15.06",
+        "surface_temp": "19.4",
         "surface_status": "Damp",
-        "wind_speed": "3.01",
-        "wind_gust": "4.16"
+        "wind_speed": "3.31",
+        "wind_gust": "4.60"
       },
       {
         "station": "I-80 @ MP 134 East Canyon WB",
         "roadway": "",
         "lat": 40.75182,
         "lon": -111.71386,
-        "air_temp": "11.73",
-        "surface_temp": "15.3",
+        "air_temp": "8.82",
+        "surface_temp": "13.8",
         "surface_status": "Wet",
-        "wind_speed": "3.52",
-        "wind_gust": "4.38"
+        "wind_speed": "0.98",
+        "wind_gust": "3.73"
       },
       {
         "station": "I-80 @ MP 142 Jeremy Ranch",
@@ -6983,7 +6983,7 @@
         "lat": 40.75317,
         "lon": -111.5718,
         "air_temp": null,
-        "surface_temp": "12.9",
+        "surface_temp": "11.7",
         "surface_status": "Wet",
         "wind_speed": null,
         "wind_gust": null
@@ -6993,11 +6993,11 @@
         "roadway": "",
         "lat": 40.739,
         "lon": -111.6725,
-        "air_temp": "10.04",
-        "surface_temp": "13.3",
+        "air_temp": "6.80",
+        "surface_temp": "11.8",
         "surface_status": "Wet",
-        "wind_speed": "1.20",
-        "wind_gust": "3.07"
+        "wind_speed": "4.26",
+        "wind_gust": "7.67"
       },
       {
         "station": "I-80 @ MP 132 Mt. Aire EB",
@@ -7005,7 +7005,7 @@
         "lat": 40.7422,
         "lon": -111.7361,
         "air_temp": null,
-        "surface_temp": "18.9",
+        "surface_temp": "17.8",
         "surface_status": "Wet",
         "wind_speed": null,
         "wind_gust": null
@@ -7015,22 +7015,22 @@
         "roadway": "",
         "lat": 40.72,
         "lon": -111.8526,
-        "air_temp": "22.72",
-        "surface_temp": "24.6",
+        "air_temp": "22.50",
+        "surface_temp": "24.4",
         "surface_status": "Damp",
-        "wind_speed": "1.85",
-        "wind_gust": "2.85"
+        "wind_speed": "1.53",
+        "wind_gust": "3.95"
       },
       {
         "station": "SR-39 @ MP 14 Pineview Dam",
         "roadway": "",
         "lat": 41.2537,
         "lon": -111.8413,
-        "air_temp": "8.36",
-        "surface_temp": "15.6",
+        "air_temp": "8.08",
+        "surface_temp": "15.3",
         "surface_status": "Wet",
-        "wind_speed": "3.71",
-        "wind_gust": "5.48"
+        "wind_speed": "4.81",
+        "wind_gust": "6.58"
       },
       {
         "station": "I-80 @ MP 138 Parleys Creek Crossing EB",
@@ -7038,7 +7038,7 @@
         "lat": 40.7465,
         "lon": -111.6444,
         "air_temp": null,
-        "surface_temp": "15.6",
+        "surface_temp": "14.4",
         "surface_status": "Wet",
         "wind_speed": null,
         "wind_gust": null
@@ -7048,55 +7048,55 @@
         "roadway": "",
         "lat": 40.7583,
         "lon": -111.9121,
-        "air_temp": "23.12",
-        "surface_temp": "26.2",
+        "air_temp": "22.97",
+        "surface_temp": "25.7",
         "surface_status": "Dry",
-        "wind_speed": "4.32",
-        "wind_gust": "7.23"
+        "wind_speed": "0.75",
+        "wind_gust": "5.26"
       },
       {
         "station": "I-15 @ 2400 S",
         "roadway": "",
         "lat": 40.7152,
         "lon": -111.90485,
-        "air_temp": "21.90",
-        "surface_temp": "25.5",
+        "air_temp": "21.78",
+        "surface_temp": "25.3",
         "surface_status": "Damp",
-        "wind_speed": "4.99",
-        "wind_gust": "7.89"
+        "wind_speed": "3.02",
+        "wind_gust": "5.04"
       },
       {
         "station": "I-80 @ MP 128 Mouth of Parleys",
         "roadway": "",
         "lat": 40.712,
         "lon": -111.802,
-        "air_temp": "19.95",
-        "surface_temp": null,
-        "surface_status": null,
-        "wind_speed": "0.12",
-        "wind_gust": "1.75"
+        "air_temp": "19.59",
+        "surface_temp": "23.7",
+        "surface_status": "Damp",
+        "wind_speed": "0.27",
+        "wind_gust": "1.53"
       },
       {
         "station": "I-80 @ Parleys Canyon Quarry EB",
         "roadway": "",
         "lat": 40.7281,
         "lon": -111.7656,
-        "air_temp": "18.59",
-        "surface_temp": "21.6",
+        "air_temp": "18.07",
+        "surface_temp": "21",
         "surface_status": "Wet",
-        "wind_speed": "4.71",
-        "wind_gust": "6.14"
+        "wind_speed": "2.45",
+        "wind_gust": "5.26"
       },
       {
         "station": "I-80 @ Silver Ck Jct",
         "roadway": "",
         "lat": 40.732,
         "lon": -111.4983,
-        "air_temp": "10.84",
+        "air_temp": "10.13",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "6.82",
-        "wind_gust": "10.30"
+        "wind_speed": "0.78",
+        "wind_gust": "5.92"
       },
       {
         "station": "I-80 @ Wahsatch",
@@ -7114,44 +7114,44 @@
         "roadway": "",
         "lat": 41.2058,
         "lon": -111.8166,
-        "air_temp": "7.59",
-        "surface_temp": "15.1",
-        "surface_status": "Slushy",
-        "wind_speed": "2.99",
-        "wind_gust": "3.73"
+        "air_temp": "5.97",
+        "surface_temp": "14",
+        "surface_status": "Wet",
+        "wind_speed": "3.40",
+        "wind_gust": "5.70"
       },
       {
         "station": "I-80 @ mp 29",
         "roadway": "",
         "lat": 40.7313,
         "lon": -113.4992,
-        "air_temp": "20.62",
+        "air_temp": "20.24",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "4.30",
-        "wind_gust": "6.14"
+        "wind_speed": "4.03",
+        "wind_gust": "6.36"
       },
       {
         "station": "I-80 @ MP 155.5 Wanship",
         "roadway": "",
         "lat": 40.81295,
         "lon": -111.40141,
-        "air_temp": "0.58",
-        "surface_temp": "7.9",
+        "air_temp": "-1.13",
+        "surface_temp": "7.2",
         "surface_status": "Wet",
-        "wind_speed": "0.22",
-        "wind_gust": "2.41"
+        "wind_speed": "1.01",
+        "wind_gust": "3.73"
       },
       {
         "station": "I-15 @ MP 252.5 Beer Creek",
         "roadway": "",
         "lat": 40.073,
         "lon": -111.7151,
-        "air_temp": "21.00",
+        "air_temp": "20.95",
         "surface_temp": "22.8",
         "surface_status": "Dry",
-        "wind_speed": "8.17",
-        "wind_gust": "14.25"
+        "wind_speed": "9.38",
+        "wind_gust": "13.15"
       },
       {
         "station": "I-15 @ Beaver",
@@ -7159,7 +7159,7 @@
         "lat": 38.2934,
         "lon": -112.651,
         "air_temp": "14.54",
-        "surface_temp": "17.4",
+        "surface_temp": "16.7",
         "surface_status": "Damp",
         "wind_speed": "12.62",
         "wind_gust": "21.92"
@@ -7169,11 +7169,11 @@
         "roadway": "",
         "lat": 40.72255,
         "lon": -112.22569,
-        "air_temp": "23.25",
-        "surface_temp": "23.9",
+        "air_temp": "22.60",
+        "surface_temp": "24.3",
         "surface_status": "Wet",
-        "wind_speed": "6.45",
-        "wind_gust": "8.11"
+        "wind_speed": "4.76",
+        "wind_gust": "7.67"
       },
       {
         "station": "I-80 @ MP 71 East Delle",
@@ -7183,18 +7183,18 @@
         "air_temp": "-148.00",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "7.89",
-        "wind_gust": "13.15"
+        "wind_speed": "8.59",
+        "wind_gust": "13.37"
       },
       {
         "station": "I-80 @ MP 79 Timpie",
         "roadway": "",
         "lat": 40.7335,
         "lon": -112.6018,
-        "air_temp": "24.70",
+        "air_temp": "24.45",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "13.78",
+        "wind_speed": "13.63",
         "wind_gust": "21.70"
       },
       {
@@ -7224,11 +7224,11 @@
         "roadway": "",
         "lat": 39.5944,
         "lon": -111.9161,
-        "air_temp": "7.34",
-        "surface_temp": "15.1",
+        "air_temp": "8.42",
+        "surface_temp": "14.9",
         "surface_status": "Dry",
-        "wind_speed": "5.38",
-        "wind_gust": "7.89"
+        "wind_speed": "2.73",
+        "wind_gust": "7.45"
       },
       {
         "station": "I-80 @ MP 151 Tollgate Canyon",
@@ -7246,11 +7246,11 @@
         "roadway": "",
         "lat": 41.0531,
         "lon": -111.5987,
-        "air_temp": "8.78",
-        "surface_temp": "11.1",
+        "air_temp": "8.17",
+        "surface_temp": "10.8",
         "surface_status": "Damp",
-        "wind_speed": "5.66",
-        "wind_gust": "10.08"
+        "wind_speed": "7.00",
+        "wind_gust": "9.86"
       },
       {
         "station": "I-15 @ MP 29 Browse SB",
@@ -7279,33 +7279,33 @@
         "roadway": "",
         "lat": 41.1351,
         "lon": -111.91205,
-        "air_temp": "15.72",
-        "surface_temp": "18.5",
+        "air_temp": "15.69",
+        "surface_temp": "17.8",
         "surface_status": "Wet",
-        "wind_speed": "11.35",
-        "wind_gust": "15.12"
+        "wind_speed": "17.30",
+        "wind_gust": "22.14"
       },
       {
         "station": "SR-39 @ MP 17.5 Huntsville",
         "roadway": "",
         "lat": 41.24793,
         "lon": -111.77576,
-        "air_temp": "6.84",
-        "surface_temp": "13.3",
+        "air_temp": "6.14",
+        "surface_temp": "12.9",
         "surface_status": "Wet",
-        "wind_speed": "3.54",
-        "wind_gust": "5.26"
+        "wind_speed": "2.04",
+        "wind_gust": "2.85"
       },
       {
         "station": "I-80 @ Parleys Canyon Quarry WB",
         "roadway": "",
         "lat": 40.72865,
         "lon": -111.76525,
-        "air_temp": "18.84",
-        "surface_temp": "21.4",
+        "air_temp": "18.25",
+        "surface_temp": "20.8",
         "surface_status": "Wet",
-        "wind_speed": "5.60",
-        "wind_gust": "7.67"
+        "wind_speed": "3.78",
+        "wind_gust": "5.92"
       },
       {
         "station": "I-80 @ MP 139.5 Parleys Lane Bridge WB",
@@ -7313,7 +7313,7 @@
         "lat": 40.7532,
         "lon": -111.6147,
         "air_temp": null,
-        "surface_temp": "11.3",
+        "surface_temp": "10.2",
         "surface_status": "Wet",
         "wind_speed": null,
         "wind_gust": null
@@ -7337,7 +7337,7 @@
         "air_temp": "14.74",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "3.98",
+        "wind_speed": "3.58",
         "wind_gust": "6.58"
       },
       {
@@ -7345,11 +7345,11 @@
         "roadway": "",
         "lat": 41.8101,
         "lon": -112.3394,
-        "air_temp": "9.13",
-        "surface_temp": "15.3",
+        "air_temp": "5.37",
+        "surface_temp": "14.7",
         "surface_status": "Dry",
-        "wind_speed": "4.50",
-        "wind_gust": "5.70"
+        "wind_speed": "2.57",
+        "wind_gust": "6.14"
       },
       {
         "station": "I-80 @ mp 1",
@@ -7368,21 +7368,21 @@
         "lat": 39.9371,
         "lon": -111.8112,
         "air_temp": "15.80",
-        "surface_temp": "21.2",
+        "surface_temp": "21.6",
         "surface_status": "Slushy",
-        "wind_speed": "1.22",
-        "wind_gust": "5.92"
+        "wind_speed": "0.00",
+        "wind_gust": "1.32"
       },
       {
         "station": "I-15 @ Orem",
         "roadway": "",
         "lat": 40.31918,
         "lon": -111.72648,
-        "air_temp": "20.43",
-        "surface_temp": "21.2",
+        "air_temp": "21.68",
+        "surface_temp": "21.9",
         "surface_status": "Wet",
-        "wind_speed": "1.58",
-        "wind_gust": "9.86"
+        "wind_speed": "0.02",
+        "wind_gust": "5.92"
       },
       {
         "station": "I-15 @ Provo",
@@ -7390,10 +7390,10 @@
         "lat": 40.20438,
         "lon": -111.65569,
         "air_temp": "21.73",
-        "surface_temp": "22.3",
+        "surface_temp": "22.5",
         "surface_status": "Wet",
-        "wind_speed": "4.82",
-        "wind_gust": "8.11"
+        "wind_speed": "6.24",
+        "wind_gust": "8.99"
       },
       {
         "station": "I-80 @ MP 163 Coalville",
@@ -7411,77 +7411,77 @@
         "roadway": "",
         "lat": 38.4809,
         "lon": -112.6166,
-        "air_temp": "12.98",
-        "surface_temp": "16.2",
+        "air_temp": "12.67",
+        "surface_temp": "16",
         "surface_status": "Wet",
-        "wind_speed": "14.77",
-        "wind_gust": "21.70"
+        "wind_speed": "13.29",
+        "wind_gust": "18.41"
       },
       {
         "station": "I-215 @ I-80",
         "roadway": "",
         "lat": 40.76605,
         "lon": -111.9499,
-        "air_temp": "23.02",
-        "surface_temp": "25.2",
+        "air_temp": "23.07",
+        "surface_temp": "24.3",
         "surface_status": "Snow",
-        "wind_speed": "4.13",
-        "wind_gust": "6.58"
+        "wind_speed": "6.09",
+        "wind_gust": "8.99"
       },
       {
         "station": "I-80 @ MP 81 Dolomite",
         "roadway": "",
         "lat": 40.722,
         "lon": -112.564,
-        "air_temp": "20.83",
+        "air_temp": "21.16",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "10.59",
-        "wind_gust": "13.81"
+        "wind_speed": "13.75",
+        "wind_gust": "19.29"
       },
       {
         "station": "I-15 @ MP 57 Cedar City",
         "roadway": "",
         "lat": 37.655,
         "lon": -113.0829,
-        "air_temp": "14.34",
-        "surface_temp": "19.2",
+        "air_temp": "14.71",
+        "surface_temp": "18.1",
         "surface_status": "Damp",
-        "wind_speed": "5.73",
-        "wind_gust": "7.45"
+        "wind_speed": "5.79",
+        "wind_gust": "7.89"
       },
       {
         "station": "I-80 @ MP 2 Tripod",
         "roadway": "",
         "lat": 40.748,
         "lon": -114.009,
-        "air_temp": "24.49",
+        "air_temp": "24.16",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "12.56",
-        "wind_gust": "19.95"
+        "wind_speed": "9.25",
+        "wind_gust": "18.41"
       },
       {
         "station": "I-15 @ MP 350 Farr West",
         "roadway": "",
         "lat": 41.3204,
         "lon": -112.0267,
-        "air_temp": "16.92",
-        "surface_temp": "22.5",
+        "air_temp": "16.16",
+        "surface_temp": "23.2",
         "surface_status": "Damp",
-        "wind_speed": "2.98",
-        "wind_gust": "3.73"
+        "wind_speed": "0.00",
+        "wind_gust": "1.53"
       },
       {
         "station": "I-15 @ MP 54 Hamiltons Fort",
         "roadway": "",
         "lat": 37.62836,
         "lon": -113.12063,
-        "air_temp": "12.74",
+        "air_temp": "14.25",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "3.18",
-        "wind_gust": "8.11"
+        "wind_speed": "8.18",
+        "wind_gust": "11.62"
       },
       {
         "station": "I-84 @ MP 91 Devils Gate",
@@ -7489,8 +7489,8 @@
         "lat": 41.1397,
         "lon": -111.8539,
         "air_temp": null,
-        "surface_temp": "15.4",
-        "surface_status": "Dry",
+        "surface_temp": "15.3",
+        "surface_status": "Damp",
         "wind_speed": null,
         "wind_gust": null
       },
@@ -7499,11 +7499,11 @@
         "roadway": "",
         "lat": 38.6357,
         "lon": -112.6093,
-        "air_temp": "12.20",
-        "surface_temp": "17.8",
+        "air_temp": "12.51",
+        "surface_temp": "17.2",
         "surface_status": "Damp",
-        "wind_speed": "11.05",
-        "wind_gust": "13.15"
+        "wind_speed": "10.91",
+        "wind_gust": "14.47"
       },
       {
         "station": "SR-39 @ MP 46 Monte Cristo",
@@ -7521,11 +7521,11 @@
         "roadway": "",
         "lat": 40.7269,
         "lon": -113.2803,
-        "air_temp": "21.95",
+        "air_temp": "21.45",
         "surface_temp": null,
         "surface_status": null,
-        "wind_speed": "16.83",
-        "wind_gust": "22.58"
+        "wind_speed": "14.01",
+        "wind_gust": "17.10"
       },
       {
         "station": "I-15 @ MP 29 Browse NB",
@@ -7543,44 +7543,44 @@
         "roadway": "",
         "lat": 40.7701,
         "lon": -112.1508,
-        "air_temp": "23.32",
-        "surface_temp": "24.1",
+        "air_temp": "22.96",
+        "surface_temp": "23.7",
         "surface_status": "Dry",
-        "wind_speed": "9.08",
-        "wind_gust": "14.91"
+        "wind_speed": "9.04",
+        "wind_gust": "13.59"
       },
       {
         "station": "I-15 @ MP 140 Baker Canyon SB",
         "roadway": "",
         "lat": 38.68175,
         "lon": -112.5975,
-        "air_temp": "14.91",
+        "air_temp": "15.06",
         "surface_temp": "20.5",
         "surface_status": "Damp",
-        "wind_speed": "3.01",
-        "wind_gust": "4.16"
+        "wind_speed": "3.31",
+        "wind_gust": "4.60"
       },
       {
         "station": "I-80 @ MP 134 East Canyon EB",
         "roadway": "",
         "lat": 40.7509,
         "lon": -111.7138,
-        "air_temp": "11.73",
-        "surface_temp": "14.7",
+        "air_temp": "8.82",
+        "surface_temp": "13.1",
         "surface_status": "Wet",
-        "wind_speed": "3.52",
-        "wind_gust": "4.38"
+        "wind_speed": "0.98",
+        "wind_gust": "3.73"
       },
       {
         "station": "SR-158 @ MP 11.5 Powder Mountain",
         "roadway": "",
         "lat": 41.37884,
         "lon": -111.7841,
-        "air_temp": "4.89",
-        "surface_temp": "7.7",
+        "air_temp": "4.31",
+        "surface_temp": "7.5",
         "surface_status": "Wet",
-        "wind_speed": "5.28",
-        "wind_gust": "14.53"
+        "wind_speed": "4.75",
+        "wind_gust": "9.31"
       },
       {
         "station": "I-80 @ MP 132 Mt. Aire WB",
@@ -7588,7 +7588,7 @@
         "lat": 40.74214,
         "lon": -111.7398,
         "air_temp": null,
-        "surface_temp": "19.6",
+        "surface_temp": "17.6",
         "surface_status": "Wet",
         "wind_speed": null,
         "wind_gust": null
@@ -7599,7 +7599,7 @@
         "lat": 40.7529,
         "lon": -111.6148,
         "air_temp": null,
-        "surface_temp": "10.6",
+        "surface_temp": "10.2",
         "surface_status": "Wet",
         "wind_speed": null,
         "wind_gust": null
@@ -7610,8 +7610,8 @@
         "lat": 40.74726,
         "lon": -111.6428,
         "air_temp": null,
-        "surface_temp": "12.7",
-        "surface_status": "Wet",
+        "surface_temp": "12.4",
+        "surface_status": "Damp",
         "wind_speed": null,
         "wind_gust": null
       },
@@ -7620,11 +7620,11 @@
         "roadway": "",
         "lat": 41.114,
         "lon": -111.7631,
-        "air_temp": "9.03",
-        "surface_temp": "15.1",
+        "air_temp": "8.74",
+        "surface_temp": "14.5",
         "surface_status": "Damp",
-        "wind_speed": "0.50",
-        "wind_gust": "1.53"
+        "wind_speed": "0.01",
+        "wind_gust": "2.41"
       }
     ],
     "roads": [
@@ -7655,20 +7655,6 @@
         "weather": "Unknown",
         "restriction": "Unknown",
         "polyline": "q_eoFva`nT?k@?m@A}A?MAcACkIA{DGgMKqSCkFI{JI{GEoG?{@AsACkGOwc@AaA?w@EaOE}JAmHGgLC_MQsr@CwGEuPEoFEsNEwVC_CC_LIgVCaKCeFAiCEoJT}@Pc@PSr@g@|C?pA?n@?`D?|@C|BMl@Ip@IjAU~@WzDwAfR{HlX_LxUqJjg@uS|MqFtGoCl[qM|GqCvF}BjT}I`Bo@zJcEhEeBbBu@hGeCp\\cNrFyBvOoGnF}BbBo@`KgE~G{C|DmBlFoC~DoB|Ay@~QiJtFqCnAs@|@a@fG{C|IqEzGkDfRmJfRqJ|i@sXzJ_FxGqD|A_A|EgDdCgBbCkBf[cXjDuCvAiAjGoE|AaAvGuDnVuMvGsDlFqCvJkFhCyArPaJf_@eSzDwBjFqC`OeI|DsBlVyMzDsBnS_LjFqCrJmF`By@|A{@xA{@|GoDnIsEvUgMbKuFxGmDxGqD`OcIdGcD~CcBfAi@`A]h@Oh@Kn@GR?rE@n@?j@?z@?dA?fF@jABb@@bF?bFDn@?~D@XAtF?bODdAA~CBpAAdEB`H@zS?bB@ZAj^@vB@|C?rE@vBAhL@b^?b@AtG?|GCrKApKEbG@xCA|BEr@EvAOt@MjA]n@Yh@Yb@YjA}@d@e@p@w@Zc@f@}@n@wA|AqDlA}CrDoJnMy[jAgD|@uCtCoLn@sBhAsD|@kCxLe[pEyLvC{IdFyO|CeJzCkJrEcNrAiEzC_JjIaW`DkJp@uBr@oBlBaEFOvAiCxBiExBaEbAsAd@g@n@k@XWh@]~A{@jAe@`Bi@nDcAjEkAfWkHhQgF`AWj@OjDaAnA]hDiAl@Uz@g@lA}@|@{@j@s@T]j@{@l@oAJQPe@FOj@kBRw@\\sBLqADc@H{BAqN?qO?sLCoFAyl@@{F?uG@oGAkKAkIDiECsK?yV@aEAeH?iE@wEPcCX{B`@{Bl@}BZaA`AiDxBiH`AuCbAkD|@sCxBwHP}@\\yBP}BB_A@_A?uJAuGByCBiJDus@DeQAwDBkGDga@BaCF_CT}B\\yBf@kBbAoCXk@t@qAv@oArAiBnAkBXg@r@}@f@w@fCyDjBkCzHiLnBaD_DkC_Au@_BoAiEkD{BiBc@]}tAugAoq@ui@qQ}NiJ}IqLmLgAkAm@m@aE}DeC_Cu@o@q@c@gAc@gAWeCi@_@KWMWSKOGQCW?U@QF_@Py@z@kD"
-      },
-      {
-        "roadway": "SR-30 (I-15 Riverside to BE/CA County Line) (EB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "s``~FxsskTCkEOeYIoNAqA?}@GmOEuVEgFCyLAoACwEAoDAyBAeBCoBAiCAaCAwBCeCAsAI}GIqGKkECsBO{[AsA?eACwEQyb@GwKCmK?yBA_CAeDAsD?gAI{NAkB?kD@sBBeALoCFkAFi@NyAdA{H^eCVsB`@eC^gCf@oD~@sGBQ\\gCVcCNmCFkC@gCAmBMsDWqDEu@g@cHEq@c@iGs@gL}AmU[wEq@_KGeAUyDO_BKgA_@gDa@{Ce@yC]gBeBgJgAsFuAuHmIqc@sL_o@cCgMyDuS{E_WcFgXuBoK{@cEiAsG[kBW}BSeCOkCGmC?sB?[NgFP}Bj@qEN_A|@kExAmGd@oBh@aCb@}BTaALm@^gBr@_DrBmJ`A_El@{BhAyCt@cBhBaDv@kAvCgDz@u@`Au@bEsCfEsCnFqDlA{@jAy@bAs@jAy@lAy@h@_@nFuDbWiQhD_CrA_A"
-      },
-      {
-        "roadway": "SR-30 (I-15 Riverside to BE/CA County Line) (WB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "s|~}F|gvjTsA~@iD~BcWhQoFtDi@^mAx@kAx@cAr@kAx@mAz@oFpDgErCcErCaAt@{@t@wCfDw@jAiB`Du@bBiAxCm@zBaA~DsBlJs@~C_@fBMl@U`Ac@|Bi@`Ce@nByAlG}@jEO~@k@pEQ|BOfF?Z?rBFlCNjCRdCV|BZjBhArGz@bEtBnKbFfXzE~VxDtSbCfMrL~n@lIpc@tAtHfArFdBfJ\\fBd@xC`@zC^fDJfAN~ATxDFdAp@~JZvE|AlUr@fLb@hGDp@f@bHDt@VpDLrD@lBAfCGjCOlCWbC]fCCP_ArGg@nD_@fCa@dCWrB_@dCeAzHOxAGh@GjAMnCCdAArB?jD@jBHzN?fA@rD@dD@~B?xBBlKFvKPxb@BvE?dA@rANz[BrBJjEHpGH|G@rABdC@vB@`C@hCBnB@dB@xB@nDBvE@nABxLDfFDtVFlO?|@@pAHnNNdYBjE"
       },
       {
         "roadway": "SR-28 (SP/JU County Line to I-15 Nephi) (SB)",
@@ -7741,13 +7727,6 @@
         "polyline": "cxxwFjkajTELS~@K|@Ev@ExDAtAGvFAbP?vCAnHCxM?nBGtFG|AK~AqDha@Gd@Gx@e@`DObAMrCE|BI`CGbE@bDDzCN~FbAva@B|AZvOp@rWLxE^~MN`INzJb@nUFhCRhLBpC@nC@~M?zS?lDBfy@ClKE|BMvDUrEKjAQ~BMfAm@tEg@tCa@zBi@bCy@fD_AdDm@nBy@|BiC~Hm@rBoAlEeAdEc@hBoAzF[~Ag@jCaAzFg@lDOfAe@tDc@lEK`Ae@nGYnESrEOtEM|GC~G?|J?|ADxd@?`@BzN?~K@h[?nB?zC?j\\?xIBdiA?nH@`n@Bt[@pQ?v@?hB?nD?hA?zB@pKHz{C?tC?`A@`QLbsB@zOAv[Bxw@?`ABpU?rT?jCBhDHhCNtBVrCr@xEd@rBz@zCz@~BdAfCf@|@|BnDbCbDtNpQlEzFrGjIfDlExBzCnAjBfEtGpAjBtEhGlj@ds@zEfGjAxAxCzDfAtAh`@`g@nE`GtApBdCxDZd@PXf@t@~BvDpEzH|@~AtE`JpD|HpUzj@pPfa@|AbEx@fCxO`i@dHdVtAfExEbPdBxFb@|A|@zCd@xAr@pBx@nBbJbRn@pApB~DrIbQfCfFrAnCpB~DtAvCbQ`^lJnRfTfc@nAbCdAfB~@rAn@x@hAnAz@z@vAjAzBxAnPjJ|A|@fBbArDpBbGrDlCfB`EnC~HzF|EtD|CdC`Ax@"
       },
       {
-        "roadway": "US-89 (I-84 Uintah Junction to WB/BE County Line) (NB)",
-        "condition": "Wet",
-        "weather": "Fair",
-        "restriction": "None",
-        "polyline": "otazFreajTMFW`@q@\\o@\\QLuAz@g@ZkAp@c@V]Rq@`@SLOHgAp@a@T_@Ta@VcDhB_@TcAl@WNeAn@eEbCiBhAkAx@gAv@_A~@a@d@e@j@k@`Au@pA]t@Wp@u@fC[rAe@dDUrBaBxPaAnKSpBYpBo@`Dy@zCgAvCs@xAy@|AKNs@fAsBpC{@rAq@dA]f@MPs@`AoAbBoA~AoA~AwAhB{BtCo@|@[b@w@dA{@lA}@nAe@p@WZe@l@_@d@i@p@]b@]b@Y^aApAW^gClDe@p@gAxAu@~@_AnAq@~@a@j@[`@gAzAmBvCeBrCiAtBkBrD{BfFaBdEm@dBg@zAq@nBiAnDm@lB{EhOe@xAg@~Ag@~Ai@bBY|@w@bCgJpYQj@Qj@iAtDIVo@pBY~@m@lBy@bCUn@m@|Ae@fAc@x@i@|@_AnAy@hA}@`AcBxAkAv@iAn@kAh@_Bl@g@Nu@Pw@NsAPcBJoABeBAkAAaAAc@?sAAsAAiA?uAAoCAoBAoBCmAAw@Ae@?S?mAAE?m@?]?}@AiAAcCAgAAcAAwAAoBAuAAcECqIGgDC{BAm@AkBA}@AQ?}@?S?U?wAA]?c@AW?O?a@?c@AQ?u@AO?U?c@AO?s@AG?_@AS?M?WAO?O?y@A_@?M?YAQ?[?e@?_@AO?wAAa@?Y?y@AM?O?O?I?a@AG?U?eAA}@A_@?M?q@AI?w@AU?i@Aa@?O?s@A}@Au@Ac@?}@A]?K?i@Ai@Cm@?g@?g@AU?]AK?M?q@A_A?S?i@A{@?i@Aa@?k@?q@AK?a@AsAAG?cBAiAAq@Ao@?c@?_@?a@AQ?y@A_AAO?_A?iAAQ?q@Ae@AW?[?c@?s@AK?a@?q@?eACs@?eAA[AW?c@?g@AQ?a@?c@Ae@A[?U?Y?U?K?a@?}@AWAU?m@?G?mACmAAi@?m@AG?g@?i@AO?Q?y@AaAAq@Aa@?_A?K?k@?aAAcA?sAAyA?s@?gA?I?k@@U?O?E?_@?kA?mAC_AAo@?cAAe@Am@AmAAoACs@Ck@AS?w@Ao@Ag@AkAAqAAk@?iAAk@?y@AsBAsAAu@?{ACcAAq@?gAAq@?_@?}@AU?mBA_@?S?K?S?M?i@CmA@K?c@AG?S?a@?mBCw@Ao@AeAA{B?c@AQ?g@?_@AM?G?YAk@CaACc@Aa@?_@?cCCa@?uAAc@AK?c@Aa@?Y?kCAyEEaAAm@AyDCiECiAAm@A[?g@?e@?S?q@AiBAkAAM?m@?{@?_@?K?k@Ac@?W?YAE?cAA_@?W?oBA{@AU?a@Aa@?]?{@A{AA]?Q?w@Aw@?Y?q@AkBAmAAu@?{@AoAAK?Y?Y?m@AO?G?O?e@AY?w@AI?W?o@A]?w@?gAA}AAC?iAAk@Ae@?y@?aAAU?o@AE?[?a@?m@AS?{AAg@?m@AU?c@AQ?K?y@AuB|A[To@Z{@d@OHC@UL}Ax@SJwAt@uAt@{C~Ay@b@]Pw@`@mDjBq@^k@ZIDsCzAs@^q@\\qAr@sAr@cB|@w@`@q@^mAn@q@\\}@d@m@ZMFoBbAaB|@g@ZKH]^sAjB[b@w@hAe@n@}@nA]`@o@x@uA|AaCzBu@p@u@l@s@h@[ViAv@sAz@wChBeB`Ao@\\mAr@qAv@{@f@qBlA_DhBe@XkAn@a@VeBbA}@h@e@X}@f@SLiAp@q@`@_DhBg@XcBbA{@f@sIbF{@f@oAr@oAt@u@b@mEjCuHnEuElCeK`G{A|@aDlBk@\\aBfAcAt@s@h@eCtBc@`@m@f@kA`AaAz@e@`@w@r@WRMJa@\\YV{BnBaAz@aAz@kAbAeA~@iB~AeBzASP[Xm@f@w@p@{@t@q@l@cAz@eA|@u@n@_@\\u@p@eA|@u@n@uAlAc@^a@^}ArA}@v@QNSPc@^_CrBe@`@aAz@y@p@e@`@uAjA_Ax@GDmAbAu@h@qA`AaCbBw@h@qAz@yA`AgAv@mChBm@`@iEvCgD|BGDkBpAm@`@_@Vm@`@eH|Ei@^mChBmBpAk@`@wA`AeEtCuCnBcDzBqA|@wE`DkAv@cDzBwCpBc@XUNkH|EwEfDgEtCkH~EsFtDkBnASL_An@kAx@{@l@}AfAaAn@_BdAc@Za@XeAr@o@b@q@d@sAfAKH"
-      },
-      {
         "roadway": "US-89 (SR-193 Layton to I-84 Uintah Junction) (SB)",
         "condition": "Wet",
         "weather": "Fair",
@@ -7776,20 +7755,6 @@
         "polyline": "_rfxF|oajTxHJj@@`LVjM\\nBFpFNpDHx@BzDL|HRzCHfCHh@@`BDx@DhANlB\\xAd@dAb@xBlA|@p@jBdBn@t@^f@\\f@PXNT\\f@j@`A^j@t@hAdA`BdAtAl@p@`@f@dCzBd@\\tAbA`@VrAv@|At@dBp@d@N~A`@~@PhBTjBJjC@dAC|@G`AK|AW~@SrBm@~DaBhBu@b`@}OlCiAdIuD~DgBhCeAfCy@hHmB`GeBbHmBtBo@dBo@zCsA~@e@jDkBdJqFz@e@jAs@lBiA|GyDbAe@bBa@x@Ql@O^OZKpB[fAKjBGxF?~QBvJ@jF@xBFfCTnBXPDPDpBf@fH`CVHVH\\LTHVHPFxCdAlJzCnC~@hA\\hBj@|Af@jA\\fB\\nBPbCJfBA~BMNAtBYpAWhBk@|@_@~BgA~@e@rDiBh@WVMpB_ARKPIPI`B{@|@_@z@YfAWnAUfH}@`AMZEv@Qz@Ut@WnB}@~@m@vAgAt@u@x@_Ad@m@~@mAd@o@|A{Bf@o@dCcD|BsChAgAf@a@jBqAp@]pAc@`AWv@O~@MpAK|@CpA@~ERrHXV@jZfAj@@dD@vCCj@A`DIdEGrBCnBEdD?lGI`KEhB?~A?bB?zB?~DBbFD~BB`HF~F@`DCnBElGQ|COl@CrAIhCIp@AjAIjAGx@Cx@?fBIb@Az@EfAEnAGrBGbFM~LO`EEbCEzAC\\AbBMbAOzBe@vAa@~N_Ef@KvA[v@MfCWpAIhCAl@@fAD~BR`ALx@NbB`@NDLDlAZlCp@~Bl@lAXrAZb@Ft@FrBLvB@`ACpBKbCMnDWnESnAKzP{@fEUtKo@t@GxBMpBMnCQ~CQhN}@vDSpBEhJC|JCnBB`B?h@?dCA`@?zC?hZIdH?rAAdBCxG?tEJfWhAhCN~Q|@jFVdEPxAH~@DfBHdCLpGZlOt@bCLnBL`BPlARlAVrBh@bCt@lBl@xC~@fBf@x@PB?"
       },
       {
-        "roadway": "I-84 (I-15 Riverdale to US-89 Uintah Junction) (EB)",
-        "condition": "Wet",
-        "weather": "Fair",
-        "restriction": "None",
-        "polyline": "{{jzFjdtjTdDJvDJfJV|HRrBDbB?lAC`@CtBUvAWvA]n@SxAk@hB{@n@_@v@i@`CqBxKcKpFgFvBmBt@q@vDuDvA}ApAgBt@kAx@{APa@l@sAlDkJl@}AdAyBf@{@pAoBxAgB|A{A`BuAbBiAdE{BXOnCyAdBeA`CeBlB}A~CsCzBgCpA_BzBaDpAsBxB}DhByDl@wA`BmEvAmEjAoE`AuEf@mCb@qCn@yEv@kHz@oHZoCh@wDPkAx@eFfAaGJm@No@tAqGh@{BlC{J~AkFdBcFdCyGrDqIjAgClAaC|CyFZi@b@u@nAqBrDwFxAuBzAmBzAkBxDoElF{FpCuC~AkBrDeFpA{BfA_C~@kCx@oCl@sCd@sCZwCTyCJ{CDwC?wCAcFKgPAcI?cDD_GJ{Fv@mVTiIHyFBqIEmIOsIWyHa@_K_@{JIoBC_@EaA_@{IY{HG{AEq@CeA"
-      },
-      {
-        "roadway": "US-89 (I-84 Uintah Junction to WB/BE County Line) (SB)",
-        "condition": "Wet",
-        "weather": "Fair",
-        "restriction": "None",
-        "polyline": "_qh{F~owjTJIrAgAp@e@n@c@dAs@`@Yb@[~AeA`Ao@|AgAz@m@jAy@~@o@RMjBoArFuDjH_FfEuCvEgDjH}ETOb@YvCqBbD{BjAw@vEaDpA}@bD{BtCoBdEuCvAaAj@a@lBqAlCiBh@_@dH}El@a@^Wl@a@jBqAFEfD}BhEwCl@a@lCiBfAw@xAaApA{@v@i@`CcBpAaAt@i@lAcAFE~@y@tAkAd@a@x@q@`A{@d@a@~BsBb@_@RQPO|@w@|AsA`@_@b@_@tAmAt@o@dA}@t@q@^]t@o@dA}@bA{@p@m@z@u@v@q@l@g@ZYRQdB{AhB_BdA_AjAcA`A{@`A{@zBoBXW`@]LKVSv@s@d@a@`A{@jAaAl@g@b@a@dCuBr@i@bAu@`BgAj@]`DmBzA}@dKaGtEmCtHoElEkCt@c@nAu@nAs@z@g@rIcFz@g@bBcAf@Y~CiBp@a@hAq@RM|@g@d@Y|@i@dBcA`@WjAo@d@Y~CiBpBmAz@g@pAw@lAs@n@]dBaAvCiBrA{@hAw@ZWr@i@t@m@t@q@`C{BtA}An@y@\\a@|@oAd@o@v@iAZc@rAkB\\_@JIf@[`B}@nBcALGl@[|@e@p@]lAo@p@_@v@a@bB}@rAs@pAs@p@]r@_@rC{AHEj@[p@_@lDkBv@a@\\Qx@c@zC_BtAu@vAu@RK|Ay@TMBANIz@e@n@[ZUtB}Ax@@J?P?b@@T?l@@f@?zA@R?l@@`@?Z?D?n@@T?`A@x@?d@?j@@hA@B?|A@fA@v@?\\?n@@V?H?v@@X?d@@N?F?N?l@@X?X?J?nA@z@@t@?lA@jB@p@@X?v@?v@@P?\\?zA@z@@\\?`@?`@@T?z@@nB@V?^?bA@D?X@V?b@?j@@J?^?z@?l@?L?jA@hB@p@@R?d@?f@?Z?l@@hA@hEBxDBl@@`A@xEDjC@X?`@?b@@J?b@@tA@`@?bCB^?`@?b@@`ABj@BX@F?L?^@f@?P?b@@zB?dA@n@@v@@lBB`@?R?F?b@@J?lAAh@BL?R?J?R?^?lB@T?|@@^?p@?fA@p@?bA@zABt@?rA@rB@x@@j@?hA@j@?pA@jA@f@@n@@v@@R?j@@r@BnABlA@l@@d@@bA@n@?~@@lABjA?^?D?N?T?j@AH?fA?r@?xA?rA@bA?`A@j@?J?~@?`@?p@@`A@x@@P?N?h@@f@?F?l@@h@?lA@lABF?l@?T?V@|@@`@?J?T?X?T?Z?d@@b@@`@?P?f@@b@?V?Z@dA@r@?dABp@?`@?J?r@@b@?Z?V?d@@p@@P?hA@~@?N?~@@x@@P?`@@^?b@?n@?p@@hA@bB@F?rA@`@@J?p@@j@?`@?h@@z@?h@@R?~@?p@@L?J?\\@T?f@@f@?l@?h@Bh@@J?\\?|@@b@?t@@|@@r@@N?`@?h@@T?v@@H?p@@L?^?|@@dA@T?F?`@@H?N?N?L?x@@X?`@?vA@N?^@d@?Z?P?X@L?^?x@@N?N?V@L?R?^@F?r@@N?b@@T?N?t@@P?b@@`@?N?V?b@@\\?vA@T?R?|@?P?|@@jB@l@@zB@fDBpIFbEBtA@nB@vA@bA@fA@bC@hA@|@@\\?l@?D?lA@R?d@?v@@lA@nBBnB@nC@tA@hA?rA@rA@b@?`A@jA@dB@nACbBKrAQv@Ot@Qf@O~Am@jAi@hAo@jAw@bByA|@aAx@iA~@oAh@}@b@y@d@gAl@}ATo@x@cCl@mBX_An@qBHWhAuDPk@Pk@fJqYv@cCX}@h@cBf@_Bf@_Bd@yAzEiOl@mBhAoDp@oBf@{Al@eB`BeEzBgFjBsDhAuBdBsClBwCfA{AZa@`@k@p@_A~@oAt@_AfAyAd@q@fCmDV_@`AqAX_@\\c@\\c@h@q@^e@d@m@V[d@q@|@oAz@mAv@eAZc@n@}@zBuCvAiBnA_BnA_BnAcBr@aALQ\\g@p@eAz@sArBqCr@gAJOx@}Ar@yAfAwCx@{Cn@aDXqBRqB`AoK`ByPTsBd@eDZsAt@gCVq@\\u@t@qAj@aAd@k@`@e@~@_AfAw@jAy@hBiAdEcCdAo@VObAm@^UbDiB`@W^U`@UfAq@NIRMp@a@\\Sb@WjAq@f@[tA{@PMn@]p@]NC"
-      },
-      {
         "roadway": "US-89 (I-15 Farmington to SR-193 Layton) (SB)",
         "condition": "Wet",
         "weather": "Fair",
@@ -7816,13 +7781,6 @@
         "weather": "Fair",
         "restriction": "None",
         "polyline": "{e_yFzw}iTMb@a@rAm@nCKp@YbCMrBCr@GfEEpGEjDCn@MhBUvB_@`CYpAQp@w@bCkAlC_A`BqAjB_IvKo@z@oApBuApCa@~@i@vAq@lBs@hCq@zCe@vCY`CQtBQtCInCCxb@C`OGxBMpBKlAc@vDa@dCYpAq@hCaAxCq@bBq@vAy@zA}@vA}AtBk@p@}@|@eA~@}@r@_BdAyAv@aBp@sBn@sBd@cVfEmAPmALk@D}@BuC?uAGoAMsASuA[_RuFg@MeB[q@GaBIm@AkBDaCXeBb@aBl@y@^k@Z}@l@iB|AkFxFs@v@cGvGq@z@gAzA_BbCoA~Bw@~Ay@lBq@dBs@rBq@xBq@|ByA|EaAlCm@rAc@z@eAfBu@dA}AfB{f@bg@yDzDyG~GsAdBi@z@a@r@e@`Ak@tAq@lBaClH{@xBu@|AwAzBq@|@g@j@uHnHsi@lh@id@hc@kAlAu@x@_AhAsBtCgAdBq@jA}A~Cg@fA_A~BcJfXwBrGwAbE_@`AmAlCo@rAeAnBm@bA"
-      },
-      {
-        "roadway": "I-84 (I-15 Riverdale to US-89 Uintah Junction) (WB)",
-        "condition": "Wet",
-        "weather": "Fair",
-        "restriction": "None",
-        "polyline": "}sazF~fajT@^Bf@Bj@@X|@dUBh@@\\@XJlB^jJ\\~JRjMBnFKjPOvFSvF{Ad[GtCCvD?rCB~CLhFP`FBlAXfK@tFCtAK|CQlCQ|Ac@vCk@vCu@tC_AjCc@dAkA`CsA~BwArB_BlBgMtMiExEaBpB}ArBcF`HiDpFi@|@kDhGyChG_ChFuAdDmCfHwDvLeC`Ji@xBw@nDUhAa@tB]bByApI]zB]nCu@~FyB~Rs@lFk@bDcAjFu@xCy@vCsA~DqB`Fu@bBy@bB}CrFaBfC_BvBiDzDuCnCeBzAaD|BqDzBwEjCmBpAw@l@s@n@q@r@q@v@{AvBk@|@i@~@e@bAc@`Ak@xAkDxJo@`BgAxBk@bAeA`B{AhB{A~AaGtFwFfFaMlLqAfAuC`BsBz@wBn@yBb@wBToAFgABe@A}BIgFM_BEyCK}DKwBKiBSi@Ku@Sy@Y{@_@{@e@}@m@_Aq@qAcA"
       },
       {
         "roadway": "SR-36 (SR-112 Tooele to I-80 Lake Point) (NB)",
@@ -7881,25 +7839,11 @@
         "polyline": "ugdyFjw~iT@C~AwBjBuBzBqBpCqB|AaA~Aw@v@[hC{@nCy@pA]pBg@h@OlGaBtDeA`AYfFyAfN{DrC{@hBm@~Aq@tCuAvBkA|GwDh@WtAs@jBq@v@WzA_@nAUlAMvAKtDIbBCbA?bGF~DAvA?n@?pKBjJAhECnCGtGS~BCjE?tGHnADxGRbGJ`E@lIBbCBzVDjl@Db]FrH?vCAdBErDMfBKbBGrH[|DMhBC|BAdEDzDJnAFbHXnGJ~BDdD@|@?xGDtU@jQ@zFBfABhDRtFf@lAXt@VlF~BvO|GzAr@`HlC|Bv@tBl@~Cx@rBb@tB\\|BVbDVbBJzAF`@@dEHfEDzABhA?~FBhDDdHBT@tLHbDBj@@tC@tHFtCB|LHzD@xJJbBD`DRlBPrCZhF|@fDt@fEpAvCbAzAn@hAj@z@^l@Zj@XdAh@^RjCbBlBrAbCjBlDtCbAx@zHzGdEzDFF~@x@bDpC|ArAnJjIzGxFrCdCdDnCxGzF~GzFlBnA|BtAx@b@zB`AjBn@pA^zA\\dCb@zARjCV~BL~AFnEDf@?n@@fFDjHDfB@rA@nB@"
       },
       {
-        "roadway": "I-15 (SR-240 Honeyville to I-84 Tremonton) (NB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "ozb}FvrekT_ObLi@`@uAfA_CfBoDnCwQlNsKfIcK~HiZhU[Tg@`@gAx@}O~L}T|P{EvDsKhIaChBwFhEwD~CyEjDiHpFiRzNuEnD}AhA_RnNyBfBsAjAcBdB{AdBqAbBgBnCuA~BINm@jAkAhCq@`B_A`CeGfPe@hAeIjTkDdJsAnDw@vBqJ~V{Rlh@sBpF}@bC{@vBiCbH_@bAWr@yQff@_AdC_@`AQb@[z@Qb@yVvp@yA`EWp@]z@mAdD_@~@y@xBi@vAgApCyAlDg@jBoIzToDrJkE~KA@"
-      },
-      {
         "roadway": "I-15 (I-215 N to SR-67 Legacy Parkway) (NB)",
         "condition": "Wet",
         "weather": "Snow",
         "restriction": "None",
         "polyline": "evfxFjnajTyBAmHG{ECsFGuGOc@A]?cBAgCCkCMu@GkAK{AQyCe@}Bi@cCu@uCkAyBgAwBqAeCeBqDyCgC}BgByAyBmBeCoBgFuEiDqCkNyLaDqCs@o@_@[gPmN}@{@{CaCcDaC}B}AgAq@]ScB_Ao@]_Bw@yB_A_DkAkCy@cBe@yEeAaCc@qBWkBQuE]gBGwCE}c@WeDEeBA}AAaJG{BC{BAuDCqPM{AAgAAgEGcECi@CoAGwBOqAM}Dg@{B_@iDq@oAYyC{@mA_@yBw@iDwA}CyAsA{@eImFwBwAkAk@s@WcAWgAQm@GkAEuEH}@@}A@aI?yDAqGCaJA{D?aHAoJAaDCwAA]AmAAqAEaNk@sDK{EGqB?qDDuENiERgDNyEPyBD_B@{^Cwy@Maa@CsF?qBCyHQ{CKyDIwFCkDBaCDcIRqD@g[EgMAmE@qCJ{AJeALaBXcBb@_Bj@qBz@}@b@mDjBuBlAw@d@mCpAgCfAe@PsBn@}HzBeNxDwEtA_Cp@eD~@_Bf@a@LmBf@}@VoA^uA`@wBv@aCfAuAv@_C`BoB|AkBhBuAzA_BvBa@l@"
-      },
-      {
-        "roadway": "I-15 (I-84 Riverdale to WB/BE County Line) (SB)",
-        "condition": "Wet",
-        "weather": "Fair",
-        "restriction": "None",
-        "polyline": "wji{FnfyjTxEwDv@k@xA_AfB{@r@[xEaBx@Yj@SrE}Ajb@uN`H_Ctr@}UlCw@`B_@rDs@xAS|AOxAKlBIdCC~GA|BAlIDjDC~PIr^AvA?|BAvM?~OAvZAvE@hDDrMBlVLtCFzCAhCB`PFv[N~FDbPFxHF|BAhCKt@GhBU`BYhOqCb@IhCg@`Cc@lEy@t@MbBc@`Bg@fA_@pCoA`Ai@lAu@rCuBlAeAzEmEhDyC~A{AvCgChA{@dBgAnCwAxAm@xAg@fDy@|Cg@nC_@pJoAdOsBfBWtViDvASjDa@xG_AjC]fBWdMcBhL_Bti@mHl@IzAYl@OnBq@`Ae@~@i@xAgAbBcBn@u@j@{@x@uAh@gArAiDjAiDpAgDpAwC^q@d@w@b@k@z@aAx@y@l@i@~EkD`I{FjA{@`M}IbOsKbAs@bEyC|DsCbCaB~@i@zAs@p@WfCu@hB_@lAOr@GjACjDD~ALjAPzCr@~Ah@`Bt@nAp@lAx@`Av@t@p@tAxAbApAhA~AdBbC`I`LvFzHpExFdCnC`BdBl@l@jBdB`DxCjFtE`KtIbFjE~BxB`AbAd@j@`@h@"
       },
       {
         "roadway": "US-89 (SR-193 Layton to I-84 Uintah Junction) (NB)",
@@ -7923,13 +7867,6 @@
         "polyline": "cr|sFpkmhT_@]sAeAsA{@iBaAeAg@}@_@wAc@}@SiAS_BQmCKkB?oA?_D@iGAeA?{ICiOAyPC}DAcWEiB?oQEcI?o@?oJ?gAA{AA_C?iA?k@?a@?qg@G}@?qBAaA?aA?iDAgBAcD?kC?i@?yC?_OCi}@MyA?qECs@?uFA{BAuJ@wB?aBBeBFaCN_D\\q@JuB`@yCp@c@Lq@RqA`@wChAaCdAuBjAaCvAmF|DcMnJwDnCwB`B_BpAgAx@eClBiDjC_Ax@gCpB}BnBqFhEyDnCgHhFgEvCsGbFwDrCcFzDuCvBmCrBg@`@k@b@_FrDcAt@iA~@oCnCsA`BgNdRqBnCgN`RcHbI_F`FsBpBwAzAg@f@eAbAgE|DwCvCiAhA}RlRwBvBcB~A}@x@c@d@GFs@p@kFfF_B|AoBlB_A|@i@j@o@n@eC`CcD`Do@n@]ZkHrHqAzAwB~ByA`BaAbAoCvBeAj@cBt@kA\\m@NiAT{APmBF_@?_B@_EAkBAU?mEAg@@sAD_AJgB\\m@NuBz@}@f@sBzAe@b@oArAsA`BuBfCwMtOaQnSsCfDoAzAsNpP}BfC_CxBcKlI}FvEqAdAqFlEsDvC_@ZiCrB_@ZoI|G{D|CoGhFa@\\kKlI{NhLi@`@g@\\sBzAiBnAgBbAsAj@}Ar@wCz@uCj@yATsALq@B}@BcABuCDwQHgGBcC@aA@}E@kAB}M@_C?yA@qCBmEB_FFsB?}B?o@@cA@sB@aC@yGBgIBkA@oB@oA@y@?aXFe@?C?gMJiGFyE@_@?kA@{A@wA@}@BkBJ_BLcANkB`@sA^qAb@mAf@KDwBdAw@b@uA|@uAdA}@t@i@b@e@b@qAvAgB|B{A|B}B|DUb@"
       },
       {
-        "roadway": "I-84 (Exit 20 Blue Creek to I-15 Tremonton) (EB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "wrs~F~uqmThAoGp@sDhBgKh@{CZ}AfAcFtAoF|A_FfAqC~@yBp@wApAiCbHsMpLgTxRc^p@mAhAiB|A{B~AsBzBeCrAoAn]uZ|OcNvt@io@zXcVrWgU~I{HjFsExBmBtG{FbPgNfGmFf@c@pCcCh@c@vFaFbHcGzWkUlV{SzIyH`CsBpBoBpCuC`BoBh@u@~@qAbBoC~AqChC_F`E{HhI_PdAuBvAcDVq@n@cB~@wCx@}Cr@aDf@qCXgBTgBLoAZcDJ{AD{@PwDHcC@qB?{DIuEKaCs@aKOcBcCsZgAqMOcCUsEIeDE{BAsGVgZJaGByGd@sf@Xs_@\\{_@LkFL{Dl@qIT}Bh@qElAeLdDuZbAcIl@uDf@qCzAkGjA_E`A{CnCmH~Vsr@v@cCz@yC`@mBv@kETsAReBZsDRaDlAkWTmDl@uFd@oDt@kE`AiFvF_YlEkTxB{KNq@xGu\\Z_BfE{S|FuYd@aCpDsQfDiPl@mCh@mBpAiEfA{CbAgClBmEtAgCjB}CjBqChKuM`L{NbEeFjCwClGoGrAmAbJcHfCkBtBuAnF}CxBmAvBcApGoChC_AhKgDha@kMr[cKzO_FrPkFtHeCjBk@jCw@pJ}CvDkAtDcAjG{Aft@mOdDy@jBg@xAe@rAg@zBeAzC_BxA}@|AeAjDkC`DuCt]oZ|C}CtA}ApA_BlBiCnB}ChDgGbFmJlEeIzBkElAgCdCyFlAwCp@cBzAeEtCyIPk@tKo\\zFgQlE_NfCcIt@_CzIgXhKs[hAkDj@gBxKy\\rCoI|FsOPe@Ri@Xu@v@uBRi@Vu@lCeHfByEhDgJfGaPZ{@"
-      },
-      {
         "roadway": "I-215 (West of I-15) (NB)",
         "condition": "Patchy Snow",
         "weather": "Snow",
@@ -7949,13 +7886,6 @@
         "weather": "Snow",
         "restriction": "None",
         "polyline": "wkjwF~qelTJBd@TRPhBvAdA|@|@t@`@\\`BtAlCbCl@j@dBbB~CrCnAhAjC`Cn@h@~@x@~CnC~@t@lA~@\\ZnAhA|@r@^ZrAfApBbBr@l@lCzBfH`GxFzEvHlGhVnSbDnClLvJfA~@~@x@hCtBx@p@pC|BpBtA`CxAfKbGtJvFrCvA`Cz@xBd@^FzANb@D~@Dz@?fAAhAElHc@lDUbCQ|BQvBO~AKx@GtAIh@Ep@E`Gc@lAI|@GdAGvCUj@Eb@Ef@C\\Cd@En@EbAGXC|@GbF]xCSpGc@`DIxA@nAH~BX~JfBbN`C`SlDpGnAxAZzBj@bAXjAZzElAbDz@bB^|A\\nFdAdBZ|Dr@bBXvAVpDn@zCh@nC`@vJnA`Dd@`Ex@pB\\~@JfANt@DjADlA?r@Av@C`G_@`DUxCSdDOjACn@AtBAdDCbAAlIErEEdHErGCv@AhECdECtCCxGEbNIvGEd@?rAApEC~CCfBCtA?lBAfDCbPI`PMbQKfDB`DJbF^dGh@nE\\z@HrFd@r@Fx@HjAJvAJbDZzCTxBP|@Hb@Dd@DhDVp@FdBN~@H~@Fd@BzALl@FjDP~@DhBJrAFfBH|AFlADtHd@nDVtAJhIn@rD\\|@H`BPvAN`BNjALnALlALpFf@`AHlAH|@Fn@Dv@FdAHxALz@HlBNjAH"
-      },
-      {
-        "roadway": "I-84 (US-89 Uintah Junction to SR-167 Mountain Green) (EB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "asazFjdajTCg@c@_KGyCAwABaCLcCLmAFaAZeG`AsNxAiUTkD`@oGFkB@oBIyCQ{BOmAe@{CqBuLcA{G}AaLU{BGmAA{AD{AHgAXgBNk@f@cBbA{CP_ALeAHoB?kAU_Eq@uIIuACeA?q@X}G@yBAe@G}@Gk@[sBuAyHOgAMsACyADqAHyATcFFaC?cBKwJ?gBBeAPoCN}AZaCRmAd@eELgBFaD?aGGcBEk@MaAg@kCaAsEWwAQuAk@gFOiAO{@_@yAaBqEWw@Qs@W_BMwAE{A@mABcA^aHDkA?gBEmBKcBeAsN[qEa@mGIwC@eBJkBJcAdAuGr@{EVkCNmDRqGPmDT_DZmDb@sEf@wGPcDHgD@yE"
       },
       {
         "roadway": "I-80 (I-15 Salt Lake to I-215 Mouth of Parley's) (WB)",
@@ -7986,25 +7916,11 @@
         "polyline": "g_gxFvpajTZFh@Nl@Td@Vz@j@b@^r@x@`@j@^p@j@lAb@fA\\fAf@|BRjAXdCLnBDbC@vA@pKHn_@@`C?rADlSFf`@@vD?tB@pA@nADlADh@Dd@NbAZzAVz@j@vAbAbBdAlA^\\x@l@JHl@d@lClBhDnB|BbBdBbApBx@bFzAtDdAhCv@VHzF~ArA`@pFvAlB\\lBRpBLpBDjDAhDErEE`@?pIKtQI`UU`CC`@@dECdAAnFE~@?n@?r@@rBBlDHjLZrGHzE@~EA`^QzMGl@?rc@UfMG`J@bJFtB@fLHtIFzJFbFDR?xCFnAFhAJpAJ|C`@bQ~C~@RzAT`D`@nEZnABxDArA?dCKtAIn@I^EpAOdEs@jA[bBc@|DqAnFgBrAa@x@Ur@Mv@OlBWrBOrDG`GNfVn@|ADR?|ELvABrEFdTj@pHFvH?dF?lD?hABtCLhAHnBPrBPfD\\|AR|KlAdE`@~BXlCb@pEz@ZFh@LfB^rAZdG`BvA^fCn@jBd@nBb@bHpAjDd@rD`@lAJlDVdBH`FNdBBlB?`DA`DItAElRq@lJ[lPo@bAE`AErBIhDMdAEhAE|BIbGS~Ki@xJ]lNg@~BIdBGbEQXA|GYtUy@rCG|FC|CBrCFfDLjBJ~DXhQlBfGj@f@Dj@@x@FhB?x@?fI?hC?hJAbJ@nB?v@?jBAdQAjJ?bE?`ABzB?xc@AxCAxACnAIvBWnB]dCs@n@Uf@UnCuA|CqB~BsBpAuApBiCt@iAp@iAvAsC~@}B^cAx@mCr@wCb@}B\\aC`@wDNuBFsAFaD@yA@qJ?M?]?aB?yB@iB?kMAsA?aH@oCHwCLeBZsCXgBj@iCn@yBj@wAl@sAlB_DjA{A~@eApI{I|@cAnBgCn@_A~@}A\\o@`AiBrA{Cd@mA`AyC|@sDt@aE^cCXwBLsAXqFj@sM\\_JJ}BLoBXcDJ_APoAbByJTiBD_@"
       },
       {
-        "roadway": "I-84 (Exit 20 Blue Creek to I-15 Tremonton) (WB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "}mp}F|swkTeJpVcAjCm@xAiAtC_DnISf@y@xBw@rB}DpK]`AoCtHmC|IwAlE{E|N{B|GuC~IoFnP{@jCuHtU]`AyB|GQj@eMb`@yKx\\cDvJeAvCuCnHsFxL_HfMqKzR{BhDmA`B{AlBgBnBuCvCma@x]cDjCmBtAwDvBwCvAsBx@mDjAsDz@qH~AkR|DcR`E_F`AsCp@uOpEaJtCkA\\_^bLel@|Qki@vPuFnBoIpDwBbAcB`A}EnC}@j@sDfCmCnBuBbBwE`EcB~AcEfEoC`DqCjD_KnM}HzJkDvEo@|@mB|CwBfE_AnBuCdH}@tCaAhDkA`F_DtOqEbU{StdAiBbJgCfMMn@{@dEe@`CiApFUfAiC~MmAvFkAbG}@~E}@pGc@nE_@zFkAvV]jFa@hD}@tFs@|C{@|CcEhLgUln@oArD}@zCc@`Bo@fCo@vCi@vCy@zFq@pFkDn[oBxQc@lEYvDUzDOfEKnI{@zdA{@h`AEdMBfDLpERzD`@bGfDrb@PfBNjBXvDTpDJzBFpBD~ECjFGrBOxCO~BWnCW|Bm@fEk@bDw@dDe@bBu@bCcArCs@jBw@dBgAtBaDjG]p@eC~EU`@iC`FWf@gEzHWd@gAdBqBpCeCvCkApAcCbCcDpCsJhImc@v_@{JnIYXeNvL}F`FiGlFoIpH{LlKi@d@yBjByEdE}FbFsBfBsq@ll@gL~J}dAv}@sP|N{E`FeArA[d@eAxAmAjByAdCiRl]cTh`@aCrEmBjEcAjC}AvEy@pCkA~Es@jDOt@c@`BwAnGsA`E}@bCoAzGjAX"
-      },
-      {
         "roadway": "US-6 (I-15 Spanish Fork to Tie Fork Rest Area) (WB)",
         "condition": "Patchy Snow",
         "weather": "Snow",
         "restriction": "None",
         "polyline": "awyrF|myeTwBrHk@nBcErNm@vBqGxTw@hDe@|Bg@tCc@dD]jEItASrDIdGAbK?bACjAA~@GfBI|@M`A]pBS|@W|@i@tAYr@]z@i@nAi@lA_@`A[bA[tAa@lCM|AGfBCnCClI?hAC`C@tADtAFdARtBXdB`BfIlKfg@^hBt@rDd@tCLpAHbC?t@CjAKfBUnBm@nD{@bFWjBGt@E`AAlADlAHfAJz@Nx@ZlA^fAp@rApCrE|@bBd@jAPh@XdALl@ZtBNfBDxAF~N@|DDxRCxDm@`^SjJCn@Q`CY`CYfBi@fCsBdJc@fB{CzMsAxFa@|A{@xCo@jBs@|Ag@`AiEnHu@rAo@bAuCrD{@~@_Az@oB|AyAdAwFfDqBhAoAv@mAz@cAz@UR]\\[ZqAxAa@f@k@r@aAfAmAtAu@`AyAjC_@x@[x@[jAUfASlAOpAInAElAAtALdDJpAVzBzAjMJhAFbAB|@AfCQrCMbAQfAUdA_@nAWr@m@rAuAnCyBfEcBhEaDrJeBlFqCfJcA~CqAfEyNbe@eCzHSp@[bAuClJm@nBc@zAkCtJu@fCiHlU_BfFeBlFs@pBs@rBsBjFuF~MiAhCqDhIcAnBk@~@o@|@{D`Fi@t@a@p@gA`C_ApCi@lBo@vBk@nByAbFq@xBu@zBi@fA]h@c@j@}BpCk@z@OXWh@Qd@aAbD_BbGq@jCOt@Ij@Ed@EjA?f@DjAH~@`@dDFx@@rAA`@Gt@Q`AUt@Wp@e@bAqBrDq@tAc@dAOf@[pASnAGn@IfBIfFOnMAfACvDEnCO~DYpDs@`GMpAI|AAl@@~Ah@vKB|A?`BKlHGzBKpBGp@Kt@Oz@g@tBcFzOcCxHWr@c@`Ai@~@w@dAk@n@oBnBs@|@a@n@a@x@]|@Qn@Qr@WzASvBItBW`KCxAK~Ca@pMs@~VGhCE|DDzDF`CxAz\\ZrFZtEnA`PZbEP`DHnD@rFBpI@dCRxKN|F@bA@lCAjAErAMxBo@bI[`E_@rGCpA?jAD~CHhCR~BZrCd@dCpBfId@jC`@tCV~CFfC@dCAbCG~AM|AaAzIOrBIjBCrB@jCFtBd@`HPrDJ|DA`CEfAI|BQzCEp@OlCQtDE~@GbBM`CGlAO`DK`BIx@YrB_@nBQr@WdAmApDsArDgD`JgFpNyC`Is@tBm@bCUdAO|@QpAUnCOzBc@tIY`EQpAShAi@vBe@vAi@pAoA|Bo@`Am@r@}@r@qCfBk@XiBl@i@JaALeBJmMM_[a@k@?s@Dy@JmAXcA^_@Pi@Zu@j@yCrC_IdIaA~@w@p@{@n@{@h@yCrAeDnAi@Vq@`@mBrAsGnF_Ap@s@`@u@Z}@ZsLrDyAn@q@^{@l@_Av@{@|@eApAk@v@U`@gA`Cq@nB_@vAe@zBM|@MrAmAzNYnCOdAg@jCs@hCk@bB[t@w@~Ag@|@u@hA{@jAwGpIcAzAq@nA[r@Yz@e@nB]`CW~CUlEm@jN[dEYdCUvAUnAa@pBuBnKgNbq@}AdHu@xCiBrGkCdIwApE_CnH{B|Gk@dBYt@{@jBYf@SXS\\k@t@MN]`@k@j@{EnEm@f@u@f@q@^u@Z{@Xw@P}@N_AHs@Bo@?mBMs@M{@SeFuAeASo@Iq@Es@?i@@o@Dw@Ji@Ju@Rk@Rw@\\m@\\g@\\e@^a@`@y@~@g@r@e@x@a@x@]z@Yz@]pAQz@SrAOrAk@hGcC`Xq@jH[tCQfAUbASr@Yx@Yp@]t@]j@g@t@e@l@oC~Ce@n@]j@e@~@Yr@]bA_BzFUv@w@xCY~@[x@y@`Ba@n@oA|Ak@h@m@b@s@b@u@^{B`AyAx@oAbAe@f@c@h@m@|@yF|Jc@p@a@h@e@j@k@h@i@b@k@^w@`@u@Zy@XgF~AsAf@kBv@aBz@aBbAaChBgA~@kB`BeC~B}HbHwApAsXtVqBhB{AtAw@t@s@p@wApAaBvAu@r@WZ[d@_@n@[p@]~@W~@Qv@]tBOjAUfBM|@c@lBUt@Wn@u@tAw@fA}@~@y@n@e@Tc@NmBh@}Bl@uA^oAZaDz@UFuA^eA^cB|@_Ar@_@Vg@d@mAtAa@l@c@p@a@r@e@`AUf@]x@]v@]t@w@hBm@vAk@rAk@nA]x@}@pB_e@|eASh@eBxDYp@o@zAi@jAo@vAkD|HcIxQsIbS_V|i@aCrFgBbE}@nBk@jA_@n@}@rAi@n@k@n@{@|@oAdAcAn@iB`A_JbEgGpCyE|BeBz@}BpAeBfA{AnAe@^}@z@cBfBaAnAs@|@_@f@cA|AcAtAy@hAa@l@_@f@q@|@q@|@QVmAdBMN_@f@k@x@mAbB{@lAaAtA]f@{@jAqBpCwAnB{@jAcAlAuArAg@d@e@^q@b@gD`Bm@Xk@V"
-      },
-      {
-        "roadway": "I-15 (SR-240 Honeyville to I-84 Tremonton) (SB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "qkp}F|rwkTfDcJRg@^gAfC}G~GqQtB{FzGqQnAcD^_APg@hY}u@^aA\\{@Pe@Z}@p@iBrR_h@Ri@Z{@zBcGx@uB|@_CpBsFxRih@rOua@tC{HvImU^eArDyJvCsHvAkDb@{@Xe@LUl@gAXc@bA}AzAyBnDcE`A}@nAgAdBmA~NkL|AiA|GmF~PuMxJyHhBsAzFqE|FkEjCsBhOoL~KqIxD{CtEiD|BiBtKgIlA_Ad@a@d@_@dZiUtWgSfWwRl@e@pEmDpN{K@A"
       },
       {
         "roadway": "I-15 (SR-67 Legacy Parkway to I-84 Riverdale) (SB)",
@@ -8021,25 +7937,11 @@
         "polyline": "wp|sFvkmhTj@Wl@YfDaBp@c@d@_@f@e@tAsAbAmAz@kAvAoBpBqCz@kA\\g@`AuAz@mAlAcBj@y@^g@LOlAeBPWp@}@p@}@^g@`@m@x@iAbAuAbA}A^g@r@}@`AoAbBgB|@{@d@_@zAoAdBgA|BqAdB{@xE}BfGqC~IcEhBaAbAo@nAeAz@}@j@o@h@o@|@sA^o@j@kA|@oBfBcE`CsF~U}i@rIcSbIyQjD}Hn@wAh@kAn@{AXq@dByDRi@~d@}eA|@qB\\y@j@oAj@sAl@wAv@iB\\u@\\w@\\y@Tg@d@aA`@s@b@q@`@m@lAuAf@e@^W~@s@bB}@dA_@tA_@TG`D{@nA[tA_@|Bm@lBi@b@Od@Ux@o@|@_Av@gAt@uAVo@Tu@b@mBL}@TgBNkA\\uBPw@V_A\\_AZq@^o@Ze@V[t@s@`BwAvAqAr@q@v@u@zAuApBiBrXuVvAqA|HcHdC_CjBaBfA_A`CiB`BcA`B{@jBw@rAg@fF_Bx@Yt@[v@a@j@_@h@c@j@i@d@k@`@i@b@q@xF}Jl@}@b@i@d@g@nAcAxAy@zBaAt@_@r@c@l@c@j@i@nA}A`@o@x@aBZy@X_Av@yCTw@~A{F\\cAXs@d@_A\\k@d@o@nC_Dd@m@f@u@\\k@\\u@Xq@Xy@Rs@TcAPgAZuCp@kHbCaXj@iGNsARsAP{@\\qAX{@\\{@`@y@d@y@f@s@x@_A`@a@d@_@f@]l@]v@]j@St@Sh@Kv@Kn@Eh@Ar@?p@Dn@HdARdFtAz@Rr@LlBLn@?r@C~@I|@Ov@Qz@Yt@[p@_@t@g@l@g@zEoEj@k@\\a@LOj@u@R]RYXg@z@kBXu@j@eBzB}G~BoHvAqEjCeIhBsGt@yC|AeHfNcq@tBoK`@qBToATwAXeCZeEl@kNTmEV_D\\aCd@oBX{@Zs@p@oAbA{AvGqIz@kAt@iAf@}@v@_BZu@j@cBr@iCf@kCNeAXoClA{NLsAL}@d@{B^wAp@oBfAaCTa@j@w@dAqAz@}@~@w@z@m@p@_@xAo@rLsD|@[t@[r@a@~@q@rGoFlBsAp@a@h@WdDoAxCsAz@i@z@o@v@q@`A_A~HeIxCsCt@k@h@[^QbA_@lAYx@Kr@Ej@?~Z`@lMLdBK`AMh@KhBm@j@YpCgB|@s@l@s@n@aAnA}Bh@qAd@wAh@wBRiAPqAXaEb@uIN{BToCPqAN}@TeAl@cCr@uBxCaIfFqNfDaJrAsDlAqDVeAPs@^oBXsBHy@JaBNaDFmALaCFcBD_APuDNmCDq@P{CH}BDgA@aCK}DQsDe@aHGuBAkCBsBHkBNsB`A{IL}AF_B@cCAeCGgCW_Da@uCe@kCqBgIe@eC[sCS_CIiCE_D?kABqA^sGZaEn@cILyBDsA@kAAmCAcAO}FSyKAeCCqIAsFIoDQaD[cEoAaP[uE[sFyA{\\GaCE{DD}DFiCr@_W`@qMJ_DByAVaKHuBRwBV{APs@Po@\\}@`@y@`@o@r@}@nBoBj@o@v@eAh@_Ab@aAVs@bCyHbF{Of@uBN{@Ju@Fq@JqBF{BJmH?aBC}Ai@wKA_B@m@H}ALqAr@aGXqDN_EDoCBwD@gANoMHgFHgBFo@RoAZqANg@b@eAp@uApBsDd@cAVq@Tu@PaAFu@@a@AsAGy@a@eDI_AEkA?g@DkADe@Hk@Nu@p@kC~AcG`AcDPe@Vi@NYj@{@|BqCb@k@\\i@h@gAt@{Bp@yBxAcFj@oBn@wBh@mB~@qCfAaC`@q@h@u@zDaFn@}@j@_AbAoBpDiIhAiCtF_NrBkFr@sBr@qBdBmF~AgFhHmUt@gCjCuJb@{Al@oBtCmJZcARq@dC{HxNce@pAgEbA_DpCgJdBmF`DsJbBiExBgEtAoCl@sAVs@^oATeAPgALcAPsC@gCC}@GcAKiA{AkMW{BKqAMeD@uADmAHoANqARmATgAZkAZy@^y@xAkCt@aAlAuA`AgAj@s@`@g@pAyAZ[\\]TSbA{@lA{@nAw@pBiAvFgDxAeAnB}A~@{@z@_AtCsDn@cAt@sAhEoHf@aAr@}An@kBz@yC`@}ArAyFzC{Mb@gBrBeJh@gCXgBXaCPaCBo@RkJl@a^ByDEyRA}DG_OEyAOgB[uBMm@YeAQi@e@kA}@cBqCsEq@sA_@gA[mAOy@K{@IgAEmA@mADaAFu@VkBz@cFl@oDToBJgBBkA?u@IcCMqAe@uCu@sD_@iBmKgg@aBgIYeBSuBGeAEuAAuABaC?iABmIBoCFgBL}A`@mCZuAZcA^aAh@mAh@oA\\{@Xs@h@uAV}@R}@\\qBLaAH}@FgB@_ABkA?cA@cKHeGRsDHuA\\kEb@eDf@uCd@}Bv@iDpGyTl@wBbEsNj@oBvBsH"
       },
       {
-        "roadway": "I-84 (US-89 Uintah Junction to SR-167 Mountain Green) (WB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "czazFrppiT@fDEfCQjEm@vH_@rEEb@MzAKdBYtGS|GKbCIhAKjAM`AeArGi@fDIr@I|@E~@A~@?dAD`Bd@lHxAnSTzDDpB?t@EhAWzEKjCAv@@hBHpAHp@Jl@ZrANf@Tn@hAxCJ\\^xALr@TbBPhBHzALhDJpCBrBD|@Dv@HhD@`AAjBIpBm@vJGzBCzDAhBKdG@lCFdCJbCBnA?rAG`BYzEKzBApCBl@NrAz@nEVhAb@`CHp@Fz@@nBMnFAlCBlAJ`CBpA?p@SdHQlLMxB_@dFGnBAdA@hAPhCLdA`@nC`AdHt@~ExCnQXlCJlCBfB?hAErA[|EmAjQq@nKwAzSO|CWxECz@?tAFtEd@~KBf@"
-      },
-      {
         "roadway": "I-80 (I-15 Salt Lake to I-215 Mouth of Parley's) (EB)",
         "condition": "Patchy Snow",
         "weather": "Snow",
         "restriction": "None",
         "polyline": "suowFxs~iTKkD[wKIiCC{AAmD?iBAoACcL?wD@}D?yP?uO?_N?eE?_B?mK?_M?cC?u@?{BCsBOwGMwCUeDa@iE_BoQQsDQ}FC}@CkBAo@AwAIoICqBGyEG{ECkAEiDIeL?IAiN?sB?oA?m@?kI@aH?eE@mDBwBDgA^oHRoCn@yF~@aHFc@Fc@|Fib@\\sBJa@VkA^kA`@oAr@gBlB}E|@yC~@_EtCeP|A_JbBoJTkAj@iDhAsE`@_CNgAFu@JyB@W"
-      },
-      {
-        "roadway": "I-15 (I-84 Riverdale to WB/BE County Line) (NB)",
-        "condition": "Wet",
-        "weather": "Fair",
-        "restriction": "None",
-        "polyline": "m}jzF|ctjT{@kAyBgCcC}B}EiEqLaKyF_F{AsA}AyA_DgDi@i@cCsC}BsCuAiBsIyLeCeDs@cA}BgDmA_B_@c@uA{A{@y@{@q@i@a@uBoA{Aw@{@]eA[{A]}Ba@q@GeBIs@Cu@?gBDeBNiBVkBb@qAb@wAl@kB`AiBlA_FnDmAz@wB|AeMbJgQfMcAt@mPrLcA|@w@x@iAxAe@t@_@n@y@`B]z@_DvIgBjE_@t@w@nAQVw@~@c@f@k@j@u@l@cAp@_Ah@gAd@kA^yAZuARsTpCoFx@}HdAaAPiALu@JmC^c@FkDd@wBZ{Dh@eC`@kBVcCZyCb@mC\\aGz@}Y`EqAPiXrD{C`@kBXg@Jy@PgAXkA^iBp@{@^cCpAuBtAqB~A{DlD{KzJgA~@kA|@iBlAeAl@eBz@uBx@iBj@aDr@iLvBkATcPxC}@N}AR}ALsBHiC@{DCgDAqGEcCCwA?aGC{@A{YOaECuGAip@]aPEwZ?y^BkF@aLEaSFwNCmD?qD?wGBmC?qC?kDF_ADaE\\gANeDh@kBb@gFzA{JfDyFpB}\\fL_DdAiC~@eGpBiFhBkFdB{QjGgA^c@NkCz@eC`Ao@Xy@b@aBdAmA|@_FzD"
       },
       {
         "roadway": "I-15 through Salt Lake (I-215 S to I-215 N) (NB)",
@@ -8117,90 +8019,6 @@
         "weather": "Unknown",
         "restriction": "Unknown",
         "polyline": "iqqnFzghkTiUoUaHaH_EaEsAsA{D}DkRqRoFuF}CaDiCeCwDiDkFkE_BkAeEsCyA}@}@m@gBcAeG}CmB{@{EqBcEyA_F}AqCs@eFiAiF_AuBYaFw@eU}CsAUeIgAaHeAa@EYCmB[uDg@{ZmEaDa@eOwBiJoAoMkBmMgBgJqAua@_G{K{AkZiEyK{A_HcAeOsBoB[uMyAyKiAkDYc@GoAOmE_@sFk@{IgAoGo@}BUiDYwIc@}GOou@_AgJO}QSuJOuQSa\\c@eGGcIMeSUm^g@yBGyDYyBWoDo@{A]qA[gDgAgHsCkBcA{CqBeNyLqTwRgCwBaHgGsBoBsSuQyPkOmMaLqTuRoLmKmAcA_GkFqCaCuC}B{CwB{B{AWQo@_@UMSMmAu@_DgB_D}AyHmDyCwA{HmDgB{@u{@u`@kEuByCeBuBsAwD{C}@_AqDgEmB{BsJaLoDkEeQqSsDgE{F_HmJmLiB}Bm@o@gAmAaBiBaOaQc\\c`@cE{EwCoDcQmSaFeGuFuGuFsGaQqSyDoEwa@qf@g\\e`@yKuMsEmFwCoDaHcIcGgH_E{EeAqAib@}f@cBgBiFeFeEoDaAw@i@_@}AuAQOqBuAoBmA}KeGaEsBaCcAsq@cXeVkJ_GuBoEsAyHoB{b@kKun@sO_LkC}K}BiGgAc[eF_G{@mRyC{`@wGi_@eGaDo@gKkC{GyBkHuCcBu@sCuAuGmDcHuEeFuDqa@yZ_JsGsEsC{BoAoIcEcCoAwFoC_OeH}TwKiBs@eDiBy@_@mJwEoHoD_C_BqEqCmFcEcGcFcB_BoDoDuKsMsAiByBcD{MySkEmGaCyCuD}DkCgCkEwD{GsEcDkBk@YgC{A}BiAmE_CoEsB}CkA_DeAkBi@aDu@mBa@aDg@eDa@kI}@{JkA}Eg@g^cEqLqAuZmDuKkAuLwAeI}@se@oFiGy@oEw@gB_@mEeAwCy@mHcCwF}BaBw@gBy@sCyAkDqBqBmAwDiCgAy@_Aq@qDwC{EiEsAsA_EiEeCuCkEuFsCaEoB{CsDiGeBeDeDyG{BgFsBiFiDmIwAuDuImToC{GoAeD}CsImCyIk@sBsC}KiOam@}CuLkB{H}AyFeBmFsAmDyAgDcBiDaBqCgBqCY_@wKmNeAmAaK_N_@k@kAkBu@qAo@kA{@kBsA_DoC}GuIkToBmEyAqC}@}AgDcFiB_CqAyAgAgAiE_EoCiCeEwDeBaBs@m@wCmC{BqBaA_AmPiOcBsAmA_Ag@[uAs@eBw@uAc@{Bm@aBWqAMcBKqIc@gAIsAQcBYaBa@}@YkCgAe@WwBwA[UoAgAq@o@}NyO}AwAeBoAoA_AgDiBwAm@wAi@{Ac@}A_@}AY{@M"
-      },
-      {
-        "roadway": "US-89/91 over Sardine Summit (I-15 Brigham City to SR-23 Wellsville) (NB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "}te|Fr|{jT?u@S{IIyCAk@IqDOcGKoEWiMYqMKiAK{EIsFCwF?gF?Y@aNAyK?{@?o@?iB?mA?mC?sB?_@?u@?q@?cE?sC?iH@oJ?q@?gF?cB?sB?oB?kB?_C?{B?Q?aA?]?g@?yA?gF?wD@uE?kB?_B@sJA{CImCGaAWcCQiAQ{@e@kBY}@_@cAe@eAa@y@gCuEiAmBwFuK_F{Iu@wAcAiBo@aAq@_Ai@m@[YyAqA[Wq@c@wBaAuAi@k@Q}Cu@yCs@yA]oA]y@[}A_As@m@aAcA{@mAYg@q@wA[y@i@gBS{@O{@E_@MgBCu@AsB@}J?q@?i@?kAAkJDqCLgDVmD^qCf@mCn@qCjBcI`@}BXeBRqBRiCJmCDkC?kAY}KCkCFsCN_Dd@eIHeBPmCPkBPoAToAViA~AmG~@{DV_B\\wCLaCDoCC}BQsCKcAQoAe@}BeAgEu@qCe@kB_AsDYmAWmAMo@[_B_B{J}AsJWoAYeAa@oA_@_A{@eBq@kAaBuBk@m@yAmAs@e@q@_@_A_@oAa@yA[}AQaCK{@E{EKyACwGQaCSuB[iAWy@Sg@MqBo@_Bq@SIa@UoAo@mBgAmAu@aKoGg@[{ByAcBaAwAu@m@Y]Me@O}@S{@Ke@C_AAy@D{@Js@Ng@Na@NeAf@g@\\sAjAkAxAe@p@mElHoD|FaArAkAtAo@l@sIfHaBzA_B`B{DrEqA`BiA|AkBrCaEvGkNtUqAnBy@dAo@n@oA`AqAp@k@RcAV}ARo@B_A?oAAsJU}BKsBOgCY{B[yAWgJcCgCu@sKqC_DcA}By@kBw@{FyCaBq@c@O_B_@uAOkBGy@?eADm@Dq@HsCz@}@\\k@XyCrBuAhAO?i@^kO`MiQpNuAjA}FtEsDpCgAr@ak@|[gIrEuYpPeFlCaF|B}D|AuBt@{Bt@aIvBwBf@gEz@sAXaGnAoJnBwCn@oCh@}JvBsHzAmb@|IeFdAyAVuBZeBFo@?o@Cw@Gk@Kq@Ku@Ss@So@Wo@Y{@i@aBmAk@i@sAcBy@oA}@iBy@uBe@_Ba@mB[iBSoBKuBGuBAcBDuCToMTaHNaC~@cLViEJ_CFsBHaHLiDFy@P_B\\aCVkAv@qCzAwDx@eBlBsE`@eAx@iCj@kCRoAPyAL_BJ{BBqA?wAEmCKmBSoB[sBa@qB[kAi@_Bq@aBg@gAcBoCuCsDuFwGmBuBgEoEo@k@kAgAqCaC_@UK@aCqBeA{@gA}@a@]cAs@QMoAeAsAeAkEoDqB_B[i@a@a@uBeBiA}@}FwE}CcCw@o@SO"
-      },
-      {
-        "roadway": "SR-158 (SR-39 Pineview Dam to Powder Mountain) (SB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "u|p{FzogiT^tBdAnDT|AB`AC`CHt@FPRTr@b@t@f@x@t@f@|@h@lANJL@JGHMAw@A_CB_C?iAOkDCu@?iANw@\\i@^Id@C`@B\\Ff@Bb@?jAIrCo@xA_@t@]r@i@p@eAx@gAVUpAs@n@UdAW~A[bBOlDVbALpFjAzA`@f@Vj@d@l@r@XT^T^LlBb@\\LrAp@vCv@f@TlC|Av@TlAJ`@P\\^r@dAl@l@`A\\RB\\@^C`@Gh@Gh@Ed@@\\FXPR^Np@\\lCNf@VZHDhD`CZZlAdAv@t@xCrDl@d@LBdADd@JhAp@dAl@n@t@^r@l@jBf@|BZlBRp@Jh@H`ADfB\\dCDd@@j@ApC@v@NfCJfDNfAL`@Zj@r@n@^^nCfD`@bAhAnEpA`HLf@h@|AZpALpA@r@GjBDv@F\\JZxA|ExBtL^nCX~AlA|Eb@vCPr@Vl@zAxC^dA`@`BLhAHpCEbIWfDKnBOfEF|ANdALf@Td@lA`Bn@h@VP\\TlAh@p@XjBp@|A\\hDn@|@Rv@T`@R\\Tf@f@rJdNh@l@p@n@PP|Ar@fEbAx@Nb@DtAAlBD~@HZJx@`@xCfCTNTJj@NZDj@AzEo@d@CjAHlEHt@G\\C`GeBlHuBz@_@RQd@a@l@cAx@aB`@e@POXEh@C\\Hl@X|BtA`Af@fBdAv@f@bBtAf@d@jAfA|@jA`DtFrA`CpAxBz@z@fAv@d@TjA^t@NlAFl@AfAG\\GtA]dAe@rAeAhDyDr@_A|FmHb@i@nAuA^]`Ao@XKl@KjCEf@@fDChCEnAC~@@h@?|@A~WAlIBfA?bC@v@Hb@RPLZZlA~Ah@p@n@p@VP\\RXJPDZBh@?v@AnACH?p@C|@In@IzA]`A[b@QdDuAl@WhBw@pAk@jA_@PCb@Al@Bh@Fd@P~@n@^b@l@~@`@tARr@d@nAt@zAh@t@|@|@dAt@j@XlAd@b@H`ANh@Bf@?RA|@Kx@OzAi@TM`Am@tFcFjB_BlE{D~ByBtAiAXWr@g@t@a@nB}@dBm@rG_CbMuErCcAvDwAlAe@nAa@f@MRGpAU|BU|@EtACx@?|@@pA?hF?lA@|@?n@?~@@lA@rGFhG@pBFb@Hj@Nd@Pb@T`@VtF~DdChBfAx@f@`@t@j@jFxDzBtAdAb@hA^zGtAh@LdA\\n@XhAp@bA~@nD`EpD|Dz@lAt@pA~@nCz@pCV`AVfAPdAb@pDb@lEDr@B|@?xD@l@Bp@P|AXpAf@pAl@dAj@r@hCrCnAzAn@bATh@Pf@bAhExArGnA~DV`@LFN@JC|@cA`@a@tB{B"
-      },
-      {
-        "roadway": "SR-39 (SR-203 Harrison Blvd to SR-167 Trappers Loop) (EB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "eavzFligjTDIb@eAXq@Rg@Tm@j@gBRm@x@aDNy@\\qBPyAJmAZuDF{BNiDPkCRkBJ{@PaBRiBJw@PuAZqCNyAV_Cd@sETiBHs@X}Ad@eBVo@\\u@Ta@T_@V[LQxAaB^]tAwAp@{@^o@To@DITy@Ls@Jw@FaB?mBEeBC_ACe@MkAQ_AUy@q@eBUo@Ok@MkACu@@gDEwBB}ECoAWaEEwECgACi@[oCKc@M_@Q]g@o@oAmAQUOWI]A_@@_@Da@Fa@Ps@^mBD}@A_@Eg@G]k@cC]oBIaACa@@iAPaB@[AOIe@Ws@]m@Sc@g@{@k@qAq@eBYu@k@{Bm@sDo@gDOuAMwAOqA[{BMeAEy@G}@YmAGUc@kAeB{Fc@mA{BeFk@eAU]uA_CSi@SiACe@CwB?gAAc@Ei@SmAi@kBQ_@U]u@o@cC}@[U_@a@m@w@oBaDmCeEgByCi@o@aAoA]i@c@}@[aAo@cCg@}BWqBAaAHaB@qAE_@Ia@a@wAG]QaCI[KYOUUQgBs@y@aAYa@EE]c@m@u@_AsAc@y@c@gAw@aCs@_CKe@QsAM{BCc@Mw@Ic@Qm@Uk@u@{AUWWQiA_@e@UWU]_@QYO]YeAQaCCw@@oAFwAJ{AL_Ax@yEFi@@[A[Gc@G[Ma@a@s@WU_@SoB_Ai@s@M_@QgA?c@Ba@Ju@d@wB~@qDHc@LcA?g@Ae@Ic@Qm@o@kBQw@UqBEo@?c@Fy@`@mCj@oFL{@R_AHm@Fm@Du@H}B@y@Ae@m@}HEcBAi@B_AXeDPsARqAXmA^mAPw@L{@Fu@BgABmD@}B?eA?i@?uCEyC_@wMAaA@{ATkCh@mCZoBFk@FeABsAAm@Em@KkAKw@c@mC_@sCW{BM_BKaBa@iCWuAq@sBuBwF]eAQq@Ko@Is@aByVQwAo@aC]{@}AeDqBwEk@iBWqAs@aFo@uCy@}BaAyC[{AOmAEo@EaB@iB@_GHwIHiBHqANkAV_BZuArCuMn@sC^uAVo@r@qAzAmBrJoKpAcB|AqCxAwCnA}Br@wAf@iA^aAh@aBXkAx@kEb@sCzEiY|B}M^{BRsA\\uBNiAH}@Bm@BoAB_F?cB?_A?uA?y@AwK@yL?kB?iA?{B@qIDeDD}ADw@DcARcC^mD\\eCb@gCfAaFh@yBz@kD"
-      },
-      {
-        "roadway": "I-84 (SR-167 Mountain Green to SR-66 Morgan) (WB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "y}oyFtlrhTMZ}DpK}ArE{B`HWz@{DnMqC~HwAtDcBjEqErLoDdJ}EpMyB|FqCfHiJnVmArCgBtDsCfFqZdi@iExH}C`FyC~Dq@r@wGhHsV|V_CjC{UdXyGpHkFdGoB~B_DdEyFjH}BjCmSlUcDdDsBjBkEbDu`@bWcKnGyJtGaJxFmHzEum@n`@wBxAoAfAqAxAk@v@i@|@o@jAi@nAg@rAe@dBe@xBkBxKwEfYi@|Ck@~BYbAc@hA_AnB{@vAi@t@w@|@i@h@eAx@{@j@cAf@{@Z_@LyA`@{ATeAJiKt@m@DsAJwF`@mD\\}AXm@NeAXeBp@uAl@aCxAwBdB_A~@oAvAqAfBmArBwBpEcX`n@_Ujh@cFdLy@pBo@fBg@hB_@jBa@|COrBWfGm@~M[zJaAxVqAv\\I|BEbA]tI}D`dAUtGGjCBzEJxDPzCl@jHfBbSJdBJfD?|A"
-      },
-      {
-        "roadway": "I-15 (WB/BE County Line to SR-260 Honeyville) (SB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "czb}FntekT`MiJ`Au@jEeD`EcDbCkBxBaB`CmBlMwJ~DgCzV_Ofh@{ZzCeBvBwAtFeD~BkAfBw@xAk@fEuAnUyGby@_Vnm@kQ~GsBjJmCbCk@jCa@~Fc@zE[xgA{HxgAwHrJs@h@Ede@cDbNaAxHi@zDYzAK`SwAdEYjAI~BOl@E`RoA`@CfAG`AGrKw@pCWfGi@fL{@jNw@hLy@zAK|OgAzCYzBYv@MrAWxBg@|TaGnJiChBg@dVsGrXkHvA_@hHmBnHwBhKuC~^_KnHsBxFyAz@Sr@Ql@MjCg@vDe@nAKbCKjACnA?vDDnCDrCHdDJnAFhIb@~DLjDHx@BhADzDLjGTtBJvBJ~]nArv@nCvd@bBbl@rBvLd@V@X@fL`@lNf@lDLhl@tB|CJvGTfADnBBjBAfACbCO|AOfAQdCe@jBe@lBi@zB_AdAe@b@UZQnAq@fAs@pEeDjEgDhBoAfC{Af@YjB}@xCoAfF_B~A_@`Cc@fGs@hCQx@Gd@CtZiBnG]fE]zBYbDo@xCu@rC}@dSwGdf@_PbGsBzTmHtGuBhCk@bAQ|@IfAGhAC~CD~ADjQ`@zr@zApMZjBDx@BlJR`BD|GHxINpEJtGThJVvNXnC?rBE~@E|AKtBUzCc@`Do@lUcFfDw@`ZmGbPmDvBc@bCo@z@YdAa@bAe@dBeAvAcAtBaB"
-      },
-      {
-        "roadway": "I-15 (I-84 Tremonton to Idaho Stateline) (NB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "okp}F~pwkTaB?cPDaJBq@?{BEu@Ao@?qB@oA?gA?kRDiZFsE@u\\Hy@Aq@Bg@?sNDwJ@yBE_AE}BQc@Em@GiGeAmAY[KcBc@gA]oRgImDwAmE_BsC{@sIyByN}CmLmDwEiBkEiBoCqAqOoIwCwAiCcAwBw@eCw@yBk@iCm@yAYwB[gOkByDw@oEgAuE{A}CsA{CyAqE{BaCqAkAi@eBs@qDsAsDeAyEkAiCk@kVmEmB_@cHsA{@OoMeC_Es@yHeA}D_@_EYgBGkFKm@AaG?aEH{CLeDRmAJqD\\u@HqItAyCl@cs@lNeCj@a]zGsFbAmEt@yK|AwCZ}Hr@qGd@}DRoEPkJT}BBiD?eLE_EKwJ]eEU{E]{D]_Iw@mC[sBYqF{@aEu@aKqBcEaAeJcCqCy@sXwH}VgH_JcC_JsByFkAsDs@eOyBuBW_BQiAM}LcAsEYiAE{BKyCIkDIyFIeDCqC@{DB}w@dA}DByLRoB@mDFgABcb@f@wGHyKNyCF{EBeFFiA@aDDuGN_A?aGFoUXkMReQRaGL{QRiKPmCBeNRwPPsINmJJqBDgNLcPT}MNsIPgCBeCHiEPmId@gGf@oJ~@oMjB{GjAoJpBaB^iEfAau@dSeG~AcEbAeEv@cEn@eEf@cCTkG\\yOj@qALwBXcAPcCn@_AZeC`A_A`@y@b@}@h@y@j@uBbBqAhAw@x@iG`HuDdEgClCeCbC}EjE}GjF_DxBuBlAgC|AuDpBwDfBeDvA{Al@sBr@{FfB{Bj@i@Nm@NoAV_F`AcG|@aCX_QtAeCV_Gx@eEt@cE`AaEfA}FlBsJlD_GjBwGdB"
-      },
-      {
-        "roadway": "I-15 (I-84 Tremonton to Idaho Stateline) (SB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "gjj_GnzxkTfHiBbD}@`A[pHqC~Ai@zCeAxBq@vHoB|HsA~HaA`K{@~DY|BY|F{@|Du@tBe@zA]jAYhCs@vCaAvBw@XK|FaCvCwApEaCbFwChFsDlDoCvCcClAgArEiE|BgCvDiEzAcBhAqA`DiDnBgBtB}AtBqAzBeA~B}@vA_@hB_@xB[lAMvKe@fCIdCMdCQlIy@hAOz@Q`AMpAWnFmA|DcAzF{A`VuGtJgC`NuD`Co@vD{@|EgAbGkAtDm@nAUbEm@hKoAdE_@lKu@jKc@~HSlW[lOUpJIzt@cAvCEnA?zkBeCtLQlAAzDEj@AxEGhYa@hTU|LOpFIlBCnHMdIIzLQnTUzHMzEGzCEbDApBAf@@fD?jIJfBB|DPfIb@|F^pHt@pEf@rEl@pF|@rEv@lEz@pFlAhG|AbKnCtYjIfD|@hPtE~F|AvFtA~HfBrGlAfOzBbEd@tD^dE\\jEXfG\\`DJzAJbBD`JHpG?|FE|CClEKlEWtESlIm@jEc@pGs@jG{@nF}@tI_B`_@oH|g@iKtNsCpCg@lEq@h@GrCUpBSjEYdCIhDG|F?l@@nFJbH`@tD\\bC\\~Dl@tEx@jM`Cb@Hj@J~@P`ARj@JvDr@tP`DbGfAfCh@`Cl@`Cr@|DtAxDbBbLxFzBdA|D|AbEpAdEdAdCf@zB\\nIbA|Dj@~B`@~A\\|Cx@vBn@tHxCdBx@lMfHfDdBfDzAjGbCxCbA|C~@bCn@hCn@pGrAjGtAjCr@hDdAlEzAlEhBzNjGbC|@nCx@z@TpCj@xB\\nBTp@F`BLlAFvFDhVGrCAfECjVEdCAnA@vBEjA?`TE|PEjEA`B?|@@j@@|AElDCjGChOEjB?"
-      },
-      {
-        "roadway": "SR-158 (SR-39 Pineview Dam to Powder Mountain) (NB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "gkxzFlasiTuBzBa@`@}@bAKBOAMGWa@oA_EyAsGcAiEQg@Ui@o@cAoA{AiCsCk@s@m@eAg@qAYqAQ}ACq@Am@?yDC}@Es@c@mEc@qDQeAWgAWaA{@qC_AoCu@qA{@mAqD}DoDaEcA_AiAq@o@YeA]i@M{GuAiA_@eAc@{BuAkFyDu@k@g@a@gAy@eCiBuF_Ea@Wc@Ue@Qk@Oc@IqBGiGAsGGmAA_AAo@?}@?mAAiF?qA?}@Ay@?uAB}@D}BTqATSFg@LoA`@mAd@wDvAsCbAcMtEsG~BeBl@oB|@u@`@s@f@YVuAhA_CxBmEzDkB~AuFbFaAl@UL{Ah@y@N}@JS@g@?i@CaAOc@ImAe@k@YeAu@}@}@i@u@u@{Ae@oASs@a@uAm@_A_@c@_Ao@e@Qi@Gm@Cc@@QBkA^qAj@iBv@m@VeDtAc@PaAZ{A\\o@H}@Hq@BI?oABw@@i@?[CQEYK]SWQo@q@i@q@mA_B[[QMc@Sw@IcCAgA?mIC_X@}@@i@?_AAoABiCDgDBg@AkCDm@JYJaAn@_@\\oAtAc@h@}FlHs@~@iDxDsAdAeAd@uA\\]FgAFm@@mAGu@OkA_@e@UgAw@{@{@qAyBsAaCaDuF}@kAkAgAg@e@cBuAw@g@gBeAaAg@}BuAm@Y]Ii@BYDQNa@d@y@`Bm@bAe@`@SP{@^mHtBaGdB]Bu@FmEIkAIe@B{En@k@@[Ek@OUKUOyCgCy@a@[K_AImBEuA@c@Ey@OgEcA}As@QQq@o@i@m@sJeNg@g@]Ua@Sw@U}@SiDo@}A]kBq@q@YmAi@]UWQo@i@mAaBUe@Mg@OeAG}ANgEJoBVgDDcIIqCMiAa@aB_@eA{AyCWm@Qs@c@wCmA}EY_B_@oCyBuLyA}EK[G]Ew@FkBAs@MqA[qAi@}AMg@qAaHiAoEa@cAoCgD_@_@s@o@[k@Ma@OgAKgDOgCAw@@qCAk@Ee@]eCEgBIaAKi@Sq@[mBg@}Bm@kB_@s@o@u@eAm@iAq@e@KeAEMCm@e@yCsDw@u@mAeA[[iDaCIEW[Og@]mCOq@S_@YQ]Ge@Ai@Di@Fa@F_@B]ASCaA]m@m@s@eA]_@a@QmAKw@UmC}Ag@UwCw@sAq@]MmBc@_@M_@UYUm@s@k@e@g@W{Aa@qFkAcAMmDWcBN_BZeAVo@TqAr@WTy@fAq@dAs@h@u@\\yA^sCn@kAHc@?g@C]Ga@Ce@B_@H]h@Ov@?hABt@NjD?hAC~B@~B@v@ILKFMAOKi@mAg@}@y@u@u@g@s@c@SUGQIu@BaCCaAU}AeAoD_@uB"
-      },
-      {
-        "roadway": "US-89/91 over Sardine Summit (I-15 Brigham City to SR-23 Wellsville) (SB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "sb_}F|~djTIImB_BcAu@mAaAuAiAm@g@eA}@aDgC{AiAOESAJPNPdF~DvAjApGhFfA|@b@`@~AnArKvIt@l@tBdB|@p@d@NpB~AjEnDrAdAnAdAPLbAr@`@\\fA|@dAz@`CpBBPLNfA|@jB`BjAfAjGhGdBlBrExFp@v@bBvBv@jAv@tAdAbCv@~Bp@xC`@pCNdBN~CB`DEvBOtCSvBUzASbAYhAi@dBeAhCeDjHi@pAu@xBs@hCa@~BWbCIhAIxCOvI[rHWtDYdDk@lIUrGU`NCtDDdCNnCXxB\\|B~@dDZ~@^|@~AvCjA|AlApAlA`AxA|@fBt@`Bd@tBXn@Dl@@bAAhAEtF}@~@U~LiClXyFhScEbGqAfAUxCk@zEgA`HwAxDw@tDy@tGeBzFkBfE_BlDaB`FcCtAu@bh@aZ|X{O|NsIxB_Bb[{VpBeBdLcJrBcBHMDQtAiAxCsBj@Y|@]rC{@p@Il@EdAEx@?jBFtAN~A^b@N`Bp@zFxCjBv@|Bx@~CbArKpCfCt@fJbCxAVzBZfCXrBN|BJrJTnA@~@?n@C|ASbAWj@SpAq@nAaAn@o@x@eApAoBjNuU`EwGjBsChA}ApAaBzDsE~AaB`B{ArIgHn@m@jAuA`AsAnD}FlEmHd@q@jAyArAkAf@]dAg@`@Of@Or@Oz@Kx@E~@@d@Bz@J|@Rd@N\\Ll@XvAt@bB`AzBxAf@Z`KnGlAt@lBfAnAn@`@TRH~Ap@pBn@f@Lx@RhAVtBZ`CRvGPxABzEJz@D`CJ|APxAZnA`@~@^p@^r@d@xAlAj@l@`BtBp@jAz@dB^~@`@nAXdAVnA|ArJ~AzJZ~ALn@VlAXlA~@rDd@jBt@pCdAfEd@|BPnAJbAPrCB|BEnCM`C]vCW~A_AzD_BlGWhAUnAQnAQjBQlCIdBe@dIO~CGrCBjCX|K?jAEjCKlCShCSpBYdBa@|BkBbIo@pCg@lC_@pCWlDMfDEpC@jJ?jA?h@?p@A|J@rBBt@LfBD^Nz@Rz@h@fBZx@p@vAXf@z@lA`AbAr@l@|A~@x@ZnA\\xA\\xCr@|Ct@j@PtAh@vB`Ap@b@ZVxApAZXh@l@p@~@n@`AbAhBt@vA~EzIvFtKhAlBfCtE`@x@d@dA^bAX|@d@jBPz@PhAVbCF`AHlC@zCArJ?~A?jBAtE?vD?fF?xA?f@?\\?`A?P?zB?~B?jB?nB?rB?bB?fF?p@AnJ?hH?rC?bE?p@?t@?^?rB?lC?lA?hB?n@?z@@xKA`N?X?fFBvFHrFJzEGjA?XpA|l@PxGDvB@nB?pB@V"
-      },
-      {
-        "roadway": "I-84 (SR-167 Mountain Green to SR-66 Morgan) (EB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "}xazFropiTEeBOcESuC{AyPe@uFSwDGuBAiB?{BFwDLgEx@gRlCct@ZaINwDvC{t@^aLVsGNwDT}FTkDJ{@d@iCPu@l@sBZ}@~@{Br[ut@|Yoq@tAkCZg@jBkCz@cAtAsAn@i@pAaAf@]|@g@fAg@|@_@x@Y|@WdCg@~C[xAIrCUhDUrL}@rB[nA[f@OhAg@n@]dAs@fA_A~AgBl@{@Xe@l@eAz@iBb@qAd@aB`@gBX}A`BkJfCgOtB{Lf@wBZcAd@uAp@{AR_@f@{@j@y@X_@x@}@bBwAfBmA~a@eXlBkAtNiJ~@k@dw@mg@pJgG~@o@pCsB|AqArAoAhCmC`WoY`BqBdJmLvBgCxDkEt^{a@lBuBzLeM~D}DnGuGrC{Cn@s@vBsCdEuGzO_YvL}SxEuI`C{ElAuCzE_M~JcX`@gA`FqM`Nc^fFmN~@sC\\kA`AcDLa@n@yBPm@tDcLdBoE`BoEPg@"
-      },
-      {
-        "roadway": "I-15 (WB/BE County Line to SR-260 Honeyville) (NB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "yli{FdfyjTgCpB_BdA_Bv@mAf@kEhAeB`@aPjDeB\\mWxF_[vGgDp@wARyBVsBNcCJaBBgB?u\\u@cKWaJQ_~AmD{CMsLY}A?}EA{@DiAJuAP_B\\_Cn@cEtAk@Rk~@nZkLzDyNvEeBd@sBb@{Cf@gCXoKn@cJj@{Jh@gDLmAJkF^cJzAqCt@eDlAaBp@gCjAkBdAoBnAaBhAyAjAgEdDiC`BkAp@yBlAaBt@wDjAgBb@gB\\eBXaBPcCLsBBsCEa@Aa@AaK]s@Cel@uBqDOyNg@eEOo@C}DO}EQaJ]aUw@gNc@iCM_e@cBiDQsGQcZeAmMi@mDIiGUkCKkPm@kTu@iDO{DMsBGwESyFUsI[_DC_A@}CHcCPqDb@aANc@Hi@JwCr@cD|@mKnCsm@nPeFrA_KnCal@zO_FpAmA\\cEfA_Bb@{MrDkFtAoDx@{B\\iCVaF^eGh@kAHqAH_Mv@_PfAyL|@cFZgHf@gCRaDPmAJc@Ba@BsNdAyCTaAFk@DsAJiBLaIl@eObAuBN{Jr@yIn@eQjAuSzAsBL_Lx@mVbBit@bFwYtBci@pDkBNkIn@aCT{AXkJlCyJxCyNbEm]~Jyb@dMyU`HoU|GuDnAuBv@sDdB{Ax@qJvF_HdEkc@lWoY~P{A`AmBrAwI|GwJrHwCzBq@f@iGxEmL~I"
-      },
-      {
-        "roadway": "SR-39 (SR-203 Harrison Blvd to SR-167 Trappers Loop) (WB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "agwzFxifiT{@jDi@xBgA`Fc@fC]dC_@lDSbCEbAEv@E|AEdDApI?zB?hA?jBAxL@vK?x@?tA?~@?bBC~ECnACl@I|@OhA]tBSrA_@zB}B|M{EhYc@rCy@jEYjAi@`B_@`Ag@hAs@vAoA|ByAvC}ApCqAbBsJnK{AlBs@pAWn@_@tAo@rCsCtM[tAW~AOjAIpAIhBIvIA~FAhBD`BDn@NlAZzA`AxCx@|Bn@tCr@`FVpAj@hBpBvE|AdD\\z@n@`CPvA`BxVHr@Jn@Pp@\\dAtBvFp@rBVtA`@hCJ`BL~AVzB^rCb@lCJv@JjADl@@l@CrAGdAGj@[nBi@lCUjCAzA@`A^vMDxC?tC?h@?dAA|BClDCfAGt@Mz@Qv@_@lAYlASpAQrAYdDC~@@h@DbBl@|H@d@Ax@I|BEt@Gl@Il@S~@Mz@k@nFa@lCGx@?b@Dn@TpBPv@n@jBPl@Hb@@d@?f@MbAIb@_ApDe@vBKt@C`@?b@PfAL^h@r@nB~@^RVT`@r@L`@FZFb@@ZAZGh@y@xEM~@KzAGvAAnABv@P`CXdAN\\PX\\^VTd@ThA^VPTVt@zATj@Pl@Hb@Lv@Bb@LzBPrAJd@r@~Bv@`Cb@fAb@x@~@rAl@t@\\b@DDX`@x@`AfBr@TPNTJXHZP`CF\\`@vAH`@D^ApAI`B@`AVpBf@|Bn@bCZ`Ab@|@\\h@`AnAh@n@fBxClCdEnB`Dl@v@^`@ZTbC|@t@n@T\\P^h@jBRlADh@@b@?fABvBBd@RhARh@tA~BT\\j@dAzBdFb@lAdBzFb@jAFTXlAF|@Dx@LdAZzBNpALvANtAn@fDl@rDj@zBXt@p@dBj@pAf@z@Rb@\\l@Vr@Hd@@NAZQ`BAhAB`@H`A\\nBj@bCF\\Df@@^E|@_@lBQr@G`@E`@A^@^H\\NVPTnAlAf@n@P\\L^Jb@ZnCBh@BfADvEV`EBnAC|EDvBAfDBt@LjANj@Tn@p@dBTx@P~@LjABd@B~@DdB?lBG`BKv@Mr@Ux@EHUn@_@n@q@z@uAvA_@\\yA`BMPWZU^U`@]t@Wn@e@dBY|AIr@UhBe@rEW~BOxA[pCQtAKv@ShBQ`BKz@SjBQjCOhDGzB[tDKlAQxA]pBOx@y@`DSl@k@fBUl@Sf@Yp@c@dAEH"
       },
       {
         "roadway": "US-50 (I-15 Scipio to US-89 Salina) (NB)",
@@ -8343,13 +8161,6 @@
         "polyline": "uomiFfmqnTxKxBpCj@~@Px@PjATpGnAbARl@LhFbAlXnFxi@pKlDt@|E|@f`@zH`NjCzI~AtIpAhFp@zGt@fLdA~BNdGXdFPfJNnC@pKApEGbHSfLi@`Ik@fHk@`NmAhMkAra@qDxPwAhP{AfGe@lq@cGreAeJp_@gD|H{@lkBgPx@GxHq@jE]jAKF?z@EjTgBzEYhAGbO]bEKrFAlE@f@A|B?hRCxAClCEnXOlUIzEEvPK`VIvFCP?N?p@?F?b^Mr_@QdEA^?p@AZ?rg@SnGCzFCf@Ah@?|CAzb@QbSIf[QxA?bEGbCG~EQ|Ki@hTkApf@kCdJi@jh@sCzTiArHc@nJe@bDSfDWfEo@|EoA`C}@tB}@jAm@fBeA`BgAnB}A|AsAhAgAjAqAzAiB|@qAtAsBpAsBzAyBdGmIfEkFfEuEdIkIfLgLjWeWhLcL|CwCpBeBlA{@bBgAjBeAv@_@`Bs@~Am@r@UzAc@zMyC~EeAzA_@rDeAbBm@jCeAbAe@bCoAbC{AfBqA~AoAzG_G|@s@nA{@f@]nAu@fBaAt@_@pEiBvF{BjC{@lCs@bAUfDk@tBWpD[xAGrCGtB@pDLx@FhEb@x@L`@F|Cl@bFtAzBt@rBx@hFnCnBnAxCvBbJzHjNxLpM~KvE|Dpm@vh@zCjCpF`FjB~A`EbDdCxBdCrBdCxBdZdWlDfDlDtDn@r@vFzGbCxCtDxEnIfKrIdK`D`EvSdWdOtQjJjLrH~InDlExOrRzBrCpUbYbC|ChBvBdJ~K`CzC|DvEbJbLbFbGrIjKhDhEhGfH|B~BhHxGt@n@rCzBzGrEfGrD|BlA`F|B|@`@"
       },
       {
-        "roadway": "SR-167 Trappers Loop (I-84 Mountain Green to SR-39) (NB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "k|azFnopiTIqJC{AIaBI{@Ea@KkAOcBe@eF[wC_@yB[}AcCoJoD{M}ByI[yAK_AIuAIqB?e@?SEqCIcDEiCCkBCgBIaGCwB?UE}CEuDQsJAy@AuAAkAAcACsAEkDC_BAwACsCwBCwBIu@IIC}Am@IGoA{@gAeA_AyAYe@c@aAuA}C{BsEcAuAsAaAcBe@uAIkADqDr@WDi@JkHzAiFbAiHtAgCZmDVeHXaFXkCVy@LeBVc@HoCj@sAZ}@X{C~@oC~@eBl@kBx@eDbByChBeBhAaD|Ba@\\yDdDkAfA_A|@q@v@k@v@Yj@KTQn@Qr@Ov@Ir@GzA@nAJtAVxAl@vBtB`HTjAJ~@BhAEjAKlAKh@Qh@g@hAU\\}@|@_@V[Nc@La@Fm@Bi@Ao@GmB]mDy@aB]mD_Ae@M}FeBsCw@yCeAmCgAaEgBmEgBeGkCiAc@iA[wAS{AC_AB}AP]H}@Xq@X}@f@gAx@c@`@g@j@gAbBqDfG_AhA{@r@o@Zs@ZcAPwAVeANqDf@mAPcDd@oATgAZk@VSH]Ta@\\s@`AmAvCYdA_@nB_BrH_AdEWv@i@lAs@hA[^i@`@{Ap@kAZgAP{Ep@iAHqAAaAOcBi@_Aa@yB_Am@WmMgFkAe@eBq@_FqBgCcAiAc@_Bs@gBw@kDiBu@i@}@_AoAmA_Ay@eB{A_Ay@}@w@wCoCs@w@QQqAoBu@_BeAkCmBiFcBgEy@mBeA{BiEqIqDoHsE_JuAsC_@{@]cA_@sAQy@a@qCS_DEeCBgCZmLJgFCu@IcAKc@]_AQ_@g@m@]]u@_@o@O}@GgAEoBGyBGgAG{@O[KYOYSm@o@gBmCoAuB[c@y@{@[Q[Mg@QWCu@Ag@De@LuAj@kD`BmDdB_CfAc@Pk@P_@H[B[?s@CYEe@Ow@e@g@i@[e@k@kAYy@iAeD{FeQ]y@mAqBk@q@_@]s@i@y@g@o@Yq@UsA[_Du@oAc@]Qy@u@Y_@Yg@w@eByAuEoFsPkAoDq@eBa@}@Ua@o@}@]_@_A{@cB{@q@UuAWoBEm@BcAPm@N{@Zm@XcAd@_ErBkDbBwBbA{@^gA\\g@Ls@FM?o@@GAaAIk@MyBw@uAs@"
-      },
-      {
         "roadway": "US-40 (I-80 Silver Creek Junction to US-40 Heber) (SB)",
         "condition": "Unknown",
         "weather": "Unknown",
@@ -8385,13 +8196,6 @@
         "polyline": "ewawFzmogTML{DxDsDpDmCvCo@z@k@~@qC~Eo@x@c@b@o@j@w@h@{FtCe@VkEvBiAj@sAf@q@Po@FcDAg@Bq@T_@Z[^]b@K\\I\\KlA@|DPdC@ZVhBDV{GtDwChBUPYRQLsAbAg@`@w@t@STSV_@r@Mj@MbAQ`CSbAYz@]l@i@p@o@d@aG`Cq@XmDvA{Al@_E`BuGlCsH|CYLmDxAc@Nk@DwFzBuJ`Eo@ZwAv@mBvA}@t@WZUd@eAhAc@j@wAvBmBnDw@pBWn@e@r@}AjEoCfHOf@SbAqHfSyA~D[x@oGbQ{A`Ek@|AiCdHuCzHcBzE{CjJ_@p@}ChJo@|Aa@p@g@p@i@l@a@\\k@`@}@b@}Ad@w@Jq@DeI?sF@yD?[@c@LaG@aA?cA?wA?{J@iD@iB?uBDaAJu@LeATqA`@uAh@{LlEyBt@wAb@iAT}AT}ALwBHuAAwDWoB]iKwCyFcBqBc@}AU}BQaDCuOC}OGyJA}F?ePEqBE}@E{@Mc@KkAg@g@["
       },
       {
-        "roadway": "SR-167 Trappers Loop (I-84 Mountain Green to SR-39) (SB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "wfwzF~ifiTtAr@xBv@j@L`AHF@n@AL?r@Gf@MfA]z@_@vBcAjDcB~DsBbAe@l@Yz@[l@ObAQl@CnBDtAVp@TbBz@~@z@\\^n@|@T`@`@|@p@dBjAnDnFrPxAtEv@dBXf@X^x@t@\\PnAb@~Ct@rAZp@Tn@Xx@f@r@h@^\\j@p@lApB\\x@zFdQhAdDXx@j@jAZd@f@h@v@d@d@NXDr@BZ?ZC^Ij@Qb@Q~BgAlDeBjDaBtAk@d@Mf@Et@@VBf@PZLZPx@z@Zb@nAtBfBlCl@n@XRXNZJz@NfAFxBFnBFfAD|@Fn@Nt@^\\\\f@l@P^\\~@Jb@HbABt@KfF[lLCfCDdCR~C`@pCPx@^rA\\bA^z@tArCrE~IpDnHhEpIdAzBx@lBbBfElBhFdAjCt@~ApAnBPPr@v@vCnC|@v@~@x@dBzA~@x@nAlA|@~@t@h@jDhBfBv@~Ar@hAb@fCbA~EpBdBp@jAd@lMfFl@VxB~@~@`@bBh@`ANpA@hAIzEq@fAQjA[zAq@h@a@Z_@r@iAh@mAVw@~@eE~AsH^oBXeAlAwCr@aA`@]\\URIj@WfA[nAUbDe@lAQpDg@dAOvAWbAQr@[n@[z@s@~@iApDgGfAcBf@k@b@a@fAy@|@g@p@Y|@Y\\I|AQ~@CzABvARhAZhAb@dGjClEfB`EfBlCfAxCdArCv@|FdBd@LlD~@`B\\lDx@lB\\n@Fh@@l@C`@Gb@MZO^W|@}@T]f@iAPi@Ji@JmADkACiAK_AUkAuBaHm@wBWyAKuAAoAF{AHs@Nw@Ps@Po@JUXk@j@w@p@w@~@}@jAgAxDeD`@]`D}BdBiAxCiBdDcBjBy@dBm@nC_AzC_A|@YrA[nCk@b@IdBWx@MjCW`FYdHYlDWfC[hHuAhFcAjH{Ah@KVEpDs@jAEtAHbBd@rA`AbAtAzBrEtA|Cb@`AXd@~@xAfAdAnAz@HF|Al@HBt@HvBHvBBBrC@vAB~ADjDBrA@bA@jA@tA@x@PrJDtDD|C?TBvBH`GBfBBjBDhCHbDDpC?R?d@HpBHtAJ~@ZxA|BxInDzMbCnJZ|A^xBZvCd@dFNbBJjAD`@Hz@H`BBzAHpJ"
-      },
-      {
         "roadway": "I-80 (SR-32 Wanship to I-84 Echo Junction) (SB)",
         "condition": "Unknown",
         "weather": "Unknown",
@@ -8404,13 +8208,6 @@
         "weather": "Unknown",
         "restriction": "Unknown",
         "polyline": "ynqwF`yxgTlAwCx@gC|@gCt@eC^wAj@_Ch@sC`@cC`AqGHk@TwAl@uDf@eDr@uEzBwN\\mBr@wEhAiHlBsM\\mCPkBNoBHiCBwBA}BGiCCc@MmBYuCOeAe@kCi@iCs@aCw@_C}@eCQe@oAgD{@_CcAsCWs@aBkEwAaEaE{KoD_KgB{EyD}KcEgLwYsx@Yw@c@kA}@iCWs@{BiGuB}F_DyIwHeTwIeVoCgHqByE}AeDuAqC{AuC_BsCmAuB{AcCo@_A{@gAq@s@u@m@_Am@kAk@s@Wi@Oe@KiAQw@GcAAcADyAJ_CPkAD_BAy@EkAOoAWuGeBu@S{Bk@iAQYCi@Co@@e@Dg@Hy@Vi@TQJoA|@kDrCu@d@i@Vs@Vk@LaAJa@@o@Ak@G[Go@OoC}@aAW[GoAMw@EgBE_MYyAEwAK{@OcA[u@_@gAy@mDmDo@k@cAs@u@]u@UcAMm@C_@?o@Dk@HeAZeAf@wA|@sAx@iAd@[Ho@Jk@D]@i@A_AKm@MkBq@s@YWKqAi@aA[qA[gAQ{@KmE_@y@Mu@Se@Se@Wk@a@c@a@UWe@o@k@iA[y@]mAk@yCcAaGa@wB_@{Aa@uAq@kBoAoCm@gAi@w@eAqA{@}@wAmAy@k@oAu@_Bs@sBw@sAm@y@g@y@u@_@e@SYo@gAaGyLaA_B_AiAi@g@i@a@yAw@m@Ua@KgASi@Gs@GmCSq@Ke@Kw@Wq@]e@[e@a@i@o@a@m@e@{@sBkEg@u@_@a@a@a@]Yi@]eAc@i@Oe@Io@K{AS{@Qy@UkAk@qA{@{GwEuAgAoAgAsBoBoAsAcBoBeQmTcFiGqAeBm@eAa@}@Wu@]oAeCeLeDmOk@qCcAqFg@eDuAeKc@gEy@sJm@cJsEyo@SgDOaDEuC@sAFoCFiA@QD{@Fs@Fy@ZuH@_C?_AI_CO}BEa@"
-      },
-      {
-        "roadway": "SR-39 (SR-167 Trappers Loop to Monte Cristo Closure Gate) (NB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "_gwzFpifiT~@sDRy@Pu@hAwE|C{L`@aBVaARcAPeAJ{@BODk@JwAJeC?wCG}ACw@G{@QeBKq@[eB[oAg@}Aa@eA]u@q@oAy@oAe@m@_AcAcA}@eAw@gAm@qBu@w@SaBWoAIoBCaA@cGFaA@_CBW?U?_@@g@?K?k@@s@@O?m@@y@?kABcA@}GHqEDiEHkAB{DDYGqA@IIQC{@CSGQMMQQ]IWCy@?kBGW?gBD{FL__@?_@@m@JkVTai@DaIDiK@_C@iDD}JBeGBiGBcF@_BFmMZaGx@wOrA}VVoEDiA@qAUeo@AoBUi^CmBA{AIgHGkDIcBIo@_@yASe@s@qAmA{BwCkFw@uAS[c@s@o@sAUo@Oo@Ks@GcAC}@EaAE_ACw@GeBc@{Mc@cLK{@[yAu@aBW[sCiCw@y@c@s@sAeCgBoDa@{@Wk@o@mA]y@Qi@Mi@Ik@Ca@?cBJoAN{@Ne@Ra@jA}Ab@u@b@aB`@qBVsAJgABu@C_AQuAKe@Qe@k@gAW]k@i@_BiAg@c@W_@Yq@Wu@Ig@Em@?aADgGCw@OwBq@kIOyAa@yBKi@iE{TUcA_@_A_@{@yAqCyCwFo@eAs@cAuF{Fy@kAYg@m@mA}CeHg@}@o@}@a@_@aBgAq@Wm@Qy@GYA[A}@DgCPaBJo@C{@U]SqAiAa@_@qIsGk@g@[_@a@u@[{@wA{Ek@mBkE{NIYyEyO_@kA[o@c@u@e@m@eAiAsCoCyB{B]a@_@m@Yu@g@cBqHwVuFmR}EqPcCoIu@mCg@{Be@eDoAkKq@gFsA_Lg@{D[qBcAoEu@_Ci@oA{@eBaAaBm@}@y@_Aw@w@uAkA[Sc@[y@c@eAi@mAg@cAW_AQsAQGAeAGiCQsKy@yAYc@QmBoAcAq@{Ac@oAS}AY{FcA{UuDyJ_BuCa@}@GiAHqARmJjBy@N{@Jg@B_@?qBIiMw@aACU@i@DmARy@RmCp@uDx@}APo@BcAAaFYkEa@m@Qk@UoBiA_Ak@}EwCeAw@e@e@sAmBuGkKo@iA[o@cAsCw@cCYi@[e@cAaAy@c@q@UkA]s@_@u@e@oCoBe@Y{@_@yFoByBq@cX}IoAi@k@[i@_@iAcAuKeKuAuAg@s@{@iBWu@Oq@o@oDQg@]s@g@m@g@e@iAy@cCuAyA{@cAq@wAkAkBiBg@g@q@k@u@c@kAYe@GoCUkAGe@?k@Bc@Dm@JeEz@iBb@q@FcA@qAQq@Uo@]kCcBoG_EkBgAkAk@aBo@eAWyDw@eAWy@OcAEyBAeAKe@IwFuBw@Y{By@qBy@kDkAsA_@sAMqNa@w@A}@?SB_Cp@aAFe@@uB_@u@MkLeC}AQyAGqAFcAFiRdCoD`@eBX{BTu@Nk@Rc@VYVc@p@Ub@iAjCs@dAo@b@i@VaDdAy@Zw@b@oAfAeApAcAhAYV]TWL_@H_@DuA?u@BYB[Fs@ZeBdA_@L_@Jg@HqAH_@F]J]Nk@Zq@Xu@VuBj@o@PkBZuAPs@BeABc@Da@Jm@Vm@j@]`@]f@kAnBeA|A]`@e@b@c@TgAXm@NuAXcANgAD{BMgG]mBQs@IqCg@iKaCoAUk@Ek@?g@Bi@JeBj@}@Pu@Hm@Ay@Kg@Oi@Ue@]UWs@s@uAaBk@o@oBcCc@s@[s@k@aBSy@W}AMqAEkAAmBBgAHmARuBn@}GFoB@oAA_BK}AO}AWwA]yAe@uAg@mAa@y@_@k@m@w@iC{CcAuAy@uAa@aAk@qB_@wBQeBCU"
       },
       {
         "roadway": "I-80 over Parley's Summit (I-215 Mouth of Parley's to SR-224 Kimball Junction) (EB)",
@@ -8448,32 +8245,11 @@
         "polyline": "mqqwFl{xgTyAbEeFzMi@pAgAvBwAvBaBpBaBdB_BxAkG|FQNcEvDsGdGwJzI{MzL_T|RkD`Ds\\b[}KdK{BtBuAtAgAjAwA`Bi@r@aBbC}AhCa@t@{@hBk@tA}@`Ce@tAeAlDc@bBu@tD[dBWhBo@fGKtAE`@KhBIrCEfE@tCBhBFrBPhDZxDh@nELx@f@vCl@nC`AvD|GxT~Kh^r@~Bl@~Bt@dDf@vCVhBb@|ENtBJzCDfD?xBG|BOhDOzBY~CYvB]zBa@vBSz@]~Ac@`BwBhGoCbHqApDm@vBq@vCc@bC_@lCYvCUfDEbACdBCtC@dALnDXfEFj@TxBl@jEnAxGJj@l@nCb@jBv@|CxAdF`@pAh@xAx@|BlBvEjAjC|CnGfAbCl@|At@vBl@rBb@jBj@|Cd@bDt@~HfCpZT~BT~BVvBZzBl@xCv@tC|AxEvAtEf@|B`@zBX~BVxDXtHVrFVzCf@vEPpA\\dBLr@d@vBl@|Bx@jCfAzChC~GpH`SpArDbAnD^bCTxBJ|BBzAAbAGvAGhA_@xC[~Ac@`Bg@nAUj@eAnBiD~E}@pAu@~@_@j@sAvBo@pAs@fBw@pC[`BId@WrCMxCCxCAtH@xHAnFIrCMbBQ|Ac@~Bu@nCaAjCsTpi@iFxMeBfE_AdC_@dAYdAm@tCWhBGl@M`CEhBAjA@fDFrBXbMA`COzC]vCyArGiAbEc@pBOfAGn@Et@GnC?nAB`APxBZpBx@`Dx@pBf@|@p@~@PTbHnHpAhBx@zAl@pAzGbRvBhG`@hAjEtLx@tBl@rAdAnBt@jAPXVb@`AdBP^j@zAZfATfARvALlAHlA~@dU@^R`EJfAZvBVdAb@rAd@fAr@pAr@~@`A`AlAz@z@`@v@XbAXfCp@n@TbAf@t@h@v@r@d@h@d@n@t@pAj@hAfAtBb@p@hAtApAjA\\VzAnAh@h@f@l@h@x@b@x@h@rAl@|BTrAPhBFjAJjDJrBFr@VdBnAdGLt@P~ANdCLjCPvBVhB\\|AX`Az@xBz@~Az@pAf@r@t@jA^p@|@hBr@bBf@zAZdAd@lB`@tBv@bFf@zBZ~@`@bAh@dAx@lAb@f@lClCb@d@f@n@^j@f@`A^|@n@vBNn@x@tE\\zAV|@f@lAbAjB^j@nOtTt@fAlAvBn@nA^|@x@bCX`Ah@|BNz@NbAr@vD\\rAXz@Pf@`@z@r@lAv@`At@r@j@b@PJ~@d@r@Xv@TrDx@p@Rh@Rj@X~@n@b@^h@j@j@r@\\h@Xd@vAdCjBnDXh@tAjCZr@h@`BVbAP~@Lz@LlADp@D|A@vFBrAFjAH`AThBLx@r@zDf@`DNnAFbA@jAG~AIz@UtA[vA_FhTi@rBk@dBiB`Fi@bBm@bCc@rBOv@OhAKr@OfBK`CIbDGnEQjJCbBIlF?h@DpADl@NhAJl@VfAdAvD\\jAbBlG^vBP~BBp@"
       },
       {
-        "roadway": "SR-39 (SR-167 Trappers Loop to Monte Cristo Closure Gate) (SB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "kaw{Frl`hTBTPdB^vBj@pB`@`Ax@tAbAtAhCzCl@v@^j@`@x@f@lAd@tA\\xAVvAN|AJ|A@~AAnAGnBo@|GStBIlACfA@lBDjALpAV|ARx@j@`BZr@b@r@nBbCj@n@tA`Br@r@TVd@\\h@Tf@Nx@Jl@@t@I|@QdBk@h@Kf@Cj@?j@DnAThK`CpCf@r@HlBPfG\\zBLfAEbAOtAYl@OfAYb@Ud@c@\\a@dA}AjAoB\\g@\\a@l@k@l@W`@Kb@EdACr@CtAQjB[n@QtBk@t@Wp@Yj@[\\O\\K^GpAIf@I^K^MdBeAr@[ZGXCt@CtA?^E^IVM\\UXWbAiAdAqAnAgAv@c@x@[`DeAh@Wn@c@r@eAhAkCTc@b@q@XWb@Wj@St@OzBUdBYnDa@hReCbAGpAGxAF|APjLdCt@LtB^d@A`AG~Bq@RC|@?v@@pN`@rALrA^jDjApBx@zBx@v@XvFtBd@HdAJxB@bADx@NdAVxDv@dAV`Bn@jAj@jBfAnG~DjCbBn@\\p@TpAPbAAp@GhBc@dE{@l@Kb@Ej@Cd@?jAFnCTd@FjAXt@b@p@j@f@f@jBhBvAjAbAp@xAz@bCtAhAx@f@d@f@l@\\r@Pf@n@nDNp@Vt@z@hBf@r@tAtAtKdKhAbAh@^j@ZnAh@bX|IxBp@xFnBz@^d@XnCnBt@d@r@^jA\\p@Tx@b@bA`AZd@Xh@v@bCbArCZn@n@hAtGjKrAlBd@d@dAv@|EvC~@j@nBhAj@Tl@PjE`@`FXbA@n@C|AQtDy@lCq@x@SlASh@ETA`ABhMv@pBH^?f@Cz@Kx@OlJkBpAShAI|@FtC`@xJ~AzUtDzFbA|AXnARzAb@bAp@lBnAb@PxAXrKx@hCPdAFF@rAP~@PbAVlAf@dAh@x@b@b@ZZRtAjAv@v@x@~@l@|@`A`Bz@dBh@nAt@~BbAnEZpBf@zDrA~Kp@fFnAjKd@dDf@zBt@lCbCnI|EpPtFlRpHvVf@bBXt@^l@\\`@xBzBrCnCdAhAd@l@b@t@Zn@^jAxExOHXjEzNj@lBvAzEZz@`@t@Z^j@f@pIrG`@^pAhA\\Rz@Tn@B`BKfCQ|@EZ@X@x@Fl@Pp@V`BfA`@^n@|@f@|@|CdHl@lAXf@x@jAtFzFr@bAn@dAxCvFxApC^z@^~@TbAhEzTJh@`@xBNxAp@jINvBBv@EfG?`ADl@Hf@Vt@Xp@V^f@b@~AhAj@h@V\\j@fAPd@Jd@PtAB~@Ct@KfAWrAa@pBc@`Bc@t@kA|AS`@Od@Oz@KnA?bBB`@Hj@Lh@Ph@\\x@n@lAVj@`@z@fBnDrAdCb@r@v@x@rChCVZt@`BZxAJz@b@bLb@zMFdBBv@D~@D`AB|@FbAJr@Nn@Tn@n@rAb@r@RZv@tAvCjFlAzBr@pARd@^xAHn@HbBFjDHfH@zABlBTh^@nBTdo@ApAEhAWnEsA|Vy@vO[`GGlMA~ACbFChGCdGE|JAhDA~BEhKE`IU`i@KjVAl@?^M~^EzF?fBEXCt@@lADf@@ZCXCLKNCVBVDHFDPDH?NOjAIbAAlAEZIzDEjAChEIpEE|GIbAAjACx@?l@AN?r@Aj@AJ?f@?^AT?V?~BC`AAbGG`AAnBBnAH`BVv@RpBt@fAl@dAv@bA|@~@bAd@l@x@nAp@nA\\t@`@dAf@|AZnAZdBJp@PdBFz@Bv@F|A?vCKdCKvAEj@CNKz@QdASbAW`Aa@`B}CzLiAvEQt@Sx@_ArD"
-      },
-      {
-        "roadway": "SR-226 (SR-167 Trappers Loop to Snowbasin) (EB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "u|qzFbruiTJkAr@iD^sAv@qBNg@DKb@m@`@QXI^Ex@D`BPd@Gt@QrBkAv@a@TGXAVBbAZfBf@t@LTJb@`@z@lAXTPFT@XEdBg@XAt@H\\Fn@Jz@EXGXQTYR]z@{CX_AVk@p@o@b@c@n@q@f@}@nBeHJc@D{@CiBIm@yA{FMs@Go@?u@Fq@Ju@Tw@rJsV^iAJg@BgBCu@SsDAk@RkBNm@Xo@b@i@t@c@|GoCLGrCoBlAYjBQx@Sr@_@f@c@\\q@Pg@Lg@HeAAcAEy@c@aG_@mB}A}FOaA]gEEk@KqAK{AYkB{@eEWuBIcBCwAB{AFoAz@yIDs@?y@QiHGqAK}@sAsFe@oB[k@cCiBq@i@U_@IWAS@UFWHc@P["
-      },
-      {
         "roadway": "I-80 (SR-224 Kimball Junction to SR-32 Wanship) (WB)",
         "condition": "Unknown",
         "weather": "Unknown",
         "restriction": "Unknown",
         "polyline": "_maxFti~fTJhANlCBpCAtCY~FKlBI`AAPEpAAzC?dBDnCNpClAbQHfAtBnZlBzWVpCh@vE~AhLt@lEjA`GnDpPZnAfBlINl@h@|Ab@|@r@jAd@n@nG~HvP|SrBbC|A~AtApAbCtBfCjBxDfCrGpEjBnAnBtAdA~@~@lAr@pAvA~Cp@nA`@h@lAjA`@V~@d@bAVdDd@zAVn@PjBz@nAx@`@\\fF|Ev@x@d@j@V^`AdBdBpDl@fAj@t@d@d@|@p@`Af@fFzArAj@x@d@`Av@fAfAdArAhAbBfAjBf@fAh@tAf@|Af@lB`@vBN~@d@pD^`CLj@V|@Zv@d@|@Zb@j@n@l@h@l@^x@\\|@TjANpBLzCVv@JlAVp@Rh@R^NfAj@~@j@lAp@bAb@VHlATf@Dt@@hAIj@K^Kr@Yp@_@fC}Ab@Uj@Uf@Od@If@Et@Ax@Bn@Hz@TVJj@Xn@b@f@d@h@l@~AfBp@n@t@f@z@`@v@TbALzADjB@dEDvBJzBPzAPpBXfARlBb@jBb@f@Hp@Fx@@`@Ah@Ev@OpAg@n@_@nAgAtBwB~@u@l@]`@Qz@Un@K\\Cx@Ad@B|@Ll@LbHnBvF~A`ATj@JbAJjEFr@Bt@HrA\\VJn@\\x@n@p@r@nBdCxA`Bl@j@xAhAzDrCdBxAtArA~AdBnDvErAxBhApB|AfDf@jAdBrEr[~|@\\|@fB|Ed@tA`Mf]zFrPbCdHf@vA|HhTdLn[`AnCxAbE`GpOPd@`BnEdArCn@pBh@nBd@zBRhA`@pCTdCDv@JfBHjFCzCGfBSnCWlCuBdNsAfIiH|d@gAbHaApGo@vDi@pCq@jCw@nCo@lB{@`CaBfE"
-      },
-      {
-        "roadway": "SR-226 (SR-167 Trappers Loop to Snowbasin) (WB)",
-        "condition": "Unknown",
-        "weather": "Unknown",
-        "restriction": "Unknown",
-        "polyline": "wgozF`{miTQZIb@GVAT@RHVT^p@h@bChBZj@d@nBrArFJ|@FpAPhH?x@Er@{@xIGnACzABvAHbBVtBz@dEXjBJzAJpADj@\\fEN`A|A|F^lBb@`GDx@@bAIdAMf@Qf@]p@g@b@s@^y@RkBPmAXsCnBMF}GnCu@b@c@h@Yn@Ol@SjB@j@RrDBt@CfBKf@_@hAsJrVUv@Kt@Gp@?t@Fn@Lr@xAzFHl@BhBEz@Kb@oBdHg@|@o@p@c@b@q@n@Wj@Y~@{@zCS\\UXYPYF{@Do@K]Gu@IY@eBf@YDUAQGYU{@mAc@a@UKu@MgBg@cA[WCY@UFw@`@sBjAu@Pe@FaBQy@E_@DYHa@Pc@l@EJOf@w@pB_@rAs@hDKjA"
       },
       {
         "roadway": "I-80 (SR-32 Wanship to I-84 Echo Junction) (NB)",
@@ -8532,13 +8308,6 @@
         "polyline": "kdc_Gn~eoTZdATt@n@zB`@fBPhALjAJvAFrBArCIxAY|CIn@Qz@U~@_@pAY|@_@z@k@lAgC~Es@dBQh@g@lBa@zBSzAM~ACdAMpJItIAz@]h[CjB]v[gCf_CAvBEpEUpPEtHFdb@XvoBFn\\D|^Z`kB?v@VryALzUR~TBtER`lAHze@Lpu@P`aA?x@d@dlCTjqADnP@dRH~RDx]Npv@XbzABbJ\\`kB@pLj@bnCZhaBBvLAdAEpBe@`OnTjWb[z^xj@tp@~BfCrBnBnCxBtBxApAx@~BrAhCnAfh@|UtHpDtCnAz\\tOxdDn{An@XjrApm@`sAxm@`hBry@h]|Ov]~OhHhDdF|BjDhBrAv@fEtCnKtHjGjEpOzKfCrBhBbBnBxB`CvC~AtBhDvFtBdEt@bB`AdC`CrG~EfNhAbD`AzCnMpd@pSjt@nBvHh@fCtH|_@vArHvWzsApHj_@bApF|Lrn@|DnSvBpKtDnRh@rDJ`AHpAJjEEhEQvGaE|uA?PEjAwF|nBStIC`C?vMPviBVzvBFbfADne@Jh|B@vG?LN`f@H~TRhz@^heADz\\?vA?jKR|p@X~iA?b@@hEA|AGfBIjAIx@sBjMcDvRe@|Cw@`Hk@hG_@jDaBhQ}@|IK~AA`A?j@Bf@L~Af@pEbAbJf@bF`@dGX`FRlEDvBElH?d@AbCAzAEfBOtBIt@Qz@uAbE]jAm@~B_@bB]rBQnA[lDKfBIxBOdHI|D?jA@d@HrA\\~Bh@dBd@dAz@`BxDnGdIzMlClET^pUb`@~m@~cA~K`Rz|@tyArb@ds@vWfc@`|@rxArDhG~DxG|@zAv@pAtFjJtF`JfGxJjFdJnB|CnBhDjAbB`@d@l@j@j@b@j@^dAf@l@V~Bj@PDfCp@j^fJpm@pOlhA~XpJbCbX~G~WxGzNvDfUxFva@lKns@rQxO|DheA|Wpv@vRz^hJ`wAf^vuAv]bvAz]~MhDngArXzCr@fHjBxeAbXpAZdvAz]rvA~]jvA|]dRvEtIxBjD|@z@Rlq@xPnbAxVxSlFrfAdXzNtDzGbBrD`Ajc@tKlJdCtJ~BbOvDdVbGbEdAtBv@hAd@nAv@|AhArCdCzFxGtZl]zHxIf{@haA`uBt`CbNlO|BlClh@nl@vFpGbAlAr@bAt@pAr@vAd@bA`@bA~@jCzE`QbLta@tCrKtF`SnBnHrC~JrD`NdE`OvMhf@lHtW|BrIz@tDX~AVbBJdAf@jIbDfq@~@zQhBx^nKtvBlKjvB~@lRbCte@TfF|IdgBnAzWtCbk@rAnXlAlUTjFvEr~@xCpm@xFnhANbDdH|vAbNlnCLzBhMrfCn@bMd@jJpGlpAXjFb@tF^nD\\fC~@nFhAnFh@zBf@dB~A~EzTno@hGfQjH|ShCfHbDtJlRxi@f_@ffAnQ|g@xxAreElTjn@lC~HrBhHh@bCzAfI~@zFvSvmAZbBrC`QfFjZtOl~@xBdMjBfLxD|Tl@jDDV"
       },
       {
-        "roadway": "I-84 (Idaho Stateline to Exit 20 Blue Creek) (EB)",
-        "condition": "Icy Spots",
-        "weather": "Fair",
-        "restriction": "None",
-        "polyline": "u~i_GtwtoTrIuIpHwHnHqHtCcDrCgDrCoDnBsC|A}BjAeBzAcCdCkE~BsEnEkJlAsChAsCdAuC~DaMbKs]vBgHrC{JxBqHPg@hAkDhFwOpOid@bAsCbEiMxC{JtBuHnBuHjBsHdByHhCcMlBeKhBeKhE{V`AeFpBwJt@eDbAwEr@{CnE{Pb@}AdAyDzFyQ`JqWpB}FxAwEdAyDbAkEn@}CjAcIx@cIT{CDkAPeGJ}G?{ABaWDqj@D}o@?kB@qI@_R@qEHgtAB{P@uO?{@@_F@sI?kGDaCL}CHcAHy@j@cEr@yDj@{BxBsH|DqN|CuKfCkJhAgE`I{XvB}HZeA|@kC`AgChA}Bf@y@h@w@xAoBxGmHhc@gf@~I}JzB{BlEeF|FqG`AiAfLeMtDiEpDmEbFeHrB_D`DoFxB{DvCaGtG{NjH}OhBeElBeEhCcGxKaV`@}@pFwLd@cAjBgEbCoFp@{AXm@|BiFbKyTjAoC~DyItIsR|C{GnBqErCeHbByE~@yC`B_Fz@yCrAgFlAkFnC_NlHgf@nCiQbIki@pAmIpE}Yl@aD\\sA~@{Cb@iApAqCtAaCj@{@p@{@dBmBlBeBdDiCdDoCbDgCnBaBnB_BdA}@fDkCjC{BbBeBv@}@d@m@Zg@|@sArA_ClAkCb@gAf@yAX}@x@aDh@iCZmBd@sDXoDFkAJoD@yCIcECw@k@{Js@wK}AiVYaEeCw`@]oFc@oHGiAa@eFqA_SUkD_@oGImBEcBIiG?eADeEDeCPmC@qAL{BXkDn@_Gz@yFhG}]jG{]rDmStHac@vFi[h@cDdAwFh@cDvCoPpEiWpFqZLs@hAsGvDaT`@yB"
-      },
-      {
         "roadway": "SR-30 (Nevada Stateline to I-84 Snowville) (EB)",
         "condition": "Dry",
         "weather": "Fair",
@@ -8546,61 +8315,284 @@
         "polyline": "evn{Fhq`wTEWm@kDyD}TkBgLyBeMuOm~@gFkZsCaQ[cBwSwmA_A{F{AgIi@cCsBiHmC_ImTkn@yxAseEoQ}g@g_@gfAmRyi@cDuJiCgHkH}SiGgQ{Too@_B_Fg@eBi@{BiAoF_AoF]gC_@oDc@uFYkFqGmpAe@kJo@cMiMsfCM{BcNmnCeH}vAOcDyFohAyCqm@wEs~@UkFmAmUsAoXuCck@oA{W}IegBUgFcCue@_AmRmKkvBoKuvBiBy^_A{QcDgq@g@kIKeAWcBY_B{@uD}BsImHuWwMif@eEaOsDaNsC_KoBoHuFaSuCsKcLua@{EaQ_AkCa@cAe@cAs@wAu@qAs@cAcAmAwFqGmh@ol@}BmCcNmOauBu`Cg{@iaA{HyIuZm]{FyGsCeC}AiAoAw@iAe@uBw@cEeAeVcGcOwDuJ_CmJeCkc@uKsDaA{GcB{NuDsfAeXySmFobAyVmq@yP{@SkD}@uIyBeRwEkvA}]svA_^evA{]qA[yeAcXgHkB{Cs@ogAsX_NiDcvA{]wuAw]awAg^{^iJqv@wRieA}WyO}Dos@sQwa@mKgUyF{NwD_XyGcX_HqJcCmhA_Yqm@qOk^gJgCq@QE_Ck@m@WeAg@k@_@k@c@m@k@a@e@kAcBoBiDoB}CkFeJgGyJuFaJuFkJw@qA}@{A_EyGsDiGa|@sxAwWgc@sb@es@{|@uyA_LaR_n@_dAqUc`@U_@mCmEeI{MyDoG{@aBe@eAi@eB]_CIsAAe@?kAH}DNeHHyBJgBZmDPoA\\sB^cBl@_C\\kAtAcEP{@Hu@NuBDgB@{A@cC?e@DmHEwBSmEYaFa@eGg@cFcAcJg@qEM_BCg@?k@@aAJ_B|@}I`BiQ^kDj@iGv@aHd@}CbDwRrBkMHy@HkAFgB@}AAiE?c@Y_jAS}p@?kK?wAE{\\_@ieASiz@I_UOaf@?MAwGKi|BEoe@GcfAW{vBQwiB?wMBaCRuIvF}nBDkA?Q`E}uAPwGDiEKkEIqAKaAi@sDuDoRwBqK}DoS}Lsn@cAqFqHk_@wW{sAwAsHuH}_@i@gCoBwHqSkt@oMqd@aA{CiAcD_FgNaCsGaAeCu@cBuBeEiDwF_BuBaCwCoByBiBcBgCsBqO{KkGkEoKuHgEuCsAw@kDiBeF}BiHiDw]_Pi]}OahBsy@asAym@krAqm@o@YydDo{A{\\uOuCoAuHqDgh@}UiCoA_CsAqAy@uByAoCyBsBoB_CgCyj@up@c[{^oTkWd@aODqB@eACwL[iaBk@cnCAqL]akBCcJYczAOqv@Ey]I_SAeREoPUkqAe@elC?y@QaaAMqu@I{e@SalACuES_UM{UWsyA?w@[akBE}^Go\\YwoBGeb@DuHTqPDqE@wBfCg_C\\w[BkB\\i[@{@HuILqJBeAL_BR{A`@{Bf@mBPi@r@eBfC_Fj@mA^{@X}@^qAT_AP{@Ho@X}CHyA@sCGsBKwAMkAQiAa@gBo@{BUu@[eA"
       },
       {
+        "roadway": "US-89/91 over Sardine Summit (I-15 Brigham City to SR-23 Wellsville) (NB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "}te|Fr|{jT?u@S{IIyCAk@IqDOcGKoEWiMYqMKiAK{EIsFCwF?gF?Y@aNAyK?{@?o@?iB?mA?mC?sB?_@?u@?q@?cE?sC?iH@oJ?q@?gF?cB?sB?oB?kB?_C?{B?Q?aA?]?g@?yA?gF?wD@uE?kB?_B@sJA{CImCGaAWcCQiAQ{@e@kBY}@_@cAe@eAa@y@gCuEiAmBwFuK_F{Iu@wAcAiBo@aAq@_Ai@m@[YyAqA[Wq@c@wBaAuAi@k@Q}Cu@yCs@yA]oA]y@[}A_As@m@aAcA{@mAYg@q@wA[y@i@gBS{@O{@E_@MgBCu@AsB@}J?q@?i@?kAAkJDqCLgDVmD^qCf@mCn@qCjBcI`@}BXeBRqBRiCJmCDkC?kAY}KCkCFsCN_Dd@eIHeBPmCPkBPoAToAViA~AmG~@{DV_B\\wCLaCDoCC}BQsCKcAQoAe@}BeAgEu@qCe@kB_AsDYmAWmAMo@[_B_B{J}AsJWoAYeAa@oA_@_A{@eBq@kAaBuBk@m@yAmAs@e@q@_@_A_@oAa@yA[}AQaCK{@E{EKyACwGQaCSuB[iAWy@Sg@MqBo@_Bq@SIa@UoAo@mBgAmAu@aKoGg@[{ByAcBaAwAu@m@Y]Me@O}@S{@Ke@C_AAy@D{@Js@Ng@Na@NeAf@g@\\sAjAkAxAe@p@mElHoD|FaArAkAtAo@l@sIfHaBzA_B`B{DrEqA`BiA|AkBrCaEvGkNtUqAnBy@dAo@n@oA`AqAp@k@RcAV}ARo@B_A?oAAsJU}BKsBOgCY{B[yAWgJcCgCu@sKqC_DcA}By@kBw@{FyCaBq@c@O_B_@uAOkBGy@?eADm@Dq@HsCz@}@\\k@XyCrBuAhAO?i@^kO`MiQpNuAjA}FtEsDpCgAr@ak@|[gIrEuYpPeFlCaF|B}D|AuBt@{Bt@aIvBwBf@gEz@sAXaGnAoJnBwCn@oCh@}JvBsHzAmb@|IeFdAyAVuBZeBFo@?o@Cw@Gk@Kq@Ku@Ss@So@Wo@Y{@i@aBmAk@i@sAcBy@oA}@iBy@uBe@_Ba@mB[iBSoBKuBGuBAcBDuCToMTaHNaC~@cLViEJ_CFsBHaHLiDFy@P_B\\aCVkAv@qCzAwDx@eBlBsE`@eAx@iCj@kCRoAPyAL_BJ{BBqA?wAEmCKmBSoB[sBa@qB[kAi@_Bq@aBg@gAcBoCuCsDuFwGmBuBgEoEo@k@kAgAqCaC_@UK@aCqBeA{@gA}@a@]cAs@QMoAeAsAeAkEoDqB_B[i@a@a@uBeBiA}@}FwE}CcCw@o@SO"
+      },
+      {
+        "roadway": "SR-167 Trappers Loop (I-84 Mountain Green to SR-39) (NB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "k|azFnopiTIqJC{AIaBI{@Ea@KkAOcBe@eF[wC_@yB[}AcCoJoD{M}ByI[yAK_AIuAIqB?e@?SEqCIcDEiCCkBCgBIaGCwB?UE}CEuDQsJAy@AuAAkAAcACsAEkDC_BAwACsCwBCwBIu@IIC}Am@IGoA{@gAeA_AyAYe@c@aAuA}C{BsEcAuAsAaAcBe@uAIkADqDr@WDi@JkHzAiFbAiHtAgCZmDVeHXaFXkCVy@LeBVc@HoCj@sAZ}@X{C~@oC~@eBl@kBx@eDbByChBeBhAaD|Ba@\\yDdDkAfA_A|@q@v@k@v@Yj@KTQn@Qr@Ov@Ir@GzA@nAJtAVxAl@vBtB`HTjAJ~@BhAEjAKlAKh@Qh@g@hAU\\}@|@_@V[Nc@La@Fm@Bi@Ao@GmB]mDy@aB]mD_Ae@M}FeBsCw@yCeAmCgAaEgBmEgBeGkCiAc@iA[wAS{AC_AB}AP]H}@Xq@X}@f@gAx@c@`@g@j@gAbBqDfG_AhA{@r@o@Zs@ZcAPwAVeANqDf@mAPcDd@oATgAZk@VSH]Ta@\\s@`AmAvCYdA_@nB_BrH_AdEWv@i@lAs@hA[^i@`@{Ap@kAZgAP{Ep@iAHqAAaAOcBi@_Aa@yB_Am@WmMgFkAe@eBq@_FqBgCcAiAc@_Bs@gBw@kDiBu@i@}@_AoAmA_Ay@eB{A_Ay@}@w@wCoCs@w@QQqAoBu@_BeAkCmBiFcBgEy@mBeA{BiEqIqDoHsE_JuAsC_@{@]cA_@sAQy@a@qCS_DEeCBgCZmLJgFCu@IcAKc@]_AQ_@g@m@]]u@_@o@O}@GgAEoBGyBGgAG{@O[KYOYSm@o@gBmCoAuB[c@y@{@[Q[Mg@QWCu@Ag@De@LuAj@kD`BmDdB_CfAc@Pk@P_@H[B[?s@CYEe@Ow@e@g@i@[e@k@kAYy@iAeD{FeQ]y@mAqBk@q@_@]s@i@y@g@o@Yq@UsA[_Du@oAc@]Qy@u@Y_@Yg@w@eByAuEoFsPkAoDq@eBa@}@Ua@o@}@]_@_A{@cB{@q@UuAWoBEm@BcAPm@N{@Zm@XcAd@_ErBkDbBwBbA{@^gA\\g@Ls@FM?o@@GAaAIk@MyBw@uAs@"
+      },
+      {
+        "roadway": "SR-158 (SR-39 Pineview Dam to Powder Mountain) (SB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "u|p{FzogiT^tBdAnDT|AB`AC`CHt@FPRTr@b@t@f@x@t@f@|@h@lANJL@JGHMAw@A_CB_C?iAOkDCu@?iANw@\\i@^Id@C`@B\\Ff@Bb@?jAIrCo@xA_@t@]r@i@p@eAx@gAVUpAs@n@UdAW~A[bBOlDVbALpFjAzA`@f@Vj@d@l@r@XT^T^LlBb@\\LrAp@vCv@f@TlC|Av@TlAJ`@P\\^r@dAl@l@`A\\RB\\@^C`@Gh@Gh@Ed@@\\FXPR^Np@\\lCNf@VZHDhD`CZZlAdAv@t@xCrDl@d@LBdADd@JhAp@dAl@n@t@^r@l@jBf@|BZlBRp@Jh@H`ADfB\\dCDd@@j@ApC@v@NfCJfDNfAL`@Zj@r@n@^^nCfD`@bAhAnEpA`HLf@h@|AZpALpA@r@GjBDv@F\\JZxA|ExBtL^nCX~AlA|Eb@vCPr@Vl@zAxC^dA`@`BLhAHpCEbIWfDKnBOfEF|ANdALf@Td@lA`Bn@h@VP\\TlAh@p@XjBp@|A\\hDn@|@Rv@T`@R\\Tf@f@rJdNh@l@p@n@PP|Ar@fEbAx@Nb@DtAAlBD~@HZJx@`@xCfCTNTJj@NZDj@AzEo@d@CjAHlEHt@G\\C`GeBlHuBz@_@RQd@a@l@cAx@aB`@e@POXEh@C\\Hl@X|BtA`Af@fBdAv@f@bBtAf@d@jAfA|@jA`DtFrA`CpAxBz@z@fAv@d@TjA^t@NlAFl@AfAG\\GtA]dAe@rAeAhDyDr@_A|FmHb@i@nAuA^]`Ao@XKl@KjCEf@@fDChCEnAC~@@h@?|@A~WAlIBfA?bC@v@Hb@RPLZZlA~Ah@p@n@p@VP\\RXJPDZBh@?v@AnACH?p@C|@In@IzA]`A[b@QdDuAl@WhBw@pAk@jA_@PCb@Al@Bh@Fd@P~@n@^b@l@~@`@tARr@d@nAt@zAh@t@|@|@dAt@j@XlAd@b@H`ANh@Bf@?RA|@Kx@OzAi@TM`Am@tFcFjB_BlE{D~ByBtAiAXWr@g@t@a@nB}@dBm@rG_CbMuErCcAvDwAlAe@nAa@f@MRGpAU|BU|@EtACx@?|@@pA?hF?lA@|@?n@?~@@lA@rGFhG@pBFb@Hj@Nd@Pb@T`@VtF~DdChBfAx@f@`@t@j@jFxDzBtAdAb@hA^zGtAh@LdA\\n@XhAp@bA~@nD`EpD|Dz@lAt@pA~@nCz@pCV`AVfAPdAb@pDb@lEDr@B|@?xD@l@Bp@P|AXpAf@pAl@dAj@r@hCrCnAzAn@bATh@Pf@bAhExArGnA~DV`@LFN@JC|@cA`@a@tB{B"
+      },
+      {
+        "roadway": "US-89 (I-84 Uintah Junction to WB/BE County Line) (NB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "otazFreajTMFW`@q@\\o@\\QLuAz@g@ZkAp@c@V]Rq@`@SLOHgAp@a@T_@Ta@VcDhB_@TcAl@WNeAn@eEbCiBhAkAx@gAv@_A~@a@d@e@j@k@`Au@pA]t@Wp@u@fC[rAe@dDUrBaBxPaAnKSpBYpBo@`Dy@zCgAvCs@xAy@|AKNs@fAsBpC{@rAq@dA]f@MPs@`AoAbBoA~AoA~AwAhB{BtCo@|@[b@w@dA{@lA}@nAe@p@WZe@l@_@d@i@p@]b@]b@Y^aApAW^gClDe@p@gAxAu@~@_AnAq@~@a@j@[`@gAzAmBvCeBrCiAtBkBrD{BfFaBdEm@dBg@zAq@nBiAnDm@lB{EhOe@xAg@~Ag@~Ai@bBY|@w@bCgJpYQj@Qj@iAtDIVo@pBY~@m@lBy@bCUn@m@|Ae@fAc@x@i@|@_AnAy@hA}@`AcBxAkAv@iAn@kAh@_Bl@g@Nu@Pw@NsAPcBJoABeBAkAAaAAc@?sAAsAAiA?uAAoCAoBAoBCmAAw@Ae@?S?mAAE?m@?]?}@AiAAcCAgAAcAAwAAoBAuAAcECqIGgDC{BAm@AkBA}@AQ?}@?S?U?wAA]?c@AW?O?a@?c@AQ?u@AO?U?c@AO?s@AG?_@AS?M?WAO?O?y@A_@?M?YAQ?[?e@?_@AO?wAAa@?Y?y@AM?O?O?I?a@AG?U?eAA}@A_@?M?q@AI?w@AU?i@Aa@?O?s@A}@Au@Ac@?}@A]?K?i@Ai@Cm@?g@?g@AU?]AK?M?q@A_A?S?i@A{@?i@Aa@?k@?q@AK?a@AsAAG?cBAiAAq@Ao@?c@?_@?a@AQ?y@A_AAO?_A?iAAQ?q@Ae@AW?[?c@?s@AK?a@?q@?eACs@?eAA[AW?c@?g@AQ?a@?c@Ae@A[?U?Y?U?K?a@?}@AWAU?m@?G?mACmAAi@?m@AG?g@?i@AO?Q?y@AaAAq@Aa@?_A?K?k@?aAAcA?sAAyA?s@?gA?I?k@@U?O?E?_@?kA?mAC_AAo@?cAAe@Am@AmAAoACs@Ck@AS?w@Ao@Ag@AkAAqAAk@?iAAk@?y@AsBAsAAu@?{ACcAAq@?gAAq@?_@?}@AU?mBA_@?S?K?S?M?i@CmA@K?c@AG?S?a@?mBCw@Ao@AeAA{B?c@AQ?g@?_@AM?G?YAk@CaACc@Aa@?_@?cCCa@?uAAc@AK?c@Aa@?Y?kCAyEEaAAm@AyDCiECiAAm@A[?g@?e@?S?q@AiBAkAAM?m@?{@?_@?K?k@Ac@?W?YAE?cAA_@?W?oBA{@AU?a@Aa@?]?{@A{AA]?Q?w@Aw@?Y?q@AkBAmAAu@?{@AoAAK?Y?Y?m@AO?G?O?e@AY?w@AI?W?o@A]?w@?gAA}AAC?iAAk@Ae@?y@?aAAU?o@AE?[?a@?m@AS?{AAg@?m@AU?c@AQ?K?y@AuB|A[To@Z{@d@OHC@UL}Ax@SJwAt@uAt@{C~Ay@b@]Pw@`@mDjBq@^k@ZIDsCzAs@^q@\\qAr@sAr@cB|@w@`@q@^mAn@q@\\}@d@m@ZMFoBbAaB|@g@ZKH]^sAjB[b@w@hAe@n@}@nA]`@o@x@uA|AaCzBu@p@u@l@s@h@[ViAv@sAz@wChBeB`Ao@\\mAr@qAv@{@f@qBlA_DhBe@XkAn@a@VeBbA}@h@e@X}@f@SLiAp@q@`@_DhBg@XcBbA{@f@sIbF{@f@oAr@oAt@u@b@mEjCuHnEuElCeK`G{A|@aDlBk@\\aBfAcAt@s@h@eCtBc@`@m@f@kA`AaAz@e@`@w@r@WRMJa@\\YV{BnBaAz@aAz@kAbAeA~@iB~AeBzASP[Xm@f@w@p@{@t@q@l@cAz@eA|@u@n@_@\\u@p@eA|@u@n@uAlAc@^a@^}ArA}@v@QNSPc@^_CrBe@`@aAz@y@p@e@`@uAjA_Ax@GDmAbAu@h@qA`AaCbBw@h@qAz@yA`AgAv@mChBm@`@iEvCgD|BGDkBpAm@`@_@Vm@`@eH|Ei@^mChBmBpAk@`@wA`AeEtCuCnBcDzBqA|@wE`DkAv@cDzBwCpBc@XUNkH|EwEfDgEtCkH~EsFtDkBnASL_An@kAx@{@l@}AfAaAn@_BdAc@Za@XeAr@o@b@q@d@sAfAKH"
+      },
+      {
+        "roadway": "I-84 (I-15 Riverdale to US-89 Uintah Junction) (EB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "{{jzFjdtjTdDJvDJfJV|HRrBDbB?lAC`@CtBUvAWvA]n@SxAk@hB{@n@_@v@i@`CqBxKcKpFgFvBmBt@q@vDuDvA}ApAgBt@kAx@{APa@l@sAlDkJl@}AdAyBf@{@pAoBxAgB|A{A`BuAbBiAdE{BXOnCyAdBeA`CeBlB}A~CsCzBgCpA_BzBaDpAsBxB}DhByDl@wA`BmEvAmEjAoE`AuEf@mCb@qCn@yEv@kHz@oHZoCh@wDPkAx@eFfAaGJm@No@tAqGh@{BlC{J~AkFdBcFdCyGrDqIjAgClAaC|CyFZi@b@u@nAqBrDwFxAuBzAmBzAkBxDoElF{FpCuC~AkBrDeFpA{BfA_C~@kCx@oCl@sCd@sCZwCTyCJ{CDwC?wCAcFKgPAcI?cDD_GJ{Fv@mVTiIHyFBqIEmIOsIWyHa@_K_@{JIoBC_@EaA_@{IY{HG{AEq@CeA"
+      },
+      {
+        "roadway": "US-89 (I-84 Uintah Junction to WB/BE County Line) (SB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "_qh{F~owjTJIrAgAp@e@n@c@dAs@`@Yb@[~AeA`Ao@|AgAz@m@jAy@~@o@RMjBoArFuDjH_FfEuCvEgDjH}ETOb@YvCqBbD{BjAw@vEaDpA}@bD{BtCoBdEuCvAaAj@a@lBqAlCiBh@_@dH}El@a@^Wl@a@jBqAFEfD}BhEwCl@a@lCiBfAw@xAaApA{@v@i@`CcBpAaAt@i@lAcAFE~@y@tAkAd@a@x@q@`A{@d@a@~BsBb@_@RQPO|@w@|AsA`@_@b@_@tAmAt@o@dA}@t@q@^]t@o@dA}@bA{@p@m@z@u@v@q@l@g@ZYRQdB{AhB_BdA_AjAcA`A{@`A{@zBoBXW`@]LKVSv@s@d@a@`A{@jAaAl@g@b@a@dCuBr@i@bAu@`BgAj@]`DmBzA}@dKaGtEmCtHoElEkCt@c@nAu@nAs@z@g@rIcFz@g@bBcAf@Y~CiBp@a@hAq@RM|@g@d@Y|@i@dBcA`@WjAo@d@Y~CiBpBmAz@g@pAw@lAs@n@]dBaAvCiBrA{@hAw@ZWr@i@t@m@t@q@`C{BtA}An@y@\\a@|@oAd@o@v@iAZc@rAkB\\_@JIf@[`B}@nBcALGl@[|@e@p@]lAo@p@_@v@a@bB}@rAs@pAs@p@]r@_@rC{AHEj@[p@_@lDkBv@a@\\Qx@c@zC_BtAu@vAu@RK|Ay@TMBANIz@e@n@[ZUtB}Ax@@J?P?b@@T?l@@f@?zA@R?l@@`@?Z?D?n@@T?`A@x@?d@?j@@hA@B?|A@fA@v@?\\?n@@V?H?v@@X?d@@N?F?N?l@@X?X?J?nA@z@@t@?lA@jB@p@@X?v@?v@@P?\\?zA@z@@\\?`@?`@@T?z@@nB@V?^?bA@D?X@V?b@?j@@J?^?z@?l@?L?jA@hB@p@@R?d@?f@?Z?l@@hA@hEBxDBl@@`A@xEDjC@X?`@?b@@J?b@@tA@`@?bCB^?`@?b@@`ABj@BX@F?L?^@f@?P?b@@zB?dA@n@@v@@lBB`@?R?F?b@@J?lAAh@BL?R?J?R?^?lB@T?|@@^?p@?fA@p@?bA@zABt@?rA@rB@x@@j@?hA@j@?pA@jA@f@@n@@v@@R?j@@r@BnABlA@l@@d@@bA@n@?~@@lABjA?^?D?N?T?j@AH?fA?r@?xA?rA@bA?`A@j@?J?~@?`@?p@@`A@x@@P?N?h@@f@?F?l@@h@?lA@lABF?l@?T?V@|@@`@?J?T?X?T?Z?d@@b@@`@?P?f@@b@?V?Z@dA@r@?dABp@?`@?J?r@@b@?Z?V?d@@p@@P?hA@~@?N?~@@x@@P?`@@^?b@?n@?p@@hA@bB@F?rA@`@@J?p@@j@?`@?h@@z@?h@@R?~@?p@@L?J?\\@T?f@@f@?l@?h@Bh@@J?\\?|@@b@?t@@|@@r@@N?`@?h@@T?v@@H?p@@L?^?|@@dA@T?F?`@@H?N?N?L?x@@X?`@?vA@N?^@d@?Z?P?X@L?^?x@@N?N?V@L?R?^@F?r@@N?b@@T?N?t@@P?b@@`@?N?V?b@@\\?vA@T?R?|@?P?|@@jB@l@@zB@fDBpIFbEBtA@nB@vA@bA@fA@bC@hA@|@@\\?l@?D?lA@R?d@?v@@lA@nBBnB@nC@tA@hA?rA@rA@b@?`A@jA@dB@nACbBKrAQv@Ot@Qf@O~Am@jAi@hAo@jAw@bByA|@aAx@iA~@oAh@}@b@y@d@gAl@}ATo@x@cCl@mBX_An@qBHWhAuDPk@Pk@fJqYv@cCX}@h@cBf@_Bf@_Bd@yAzEiOl@mBhAoDp@oBf@{Al@eB`BeEzBgFjBsDhAuBdBsClBwCfA{AZa@`@k@p@_A~@oAt@_AfAyAd@q@fCmDV_@`AqAX_@\\c@\\c@h@q@^e@d@m@V[d@q@|@oAz@mAv@eAZc@n@}@zBuCvAiBnA_BnA_BnAcBr@aALQ\\g@p@eAz@sArBqCr@gAJOx@}Ar@yAfAwCx@{Cn@aDXqBRqB`AoK`ByPTsBd@eDZsAt@gCVq@\\u@t@qAj@aAd@k@`@e@~@_AfAw@jAy@hBiAdEcCdAo@VObAm@^UbDiB`@W^U`@UfAq@NIRMp@a@\\Sb@WjAq@f@[tA{@PMn@]p@]NC"
+      },
+      {
+        "roadway": "I-84 (Idaho Stateline to Exit 20 Blue Creek) (EB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "u~i_GtwtoTrIuIpHwHnHqHtCcDrCgDrCoDnBsC|A}BjAeBzAcCdCkE~BsEnEkJlAsChAsCdAuC~DaMbKs]vBgHrC{JxBqHPg@hAkDhFwOpOid@bAsCbEiMxC{JtBuHnBuHjBsHdByHhCcMlBeKhBeKhE{V`AeFpBwJt@eDbAwEr@{CnE{Pb@}AdAyDzFyQ`JqWpB}FxAwEdAyDbAkEn@}CjAcIx@cIT{CDkAPeGJ}G?{ABaWDqj@D}o@?kB@qI@_R@qEHgtAB{P@uO?{@@_F@sI?kGDaCL}CHcAHy@j@cEr@yDj@{BxBsH|DqN|CuKfCkJhAgE`I{XvB}HZeA|@kC`AgChA}Bf@y@h@w@xAoBxGmHhc@gf@~I}JzB{BlEeF|FqG`AiAfLeMtDiEpDmEbFeHrB_D`DoFxB{DvCaGtG{NjH}OhBeElBeEhCcGxKaV`@}@pFwLd@cAjBgEbCoFp@{AXm@|BiFbKyTjAoC~DyItIsR|C{GnBqErCeHbByE~@yC`B_Fz@yCrAgFlAkFnC_NlHgf@nCiQbIki@pAmIpE}Yl@aD\\sA~@{Cb@iApAqCtAaCj@{@p@{@dBmBlBeBdDiCdDoCbDgCnBaBnB_BdA}@fDkCjC{BbBeBv@}@d@m@Zg@|@sArA_ClAkCb@gAf@yAX}@x@aDh@iCZmBd@sDXoDFkAJoD@yCIcECw@k@{Js@wK}AiVYaEeCw`@]oFc@oHGiAa@eFqA_SUkD_@oGImBEcBIiG?eADeEDeCPmC@qAL{BXkDn@_Gz@yFhG}]jG{]rDmStHac@vFi[h@cDdAwFh@cDvCoPpEiWpFqZLs@hAsGvDaT`@yB"
+      },
+      {
+        "roadway": "SR-39 (SR-203 Harrison Blvd to SR-167 Trappers Loop) (EB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "eavzFligjTDIb@eAXq@Rg@Tm@j@gBRm@x@aDNy@\\qBPyAJmAZuDF{BNiDPkCRkBJ{@PaBRiBJw@PuAZqCNyAV_Cd@sETiBHs@X}Ad@eBVo@\\u@Ta@T_@V[LQxAaB^]tAwAp@{@^o@To@DITy@Ls@Jw@FaB?mBEeBC_ACe@MkAQ_AUy@q@eBUo@Ok@MkACu@@gDEwBB}ECoAWaEEwECgACi@[oCKc@M_@Q]g@o@oAmAQUOWI]A_@@_@Da@Fa@Ps@^mBD}@A_@Eg@G]k@cC]oBIaACa@@iAPaB@[AOIe@Ws@]m@Sc@g@{@k@qAq@eBYu@k@{Bm@sDo@gDOuAMwAOqA[{BMeAEy@G}@YmAGUc@kAeB{Fc@mA{BeFk@eAU]uA_CSi@SiACe@CwB?gAAc@Ei@SmAi@kBQ_@U]u@o@cC}@[U_@a@m@w@oBaDmCeEgByCi@o@aAoA]i@c@}@[aAo@cCg@}BWqBAaAHaB@qAE_@Ia@a@wAG]QaCI[KYOUUQgBs@y@aAYa@EE]c@m@u@_AsAc@y@c@gAw@aCs@_CKe@QsAM{BCc@Mw@Ic@Qm@Uk@u@{AUWWQiA_@e@UWU]_@QYO]YeAQaCCw@@oAFwAJ{AL_Ax@yEFi@@[A[Gc@G[Ma@a@s@WU_@SoB_Ai@s@M_@QgA?c@Ba@Ju@d@wB~@qDHc@LcA?g@Ae@Ic@Qm@o@kBQw@UqBEo@?c@Fy@`@mCj@oFL{@R_AHm@Fm@Du@H}B@y@Ae@m@}HEcBAi@B_AXeDPsARqAXmA^mAPw@L{@Fu@BgABmD@}B?eA?i@?uCEyC_@wMAaA@{ATkCh@mCZoBFk@FeABsAAm@Em@KkAKw@c@mC_@sCW{BM_BKaBa@iCWuAq@sBuBwF]eAQq@Ko@Is@aByVQwAo@aC]{@}AeDqBwEk@iBWqAs@aFo@uCy@}BaAyC[{AOmAEo@EaB@iB@_GHwIHiBHqANkAV_BZuArCuMn@sC^uAVo@r@qAzAmBrJoKpAcB|AqCxAwCnA}Br@wAf@iA^aAh@aBXkAx@kEb@sCzEiY|B}M^{BRsA\\uBNiAH}@Bm@BoAB_F?cB?_A?uA?y@AwK@yL?kB?iA?{B@qIDeDD}ADw@DcARcC^mD\\eCb@gCfAaFh@yBz@kD"
+      },
+      {
+        "roadway": "SR-167 Trappers Loop (I-84 Mountain Green to SR-39) (SB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "wfwzF~ifiTtAr@xBv@j@L`AHF@n@AL?r@Gf@MfA]z@_@vBcAjDcB~DsBbAe@l@Yz@[l@ObAQl@CnBDtAVp@TbBz@~@z@\\^n@|@T`@`@|@p@dBjAnDnFrPxAtEv@dBXf@X^x@t@\\PnAb@~Ct@rAZp@Tn@Xx@f@r@h@^\\j@p@lApB\\x@zFdQhAdDXx@j@jAZd@f@h@v@d@d@NXDr@BZ?ZC^Ij@Qb@Q~BgAlDeBjDaBtAk@d@Mf@Et@@VBf@PZLZPx@z@Zb@nAtBfBlCl@n@XRXNZJz@NfAFxBFnBFfAD|@Fn@Nt@^\\\\f@l@P^\\~@Jb@HbABt@KfF[lLCfCDdCR~C`@pCPx@^rA\\bA^z@tArCrE~IpDnHhEpIdAzBx@lBbBfElBhFdAjCt@~ApAnBPPr@v@vCnC|@v@~@x@dBzA~@x@nAlA|@~@t@h@jDhBfBv@~Ar@hAb@fCbA~EpBdBp@jAd@lMfFl@VxB~@~@`@bBh@`ANpA@hAIzEq@fAQjA[zAq@h@a@Z_@r@iAh@mAVw@~@eE~AsH^oBXeAlAwCr@aA`@]\\URIj@WfA[nAUbDe@lAQpDg@dAOvAWbAQr@[n@[z@s@~@iApDgGfAcBf@k@b@a@fAy@|@g@p@Y|@Y\\I|AQ~@CzABvARhAZhAb@dGjClEfB`EfBlCfAxCdArCv@|FdBd@LlD~@`B\\lDx@lB\\n@Fh@@l@C`@Gb@MZO^W|@}@T]f@iAPi@Ji@JmADkACiAK_AUkAuBaHm@wBWyAKuAAoAF{AHs@Nw@Ps@Po@JUXk@j@w@p@w@~@}@jAgAxDeD`@]`D}BdBiAxCiBdDcBjBy@dBm@nC_AzC_A|@YrA[nCk@b@IdBWx@MjCW`FYdHYlDWfC[hHuAhFcAjH{Ah@KVEpDs@jAEtAHbBd@rA`AbAtAzBrEtA|Cb@`AXd@~@xAfAdAnAz@HF|Al@HBt@HvBHvBBBrC@vAB~ADjDBrA@bA@jA@tA@x@PrJDtDD|C?TBvBH`GBfBBjBDhCHbDDpC?R?d@HpBHtAJ~@ZxA|BxInDzMbCnJZ|A^xBZvCd@dFNbBJjAD`@Hz@H`BBzAHpJ"
+      },
+      {
+        "roadway": "I-84 (SR-167 Mountain Green to SR-66 Morgan) (WB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "y}oyFtlrhTMZ}DpK}ArE{B`HWz@{DnMqC~HwAtDcBjEqErLoDdJ}EpMyB|FqCfHiJnVmArCgBtDsCfFqZdi@iExH}C`FyC~Dq@r@wGhHsV|V_CjC{UdXyGpHkFdGoB~B_DdEyFjH}BjCmSlUcDdDsBjBkEbDu`@bWcKnGyJtGaJxFmHzEum@n`@wBxAoAfAqAxAk@v@i@|@o@jAi@nAg@rAe@dBe@xBkBxKwEfYi@|Ck@~BYbAc@hA_AnB{@vAi@t@w@|@i@h@eAx@{@j@cAf@{@Z_@LyA`@{ATeAJiKt@m@DsAJwF`@mD\\}AXm@NeAXeBp@uAl@aCxAwBdB_A~@oAvAqAfBmArBwBpEcX`n@_Ujh@cFdLy@pBo@fBg@hB_@jBa@|COrBWfGm@~M[zJaAxVqAv\\I|BEbA]tI}D`dAUtGGjCBzEJxDPzCl@jHfBbSJdBJfD?|A"
+      },
+      {
+        "roadway": "I-84 (I-15 Riverdale to US-89 Uintah Junction) (WB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "}sazF~fajT@^Bf@Bj@@X|@dUBh@@\\@XJlB^jJ\\~JRjMBnFKjPOvFSvF{Ad[GtCCvD?rCB~CLhFP`FBlAXfK@tFCtAK|CQlCQ|Ac@vCk@vCu@tC_AjCc@dAkA`CsA~BwArB_BlBgMtMiExEaBpB}ArBcF`HiDpFi@|@kDhGyChG_ChFuAdDmCfHwDvLeC`Ji@xBw@nDUhAa@tB]bByApI]zB]nCu@~FyB~Rs@lFk@bDcAjFu@xCy@vCsA~DqB`Fu@bBy@bB}CrFaBfC_BvBiDzDuCnCeBzAaD|BqDzBwEjCmBpAw@l@s@n@q@r@q@v@{AvBk@|@i@~@e@bAc@`Ak@xAkDxJo@`BgAxBk@bAeA`B{AhB{A~AaGtFwFfFaMlLqAfAuC`BsBz@wBn@yBb@wBToAFgABe@A}BIgFM_BEyCK}DKwBKiBSi@Ku@Sy@Y{@_@{@e@}@m@_Aq@qAcA"
+      },
+      {
+        "roadway": "I-15 (WB/BE County Line to SR-260 Honeyville) (SB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "czb}FntekT`MiJ`Au@jEeD`EcDbCkBxBaB`CmBlMwJ~DgCzV_Ofh@{ZzCeBvBwAtFeD~BkAfBw@xAk@fEuAnUyGby@_Vnm@kQ~GsBjJmCbCk@jCa@~Fc@zE[xgA{HxgAwHrJs@h@Ede@cDbNaAxHi@zDYzAK`SwAdEYjAI~BOl@E`RoA`@CfAG`AGrKw@pCWfGi@fL{@jNw@hLy@zAK|OgAzCYzBYv@MrAWxBg@|TaGnJiChBg@dVsGrXkHvA_@hHmBnHwBhKuC~^_KnHsBxFyAz@Sr@Ql@MjCg@vDe@nAKbCKjACnA?vDDnCDrCHdDJnAFhIb@~DLjDHx@BhADzDLjGTtBJvBJ~]nArv@nCvd@bBbl@rBvLd@V@X@fL`@lNf@lDLhl@tB|CJvGTfADnBBjBAfACbCO|AOfAQdCe@jBe@lBi@zB_AdAe@b@UZQnAq@fAs@pEeDjEgDhBoAfC{Af@YjB}@xCoAfF_B~A_@`Cc@fGs@hCQx@Gd@CtZiBnG]fE]zBYbDo@xCu@rC}@dSwGdf@_PbGsBzTmHtGuBhCk@bAQ|@IfAGhAC~CD~ADjQ`@zr@zApMZjBDx@BlJR`BD|GHxINpEJtGThJVvNXnC?rBE~@E|AKtBUzCc@`Do@lUcFfDw@`ZmGbPmDvBc@bCo@z@YdAa@bAe@dBeAvAcAtBaB"
+      },
+      {
+        "roadway": "I-15 (SR-240 Honeyville to I-84 Tremonton) (NB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "ozb}FvrekT_ObLi@`@uAfA_CfBoDnCwQlNsKfIcK~HiZhU[Tg@`@gAx@}O~L}T|P{EvDsKhIaChBwFhEwD~CyEjDiHpFiRzNuEnD}AhA_RnNyBfBsAjAcBdB{AdBqAbBgBnCuA~BINm@jAkAhCq@`B_A`CeGfPe@hAeIjTkDdJsAnDw@vBqJ~V{Rlh@sBpF}@bC{@vBiCbH_@bAWr@yQff@_AdC_@`AQb@[z@Qb@yVvp@yA`EWp@]z@mAdD_@~@y@xBi@vAgApCyAlDg@jBoIzToDrJkE~KA@"
+      },
+      {
+        "roadway": "I-15 (I-84 Riverdale to WB/BE County Line) (SB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "wji{FnfyjTxEwDv@k@xA_AfB{@r@[xEaBx@Yj@SrE}Ajb@uN`H_Ctr@}UlCw@`B_@rDs@xAS|AOxAKlBIdCC~GA|BAlIDjDC~PIr^AvA?|BAvM?~OAvZAvE@hDDrMBlVLtCFzCAhCB`PFv[N~FDbPFxHF|BAhCKt@GhBU`BYhOqCb@IhCg@`Cc@lEy@t@MbBc@`Bg@fA_@pCoA`Ai@lAu@rCuBlAeAzEmEhDyC~A{AvCgChA{@dBgAnCwAxAm@xAg@fDy@|Cg@nC_@pJoAdOsBfBWtViDvASjDa@xG_AjC]fBWdMcBhL_Bti@mHl@IzAYl@OnBq@`Ae@~@i@xAgAbBcBn@u@j@{@x@uAh@gArAiDjAiDpAgDpAwC^q@d@w@b@k@z@aAx@y@l@i@~EkD`I{FjA{@`M}IbOsKbAs@bEyC|DsCbCaB~@i@zAs@p@WfCu@hB_@lAOr@GjACjDD~ALjAPzCr@~Ah@`Bt@nAp@lAx@`Av@t@p@tAxAbApAhA~AdBbC`I`LvFzHpExFdCnC`BdBl@l@jBdB`DxCjFtE`KtIbFjE~BxB`AbAd@j@`@h@"
+      },
+      {
+        "roadway": "SR-30 (I-15 Riverside to BE/CA County Line) (EB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "s``~FxsskTCkEOeYIoNAqA?}@GmOEuVEgFCyLAoACwEAoDAyBAeBCoBAiCAaCAwBCeCAsAI}GIqGKkECsBO{[AsA?eACwEQyb@GwKCmK?yBA_CAeDAsD?gAI{NAkB?kD@sBBeALoCFkAFi@NyAdA{H^eCVsB`@eC^gCf@oD~@sGBQ\\gCVcCNmCFkC@gCAmBMsDWqDEu@g@cHEq@c@iGs@gL}AmU[wEq@_KGeAUyDO_BKgA_@gDa@{Ce@yC]gBeBgJgAsFuAuHmIqc@sL_o@cCgMyDuS{E_WcFgXuBoK{@cEiAsG[kBW}BSeCOkCGmC?sB?[NgFP}Bj@qEN_A|@kExAmGd@oBh@aCb@}BTaALm@^gBr@_DrBmJ`A_El@{BhAyCt@cBhBaDv@kAvCgDz@u@`Au@bEsCfEsCnFqDlA{@jAy@bAs@jAy@lAy@h@_@nFuDbWiQhD_CrA_A"
+      },
+      {
+        "roadway": "I-84 (Exit 20 Blue Creek to I-15 Tremonton) (EB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "wrs~F~uqmThAoGp@sDhBgKh@{CZ}AfAcFtAoF|A_FfAqC~@yBp@wApAiCbHsMpLgTxRc^p@mAhAiB|A{B~AsBzBeCrAoAn]uZ|OcNvt@io@zXcVrWgU~I{HjFsExBmBtG{FbPgNfGmFf@c@pCcCh@c@vFaFbHcGzWkUlV{SzIyH`CsBpBoBpCuC`BoBh@u@~@qAbBoC~AqChC_F`E{HhI_PdAuBvAcDVq@n@cB~@wCx@}Cr@aDf@qCXgBTgBLoAZcDJ{AD{@PwDHcC@qB?{DIuEKaCs@aKOcBcCsZgAqMOcCUsEIeDE{BAsGVgZJaGByGd@sf@Xs_@\\{_@LkFL{Dl@qIT}Bh@qElAeLdDuZbAcIl@uDf@qCzAkGjA_E`A{CnCmH~Vsr@v@cCz@yC`@mBv@kETsAReBZsDRaDlAkWTmDl@uFd@oDt@kE`AiFvF_YlEkTxB{KNq@xGu\\Z_BfE{S|FuYd@aCpDsQfDiPl@mCh@mBpAiEfA{CbAgClBmEtAgCjB}CjBqChKuM`L{NbEeFjCwClGoGrAmAbJcHfCkBtBuAnF}CxBmAvBcApGoChC_AhKgDha@kMr[cKzO_FrPkFtHeCjBk@jCw@pJ}CvDkAtDcAjG{Aft@mOdDy@jBg@xAe@rAg@zBeAzC_BxA}@|AeAjDkC`DuCt]oZ|C}CtA}ApA_BlBiCnB}ChDgGbFmJlEeIzBkElAgCdCyFlAwCp@cBzAeEtCyIPk@tKo\\zFgQlE_NfCcIt@_CzIgXhKs[hAkDj@gBxKy\\rCoI|FsOPe@Ri@Xu@v@uBRi@Vu@lCeHfByEhDgJfGaPZ{@"
+      },
+      {
+        "roadway": "I-15 (I-84 Tremonton to Idaho Stateline) (NB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "okp}F~pwkTaB?cPDaJBq@?{BEu@Ao@?qB@oA?gA?kRDiZFsE@u\\Hy@Aq@Bg@?sNDwJ@yBE_AE}BQc@Em@GiGeAmAY[KcBc@gA]oRgImDwAmE_BsC{@sIyByN}CmLmDwEiBkEiBoCqAqOoIwCwAiCcAwBw@eCw@yBk@iCm@yAYwB[gOkByDw@oEgAuE{A}CsA{CyAqE{BaCqAkAi@eBs@qDsAsDeAyEkAiCk@kVmEmB_@cHsA{@OoMeC_Es@yHeA}D_@_EYgBGkFKm@AaG?aEH{CLeDRmAJqD\\u@HqItAyCl@cs@lNeCj@a]zGsFbAmEt@yK|AwCZ}Hr@qGd@}DRoEPkJT}BBiD?eLE_EKwJ]eEU{E]{D]_Iw@mC[sBYqF{@aEu@aKqBcEaAeJcCqCy@sXwH}VgH_JcC_JsByFkAsDs@eOyBuBW_BQiAM}LcAsEYiAE{BKyCIkDIyFIeDCqC@{DB}w@dA}DByLRoB@mDFgABcb@f@wGHyKNyCF{EBeFFiA@aDDuGN_A?aGFoUXkMReQRaGL{QRiKPmCBeNRwPPsINmJJqBDgNLcPT}MNsIPgCBeCHiEPmId@gGf@oJ~@oMjB{GjAoJpBaB^iEfAau@dSeG~AcEbAeEv@cEn@eEf@cCTkG\\yOj@qALwBXcAPcCn@_AZeC`A_A`@y@b@}@h@y@j@uBbBqAhAw@x@iG`HuDdEgClCeCbC}EjE}GjF_DxBuBlAgC|AuDpBwDfBeDvA{Al@sBr@{FfB{Bj@i@Nm@NoAV_F`AcG|@aCX_QtAeCV_Gx@eEt@cE`AaEfA}FlBsJlD_GjBwGdB"
+      },
+      {
+        "roadway": "SR-39 (SR-167 Trappers Loop to Monte Cristo Closure Gate) (NB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "_gwzFpifiT~@sDRy@Pu@hAwE|C{L`@aBVaARcAPeAJ{@BODk@JwAJeC?wCG}ACw@G{@QeBKq@[eB[oAg@}Aa@eA]u@q@oAy@oAe@m@_AcAcA}@eAw@gAm@qBu@w@SaBWoAIoBCaA@cGFaA@_CBW?U?_@@g@?K?k@@s@@O?m@@y@?kABcA@}GHqEDiEHkAB{DDYGqA@IIQC{@CSGQMMQQ]IWCy@?kBGW?gBD{FL__@?_@@m@JkVTai@DaIDiK@_C@iDD}JBeGBiGBcF@_BFmMZaGx@wOrA}VVoEDiA@qAUeo@AoBUi^CmBA{AIgHGkDIcBIo@_@yASe@s@qAmA{BwCkFw@uAS[c@s@o@sAUo@Oo@Ks@GcAC}@EaAE_ACw@GeBc@{Mc@cLK{@[yAu@aBW[sCiCw@y@c@s@sAeCgBoDa@{@Wk@o@mA]y@Qi@Mi@Ik@Ca@?cBJoAN{@Ne@Ra@jA}Ab@u@b@aB`@qBVsAJgABu@C_AQuAKe@Qe@k@gAW]k@i@_BiAg@c@W_@Yq@Wu@Ig@Em@?aADgGCw@OwBq@kIOyAa@yBKi@iE{TUcA_@_A_@{@yAqCyCwFo@eAs@cAuF{Fy@kAYg@m@mA}CeHg@}@o@}@a@_@aBgAq@Wm@Qy@GYA[A}@DgCPaBJo@C{@U]SqAiAa@_@qIsGk@g@[_@a@u@[{@wA{Ek@mBkE{NIYyEyO_@kA[o@c@u@e@m@eAiAsCoCyB{B]a@_@m@Yu@g@cBqHwVuFmR}EqPcCoIu@mCg@{Be@eDoAkKq@gFsA_Lg@{D[qBcAoEu@_Ci@oA{@eBaAaBm@}@y@_Aw@w@uAkA[Sc@[y@c@eAi@mAg@cAW_AQsAQGAeAGiCQsKy@yAYc@QmBoAcAq@{Ac@oAS}AY{FcA{UuDyJ_BuCa@}@GiAHqARmJjBy@N{@Jg@B_@?qBIiMw@aACU@i@DmARy@RmCp@uDx@}APo@BcAAaFYkEa@m@Qk@UoBiA_Ak@}EwCeAw@e@e@sAmBuGkKo@iA[o@cAsCw@cCYi@[e@cAaAy@c@q@UkA]s@_@u@e@oCoBe@Y{@_@yFoByBq@cX}IoAi@k@[i@_@iAcAuKeKuAuAg@s@{@iBWu@Oq@o@oDQg@]s@g@m@g@e@iAy@cCuAyA{@cAq@wAkAkBiBg@g@q@k@u@c@kAYe@GoCUkAGe@?k@Bc@Dm@JeEz@iBb@q@FcA@qAQq@Uo@]kCcBoG_EkBgAkAk@aBo@eAWyDw@eAWy@OcAEyBAeAKe@IwFuBw@Y{By@qBy@kDkAsA_@sAMqNa@w@A}@?SB_Cp@aAFe@@uB_@u@MkLeC}AQyAGqAFcAFiRdCoD`@eBX{BTu@Nk@Rc@VYVc@p@Ub@iAjCs@dAo@b@i@VaDdAy@Zw@b@oAfAeApAcAhAYV]TWL_@H_@DuA?u@BYB[Fs@ZeBdA_@L_@Jg@HqAH_@F]J]Nk@Zq@Xu@VuBj@o@PkBZuAPs@BeABc@Da@Jm@Vm@j@]`@]f@kAnBeA|A]`@e@b@c@TgAXm@NuAXcANgAD{BMgG]mBQs@IqCg@iKaCoAUk@Ek@?g@Bi@JeBj@}@Pu@Hm@Ay@Kg@Oi@Ue@]UWs@s@uAaBk@o@oBcCc@s@[s@k@aBSy@W}AMqAEkAAmBBgAHmARuBn@}GFoB@oAA_BK}AO}AWwA]yAe@uAg@mAa@y@_@k@m@w@iC{CcAuAy@uAa@aAk@qB_@wBQeBCU"
+      },
+      {
+        "roadway": "I-84 (US-89 Uintah Junction to SR-167 Mountain Green) (EB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "asazFjdajTCg@c@_KGyCAwABaCLcCLmAFaAZeG`AsNxAiUTkD`@oGFkB@oBIyCQ{BOmAe@{CqBuLcA{G}AaLU{BGmAA{AD{AHgAXgBNk@f@cBbA{CP_ALeAHoB?kAU_Eq@uIIuACeA?q@X}G@yBAe@G}@Gk@[sBuAyHOgAMsACyADqAHyATcFFaC?cBKwJ?gBBeAPoCN}AZaCRmAd@eELgBFaD?aGGcBEk@MaAg@kCaAsEWwAQuAk@gFOiAO{@_@yAaBqEWw@Qs@W_BMwAE{A@mABcA^aHDkA?gBEmBKcBeAsN[qEa@mGIwC@eBJkBJcAdAuGr@{EVkCNmDRqGPmDT_DZmDb@sEf@wGPcDHgD@yE"
+      },
+      {
+        "roadway": "I-84 (Exit 20 Blue Creek to I-15 Tremonton) (WB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "}mp}F|swkTeJpVcAjCm@xAiAtC_DnISf@y@xBw@rB}DpK]`AoCtHmC|IwAlE{E|N{B|GuC~IoFnP{@jCuHtU]`AyB|GQj@eMb`@yKx\\cDvJeAvCuCnHsFxL_HfMqKzR{BhDmA`B{AlBgBnBuCvCma@x]cDjCmBtAwDvBwCvAsBx@mDjAsDz@qH~AkR|DcR`E_F`AsCp@uOpEaJtCkA\\_^bLel@|Qki@vPuFnBoIpDwBbAcB`A}EnC}@j@sDfCmCnBuBbBwE`EcB~AcEfEoC`DqCjD_KnM}HzJkDvEo@|@mB|CwBfE_AnBuCdH}@tCaAhDkA`F_DtOqEbU{StdAiBbJgCfMMn@{@dEe@`CiApFUfAiC~MmAvFkAbG}@~E}@pGc@nE_@zFkAvV]jFa@hD}@tFs@|C{@|CcEhLgUln@oArD}@zCc@`Bo@fCo@vCi@vCy@zFq@pFkDn[oBxQc@lEYvDUzDOfEKnI{@zdA{@h`AEdMBfDLpERzD`@bGfDrb@PfBNjBXvDTpDJzBFpBD~ECjFGrBOxCO~BWnCW|Bm@fEk@bDw@dDe@bBu@bCcArCs@jBw@dBgAtBaDjG]p@eC~EU`@iC`FWf@gEzHWd@gAdBqBpCeCvCkApAcCbCcDpCsJhImc@v_@{JnIYXeNvL}F`FiGlFoIpH{LlKi@d@yBjByEdE}FbFsBfBsq@ll@gL~J}dAv}@sP|N{E`FeArA[d@eAxAmAjByAdCiRl]cTh`@aCrEmBjEcAjC}AvEy@pCkA~Es@jDOt@c@`BwAnGsA`E}@bCoAzGjAX"
+      },
+      {
+        "roadway": "I-15 (SR-240 Honeyville to I-84 Tremonton) (SB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "qkp}F|rwkTfDcJRg@^gAfC}G~GqQtB{FzGqQnAcD^_APg@hY}u@^aA\\{@Pe@Z}@p@iBrR_h@Ri@Z{@zBcGx@uB|@_CpBsFxRih@rOua@tC{HvImU^eArDyJvCsHvAkDb@{@Xe@LUl@gAXc@bA}AzAyBnDcE`A}@nAgAdBmA~NkL|AiA|GmF~PuMxJyHhBsAzFqE|FkEjCsBhOoL~KqIxD{CtEiD|BiBtKgIlA_Ad@a@d@_@dZiUtWgSfWwRl@e@pEmDpN{K@A"
+      },
+      {
+        "roadway": "I-15 (I-84 Tremonton to Idaho Stateline) (SB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "gjj_GnzxkTfHiBbD}@`A[pHqC~Ai@zCeAxBq@vHoB|HsA~HaA`K{@~DY|BY|F{@|Du@tBe@zA]jAYhCs@vCaAvBw@XK|FaCvCwApEaCbFwChFsDlDoCvCcClAgArEiE|BgCvDiEzAcBhAqA`DiDnBgBtB}AtBqAzBeA~B}@vA_@hB_@xB[lAMvKe@fCIdCMdCQlIy@hAOz@Q`AMpAWnFmA|DcAzF{A`VuGtJgC`NuD`Co@vD{@|EgAbGkAtDm@nAUbEm@hKoAdE_@lKu@jKc@~HSlW[lOUpJIzt@cAvCEnA?zkBeCtLQlAAzDEj@AxEGhYa@hTU|LOpFIlBCnHMdIIzLQnTUzHMzEGzCEbDApBAf@@fD?jIJfBB|DPfIb@|F^pHt@pEf@rEl@pF|@rEv@lEz@pFlAhG|AbKnCtYjIfD|@hPtE~F|AvFtA~HfBrGlAfOzBbEd@tD^dE\\jEXfG\\`DJzAJbBD`JHpG?|FE|CClEKlEWtESlIm@jEc@pGs@jG{@nF}@tI_B`_@oH|g@iKtNsCpCg@lEq@h@GrCUpBSjEYdCIhDG|F?l@@nFJbH`@tD\\bC\\~Dl@tEx@jM`Cb@Hj@J~@P`ARj@JvDr@tP`DbGfAfCh@`Cl@`Cr@|DtAxDbBbLxFzBdA|D|AbEpAdEdAdCf@zB\\nIbA|Dj@~B`@~A\\|Cx@vBn@tHxCdBx@lMfHfDdBfDzAjGbCxCbA|C~@bCn@hCn@pGrAjGtAjCr@hDdAlEzAlEhBzNjGbC|@nCx@z@TpCj@xB\\nBTp@F`BLlAFvFDhVGrCAfECjVEdCAnA@vBEjA?`TE|PEjEA`B?|@@j@@|AElDCjGChOEjB?"
+      },
+      {
+        "roadway": "SR-158 (SR-39 Pineview Dam to Powder Mountain) (NB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "gkxzFlasiTuBzBa@`@}@bAKBOAMGWa@oA_EyAsGcAiEQg@Ui@o@cAoA{AiCsCk@s@m@eAg@qAYqAQ}ACq@Am@?yDC}@Es@c@mEc@qDQeAWgAWaA{@qC_AoCu@qA{@mAqD}DoDaEcA_AiAq@o@YeA]i@M{GuAiA_@eAc@{BuAkFyDu@k@g@a@gAy@eCiBuF_Ea@Wc@Ue@Qk@Oc@IqBGiGAsGGmAA_AAo@?}@?mAAiF?qA?}@Ay@?uAB}@D}BTqATSFg@LoA`@mAd@wDvAsCbAcMtEsG~BeBl@oB|@u@`@s@f@YVuAhA_CxBmEzDkB~AuFbFaAl@UL{Ah@y@N}@JS@g@?i@CaAOc@ImAe@k@YeAu@}@}@i@u@u@{Ae@oASs@a@uAm@_A_@c@_Ao@e@Qi@Gm@Cc@@QBkA^qAj@iBv@m@VeDtAc@PaAZ{A\\o@H}@Hq@BI?oABw@@i@?[CQEYK]SWQo@q@i@q@mA_B[[QMc@Sw@IcCAgA?mIC_X@}@@i@?_AAoABiCDgDBg@AkCDm@JYJaAn@_@\\oAtAc@h@}FlHs@~@iDxDsAdAeAd@uA\\]FgAFm@@mAGu@OkA_@e@UgAw@{@{@qAyBsAaCaDuF}@kAkAgAg@e@cBuAw@g@gBeAaAg@}BuAm@Y]Ii@BYDQNa@d@y@`Bm@bAe@`@SP{@^mHtBaGdB]Bu@FmEIkAIe@B{En@k@@[Ek@OUKUOyCgCy@a@[K_AImBEuA@c@Ey@OgEcA}As@QQq@o@i@m@sJeNg@g@]Ua@Sw@U}@SiDo@}A]kBq@q@YmAi@]UWQo@i@mAaBUe@Mg@OeAG}ANgEJoBVgDDcIIqCMiAa@aB_@eA{AyCWm@Qs@c@wCmA}EY_B_@oCyBuLyA}EK[G]Ew@FkBAs@MqA[qAi@}AMg@qAaHiAoEa@cAoCgD_@_@s@o@[k@Ma@OgAKgDOgCAw@@qCAk@Ee@]eCEgBIaAKi@Sq@[mBg@}Bm@kB_@s@o@u@eAm@iAq@e@KeAEMCm@e@yCsDw@u@mAeA[[iDaCIEW[Og@]mCOq@S_@YQ]Ge@Ai@Di@Fa@F_@B]ASCaA]m@m@s@eA]_@a@QmAKw@UmC}Ag@UwCw@sAq@]MmBc@_@M_@UYUm@s@k@e@g@W{Aa@qFkAcAMmDWcBN_BZeAVo@TqAr@WTy@fAq@dAs@h@u@\\yA^sCn@kAHc@?g@C]Ga@Ce@B_@H]h@Ov@?hABt@NjD?hAC~B@~B@v@ILKFMAOKi@mAg@}@y@u@u@g@s@c@SUGQIu@BaCCaAU}AeAoD_@uB"
+      },
+      {
+        "roadway": "US-89/91 over Sardine Summit (I-15 Brigham City to SR-23 Wellsville) (SB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "sb_}F|~djTIImB_BcAu@mAaAuAiAm@g@eA}@aDgC{AiAOESAJPNPdF~DvAjApGhFfA|@b@`@~AnArKvIt@l@tBdB|@p@d@NpB~AjEnDrAdAnAdAPLbAr@`@\\fA|@dAz@`CpBBPLNfA|@jB`BjAfAjGhGdBlBrExFp@v@bBvBv@jAv@tAdAbCv@~Bp@xC`@pCNdBN~CB`DEvBOtCSvBUzASbAYhAi@dBeAhCeDjHi@pAu@xBs@hCa@~BWbCIhAIxCOvI[rHWtDYdDk@lIUrGU`NCtDDdCNnCXxB\\|B~@dDZ~@^|@~AvCjA|AlApAlA`AxA|@fBt@`Bd@tBXn@Dl@@bAAhAEtF}@~@U~LiClXyFhScEbGqAfAUxCk@zEgA`HwAxDw@tDy@tGeBzFkBfE_BlDaB`FcCtAu@bh@aZ|X{O|NsIxB_Bb[{VpBeBdLcJrBcBHMDQtAiAxCsBj@Y|@]rC{@p@Il@EdAEx@?jBFtAN~A^b@N`Bp@zFxCjBv@|Bx@~CbArKpCfCt@fJbCxAVzBZfCXrBN|BJrJTnA@~@?n@C|ASbAWj@SpAq@nAaAn@o@x@eApAoBjNuU`EwGjBsChA}ApAaBzDsE~AaB`B{ArIgHn@m@jAuA`AsAnD}FlEmHd@q@jAyArAkAf@]dAg@`@Of@Or@Oz@Kx@E~@@d@Bz@J|@Rd@N\\Ll@XvAt@bB`AzBxAf@Z`KnGlAt@lBfAnAn@`@TRH~Ap@pBn@f@Lx@RhAVtBZ`CRvGPxABzEJz@D`CJ|APxAZnA`@~@^p@^r@d@xAlAj@l@`BtBp@jAz@dB^~@`@nAXdAVnA|ArJ~AzJZ~ALn@VlAXlA~@rDd@jBt@pCdAfEd@|BPnAJbAPrCB|BEnCM`C]vCW~A_AzD_BlGWhAUnAQnAQjBQlCIdBe@dIO~CGrCBjCX|K?jAEjCKlCShCSpBYdBa@|BkBbIo@pCg@lC_@pCWlDMfDEpC@jJ?jA?h@?p@A|J@rBBt@LfBD^Nz@Rz@h@fBZx@p@vAXf@z@lA`AbAr@l@|A~@x@ZnA\\xA\\xCr@|Ct@j@PtAh@vB`Ap@b@ZVxApAZXh@l@p@~@n@`AbAhBt@vA~EzIvFtKhAlBfCtE`@x@d@dA^bAX|@d@jBPz@PhAVbCF`AHlC@zCArJ?~A?jBAtE?vD?fF?xA?f@?\\?`A?P?zB?~B?jB?nB?rB?bB?fF?p@AnJ?hH?rC?bE?p@?t@?^?rB?lC?lA?hB?n@?z@@xKA`N?X?fFBvFHrFJzEGjA?XpA|l@PxGDvB@nB?pB@V"
+      },
+      {
+        "roadway": "I-84 (US-89 Uintah Junction to SR-167 Mountain Green) (WB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "czazFrppiT@fDEfCQjEm@vH_@rEEb@MzAKdBYtGS|GKbCIhAKjAM`AeArGi@fDIr@I|@E~@A~@?dAD`Bd@lHxAnSTzDDpB?t@EhAWzEKjCAv@@hBHpAHp@Jl@ZrANf@Tn@hAxCJ\\^xALr@TbBPhBHzALhDJpCBrBD|@Dv@HhD@`AAjBIpBm@vJGzBCzDAhBKdG@lCFdCJbCBnA?rAG`BYzEKzBApCBl@NrAz@nEVhAb@`CHp@Fz@@nBMnFAlCBlAJ`CBpA?p@SdHQlLMxB_@dFGnBAdA@hAPhCLdA`@nC`AdHt@~ExCnQXlCJlCBfB?hAErA[|EmAjQq@nKwAzSO|CWxECz@?tAFtEd@~KBf@"
+      },
+      {
+        "roadway": "I-84 (SR-167 Mountain Green to SR-66 Morgan) (EB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "}xazFropiTEeBOcESuC{AyPe@uFSwDGuBAiB?{BFwDLgEx@gRlCct@ZaINwDvC{t@^aLVsGNwDT}FTkDJ{@d@iCPu@l@sBZ}@~@{Br[ut@|Yoq@tAkCZg@jBkCz@cAtAsAn@i@pAaAf@]|@g@fAg@|@_@x@Y|@WdCg@~C[xAIrCUhDUrL}@rB[nA[f@OhAg@n@]dAs@fA_A~AgBl@{@Xe@l@eAz@iBb@qAd@aB`@gBX}A`BkJfCgOtB{Lf@wBZcAd@uAp@{AR_@f@{@j@y@X_@x@}@bBwAfBmA~a@eXlBkAtNiJ~@k@dw@mg@pJgG~@o@pCsB|AqArAoAhCmC`WoY`BqBdJmLvBgCxDkEt^{a@lBuBzLeM~D}DnGuGrC{Cn@s@vBsCdEuGzO_YvL}SxEuI`C{ElAuCzE_M~JcX`@gA`FqM`Nc^fFmN~@sC\\kA`AcDLa@n@yBPm@tDcLdBoE`BoEPg@"
+      },
+      {
+        "roadway": "SR-39 (SR-167 Trappers Loop to Monte Cristo Closure Gate) (SB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "kaw{Frl`hTBTPdB^vBj@pB`@`Ax@tAbAtAhCzCl@v@^j@`@x@f@lAd@tA\\xAVvAN|AJ|A@~AAnAGnBo@|GStBIlACfA@lBDjALpAV|ARx@j@`BZr@b@r@nBbCj@n@tA`Br@r@TVd@\\h@Tf@Nx@Jl@@t@I|@QdBk@h@Kf@Cj@?j@DnAThK`CpCf@r@HlBPfG\\zBLfAEbAOtAYl@OfAYb@Ud@c@\\a@dA}AjAoB\\g@\\a@l@k@l@W`@Kb@EdACr@CtAQjB[n@QtBk@t@Wp@Yj@[\\O\\K^GpAIf@I^K^MdBeAr@[ZGXCt@CtA?^E^IVM\\UXWbAiAdAqAnAgAv@c@x@[`DeAh@Wn@c@r@eAhAkCTc@b@q@XWb@Wj@St@OzBUdBYnDa@hReCbAGpAGxAF|APjLdCt@LtB^d@A`AG~Bq@RC|@?v@@pN`@rALrA^jDjApBx@zBx@v@XvFtBd@HdAJxB@bADx@NdAVxDv@dAV`Bn@jAj@jBfAnG~DjCbBn@\\p@TpAPbAAp@GhBc@dE{@l@Kb@Ej@Cd@?jAFnCTd@FjAXt@b@p@j@f@f@jBhBvAjAbAp@xAz@bCtAhAx@f@d@f@l@\\r@Pf@n@nDNp@Vt@z@hBf@r@tAtAtKdKhAbAh@^j@ZnAh@bX|IxBp@xFnBz@^d@XnCnBt@d@r@^jA\\p@Tx@b@bA`AZd@Xh@v@bCbArCZn@n@hAtGjKrAlBd@d@dAv@|EvC~@j@nBhAj@Tl@PjE`@`FXbA@n@C|AQtDy@lCq@x@SlASh@ETA`ABhMv@pBH^?f@Cz@Kx@OlJkBpAShAI|@FtC`@xJ~AzUtDzFbA|AXnARzAb@bAp@lBnAb@PxAXrKx@hCPdAFF@rAP~@PbAVlAf@dAh@x@b@b@ZZRtAjAv@v@x@~@l@|@`A`Bz@dBh@nAt@~BbAnEZpBf@zDrA~Kp@fFnAjKd@dDf@zBt@lCbCnI|EpPtFlRpHvVf@bBXt@^l@\\`@xBzBrCnCdAhAd@l@b@t@Zn@^jAxExOHXjEzNj@lBvAzEZz@`@t@Z^j@f@pIrG`@^pAhA\\Rz@Tn@B`BKfCQ|@EZ@X@x@Fl@Pp@V`BfA`@^n@|@f@|@|CdHl@lAXf@x@jAtFzFr@bAn@dAxCvFxApC^z@^~@TbAhEzTJh@`@xBNxAp@jINvBBv@EfG?`ADl@Hf@Vt@Xp@V^f@b@~AhAj@h@V\\j@fAPd@Jd@PtAB~@Ct@KfAWrAa@pBc@`Bc@t@kA|AS`@Od@Oz@KnA?bBB`@Hj@Lh@Ph@\\x@n@lAVj@`@z@fBnDrAdCb@r@v@x@rChCVZt@`BZxAJz@b@bLb@zMFdBBv@D~@D`AB|@FbAJr@Nn@Tn@n@rAb@r@RZv@tAvCjFlAzBr@pARd@^xAHn@HbBFjDHfH@zABlBTh^@nBTdo@ApAEhAWnEsA|Vy@vO[`GGlMA~ACbFChGCdGE|JAhDA~BEhKE`IU`i@KjVAl@?^M~^EzF?fBEXCt@@lADf@@ZCXCLKNCVBVDHFDPDH?NOjAIbAAlAEZIzDEjAChEIpEE|GIbAAjACx@?l@AN?r@Aj@AJ?f@?^AT?V?~BC`AAbGG`AAnBBnAH`BVv@RpBt@fAl@dAv@bA|@~@bAd@l@x@nAp@nA\\t@`@dAf@|AZnAZdBJp@PdBFz@Bv@F|A?vCKdCKvAEj@CNKz@QdASbAW`Aa@`B}CzLiAvEQt@Sx@_ArD"
+      },
+      {
         "roadway": "I-84 (Idaho Stateline to Exit 20 Blue Creek) (WB)",
         "condition": "Icy Spots",
         "weather": "Fair",
         "restriction": "None",
         "polyline": "ets~FjuqmTa@zB{AtIQ`AiAtGiAnGmBvKmChOqEfWoUzqAcYr_BmAvH_@~Ce@jFY`ECr@MzCI|CAvFLlJH~B^tGThDNxBlBtZFpCPnBPjBRvB~Czf@TtDv@|Kp@dLr@zKPdD@bA@`BA`DI`DOdCu@nHYbBWnAUbAe@fBk@lBc@nAe@jAUl@c@`AkA|BsB`DwBjCu@p@wArAgDlCo@f@cAx@uBbB_At@sLrJuCbC_BzA{AdBsAlBi@z@c@x@iA`CaAfCuAzE_AhFyDpWsApImPvgAeE`Xi@`Dm@~CwDlPwAdF{AdFcBbFkCfHqCzGmAhCcF`LmQl`@kErJuBpEeBxDo@xAyDpIiBbEe@bAwCrGyAbDa@|@qd@dcAyE|J}@hB{ArCcBtCyCxEgCrDgDnEgD|DsGnHqKnL{KxLkOxPg`@zb@}AfB{GtHy@bAmAdBc@r@e@|@gA~B_AhCiCzIo@~BiGvTqAnEm@|B{FrSm@pBuIf[s@nCi@pC_@pCWpCIjAMvDC~Z?|M?v@I~hAEf\\ArB?xA?jJAzF?rA?`JE~o@Efd@?tPElK?vA?bACrAWxHSxCYxDYfCs@`FyArIc@nBmBbHsDvKgAzC{C~IyC|IyArE_FzPg@lBoElQYlAyAzGqAlGuAhHgBtJkEvVsAnHsAlHyAjHqBdJkEvQeAxD{FbSmDrKqOpc@{DbL_AtCyAtEuD`MgJf[qFhR_DxJeB|EoC`HwCtGiBtD_B~CmAvB}AjCwAxBmBpCgA`B_ElFsCjDsBzBmCpCiQrQmGnG"
+      },
+      {
+        "roadway": "I-15 (WB/BE County Line to SR-260 Honeyville) (NB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "yli{FdfyjTgCpB_BdA_Bv@mAf@kEhAeB`@aPjDeB\\mWxF_[vGgDp@wARyBVsBNcCJaBBgB?u\\u@cKWaJQ_~AmD{CMsLY}A?}EA{@DiAJuAP_B\\_Cn@cEtAk@Rk~@nZkLzDyNvEeBd@sBb@{Cf@gCXoKn@cJj@{Jh@gDLmAJkF^cJzAqCt@eDlAaBp@gCjAkBdAoBnAaBhAyAjAgEdDiC`BkAp@yBlAaBt@wDjAgBb@gB\\eBXaBPcCLsBBsCEa@Aa@AaK]s@Cel@uBqDOyNg@eEOo@C}DO}EQaJ]aUw@gNc@iCM_e@cBiDQsGQcZeAmMi@mDIiGUkCKkPm@kTu@iDO{DMsBGwESyFUsI[_DC_A@}CHcCPqDb@aANc@Hi@JwCr@cD|@mKnCsm@nPeFrA_KnCal@zO_FpAmA\\cEfA_Bb@{MrDkFtAoDx@{B\\iCVaF^eGh@kAHqAH_Mv@_PfAyL|@cFZgHf@gCRaDPmAJc@Ba@BsNdAyCTaAFk@DsAJiBLaIl@eObAuBN{Jr@yIn@eQjAuSzAsBL_Lx@mVbBit@bFwYtBci@pDkBNkIn@aCT{AXkJlCyJxCyNbEm]~Jyb@dMyU`HoU|GuDnAuBv@sDdB{Ax@qJvF_HdEkc@lWoY~P{A`AmBrAwI|GwJrHwCzBq@f@iGxEmL~I"
+      },
+      {
+        "roadway": "SR-226 (SR-167 Trappers Loop to Snowbasin) (EB)",
+        "condition": "Patchy Snow",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "u|qzFbruiTJkAr@iD^sAv@qBNg@DKb@m@`@QXI^Ex@D`BPd@Gt@QrBkAv@a@TGXAVBbAZfBf@t@LTJb@`@z@lAXTPFT@XEdBg@XAt@H\\Fn@Jz@EXGXQTYR]z@{CX_AVk@p@o@b@c@n@q@f@}@nBeHJc@D{@CiBIm@yA{FMs@Go@?u@Fq@Ju@Tw@rJsV^iAJg@BgBCu@SsDAk@RkBNm@Xo@b@i@t@c@|GoCLGrCoBlAYjBQx@Sr@_@f@c@\\q@Pg@Lg@HeAAcAEy@c@aG_@mB}A}FOaA]gEEk@KqAK{AYkB{@eEWuBIcBCwAB{AFoAz@yIDs@?y@QiHGqAK}@sAsFe@oB[k@cCiBq@i@U_@IWAS@UFWHc@P["
+      },
+      {
+        "roadway": "SR-39 (SR-203 Harrison Blvd to SR-167 Trappers Loop) (WB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "agwzFxifiT{@jDi@xBgA`Fc@fC]dC_@lDSbCEbAEv@E|AEdDApI?zB?hA?jBAxL@vK?x@?tA?~@?bBC~ECnACl@I|@OhA]tBSrA_@zB}B|M{EhYc@rCy@jEYjAi@`B_@`Ag@hAs@vAoA|ByAvC}ApCqAbBsJnK{AlBs@pAWn@_@tAo@rCsCtM[tAW~AOjAIpAIhBIvIA~FAhBD`BDn@NlAZzA`AxCx@|Bn@tCr@`FVpAj@hBpBvE|AdD\\z@n@`CPvA`BxVHr@Jn@Pp@\\dAtBvFp@rBVtA`@hCJ`BL~AVzB^rCb@lCJv@JjADl@@l@CrAGdAGj@[nBi@lCUjCAzA@`A^vMDxC?tC?h@?dAA|BClDCfAGt@Mz@Qv@_@lAYlASpAQrAYdDC~@@h@DbBl@|H@d@Ax@I|BEt@Gl@Il@S~@Mz@k@nFa@lCGx@?b@Dn@TpBPv@n@jBPl@Hb@@d@?f@MbAIb@_ApDe@vBKt@C`@?b@PfAL^h@r@nB~@^RVT`@r@L`@FZFb@@ZAZGh@y@xEM~@KzAGvAAnABv@P`CXdAN\\PX\\^VTd@ThA^VPTVt@zATj@Pl@Hb@Lv@Bb@LzBPrAJd@r@~Bv@`Cb@fAb@x@~@rAl@t@\\b@DDX`@x@`AfBr@TPNTJXHZP`CF\\`@vAH`@D^ApAI`B@`AVpBf@|Bn@bCZ`Ab@|@\\h@`AnAh@n@fBxClCdEnB`Dl@v@^`@ZTbC|@t@n@T\\P^h@jBRlADh@@b@?fABvBBd@RhARh@tA~BT\\j@dAzBdFb@lAdBzFb@jAFTXlAF|@Dx@LdAZzBNpALvANtAn@fDl@rDj@zBXt@p@dBj@pAf@z@Rb@\\l@Vr@Hd@@NAZQ`BAhAB`@H`A\\nBj@bCF\\Df@@^E|@_@lBQr@G`@E`@A^@^H\\NVPTnAlAf@n@P\\L^Jb@ZnCBh@BfADvEV`EBnAC|EDvBAfDBt@LjANj@Tn@p@dBTx@P~@LjABd@B~@DdB?lBG`BKv@Mr@Ux@EHUn@_@n@q@z@uAvA_@\\yA`BMPWZU^U`@]t@Wn@e@dBY|AIr@UhBe@rEW~BOxA[pCQtAKv@ShBQ`BKz@SjBQjCOhDGzB[tDKlAQxA]pBOx@y@`DSl@k@fBUl@Sf@Yp@c@dAEH"
+      },
+      {
+        "roadway": "I-15 (I-84 Riverdale to WB/BE County Line) (NB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "m}jzF|ctjT{@kAyBgCcC}B}EiEqLaKyF_F{AsA}AyA_DgDi@i@cCsC}BsCuAiBsIyLeCeDs@cA}BgDmA_B_@c@uA{A{@y@{@q@i@a@uBoA{Aw@{@]eA[{A]}Ba@q@GeBIs@Cu@?gBDeBNiBVkBb@qAb@wAl@kB`AiBlA_FnDmAz@wB|AeMbJgQfMcAt@mPrLcA|@w@x@iAxAe@t@_@n@y@`B]z@_DvIgBjE_@t@w@nAQVw@~@c@f@k@j@u@l@cAp@_Ah@gAd@kA^yAZuARsTpCoFx@}HdAaAPiALu@JmC^c@FkDd@wBZ{Dh@eC`@kBVcCZyCb@mC\\aGz@}Y`EqAPiXrD{C`@kBXg@Jy@PgAXkA^iBp@{@^cCpAuBtAqB~A{DlD{KzJgA~@kA|@iBlAeAl@eBz@uBx@iBj@aDr@iLvBkATcPxC}@N}AR}ALsBHiC@{DCgDAqGEcCCwA?aGC{@A{YOaECuGAip@]aPEwZ?y^BkF@aLEaSFwNCmD?qD?wGBmC?qC?kDF_ADaE\\gANeDh@kBb@gFzA{JfDyFpB}\\fL_DdAiC~@eGpBiFhBkFdB{QjGgA^c@NkCz@eC`Ao@Xy@b@aBdAmA|@_FzD"
+      },
+      {
+        "roadway": "SR-226 (SR-167 Trappers Loop to Snowbasin) (WB)",
+        "condition": "Patchy Snow",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "wgozF`{miTQZIb@GVAT@RHVT^p@h@bChBZj@d@nBrArFJ|@FpAPhH?x@Er@{@xIGnACzABvAHbBVtBz@dEXjBJzAJpADj@\\fEN`A|A|F^lBb@`GDx@@bAIdAMf@Qf@]p@g@b@s@^y@RkBPmAXsCnBMF}GnCu@b@c@h@Yn@Ol@SjB@j@RrDBt@CfBKf@_@hAsJrVUv@Kt@Gp@?t@Fn@Lr@xAzFHl@BhBEz@Kb@oBdHg@|@o@p@c@b@q@n@Wj@Y~@{@zCS\\UXYPYF{@Do@K]Gu@IY@eBf@YDUAQGYU{@mAc@a@UKu@MgBg@cA[WCY@UFw@`@sBjAu@Pe@FaBQy@E_@DYHa@Pc@l@EJOf@w@pB_@rAs@hDKjA"
+      },
+      {
+        "roadway": "SR-30 (I-15 Riverside to BE/CA County Line) (WB)",
+        "condition": "Icy Spots",
+        "weather": "Fair",
+        "restriction": "None",
+        "polyline": "s|~}F|gvjTsA~@iD~BcWhQoFtDi@^mAx@kAx@cAr@kAx@mAz@oFpDgErCcErCaAt@{@t@wCfDw@jAiB`Du@bBiAxCm@zBaA~DsBlJs@~C_@fBMl@U`Ac@|Bi@`Ce@nByAlG}@jEO~@k@pEQ|BOfF?Z?rBFlCNjCRdCV|BZjBhArGz@bEtBnKbFfXzE~VxDtSbCfMrL~n@lIpc@tAtHfArFdBfJ\\fBd@xC`@zC^fDJfAN~ATxDFdAp@~JZvE|AlUr@fLb@hGDp@f@bHDt@VpDLrD@lBAfCGjCOlCWbC]fCCP_ArGg@nD_@fCa@dCWrB_@dCeAzHOxAGh@GjAMnCCdAArB?jD@jBHzN?fA@rD@dD@~B?xBBlKFvKPxb@BvE?dA@rANz[BrBJjEHpGH|G@rABdC@vB@`C@hCBnB@dB@xB@nDBvE@nABxLDfFDtVFlO?|@@pAHnNNdYBjE"
       }
     ],
     "plows": [
       {
         "id": 282530,
         "name": "1M2GR4GC3LM016505",
-        "lat": 41.059121,
-        "lon": -111.910622,
-        "bearing": "179",
-        "last_updated": 1798010387
-      },
-      {
-        "id": 282653,
-        "name": "1M2GR4JC6NM001010",
-        "lat": 41.268307,
-        "lon": -111.822882,
-        "bearing": "31",
-        "last_updated": 1798010360
-      },
-      {
-        "id": 282665,
-        "name": "1M2AX07C8JM039750",
-        "lat": 41.282969,
-        "lon": -111.821825,
-        "bearing": "341",
-        "last_updated": 1798010372
+        "lat": 41.032283,
+        "lon": -111.908747,
+        "bearing": "356",
+        "last_updated": 1798011277
       },
       {
         "id": 282722,
         "name": "1M2GR4GC8NM029009",
-        "lat": 41.248129,
-        "lon": -111.888799,
-        "bearing": "242",
-        "last_updated": 1798010364
+        "lat": 41.243402,
+        "lon": -111.895494,
+        "bearing": "89",
+        "last_updated": 1798011294
       },
       {
-        "id": 282727,
-        "name": "1M2AX07C2DM017957",
-        "lat": 41.256702,
-        "lon": -111.76127,
-        "bearing": "358",
-        "last_updated": 1798010383
+        "id": 282762,
+        "name": "3HTPAAPT8SN148945",
+        "lat": 41.20515,
+        "lon": -111.996892,
+        "bearing": "84",
+        "last_updated": 1798011268
       },
       {
-        "id": 282737,
-        "name": "1M2GR4GC9NM029004",
-        "lat": 41.139057,
-        "lon": -111.915812,
-        "bearing": "210",
-        "last_updated": 1798010380
+        "id": 282770,
+        "name": "1M2GR4GC7LM016524",
+        "lat": 41.169372,
+        "lon": -111.945882,
+        "bearing": "328",
+        "last_updated": 1798011272
+      },
+      {
+        "id": 282777,
+        "name": "1M2AX07C4JM039776",
+        "lat": 41.111865,
+        "lon": -112.011865,
+        "bearing": "146",
+        "last_updated": 1798011271
       }
     ],
     "events": [
@@ -8615,7 +8607,7 @@
         "is_full_closure": false,
         "lat": 41.1398811340332,
         "lon": -112.061683654785,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 37264,
@@ -8628,7 +8620,7 @@
         "is_full_closure": false,
         "lat": 40.7536087036133,
         "lon": -111.57202911377,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 37356,
@@ -8641,7 +8633,7 @@
         "is_full_closure": false,
         "lat": 41.1846084594727,
         "lon": -112.011108398438,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 37551,
@@ -8654,7 +8646,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 37552,
@@ -8667,7 +8659,7 @@
         "is_full_closure": false,
         "lat": 40.9654884338379,
         "lon": -111.890907287598,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 38315,
@@ -8680,7 +8672,7 @@
         "is_full_closure": false,
         "lat": 41.0032272338867,
         "lon": -111.92830657959,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 38319,
@@ -8693,7 +8685,7 @@
         "is_full_closure": false,
         "lat": 40.9887390136719,
         "lon": -111.901420593262,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 38320,
@@ -8706,7 +8698,7 @@
         "is_full_closure": false,
         "lat": 40.9921798706055,
         "lon": -111.903396606445,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 38332,
@@ -8719,7 +8711,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 39014,
@@ -8732,7 +8724,7 @@
         "is_full_closure": false,
         "lat": 41.2544212341309,
         "lon": -111.85994720459,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 39113,
@@ -8745,7 +8737,7 @@
         "is_full_closure": false,
         "lat": 41.1372184753418,
         "lon": -111.862312316895,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 39247,
@@ -8758,7 +8750,7 @@
         "is_full_closure": false,
         "lat": 41.1396598815918,
         "lon": -111.853317260742,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 39534,
@@ -8771,7 +8763,7 @@
         "is_full_closure": false,
         "lat": 40.9892196655273,
         "lon": -111.905921936035,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 40967,
@@ -8797,7 +8789,7 @@
         "is_full_closure": false,
         "lat": 41.1835403442383,
         "lon": -112.014419555664,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 41147,
@@ -8810,7 +8802,7 @@
         "is_full_closure": false,
         "lat": 41.175121307373,
         "lon": -112.009948730469,
-        "last_updated": 1798010315
+        "last_updated": 1798011515
       },
       {
         "id": 41408,
@@ -8824,19 +8816,6 @@
         "lat": 40.7270355224609,
         "lon": -111.888206481934,
         "last_updated": 1797963016
-      },
-      {
-        "id": 41477,
-        "type": "accidentsAndIncidents",
-        "subtype": "traffic incident",
-        "roadway": "I-15",
-        "direction": "Unknown",
-        "description": "Crash, NB I-15 Offramp at SR-48 (7200 S, Midvale). Exit Ramp Blocked, Right Shoulder Blocked.",
-        "severity": "Major",
-        "is_full_closure": false,
-        "lat": 40.6155815124512,
-        "lon": -111.905601501465,
-        "last_updated": 1798008146
       }
     ],
     "alerts": []
@@ -15301,8 +15280,8 @@
         "name": "Powder Mountain",
         "current_period": {
           "number": 1,
-          "name": "Tonight",
-          "startTime": "2026-12-22T23:00:00-07:00",
+          "name": "Overnight",
+          "startTime": "2026-12-23T00:00:00-07:00",
           "endTime": "2026-12-23T06:00:00-07:00",
           "isDaytime": false,
           "temperature": -3,
@@ -15320,7 +15299,7 @@
         },
         "upcoming": [
           {
-            "name": "Tonight",
+            "name": "Overnight",
             "temp": -3,
             "unit": "F",
             "wind": "15 mph",
@@ -15437,8 +15416,8 @@
         "name": "Nordic Valley",
         "current_period": {
           "number": 1,
-          "name": "Overnight",
-          "startTime": "2026-12-23T00:00:00-07:00",
+          "name": "Tonight",
+          "startTime": "2026-12-22T23:00:00-07:00",
           "endTime": "2026-12-23T06:00:00-07:00",
           "isDaytime": false,
           "temperature": 5,
@@ -15456,7 +15435,7 @@
         },
         "upcoming": [
           {
-            "name": "Overnight",
+            "name": "Tonight",
             "temp": 5,
             "unit": "F",
             "wind": "3 mph",
@@ -15715,10 +15694,10 @@
       "elevation_ft": 7690,
       "reference_for": "Snowbasin / Nordic Valley",
       "snow_depth_in": 28,
-      "snow_24h_in": 2,
+      "snow_24h_in": 3,
       "swe_in": 7.1,
-      "temp_f": 5.7,
-      "observed_at": "2026-12-22 22:00"
+      "temp_f": 5.4,
+      "observed_at": "2026-12-22 23:00"
     },
     "monte_cristo": {
       "name": "Monte Cristo",
@@ -15726,10 +15705,10 @@
       "elevation_ft": 8960,
       "reference_for": "Powder Mountain / Upper Valley",
       "snow_depth_in": 39,
-      "snow_24h_in": 5,
+      "snow_24h_in": 4,
       "swe_in": 8.0,
-      "temp_f": 1.4,
-      "observed_at": "2026-12-22 22:00"
+      "temp_f": 3.2,
+      "observed_at": "2026-12-22 23:00"
     }
   },
   "snow_reports": {
@@ -15776,79 +15755,79 @@
   },
   "resort_weather": {
     "powder_mountain": {
-      "temp_f": 2,
+      "temp_f": 1,
       "condition": null,
-      "wind": "10.13",
+      "wind": "10.12",
       "source_url": "https://powdermountain.com/api/header-conditions"
     },
     "nordic_valley": {
-      "temp_f": 9,
+      "temp_f": 8,
       "condition": "Mostly Clear",
-      "wind": "NNW 5 MPH",
+      "wind": "NW 5 MPH",
       "source_url": "https://www.nordicvalley.ski/wp-content/uploads/sites/10/m-json/weather.json"
     },
     "snowbasin": {
       "temp_f": 3,
       "condition": "Sunny",
-      "wind": "1 mph W",
+      "wind": "1 mph SE",
       "source_url": "https://www.snowbasin.com/the-mountain/mountain-report/"
     }
   },
   "pws": {
     "KUTEDEN87": {
       "station_id": "KUTEDEN87",
-      "temp_f": 6,
+      "temp_f": 5,
       "wind_mph": 0,
       "wind_gust_mph": 0,
-      "winddir": 348,
-      "humidity": 86,
-      "pressure_in": 30.07,
+      "winddir": 330,
+      "humidity": 84,
+      "pressure_in": 30.06,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-23 00:20:29"
+      "obs_time_local": "2026-12-23 00:40:29"
     },
     "KUTHUNTS42": {
       "station_id": "KUTHUNTS42",
-      "temp_f": 6,
+      "temp_f": 5,
       "wind_mph": 0,
       "wind_gust_mph": 5,
-      "winddir": 338,
+      "winddir": 90,
       "humidity": 88,
-      "pressure_in": 29.9,
+      "pressure_in": 29.91,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-23 00:20:23"
+      "obs_time_local": "2026-12-23 00:40:29"
     },
     "KUTLIBER12": {
       "station_id": "KUTLIBER12",
-      "temp_f": 4,
+      "temp_f": 2,
       "wind_mph": 0,
       "wind_gust_mph": 0,
       "winddir": 284,
       "humidity": 92,
       "pressure_in": 29.68,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-23 00:19:00"
+      "obs_time_local": "2026-12-23 00:39:00"
     },
     "KUTEDEN88": {
       "station_id": "KUTEDEN88",
-      "temp_f": 10,
-      "wind_mph": 0,
-      "wind_gust_mph": 0,
-      "winddir": 200,
-      "humidity": 87,
-      "pressure_in": 30.38,
+      "temp_f": 9,
+      "wind_mph": 2,
+      "wind_gust_mph": 2,
+      "winddir": 235,
+      "humidity": 85,
+      "pressure_in": 30.41,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-23 00:19:00"
+      "obs_time_local": "2026-12-23 00:38:00"
     },
     "KUTEDEN21": {
       "station_id": "KUTEDEN21",
-      "temp_f": 10,
-      "wind_mph": 3,
-      "wind_gust_mph": 4,
-      "winddir": 18,
-      "humidity": 82,
+      "temp_f": 9,
+      "wind_mph": 0,
+      "wind_gust_mph": 3,
+      "winddir": 24,
+      "humidity": 81,
       "pressure_in": 30.43,
       "precip_total_in": 0.0,
-      "obs_time_local": "2026-12-23 00:15:33"
+      "obs_time_local": "2026-12-23 00:30:36"
     },
     "KUTOGDEN335": {
       "station_id": "KUTOGDEN335",
