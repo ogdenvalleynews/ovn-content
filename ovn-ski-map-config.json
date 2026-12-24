@@ -1,0 +1,686 @@
+{
+  "version": "1.0",
+  "valleyBbox": {
+    "west": -111.94,
+    "south": 41.17,
+    "east": -111.67,
+    "north": 41.43
+  },
+  "defaults": {
+    "defaultPreset": "overview",
+    "terrainExaggeration": 1.35,
+    "ugrcBuildingMinZoom": 12.4
+  },
+  "presets": [
+    {
+      "key": "overview",
+      "name": "Valley Overview",
+      "center": [
+        -111.815,
+        41.285
+      ],
+      "zoom": 11.3,
+      "pitch": 58,
+      "bearing": -25,
+      "elev": "4,900–9,500 ft",
+      "desc": "Panoramic view of Ogden Valley, Pineview Reservoir, and the Wasatch Back.",
+      "showLandmarkPin": false,
+      "aliases": [
+        "overview"
+      ]
+    },
+    {
+      "key": "snowbasin",
+      "name": "Snowbasin Resort",
+      "center": [
+        -111.86,
+        41.213
+      ],
+      "zoom": 13.5,
+      "pitch": 64,
+      "bearing": -105,
+      "elev": "6,450 ft base",
+      "desc": "Olympic downhill ski resort on the eastern flanks of Mount Ogden.",
+      "showLandmarkPin": true,
+      "aliases": [
+        "snowbasin"
+      ]
+    },
+    {
+      "key": "powdermtn",
+      "name": "Powder Mountain",
+      "center": [
+        -111.775,
+        41.375
+      ],
+      "zoom": 13.2,
+      "pitch": 62,
+      "bearing": 20,
+      "elev": "8,900 ft summit",
+      "desc": "Expansive high-alpine ski area overlooking Eden and the northern valley.",
+      "showLandmarkPin": true,
+      "aliases": [
+        "powdermtn",
+        "powder",
+        "powdermountain",
+        "powder-mountain",
+        "powmow"
+      ]
+    },
+    {
+      "key": "nordic",
+      "name": "Nordic Valley",
+      "center": [
+        -111.864,
+        41.31
+      ],
+      "zoom": 14.1,
+      "pitch": 62,
+      "bearing": -55,
+      "elev": "5,450 ft base",
+      "desc": "Family-friendly ski resort tucked along the western benches.",
+      "showLandmarkPin": true,
+      "aliases": [
+        "nordic",
+        "nordicvalley",
+        "nordic-valley"
+      ]
+    },
+    {
+      "key": "eden",
+      "name": "Eden",
+      "center": [
+        -111.814,
+        41.3
+      ],
+      "zoom": 14.3,
+      "pitch": 58,
+      "bearing": -15,
+      "elev": "4,940 ft",
+      "desc": "Northern valley hub near Powder Mountain Road and Wolf Creek.",
+      "showLandmarkPin": true,
+      "aliases": [
+        "eden"
+      ]
+    },
+    {
+      "key": "huntsville",
+      "name": "Huntsville",
+      "center": [
+        -111.77,
+        41.261
+      ],
+      "zoom": 14.5,
+      "pitch": 56,
+      "bearing": 25,
+      "elev": "4,928 ft",
+      "desc": "Historic lakeside town on the eastern shore of Pineview Reservoir.",
+      "showLandmarkPin": true,
+      "aliases": [
+        "huntsville"
+      ]
+    },
+    {
+      "key": "liberty",
+      "name": "Liberty",
+      "center": [
+        -111.864,
+        41.341
+      ],
+      "zoom": 13.8,
+      "pitch": 58,
+      "bearing": -35,
+      "elev": "5,180 ft",
+      "desc": "Quiet northern valley community beneath Ben Lomond Peak.",
+      "showLandmarkPin": true,
+      "aliases": [
+        "liberty"
+      ]
+    },
+    {
+      "key": "pineview",
+      "name": "Pineview Dam",
+      "center": [
+        -111.842,
+        41.254
+      ],
+      "zoom": 14.0,
+      "pitch": 62,
+      "bearing": -110,
+      "elev": "4,900 ft",
+      "desc": "Gateway to Ogden Canyon holding back Pineview Reservoir.",
+      "showLandmarkPin": true,
+      "aliases": [
+        "pineview"
+      ]
+    }
+  ],
+  "lodges": [
+    {
+      "id": "earls-lodge",
+      "name": "Earl's Lodge",
+      "resort": "Snowbasin Resort",
+      "elev": "6,450'",
+      "lng": -111.8569,
+      "lat": 41.216,
+      "osmMatch": "earl.?s\\s*lodge",
+      "liftAnchor": {
+        "regex": "needles\\s*gondola|wildcat",
+        "end": "bottom"
+      },
+      "amenities": [
+        "dining",
+        "restrooms",
+        "tickets"
+      ],
+      "desc": "Iconic timber-and-stone main base lodge featuring the Servery, Cinnabar lounge, patios, and gondola plaza access."
+    },
+    {
+      "id": "grizzly-center",
+      "name": "Grizzly Center",
+      "resort": "Snowbasin Resort",
+      "elev": "6,450'",
+      "lng": -111.8555,
+      "lat": 41.2167,
+      "osmMatch": "grizzly\\s*center",
+      "liftAnchor": {
+        "regex": "john\\s*paul|grizzly",
+        "end": "bottom"
+      },
+      "amenities": [
+        "tickets",
+        "rentals",
+        "patrol"
+      ],
+      "desc": "Base services hub for lift tickets, demo & equipment rentals, retail shop, ski school, and base First Aid."
+    },
+    {
+      "id": "needles-lodge",
+      "name": "Needles Lodge",
+      "resort": "Snowbasin Resort",
+      "elev": "8,715'",
+      "lng": -111.8732,
+      "lat": 41.1929,
+      "osmMatch": "needles\\s*lodge",
+      "liftAnchor": {
+        "regex": "needles\\s*gondola",
+        "end": "top"
+      },
+      "amenities": [
+        "dining",
+        "restrooms",
+        "patrol"
+      ],
+      "desc": "Panoramic mountaintop day lodge at the summit of Needles Gondola with gourmet dining, bar, and Ski Patrol."
+    },
+    {
+      "id": "john-paul-lodge",
+      "name": "John Paul Lodge",
+      "resort": "Snowbasin Resort",
+      "elev": "8,850'",
+      "lng": -111.878,
+      "lat": 41.2096,
+      "osmMatch": "john\\s*paul\\s*lodge",
+      "liftAnchor": {
+        "regex": "john\\s*paul",
+        "end": "top"
+      },
+      "amenities": [
+        "dining",
+        "restrooms",
+        "patrol"
+      ],
+      "desc": "Upper-mountain timber lodge beside the Olympic Downhill start, Allen Peak Tram, and Mount Ogden Bowl."
+    },
+    {
+      "id": "strawberry-base",
+      "name": "Strawberry Base",
+      "resort": "Snowbasin Resort",
+      "elev": "6,700'",
+      "lng": -111.8495,
+      "lat": 41.1825,
+      "osmMatch": "strawberry.*(base|lodge|cafe)",
+      "liftAnchor": {
+        "regex": "strawberry\\s*gondola|demoisy",
+        "end": "bottom"
+      },
+      "amenities": [
+        "dining",
+        "restrooms"
+      ],
+      "desc": "Southern base area serving Strawberry Gondola and DeMoisy Express with quick grab-and-go food and restrooms."
+    },
+    {
+      "id": "timberline-lodge",
+      "name": "Timberline Lodge",
+      "resort": "Powder Mountain",
+      "elev": "8,250'",
+      "lng": -111.7805,
+      "lat": 41.379,
+      "osmMatch": "timberline\\s*lodge|powder\\s*keg",
+      "liftAnchor": {
+        "regex": "timberline",
+        "end": "bottom"
+      },
+      "amenities": [
+        "dining",
+        "restrooms",
+        "tickets",
+        "rentals"
+      ],
+      "desc": "Main Powder Mountain day lodge featuring tickets, rentals, cafeteria dining, and the Powder Keg après bar."
+    },
+    {
+      "id": "hidden-lake-lodge",
+      "name": "Hidden Lake Lodge",
+      "resort": "Powder Mountain",
+      "elev": "8,900'",
+      "lng": -111.7662,
+      "lat": 41.3712,
+      "osmMatch": "hidden\\s*lake\\s*lodge",
+      "liftAnchor": {
+        "regex": "hidden\\s*lake",
+        "end": "top"
+      },
+      "amenities": [
+        "dining",
+        "restrooms",
+        "patrol"
+      ],
+      "desc": "High-alpine summit lodge at the top of Hidden Lake Express with sweeping Wasatch Back views and dining."
+    },
+    {
+      "id": "sundown-lodge",
+      "name": "Sundown Lodge",
+      "resort": "Powder Mountain",
+      "elev": "7,600'",
+      "lng": -111.7897,
+      "lat": 41.3806,
+      "osmMatch": "sundown\\s*lodge",
+      "liftAnchor": {
+        "regex": "sundown",
+        "end": "bottom"
+      },
+      "amenities": [
+        "dining",
+        "restrooms",
+        "tickets",
+        "rentals"
+      ],
+      "desc": "Western base lodge for Sundown Lift, beginner terrain, ski school, and illuminated night skiing."
+    },
+    {
+      "id": "nordic-base",
+      "name": "Nordic Valley Base",
+      "resort": "Nordic Valley",
+      "elev": "5,450'",
+      "lng": -111.8648,
+      "lat": 41.3105,
+      "osmMatch": "nordic\\s*valley.*(lodge|base|barn)",
+      "liftAnchor": {
+        "regex": "apollo|nordic\\s*express|bridger",
+        "end": "bottom"
+      },
+      "amenities": [
+        "dining",
+        "restrooms",
+        "tickets",
+        "rentals",
+        "patrol"
+      ],
+      "desc": "Friendly base plaza with lift tickets, ski & board rentals, food truck/barn dining, and night-ski access."
+    }
+  ],
+  "peaks": [
+    {
+      "name": "MT. OGDEN",
+      "elevFt": 9570,
+      "lng": -111.8824,
+      "lat": 41.2003
+    },
+    {
+      "name": "ALLEN PEAK",
+      "elevFt": 9465,
+      "lng": -111.8837,
+      "lat": 41.2098
+    },
+    {
+      "name": "DEMOISY PEAK",
+      "elevFt": 9370,
+      "lng": -111.8749,
+      "lat": 41.1795
+    },
+    {
+      "name": "STRAWBERRY PEAK",
+      "elevFt": 9265,
+      "lng": -111.8742,
+      "lat": 41.1695
+    },
+    {
+      "name": "NEEDLES",
+      "elevFt": 9010,
+      "lng": -111.8768,
+      "lat": 41.1924
+    },
+    {
+      "name": "NO NAME",
+      "elevFt": 9070,
+      "lng": -111.8812,
+      "lat": 41.2248
+    },
+    {
+      "name": "JAMES PEAK",
+      "elevFt": 9422,
+      "lng": -111.7924,
+      "lat": 41.391
+    },
+    {
+      "name": "HIDDEN LAKE PEAK",
+      "elevFt": 8900,
+      "lng": -111.764,
+      "lat": 41.3702
+    },
+    {
+      "name": "BEN LOMOND PEAK",
+      "elevFt": 9712,
+      "lng": -111.9619,
+      "lat": 41.3636
+    }
+  ],
+  "routeCatalog": {
+    "snowbasin": [
+      {
+        "key": "sb-i15-i84",
+        "label": "I-15 to I-84 / Trappers Loop",
+        "tag": "From SLC / South",
+        "dest": "Snowbasin Resort, Huntsville, UT",
+        "waypoints": [
+          [
+            -111.9708,
+            41.1325
+          ],
+          [
+            -111.8325,
+            41.1365
+          ],
+          [
+            -111.8254,
+            41.2016
+          ],
+          [
+            -111.8569,
+            41.216
+          ]
+        ]
+      },
+      {
+        "key": "sb-i84-wb",
+        "label": "I-84 Westbound / Mountain Green",
+        "tag": "From Morgan / East",
+        "dest": "Snowbasin Resort, Huntsville, UT",
+        "waypoints": [
+          [
+            -111.6765,
+            41.045
+          ],
+          [
+            -111.8295,
+            41.137
+          ],
+          [
+            -111.8254,
+            41.2016
+          ],
+          [
+            -111.8569,
+            41.216
+          ]
+        ]
+      },
+      {
+        "key": "sb-12th",
+        "label": "12th St / Ogden Canyon (UT-39)",
+        "tag": "From Ogden",
+        "dest": "Snowbasin Resort, Huntsville, UT",
+        "waypoints": [
+          [
+            -111.9695,
+            41.2442
+          ],
+          [
+            -111.8428,
+            41.2537
+          ],
+          [
+            -111.8229,
+            41.2447
+          ],
+          [
+            -111.8569,
+            41.216
+          ]
+        ]
+      },
+      {
+        "key": "sb-2700n",
+        "label": "I-15 to 2700 N / Divide",
+        "tag": "From North Ogden",
+        "dest": "Snowbasin Resort, Huntsville, UT",
+        "waypoints": [
+          [
+            -111.999,
+            41.3075
+          ],
+          [
+            -111.9195,
+            41.369
+          ],
+          [
+            -111.8278,
+            41.3033
+          ],
+          [
+            -111.8229,
+            41.2447
+          ],
+          [
+            -111.8569,
+            41.216
+          ]
+        ]
+      }
+    ],
+    "powdermtn": [
+      {
+        "key": "pm-12th",
+        "label": "12th St / Ogden Canyon (UT-39)",
+        "tag": "From Ogden",
+        "dest": "Powder Mountain, Eden, UT",
+        "waypoints": [
+          [
+            -111.9695,
+            41.2442
+          ],
+          [
+            -111.8428,
+            41.2537
+          ],
+          [
+            -111.8142,
+            41.3005
+          ],
+          [
+            -111.7805,
+            41.379
+          ]
+        ]
+      },
+      {
+        "key": "pm-2700n",
+        "label": "I-15 to 2700 N / Divide",
+        "tag": "From North Ogden",
+        "dest": "Powder Mountain, Eden, UT",
+        "waypoints": [
+          [
+            -111.999,
+            41.3075
+          ],
+          [
+            -111.9195,
+            41.369
+          ],
+          [
+            -111.8142,
+            41.3005
+          ],
+          [
+            -111.7805,
+            41.379
+          ]
+        ]
+      },
+      {
+        "key": "pm-i15-i84",
+        "label": "I-15 to I-84 / Trappers Loop",
+        "tag": "From SLC / South",
+        "dest": "Powder Mountain, Eden, UT",
+        "waypoints": [
+          [
+            -111.9708,
+            41.1325
+          ],
+          [
+            -111.8325,
+            41.1365
+          ],
+          [
+            -111.8142,
+            41.3005
+          ],
+          [
+            -111.7805,
+            41.379
+          ]
+        ]
+      },
+      {
+        "key": "pm-i84-wb",
+        "label": "I-84 Westbound / Trappers Loop",
+        "tag": "From Morgan / East",
+        "dest": "Powder Mountain, Eden, UT",
+        "waypoints": [
+          [
+            -111.6765,
+            41.045
+          ],
+          [
+            -111.8295,
+            41.137
+          ],
+          [
+            -111.8142,
+            41.3005
+          ],
+          [
+            -111.7805,
+            41.379
+          ]
+        ]
+      }
+    ],
+    "nordic": [
+      {
+        "key": "nv-12th",
+        "label": "12th St / Ogden Canyon (UT-39)",
+        "tag": "From Ogden",
+        "dest": "Nordic Valley Ski Resort, Eden, UT",
+        "waypoints": [
+          [
+            -111.9695,
+            41.2442
+          ],
+          [
+            -111.8428,
+            41.2537
+          ],
+          [
+            -111.8415,
+            41.298
+          ],
+          [
+            -111.8648,
+            41.3105
+          ]
+        ]
+      },
+      {
+        "key": "nv-2700n",
+        "label": "I-15 to 2700 N / Divide",
+        "tag": "From North Ogden",
+        "dest": "Nordic Valley Ski Resort, Eden, UT",
+        "waypoints": [
+          [
+            -111.999,
+            41.3075
+          ],
+          [
+            -111.9195,
+            41.369
+          ],
+          [
+            -111.8648,
+            41.3105
+          ]
+        ]
+      },
+      {
+        "key": "nv-i15-i84",
+        "label": "I-15 to I-84 / Trappers Loop",
+        "tag": "From SLC / South",
+        "dest": "Nordic Valley Ski Resort, Eden, UT",
+        "waypoints": [
+          [
+            -111.9708,
+            41.1325
+          ],
+          [
+            -111.8325,
+            41.1365
+          ],
+          [
+            -111.8229,
+            41.2447
+          ],
+          [
+            -111.8648,
+            41.3105
+          ]
+        ]
+      },
+      {
+        "key": "nv-i84-wb",
+        "label": "I-84 Westbound / Trappers Loop",
+        "tag": "From Morgan / East",
+        "dest": "Nordic Valley Ski Resort, Eden, UT",
+        "waypoints": [
+          [
+            -111.6765,
+            41.045
+          ],
+          [
+            -111.8295,
+            41.137
+          ],
+          [
+            -111.8229,
+            41.2447
+          ],
+          [
+            -111.8648,
+            41.3105
+          ]
+        ]
+      }
+    ]
+  }
+}
