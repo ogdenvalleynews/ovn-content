@@ -10,7 +10,9 @@
           "phone": "(801) 745-0101",
           "email": "info@diamondpeak.biz",
           "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/diamond-peak.png",
-          "description": "Full ski, snowboard & backcountry sales, rentals, tuning, and boot fitting."
+          "description": "Full ski, snowboard & backcountry sales, rentals, tuning, and boot fitting.",
+          "lng": -111.8276819,
+          "lat": 41.3032007
         },
         {
           "name": "Skyline Cycle",
@@ -19,7 +21,9 @@
           "phone": "(801) 394-7700",
           "email": "info@skylinecyclery.com",
           "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/skyline-cycle.png",
-          "description": "Ski and Snowboard Tuning."
+          "description": "Ski and Snowboard Tuning.",
+          "lng": -111.9692997,
+          "lat": 41.2494442
         },
         {
           "name": "PowderPups Pet Salon",
@@ -28,7 +32,9 @@
           "phone": "(801) 555-0199",
           "email": "",
           "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/powderpups.png",
-          "description": "Premium dog grooming and spa care while you ski."
+          "description": "Premium dog grooming and spa care while you ski.",
+          "lng": -111.8118,
+          "lat": 41.3022
         }
       ]
     },
@@ -38,17 +44,7 @@
     },
     {
       "title": "Après-Ski & Dining",
-      "items": [
-        {
-          "name": "Purple Sky Winery",
-          "url": "https://purpleskywinery.com/",
-          "address": "2847 N Parkland Blvd, Pleasant View, UT 84404",
-          "phone": "(435) 303-1685",
-          "email": "info@purpleskywinery.com",
-          "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/purple-sky-winery.png",
-          "description": "Fine dining."
-        }
-      ]
+      "items": []
     }
   ]
 }
