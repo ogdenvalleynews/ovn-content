@@ -1,16 +1,16 @@
 {
-  "updated": "Dec 23, 2026 10:00 AM",
-  "updated_date": "December 23, 2026",
+  "updated": "Dec 23, 2026 3:00 PM",
+  "updated_date": "December 24, 2026",
   "station": "Harrisville (hv)",
   "_meta": {
-    "last_success_utc": "2026-12-23T18:58:34.070422+00:00",
+    "last_success_utc": "2026-12-24T00:19:54.181783+00:00",
     "degraded_sensors": [],
     "last_aqi_pm": 23,
-    "last_aqi_o3": 8
+    "last_aqi_o3": 25
   },
   "forecast": null,
   "tab": {
-    "banner": "Current Readings — Live hourly observations at Utah DEQ's Harrisville Station (Observed Dec 23, 2026 10:00 AM • Refreshes every 2 hours)",
+    "banner": "Current Readings — Live hourly observations at Utah DEQ's Harrisville Station (Observed Dec 23, 2026 3:00 PM • Refreshes every 2 hours)",
     "sources": [
       {
         "label": "Utah Division of Air Quality (Harrisville Station)",
@@ -24,59 +24,59 @@
     "cards": [
       {
         "label": "Weber County US AQI",
-        "value": "23",
+        "value": "25",
         "delta": "Good",
         "trend": "aqi-good",
-        "note": "Primary: PM2.5 (Dec 23, 2026 10:00 AM)"
+        "note": "Primary: Ozone (Dec 23, 2026 3:00 PM)"
       },
       {
         "label": "PM2.5 (24-Hr Avg)",
-        "value": "4.1 µg/m³",
+        "value": "4.2 µg/m³",
         "delta": "Good",
         "trend": "aqi-good",
-        "note": "1-hr reading: 9.5 µg/m³"
+        "note": "1-hr reading: 2.6 µg/m³"
       },
       {
         "label": "Ozone (8-Hr Avg)",
-        "value": "9 ppb",
+        "value": "27 ppb",
         "delta": "Good",
         "trend": "aqi-good",
-        "note": "1-hr reading: 24 ppb"
+        "note": "1-hr reading: 37 ppb"
       },
       {
         "label": "Nitrogen Oxides (NOx)",
-        "value": "0.033 ppm",
+        "value": "0.005 ppm",
         "delta": "EPA AQI score not assigned",
         "trend": "flat",
-        "note": "1-hr reading: 0.033 ppm"
+        "note": "1-hr reading: 0.005 ppm"
       }
     ],
-    "headline": "Weber County Air Quality Rated Good (AQI 23) at Harrisville Monitor",
+    "headline": "Weber County Air Quality Rated Good (AQI 25) at Harrisville Monitor",
     "paragraphs": [
-      "As of Dec 23, 2026 10:00 AM, the Utah Division of Air Quality's Harrisville monitoring station (EPA AIRS 490571003) recorded a 24-hour average fine particulate (PM2.5) concentration of 4.1 µg/m³ and an 8-hour average ozone level of 9 ppb, placing the regional U.S. Air Quality Index at 23 (Good). Air quality is satisfactory.",
+      "As of Dec 23, 2026 3:00 PM, the Utah Division of Air Quality's Harrisville monitoring station (EPA AIRS 490571003) recorded a 24-hour average fine particulate (PM2.5) concentration of 4.2 µg/m³ and an 8-hour average ozone level of 27 ppb, placing the regional U.S. Air Quality Index at 25 (Good). Air quality is satisfactory.",
       "Utah DEQ does not maintain a permanent regulatory air-monitoring station on the Ogden Valley floor; Harrisville is Weber County's official compliance monitor just west of Ogden Canyon. Because Ogden Valley sits roughly 700 feet higher than the Wasatch Front bench, localized wood-smoke trapping or winter temperature inversions can cause Valley-floor conditions to differ from Harrisville readings."
     ],
     "takeaway": "",
     "highlights": [
       {
         "label": "Station Observed",
-        "value": "Dec 23, 2026 10:00 AM"
+        "value": "Dec 23, 2026 3:00 PM"
       },
       {
         "label": "Overall US AQI",
-        "value": "23 (Good)"
+        "value": "25 (Good)"
       },
       {
         "label": "PM2.5 (1-Hr / 24-Hr)",
-        "value": "9.5 µg/m³ / 4.1 µg/m³"
+        "value": "2.6 µg/m³ / 4.2 µg/m³"
       },
       {
         "label": "Ozone (8-Hr Avg)",
-        "value": "9 ppb"
+        "value": "27 ppb"
       },
       {
         "label": "NOx (1-Hr)",
-        "value": "0.033 ppm"
+        "value": "0.005 ppm"
       },
       {
         "label": "Monitoring Station",
@@ -86,26 +86,6 @@
     "chart": {
       "title": "Weber County US AQI Hourly Trend (Last 72 Hours)",
       "series": [
-        {
-          "date": "2026-12-20T11:00",
-          "value": 24
-        },
-        {
-          "date": "2026-12-20T12:00",
-          "value": 23
-        },
-        {
-          "date": "2026-12-20T13:00",
-          "value": 23
-        },
-        {
-          "date": "2026-12-20T14:00",
-          "value": 23
-        },
-        {
-          "date": "2026-12-20T15:00",
-          "value": 23
-        },
         {
           "date": "2026-12-20T16:00",
           "value": 23
@@ -373,6 +353,26 @@
         {
           "date": "2026-12-23T10:00",
           "value": 23
+        },
+        {
+          "date": "2026-12-23T11:00",
+          "value": 22
+        },
+        {
+          "date": "2026-12-23T12:00",
+          "value": 22
+        },
+        {
+          "date": "2026-12-23T13:00",
+          "value": 22
+        },
+        {
+          "date": "2026-12-23T14:00",
+          "value": 23
+        },
+        {
+          "date": "2026-12-23T15:00",
+          "value": 25
         }
       ],
       "color": "#6d3ea8",
@@ -385,26 +385,6 @@
     "chart2": {
       "title": "Weber County PM2.5 Hourly Trend (Last 72 Hours, µg/m³)",
       "series": [
-        {
-          "date": "2026-12-20T11:00",
-          "value": 3.7
-        },
-        {
-          "date": "2026-12-20T12:00",
-          "value": 2.7
-        },
-        {
-          "date": "2026-12-20T13:00",
-          "value": 1.6
-        },
-        {
-          "date": "2026-12-20T14:00",
-          "value": 2.6
-        },
-        {
-          "date": "2026-12-20T15:00",
-          "value": 5.0
-        },
         {
           "date": "2026-12-20T16:00",
           "value": 2.7
@@ -672,6 +652,26 @@
         {
           "date": "2026-12-23T10:00",
           "value": 9.5
+        },
+        {
+          "date": "2026-12-23T11:00",
+          "value": 4.7
+        },
+        {
+          "date": "2026-12-23T12:00",
+          "value": 5.6
+        },
+        {
+          "date": "2026-12-23T13:00",
+          "value": 4.1
+        },
+        {
+          "date": "2026-12-23T14:00",
+          "value": 2.8
+        },
+        {
+          "date": "2026-12-23T15:00",
+          "value": 2.6
         }
       ],
       "color": "#3b5fc0",
@@ -684,26 +684,6 @@
     "chart3": {
       "title": "Weber County Ozone Hourly Trend (Last 72 Hours, ppb)",
       "series": [
-        {
-          "date": "2026-12-20T11:00",
-          "value": 13.0
-        },
-        {
-          "date": "2026-12-20T12:00",
-          "value": 23.0
-        },
-        {
-          "date": "2026-12-20T13:00",
-          "value": 32.0
-        },
-        {
-          "date": "2026-12-20T14:00",
-          "value": 24.0
-        },
-        {
-          "date": "2026-12-20T15:00",
-          "value": 14.0
-        },
         {
           "date": "2026-12-20T16:00",
           "value": 25.0
@@ -971,6 +951,26 @@
         {
           "date": "2026-12-23T10:00",
           "value": 24.0
+        },
+        {
+          "date": "2026-12-23T11:00",
+          "value": 32.0
+        },
+        {
+          "date": "2026-12-23T12:00",
+          "value": 32.0
+        },
+        {
+          "date": "2026-12-23T13:00",
+          "value": 35.0
+        },
+        {
+          "date": "2026-12-23T14:00",
+          "value": 36.0
+        },
+        {
+          "date": "2026-12-23T15:00",
+          "value": 37.0
         }
       ],
       "color": "#2e7d32",
@@ -983,26 +983,6 @@
     "chart4": {
       "title": "Weber County Nitrogen Oxides (NOx) Hourly Trend (Last 72 Hours, ppm)",
       "series": [
-        {
-          "date": "2026-12-20T11:00",
-          "value": 0.028
-        },
-        {
-          "date": "2026-12-20T12:00",
-          "value": 0.019
-        },
-        {
-          "date": "2026-12-20T13:00",
-          "value": 0.011
-        },
-        {
-          "date": "2026-12-20T14:00",
-          "value": 0.017
-        },
-        {
-          "date": "2026-12-20T15:00",
-          "value": 0.027
-        },
         {
           "date": "2026-12-20T16:00",
           "value": 0.016
@@ -1270,6 +1250,26 @@
         {
           "date": "2026-12-23T10:00",
           "value": 0.033
+        },
+        {
+          "date": "2026-12-23T11:00",
+          "value": 0.01
+        },
+        {
+          "date": "2026-12-23T12:00",
+          "value": 0.014
+        },
+        {
+          "date": "2026-12-23T13:00",
+          "value": 0.009
+        },
+        {
+          "date": "2026-12-23T14:00",
+          "value": 0.005
+        },
+        {
+          "date": "2026-12-23T15:00",
+          "value": 0.005
         }
       ],
       "color": "#b45309",
