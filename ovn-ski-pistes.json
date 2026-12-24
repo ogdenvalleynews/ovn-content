@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "source": "OpenStreetMap Overpass API",
+  "updatedAt": null,
+  "bbox": {
+    "west": -111.94,
+    "south": 41.17,
+    "east": -111.67,
+    "north": 41.43
+  },
+  "counts": {
+    "runs": 0,
+    "lifts": 0,
+    "osmLodges": 0,
+    "osmPeaks": 0
+  },
+  "runs": {
+    "type": "FeatureCollection",
+    "features": []
+  },
+  "lifts": {
+    "type": "FeatureCollection",
+    "features": []
+  },
+  "osmLodges": [],
+  "osmPeaks": []
+}
