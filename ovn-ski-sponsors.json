@@ -53,8 +53,8 @@
           "email": "info@purpleskywinery.com",
           "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/purple-sky-winery.png",
           "description": "Fine Dining.",
-          "lng": 41.31582246683249,
-          "lat": -112.01928738041862
+          "lng": -112.01928738041862,
+          "lat": 41.31582246683249
         }
       ]
     }
