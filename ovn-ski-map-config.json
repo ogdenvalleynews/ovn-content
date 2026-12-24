@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "valleyBbox": {
     "west": -111.94,
     "south": 41.17,
@@ -9,7 +9,18 @@
   "defaults": {
     "defaultPreset": "overview",
     "terrainExaggeration": 1.35,
-    "ugrcBuildingMinZoom": 12.4
+    "ugrcBuildingMinZoom": 12.4,
+    "initialLayers": {
+      "ski": true,
+      "trails": true,
+      "buildings": true,
+      "boundaries": true,
+      "lodges": true,
+      "landmarks": true,
+      "sponsors": true,
+      "satellite": false,
+      "snow": false
+    }
   },
   "presets": [
     {
