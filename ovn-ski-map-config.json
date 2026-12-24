@@ -164,6 +164,21 @@
       "aliases": [
         "pineview"
       ]
+    },
+    {
+      "key": "northfork",
+      "name": "Ogden-Nordic",
+      "center": [
+        -111.90216959999265,
+        41.37123935369159
+      ],
+      "zoom": 13.5,
+      "pitch": 58,
+      "bearing": 0,
+      "elev": "5,000 ft",
+      "desc": "",
+      "showLandmarkPin": true,
+      "aliases": []
     }
   ],
   "lodges": [
