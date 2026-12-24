@@ -55,6 +55,17 @@
           "description": "Fine Dining.",
           "lng": -112.01928738041862,
           "lat": 41.31582246683249
+        },
+        {
+          "name": "Timbermine Steakhouse",
+          "url": "https://www.timbermine.com/",
+          "address": "1701 Park Blvd, Ogden UT 84401",
+          "phone": "(801) 393-2155",
+          "email": "",
+          "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/timbermine_logo.png",
+          "description": "Family owned and operated fine dining establishment for over 30 years.",
+          "lng": -111.9346997,
+          "lat": 41.2380525
         }
       ]
     }
