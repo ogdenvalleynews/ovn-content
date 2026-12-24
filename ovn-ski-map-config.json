@@ -12,14 +12,14 @@
     "ugrcBuildingMinZoom": 12.4,
     "initialLayers": {
       "ski": true,
-      "trails": true,
-      "buildings": true,
-      "boundaries": true,
-      "lodges": true,
-      "landmarks": true,
+      "trails": false,
       "sponsors": true,
+      "landmarks": true,
+      "lodges": true,
+      "boundaries": false,
+      "buildings": true,
       "satellite": false,
-      "snow": false
+      "snow": true
     }
   },
   "presets": [
