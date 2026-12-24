@@ -729,6 +729,7 @@
     const ROUTES_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-routes.json";
     const DIRECTIONS_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-directions.json";
     const SPONSORS_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-sponsors.json";
+    const OVERRIDES_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-overrides.json";
     const MAPS_BASE = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/maps/";
 
     const UTA_BUS_SCHEDULES = {
@@ -882,7 +883,7 @@
       }
     ];
 
-    let liveData = null, prebakedRoutes = {}, directionsData = {}, directionsLoaded = false, routeMap = null;
+    let liveData = null, overridesData = null, prebakedRoutes = {}, directionsData = {}, directionsLoaded = false, routeMap = null;
     let routeLayer = null, conditionLayer = null, camLayer = null, rwisLayer = null, vmsLayer = null, plowLayer = null;
     let showCamPins = true, showRwisPins = false, showVmsPins = false, showPlowPins = true;
     let activeResort = "Snowbasin", activeRouteId = "sb-12th", activeReqVmsCoords = [];
@@ -1093,10 +1094,55 @@
       else { text.textContent = "All Ogden Valley ski corridors reporting normal winter travel conditions."; }
     }
 
+    function isOverrideActive(entry) {
+      if (!entry || typeof entry !== "object" || !entry.enabled) return false;
+      if (entry.expires_utc) {
+        const expMs = Date.parse(entry.expires_utc);
+        if (!Number.isNaN(expMs) && Date.now() > expMs) return false;
+      }
+      return true;
+    }
+
+    function getMergedResortReports() {
+      const base = (liveData && liveData.snow_reports) || {};
+      const ov = (overridesData && overridesData.snow_reports) || {};
+      const out = {};
+      const keys = new Set([...Object.keys(base), ...Object.keys(ov)]);
+      keys.forEach((k) => {
+        const b = Object.assign({}, base[k] || {});
+        const o = ov[k];
+        if (isOverrideActive(o)) {
+          ["status", "projected_opening", "snow_24h", "base_depth", "season_total", "lifts_open", "runs_open"].forEach((fld) => {
+            if (o[fld] != null && String(o[fld]).trim() !== "") b[fld] = o[fld];
+          });
+        }
+        out[k] = b;
+      });
+      return out;
+    }
+
+    function getMergedResortWeather() {
+      const base = (liveData && liveData.resort_weather) || {};
+      const ov = (overridesData && overridesData.resort_weather) || {};
+      const out = {};
+      const keys = new Set([...Object.keys(base), ...Object.keys(ov)]);
+      keys.forEach((k) => {
+        const b = Object.assign({}, base[k] || {});
+        const o = ov[k];
+        if (isOverrideActive(o)) {
+          ["temp_f", "condition", "wind"].forEach((fld) => {
+            if (o[fld] != null && String(o[fld]).trim() !== "") b[fld] = o[fld];
+          });
+        }
+        out[k] = b;
+      });
+      return out;
+    }
+
     function renderResortGroup(containerId, metaList) {
       const el = $(containerId);
       const nwsResorts = (liveData.nws && liveData.nws.resorts) || {};
-      const resortWxData = liveData.resort_weather || {}, pwsData = liveData.pws || {}, reports = liveData.snow_reports || {};
+      const resortWxData = getMergedResortWeather(), pwsData = liveData.pws || {}, reports = getMergedResortReports();
       const fmtIn = (v) => (v != null ? v + '"' : "--");
 
       el.innerHTML = metaList.map((m) => {
@@ -1586,6 +1632,17 @@
       }
     }
 
+    async function loadOverrides() {
+      try {
+        const resp = await fetch(OVERRIDES_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        overridesData = (await resp.json()) || null;
+        if (liveData) renderResorts();
+      } catch (_) {
+        overridesData = null;
+      }
+    }
+
     async function loadSponsors() {
       try {
         const resp = await fetch(SPONSORS_URL + "?t=" + Date.now(), { cache: "no-store" });
@@ -1624,6 +1681,7 @@
       lastRefreshAt = Date.now();
       loadRoutes();
       loadDirections();
+      loadOverrides();
       loadDashboard();
       loadSponsors();
     }
