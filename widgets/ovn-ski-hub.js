@@ -224,20 +224,6 @@
           box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
         }
 
-        /* SNOTEL */
-        #ovn-ski-hub .ovn-snotel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-        #ovn-ski-hub .ovn-snotel-card {
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
-          border-radius: 5px;
-          padding: 14px 16px;
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-        }
-        #ovn-ski-hub .ovn-snotel-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
-        #ovn-ski-hub .ovn-metric-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 8px 6px; }
-        #ovn-ski-hub .ovn-metric-val { font-size: 19px; font-weight: 700; color: #111827; }
-        #ovn-ski-hub .ovn-metric-lbl { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: #64748b; }
-
         /* Resort Cards */
         #ovn-ski-hub .ovn-resort-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
         #ovn-ski-hub .ovn-resort-title-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
@@ -591,11 +577,11 @@
 
       <!-- TAB 1: DESTINATIONS -->
       <div id="ovn-panel-overview" class="ovn-panel active">
-        <div class="ovn-ski-section ovn-ski-section--green">
+        <div class="ovn-ski-section ovn-ski-section--blue">
           <div class="ovn-sec-head">
             <div>
-              <h2 class="ovn-sec-title">Ski Ogden Valley &amp; Mountain Snowpack</h2>
-              <p class="ovn-sec-sub">Snowbasin &bull; Powder Mountain &bull; Nordic Valley &bull; Ogden Nordic &bull; Hourly NRCS SNOTEL</p>
+              <h2 class="ovn-sec-title">Ogden Valley Ski Resorts</h2>
+              <p class="ovn-sec-sub">Official snow reports, live weather, 7-day forecasts &amp; direct resort links</p>
             </div>
             <div class="ovn-updated-pill" id="ovn-updated">Updating...</div>
           </div>
@@ -605,19 +591,9 @@
             <span id="ovn-alert-text">Loading live Ogden Valley road &amp; weather status...</span>
           </div>
 
-          <div id="ovn-snotel-grid" class="ovn-snotel-grid"></div>
-
-          <div class="ovn-citation">
-            Source: <a href="https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=332" target="_blank" rel="noopener noreferrer">NRCS SNOTEL (#332 &amp; #634)</a> &middot; <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">NOAA / NWS</a> &middot; <a href="https://udottraffic.utah.gov/" target="_blank" rel="noopener noreferrer">UDOT Traffic</a>
-          </div>
-        </div>
-
-        <div class="ovn-ski-section ovn-ski-section--blue">
-          <h2 class="ovn-sec-title">Ogden Valley Ski Resorts</h2>
-          <p class="ovn-sec-sub">Official snow reports, live weather, 7-day forecasts &amp; direct resort links</p>
           <div id="ovn-resort-grid" class="ovn-grid-2"></div>
           <div class="ovn-citation">
-            Source: Official Resort Reports &middot; <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a>
+            Source: Official Resort Reports &middot; <a href="https://www.weather.gov/slc/" target="_blank" rel="noopener noreferrer">National Weather Service (NOAA)</a> &middot; <a href="https://udottraffic.utah.gov/" target="_blank" rel="noopener noreferrer">UDOT Traffic</a>
           </div>
         </div>
       </div>
@@ -1115,29 +1091,6 @@
       if (alerts.length > 0) { banner.classList.add("danger"); text.textContent = "NWS ALERT: " + (alerts[0].headline || alerts[0].event); }
       else if (restricted.length > 0) { banner.classList.add("warn"); text.textContent = "UDOT RESTRICTION (" + restricted[0].roadway + "): " + restricted[0].restriction; }
       else { text.textContent = "All Ogden Valley ski corridors reporting normal winter travel conditions."; }
-    }
-
-    function renderSnotel() {
-      const el = $("ovn-snotel-grid"), snotel = liveData.snotel || {};
-      const cards = ["ben_lomond_peak", "monte_cristo"].map((k) => {
-        const s = snotel[k];
-        if (!s) return "";
-        const depth = s.snow_depth_in != null ? s.snow_depth_in + '"' : "--";
-        const s24 = s.snow_24h_in != null ? "+" + s.snow_24h_in + '"' : "--";
-        const temp = s.temp_f != null ? Math.round(s.temp_f) + "°F" : "--";
-        return `<div class="ovn-snotel-card">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:15px;color:#111827;">${s.name} (${s.elevation_ft.toLocaleString()} ft)</strong>
-            <span style="font-size:12px;color:#52606d;font-weight:600;">${s.reference_for}</span>
-          </div>
-          <div class="ovn-snotel-metrics">
-            <div class="ovn-metric-box"><div class="ovn-metric-val">${s24}</div><div class="ovn-metric-lbl">24-Hr Snow</div></div>
-            <div class="ovn-metric-box"><div class="ovn-metric-val">${depth}</div><div class="ovn-metric-lbl">Snow Depth</div></div>
-            <div class="ovn-metric-box"><div class="ovn-metric-val">${temp}</div><div class="ovn-metric-lbl">Air Temp</div></div>
-          </div>
-        </div>`;
-      }).join("");
-      el.innerHTML = cards || '<div class="ovn-card">SNOTEL data will appear after the next GitHub Action run.</div>';
     }
 
     function renderResortGroup(containerId, metaList) {
@@ -1651,7 +1604,7 @@
         const timeStr = formatTime(liveData.updated_utc);
         $("ovn-updated").textContent = timeStr;
         if ($("ovn-map-updated")) $("ovn-map-updated").textContent = "UDOT: " + timeStr.replace(/^Updated\s*/i, "");
-        renderAlert(); renderSnotel(); renderResorts(); renderRouteMap();
+        renderAlert(); renderResorts(); renderRouteMap();
       } catch {
         $("ovn-updated").textContent = "Feed unavailable";
         if ($("ovn-map-updated")) $("ovn-map-updated").textContent = "UDOT: Unavailable";
