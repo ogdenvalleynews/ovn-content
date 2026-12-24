@@ -52,7 +52,9 @@
           "phone": "(435) 303-1685",
           "email": "info@purpleskywinery.com",
           "logo": "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/logos/purple-sky-winery.png",
-          "description": "Fine Dining."
+          "description": "Fine Dining.",
+          "lng": 41.31582246683249,
+          "lat": -112.01928738041862
         }
       ]
     }
