@@ -20,6 +20,16 @@
       "buildings": true,
       "satellite": false,
       "snow": true
+    },
+    "weather": {
+      "enabled": true,
+      "locationName": "Ogden Valley",
+      "lat": 41.285,
+      "lng": -111.815,
+      "winterStart": "11-15",
+      "winterEnd": "04-15",
+      "snowGroundMode": "auto",
+      "snowfallMode": "force_on"
     }
   },
   "presets": [
