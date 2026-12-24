@@ -15,7 +15,7 @@
       "trails": false,
       "sponsors": true,
       "landmarks": true,
-      "lodges": true,
+      "lodges": false,
       "boundaries": false,
       "buildings": true,
       "satellite": false,
