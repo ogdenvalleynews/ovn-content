@@ -24,13 +24,13 @@
       "expires_utc": null
     },
     "nordic_valley": {
-      "enabled": false,
+      "enabled": true,
       "status": null,
       "projected_opening": null,
       "snow_24h": null,
       "base_depth": null,
       "season_total": null,
-      "lifts_open": null,
+      "lifts_open": "4/4",
       "runs_open": null,
       "expires_utc": null
     },
