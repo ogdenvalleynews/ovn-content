@@ -1085,29 +1085,48 @@
     // ---------------------------------------------------------
     // SHARED DATA URLS & FETCH HELPERS
     // ---------------------------------------------------------
-    const OVN_SKI_DATA_URL   = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-data.json";
-    const OVN_AIR_DATA_URL   = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-air-quality.json";
-    const OVN_WATER_DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-water.json";
-    const cacheBust = Math.floor(Date.now() / 300000);
+    const RAW_PREFIX         = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/";
+    const PAGES_PREFIX       = "https://ogdenvalleynews.github.io/ovn-content/";
+    const OVN_SKI_DATA_URL   = RAW_PREFIX + "ovn-ski-data.json";
+    const OVN_AIR_DATA_URL   = RAW_PREFIX + "ovn-air-quality.json";
+    const OVN_WATER_DATA_URL = RAW_PREFIX + "ovn-water.json";
+    const LIVE_BUCKET_MS     = 2 * 60 * 1000;
+    const ENV_BUCKET_MS      = 5 * 60 * 1000;
 
-    function fetchJsonWithTimeout(url, ms) {
-      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = controller ? setTimeout(() => controller.abort(), ms) : null;
-      return fetch(`${url}?v=${cacheBust}`, controller ? { signal: controller.signal } : {})
-        .then(res => {
+    async function fetchJsonWithRetry(url, timeoutMs = 15000, bucketMs = ENV_BUCKET_MS, retries = 3, delayMs = 450) {
+      const bucket = Math.floor(Date.now() / bucketMs);
+      const fallbackUrl = url.startsWith(RAW_PREFIX)
+        ? PAGES_PREFIX + url.slice(RAW_PREFIX.length)
+        : null;
+
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const useFallback = Boolean(fallbackUrl && attempt % 2 === 1);
+        const target = `${useFallback ? fallbackUrl : url}?v=${bucket}`;
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+        try {
+          const res = await fetch(target, controller ? { signal: controller.signal } : {});
           if (timer) clearTimeout(timer);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json();
-        })
-        .catch(err => {
+          if (res.ok) return await res.json();
+          const retryable = res.status === 503 || res.status === 429 || res.status >= 500;
+          if (retryable && attempt < retries) {
+            const jitter = Math.floor(Math.random() * 150);
+            await new Promise(r => setTimeout(r, delayMs * (attempt + 1) + jitter));
+            continue;
+          }
+          throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
           if (timer) clearTimeout(timer);
-          throw err;
-        });
+          if (attempt === retries) throw err;
+          const jitter = Math.floor(Math.random() * 150);
+          await new Promise(r => setTimeout(r, delayMs * (attempt + 1) + jitter));
+        }
+      }
     }
 
     // Shared promises so ovn-air-quality.json is only fetched once
-    const airDataPromise   = fetchJsonWithTimeout(OVN_AIR_DATA_URL, 15000);
-    const waterDataPromise = fetchJsonWithTimeout(OVN_WATER_DATA_URL, 15000);
+    const airDataPromise   = fetchJsonWithRetry(OVN_AIR_DATA_URL, 15000, ENV_BUCKET_MS);
+    const waterDataPromise = fetchJsonWithRetry(OVN_WATER_DATA_URL, 15000, ENV_BUCKET_MS);
 
     // ---------------------------------------------------------
     // ENVIRONMENT TAB RENDERING & LAZY CHART.JS LOADER
@@ -1621,12 +1640,12 @@
 
     function getOvnPwsFeed() {
       if (!ovnPwsPromise) {
-        ovnPwsPromise = fetch(OVN_SKI_DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
-          .then(res => {
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            return res.json();
-          })
-          .then(json => (json && json.pws) || {});
+        ovnPwsPromise = fetchJsonWithRetry(OVN_SKI_DATA_URL, 15000, LIVE_BUCKET_MS)
+          .then(json => (json && json.pws) || {})
+          .catch(err => {
+            ovnPwsPromise = null;
+            throw err;
+          });
       }
       return ovnPwsPromise;
     }
