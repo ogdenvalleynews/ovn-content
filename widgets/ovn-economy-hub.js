@@ -322,8 +322,30 @@
     container.innerHTML = `<div class="ovn-econ-loading">Loading Ogden Valley Economic Pulse...</div>`;
 
     const DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-economy.json";
+    const PAGES_URL = "https://ogdenvalleynews.github.io/ovn-content/ovn-economy.json";
     const arrows = { up: "▲", down: "▼" };
     const cacheBust = Math.floor(Date.now() / 300000);
+
+    async function fetchEconomyWithRetry(retries = 3, delayMs = 450) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const baseUrl = attempt % 2 === 1 ? PAGES_URL : DATA_URL;
+        try {
+          const res = await fetch(`${baseUrl}?v=${cacheBust}`);
+          if (res.ok) return await res.json();
+          const retryable = res.status === 503 || res.status === 429 || res.status >= 500;
+          if (retryable && attempt < retries) {
+            const jitter = Math.floor(Math.random() * 150);
+            await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+            continue;
+          }
+          throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          if (attempt === retries) throw err;
+          const jitter = Math.floor(Math.random() * 150);
+          await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+        }
+      }
+    }
 
     const TAB_DEFS = [
       { key: "real_estate", label: "Real Estate & Permits", subtitle: "ZIP 84310 & Weber County Housing" },
@@ -460,11 +482,7 @@
       }
     }
 
-    fetch(`${DATA_URL}?v=${cacheBust}`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Network response error");
-        return res.json();
-      })
+    fetchEconomyWithRetry()
       .then((data) => {
         const tabsHtml = TAB_DEFS.map((t, idx) => `
           <button type="button" class="econ-tab-btn ${idx === 0 ? "active" : ""}" data-tab="${t.key}">
