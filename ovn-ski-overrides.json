@@ -1,66 +1,79 @@
 {
-  "schema_version": 1,
-  "updated_at": "2026-12-25T00:00:00Z",
-  "resorts": {
+  "version": "1.0",
+  "snow_reports": {
     "snowbasin": {
-      "snow_report": {
-        "enabled": false,
-        "status": "",
-        "projected_opening": "",
-        "snow_24h_in": null,
-        "base_depth_in": null,
-        "season_total_in": null,
-        "lifts_trails_open": "",
-        "runs_open": "",
-        "expires_utc": ""
-      },
-      "weather": {
-        "enabled": false,
-        "temperature_f": null,
-        "condition": "",
-        "wind": "",
-        "expires_utc": ""
-      }
+      "enabled": false,
+      "status": null,
+      "projected_opening": null,
+      "snow_24h": null,
+      "base_depth": null,
+      "season_total": null,
+      "lifts_open": null,
+      "runs_open": null,
+      "expires_utc": null
     },
     "powder_mountain": {
-      "snow_report": {
-        "enabled": false,
-        "status": "",
-        "projected_opening": "",
-        "snow_24h_in": null,
-        "base_depth_in": null,
-        "season_total_in": null,
-        "lifts_trails_open": "",
-        "runs_open": "",
-        "expires_utc": ""
-      },
-      "weather": {
-        "enabled": false,
-        "temperature_f": null,
-        "condition": "",
-        "wind": "",
-        "expires_utc": ""
-      }
+      "enabled": false,
+      "status": null,
+      "projected_opening": null,
+      "snow_24h": null,
+      "base_depth": null,
+      "season_total": null,
+      "lifts_open": null,
+      "runs_open": null,
+      "expires_utc": null
     },
     "nordic_valley": {
-      "snow_report": {
-        "enabled": false,
-        "status": "",
-        "projected_opening": "",
-        "snow_24h_in": null,
-        "base_depth_in": null,
-        "season_total_in": null,
-        "lifts_trails_open": "",
-        "runs_open": "",
-        "expires_utc": ""
-      },
-      "weather": {
-        "enabled": false,
-        "temperature_f": null,
-        "condition": "",
-        "wind": "",
-        "expires_utc": ""
-      }
+      "enabled": false,
+      "status": null,
+      "projected_opening": null,
+      "snow_24h": null,
+      "base_depth": null,
+      "season_total": null,
+      "lifts_open": null,
+      "runs_open": null,
+      "expires_utc": null
+    },
+    "ogden_nordic": {
+      "enabled": false,
+      "status": null,
+      "projected_opening": null,
+      "snow_24h": null,
+      "base_depth": null,
+      "season_total": null,
+      "lifts_open": null,
+      "runs_open": null,
+      "expires_utc": null
+    }
+  },
+  "resort_weather": {
+    "snowbasin": {
+      "enabled": false,
+      "temp_f": null,
+      "condition": null,
+      "wind": null,
+      "expires_utc": null
+    },
+    "powder_mountain": {
+      "enabled": false,
+      "temp_f": null,
+      "condition": null,
+      "wind": null,
+      "expires_utc": null
+    },
+    "nordic_valley": {
+      "enabled": false,
+      "temp_f": null,
+      "condition": null,
+      "wind": null,
+      "expires_utc": null
+    },
+    "ogden_nordic": {
+      "enabled": false,
+      "temp_f": null,
+      "condition": null,
+      "wind": null,
+      "expires_utc": null
     }
   }
 }
