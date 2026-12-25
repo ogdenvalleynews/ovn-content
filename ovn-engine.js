@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ovn-engine.js (v24.5) — Unified Ogden Valley News Feed, Reader, Flipbook, Events
+   ovn-engine.js (v24.6) — Unified Ogden Valley News Feed, Reader, Flipbook, Events
                          & Unified Site-Wide Search (/apps/search)
    Host via GitHub Pages: https://ogdenvalleynews.github.io/ovn-content/ovn-engine.js
    Updated for OVN Publisher v24 (Unified Photo Galleries, Paragraph Spacing,
@@ -10,6 +10,44 @@
   'use strict';
 
   var REPO_BASE = 'https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/';
+  var PAGES_BASE = 'https://ogdenvalleynews.github.io/ovn-content/';
+  var FEED_BUCKET_MS = 2 * 60 * 1000;
+
+  function getFeedCacheBucket() {
+    return String(Math.floor(Date.now() / FEED_BUCKET_MS));
+  }
+
+  function fetchJsonWithRetry(file, retries, delayMs) {
+    var maxRetries = typeof retries === 'number' ? retries : 3;
+    var baseDelay = typeof delayMs === 'number' ? delayMs : 450;
+    var bucket = getFeedCacheBucket();
+
+    function attempt(n) {
+      var base = (n % 2 === 1) ? PAGES_BASE : REPO_BASE;
+      var url = base + file + '?v=' + bucket;
+      return fetch(url).then(function(res) {
+        if (res.ok) return res.json();
+        var retryable = res.status === 503 || res.status === 429 || res.status >= 500;
+        if (retryable && n < maxRetries) {
+          var wait = baseDelay * (n + 1) + Math.floor(Math.random() * 150);
+          return new Promise(function(resolve) { setTimeout(resolve, wait); }).then(function() {
+            return attempt(n + 1);
+          });
+        }
+        throw new Error('HTTP ' + res.status);
+      }).catch(function(err) {
+        if (n < maxRetries) {
+          var wait = baseDelay * (n + 1) + Math.floor(Math.random() * 150);
+          return new Promise(function(resolve) { setTimeout(resolve, wait); }).then(function() {
+            return attempt(n + 1);
+          });
+        }
+        throw err;
+      });
+    }
+
+    return attempt(0);
+  }
   var EMAILJS_PUBLIC_KEY = '5iNU30CA3HTnNuwdd';
   var EMAILJS_SERVICE_ID = 'service_mig1p94';
   var EMAILJS_TEMPLATE_ID = 'template_97wixfi';
@@ -1635,7 +1673,7 @@
     container.classList.add(isHome ? 'ovn-mode-home' : 'ovn-mode-archive');
     container.innerHTML = '<div class="ovn-status">' + escapeHtml(isHome ? cfg.loadingHome : cfg.loadingArchive) + '</div>';
 
-    var jsonUrl = REPO_BASE + cfg.file + '?v=' + new Date().getTime();
+    var feedFile = cfg.file;
     var staticEvents = [];
     var flexEvents = [];
     var currentQuery = '';
@@ -1722,8 +1760,7 @@
       }
     }
 
-    fetch(jsonUrl)
-      .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    fetchJsonWithRetry(feedFile, 3, 450)
       .then(function(data) {
         staticEvents = Array.isArray(data && data.static) ? data.static : [];
         flexEvents = Array.isArray(data && data.flex) ? data.flex : [];
@@ -1780,7 +1817,7 @@
   function mountGalleries(container, sectionKey, cfg, mode, maxItems, hasSearch, singleGalleryId) {
     var isHome = (mode === 'home');
     var hashPrefix = cfg.hashPrefix || 'gallery:';
-    var jsonUrl = REPO_BASE + cfg.file + '?v=' + new Date().getTime();
+    var feedFile = cfg.file;
 
     container.classList.add('ovn-sec-' + sectionKey);
     container.classList.add('ovn-kind-galleries');
@@ -2000,8 +2037,7 @@
 
     window.addEventListener('hashchange', handleRoute);
 
-    fetch(jsonUrl)
-      .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    fetchJsonWithRetry(feedFile, 3, 450)
       .then(function(data) { galleriesData = Array.isArray(data) ? data : []; handleRoute(); })
       .catch(function() { container.innerHTML = '<div class="ovn-status">' + escapeHtml(cfg.error) + '</div>'; });
   }
@@ -2011,7 +2047,7 @@
     var isHome = (mode === 'home');
     var usePagination = (!isHome) || hasSearch;
     var hashPrefix = isHome ? (cfg.hashPrefix || '') : '';
-    var jsonUrl = REPO_BASE + cfg.file + '?v=' + new Date().getTime();
+    var feedFile = cfg.file;
 
     container.classList.add('ovn-sec-' + sectionKey);
     container.classList.add(isHome ? 'ovn-mode-home' : 'ovn-mode-archive');
@@ -2164,8 +2200,7 @@
 
     window.addEventListener('hashchange', handleRoute);
 
-    fetch(jsonUrl)
-      .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    fetchJsonWithRetry(feedFile, 3, 450)
       .then(function(data) { itemsData = Array.isArray(data) ? data : []; handleRoute(); })
       .catch(function() { container.innerHTML = '<div class="ovn-status">' + escapeHtml(cfg.error) + '</div>'; });
   }
@@ -2237,21 +2272,28 @@
     } catch (e) {}
 
     var keys = Object.keys(SECTIONS);
-    var stamp = String(now);
-    var promises = keys.map(function(secKey) {
-      var cfg = SECTIONS[secKey];
-      var url = REPO_BASE + cfg.file + '?v=' + stamp;
-      return fetch(url)
-        .then(function(r) { return r.ok ? r.json() : null; })
-        .catch(function() { return null; })
-        .then(function(data) { return { key: secKey, data: data }; });
-    });
+    var map = {};
+    var nextIdx = 0;
+    var concurrency = 4;
 
-    return Promise.all(promises).then(function(results) {
-      var map = {};
-      results.forEach(function(r) {
-        if (r.data != null) map[r.key] = r.data;
-      });
+    function worker() {
+      if (nextIdx >= keys.length) return Promise.resolve();
+      var secKey = keys[nextIdx++];
+      var cfg = SECTIONS[secKey];
+      return fetchJsonWithRetry(cfg.file, 2, 400)
+        .then(function(data) {
+          if (data != null) map[secKey] = data;
+        })
+        .catch(function() {})
+        .then(worker);
+    }
+
+    var pool = [];
+    for (var w = 0; w < Math.min(concurrency, keys.length); w++) {
+      pool.push(worker());
+    }
+
+    return Promise.all(pool).then(function() {
       memSearchCache = { ts: Date.now(), data: map };
       try {
         sessionStorage.setItem(SEARCH_CACHE_KEY, JSON.stringify(memSearchCache));
