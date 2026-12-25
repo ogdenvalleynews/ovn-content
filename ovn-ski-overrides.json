@@ -38,9 +38,9 @@
       "enabled": false,
       "status": null,
       "projected_opening": null,
-      "snow_24h": "0",
+      "snow_24h": null,
       "base_depth": null,
-      "season_total": "22.75",
+      "season_total": null,
       "lifts_open": null,
       "runs_open": null,
       "expires_utc": null
