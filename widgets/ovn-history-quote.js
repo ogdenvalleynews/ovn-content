@@ -309,15 +309,36 @@
         datePill.textContent = now.toLocaleDateString("en-US", { month: "long", day: "numeric" });
       }
 
-      // --- 1. ISOLATED UTAH FETCH (GitHub ovn-content) ---
+      // --- 1. ISOLATED UTAH FETCH (GitHub ovn-content with retry + Pages failover) ---
       try {
-        const utahUrl = `https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-today-in-history.json?v=${Date.now()}`;
+        const UTAH_RAW_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-today-in-history.json";
+        const UTAH_PAGES_URL = "https://ogdenvalleynews.github.io/ovn-content/ovn-today-in-history.json";
+        const UTAH_BUCKET_MS = 15 * 60 * 1000;
+        const bucket = Math.floor(Date.now() / UTAH_BUCKET_MS);
         const unpaddedKey = `${now.getMonth() + 1}-${now.getDate()}`;
-        fetch(utahUrl)
-          .then((res) => {
-            if (!res.ok) throw new Error("JSON not found");
-            return res.json();
-          })
+
+        const fetchUtahWithRetry = async (retries = 3, delayMs = 450) => {
+          for (let attempt = 0; attempt <= retries; attempt++) {
+            const baseUrl = attempt % 2 === 1 ? UTAH_PAGES_URL : UTAH_RAW_URL;
+            try {
+              const res = await fetch(`${baseUrl}?v=${bucket}`);
+              if (res.ok) return await res.json();
+              const retryable = res.status === 503 || res.status === 429 || res.status >= 500;
+              if (retryable && attempt < retries) {
+                const jitter = Math.floor(Math.random() * 150);
+                await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+                continue;
+              }
+              throw new Error(`HTTP ${res.status}`);
+            } catch (err) {
+              if (attempt === retries) throw err;
+              const jitter = Math.floor(Math.random() * 150);
+              await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+            }
+          }
+        };
+
+        fetchUtahWithRetry()
           .then((data) => {
             const utahEvents = (data && (data[todayKey] || data[unpaddedKey])) || [];
             renderEvents(utahEvents, "history-utah");
