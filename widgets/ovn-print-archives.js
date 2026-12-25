@@ -311,7 +311,9 @@
     ];
 
     var GITHUB_JSON_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-archives.json";
+    var PAGES_JSON_URL = "https://ogdenvalleynews.github.io/ovn-content/ovn-archives.json";
     var WEEBLY_JSON_URL = "/files/theme/ovn-archives.json";
+    var ARCHIVE_BUCKET_MS = 15 * 60 * 1000;
 
     function getThumbnailUrl(url, size) {
       if (!url) return "";
@@ -538,18 +540,42 @@
     }
 
     function loadArchiveJson() {
-      var cacheBust = "?v=" + new Date().getTime();
-      return fetch(GITHUB_JSON_URL + cacheBust)
-        .then(function (res) {
-          if (!res.ok) throw new Error("GitHub HTTP " + res.status);
-          return res.json();
-        })
-        .catch(function () {
-          return fetch(WEEBLY_JSON_URL + cacheBust).then(function (res) {
-            if (!res.ok) throw new Error("Weebly HTTP " + res.status);
-            return res.json();
+      var bucket = Math.floor(Date.now() / ARCHIVE_BUCKET_MS);
+      var cacheBust = "?v=" + bucket;
+      var maxRetries = 3;
+      var baseDelay = 450;
+
+      function attemptGitHub(n) {
+        var baseUrl = (n % 2 === 1) ? PAGES_JSON_URL : GITHUB_JSON_URL;
+        return fetch(baseUrl + cacheBust)
+          .then(function (res) {
+            if (res.ok) return res.json();
+            var retryable = res.status === 503 || res.status === 429 || res.status >= 500;
+            if (retryable && n < maxRetries) {
+              var wait = baseDelay * (n + 1) + Math.floor(Math.random() * 150);
+              return new Promise(function (resolve) { setTimeout(resolve, wait); }).then(function () {
+                return attemptGitHub(n + 1);
+              });
+            }
+            throw new Error("GitHub HTTP " + res.status);
+          })
+          .catch(function (err) {
+            if (n < maxRetries) {
+              var wait = baseDelay * (n + 1) + Math.floor(Math.random() * 150);
+              return new Promise(function (resolve) { setTimeout(resolve, wait); }).then(function () {
+                return attemptGitHub(n + 1);
+              });
+            }
+            throw err;
           });
+      }
+
+      return attemptGitHub(0).catch(function () {
+        return fetch(WEEBLY_JSON_URL + cacheBust).then(function (res) {
+          if (!res.ok) throw new Error("Weebly HTTP " + res.status);
+          return res.json();
         });
+      });
     }
 
     loadArchiveJson()
