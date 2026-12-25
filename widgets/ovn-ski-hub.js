@@ -1609,23 +1609,59 @@
       }).join("");
     }
 
+    const RAW_PREFIX = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/";
+    const PAGES_PREFIX = "https://ogdenvalleynews.github.io/ovn-content/";
+    const LIVE_BUCKET_MS = 2 * 60 * 1000;
+    const STATIC_BUCKET_MS = 15 * 60 * 1000;
+    let routesLoadedOk = false, directionsLoadedOk = false, sponsorsLoadedOk = false, dashboardLoadedOk = false;
+
+    function getCacheBucket(windowMs) {
+      return Math.floor(Date.now() / windowMs);
+    }
+
+    async function fetchJsonWithRetry(url, bucketMs, retries = 3, delayMs = 450) {
+      const bucket = getCacheBucket(bucketMs);
+      const fallbackUrl = url.startsWith(RAW_PREFIX)
+        ? PAGES_PREFIX + url.slice(RAW_PREFIX.length)
+        : null;
+
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const useFallback = Boolean(fallbackUrl && attempt % 2 === 1);
+        const target = (useFallback ? fallbackUrl : url) + "?t=" + bucket;
+        try {
+          const resp = await fetch(target);
+          if (resp.ok) return await resp.json();
+          const retryable = resp.status === 503 || resp.status === 429 || resp.status >= 500;
+          if (retryable && attempt < retries) {
+            const jitter = Math.floor(Math.random() * 150);
+            await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+            continue;
+          }
+          throw new Error("HTTP " + resp.status);
+        } catch (err) {
+          if (attempt === retries) throw err;
+          const jitter = Math.floor(Math.random() * 150);
+          await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+        }
+      }
+    }
+
     async function loadRoutes() {
       try {
-        const resp = await fetch(ROUTES_URL + "?t=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        prebakedRoutes = ((await resp.json()) || {}).routes || {};
+        const data = await fetchJsonWithRetry(ROUTES_URL, STATIC_BUCKET_MS);
+        prebakedRoutes = (data || {}).routes || {};
+        routesLoadedOk = true;
         if (liveData) renderRouteMap();
       } catch (err) { console.warn("Pre-baked routes unavailable, using straight-line fallback:", err); }
     }
 
     async function loadDirections() {
       try {
-        const resp = await fetch(DIRECTIONS_URL + "?t=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        directionsData = (await resp.json()) || {};
+        directionsData = (await fetchJsonWithRetry(DIRECTIONS_URL, STATIC_BUCKET_MS)) || {};
+        directionsLoadedOk = true;
       } catch (err) {
         console.warn("Step-by-step directions unavailable:", err);
-        directionsData = {};
+        if (!directionsLoadedOk) directionsData = {};
       } finally {
         directionsLoaded = true;
         if (liveData) renderRouteMap();
@@ -1634,39 +1670,42 @@
 
     async function loadOverrides() {
       try {
-        const resp = await fetch(OVERRIDES_URL + "?t=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        overridesData = (await resp.json()) || null;
+        overridesData = (await fetchJsonWithRetry(OVERRIDES_URL, LIVE_BUCKET_MS)) || null;
         if (liveData) renderResorts();
       } catch (_) {
-        overridesData = null;
+        // Keep any previously loaded overrides if a background refresh fails
       }
     }
 
     async function loadSponsors() {
       try {
-        const resp = await fetch(SPONSORS_URL + "?t=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        renderSponsors(await resp.json());
-      } catch { $("ovn-sponsors-grid").innerHTML = '<div class="ovn-card" style="grid-column:1/-1;font-size:14px;color:#52606d;">Unable to load Ogden Valley Essentials right now.</div>'; }
+        renderSponsors(await fetchJsonWithRetry(SPONSORS_URL, STATIC_BUCKET_MS));
+        sponsorsLoadedOk = true;
+      } catch {
+        if (!sponsorsLoadedOk) {
+          $("ovn-sponsors-grid").innerHTML = '<div class="ovn-card" style="grid-column:1/-1;font-size:14px;color:#52606d;">Unable to load Ogden Valley Essentials right now.</div>';
+        }
+      }
     }
 
     async function loadDashboard() {
-      $("ovn-updated").textContent = "Refreshing...";
-      if ($("ovn-map-updated")) $("ovn-map-updated").textContent = "UDOT: Refreshing...";
+      if (!dashboardLoadedOk) {
+        $("ovn-updated").textContent = "Refreshing...";
+        if ($("ovn-map-updated")) $("ovn-map-updated").textContent = "UDOT: Refreshing...";
+      }
       try {
-        const resp = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        liveData = await resp.json();
+        liveData = await fetchJsonWithRetry(DATA_URL, LIVE_BUCKET_MS);
+        dashboardLoadedOk = true;
         const timeStr = formatTime(liveData.updated_utc);
         $("ovn-updated").textContent = timeStr;
         if ($("ovn-map-updated")) $("ovn-map-updated").textContent = "UDOT: " + timeStr.replace(/^Updated\s*/i, "");
         renderAlert(); renderResorts(); renderRouteMap();
       } catch {
+        if (dashboardLoadedOk) return;
         $("ovn-updated").textContent = "Feed unavailable";
         if ($("ovn-map-updated")) $("ovn-map-updated").textContent = "UDOT: Unavailable";
         $("ovn-alert-banner").className = "ovn-alert warn";
-        $("ovn-alert-text").textContent = "Live feed is warming up — run the GitHub Action once to generate ovn-ski-data.json.";
+        $("ovn-alert-text").textContent = "Live feed is temporarily unavailable — please refresh in a moment.";
         liveData = { udot: {}, nws: {}, snotel: {}, snow_reports: {}, resort_weather: {}, pws: {} };
         renderResorts();
       }
@@ -1679,11 +1718,11 @@
     function refreshAllFeeds(force) {
       if (document.hidden && !force) return;
       lastRefreshAt = Date.now();
-      loadRoutes();
-      loadDirections();
-      loadOverrides();
       loadDashboard();
-      loadSponsors();
+      loadOverrides();
+      if (!routesLoadedOk) setTimeout(loadRoutes, 120);
+      if (!directionsLoadedOk) setTimeout(loadDirections, 240);
+      if (!sponsorsLoadedOk) setTimeout(loadSponsors, 360);
     }
 
     document.addEventListener("visibilitychange", () => {
