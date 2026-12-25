@@ -1,8 +1,8 @@
 {
-  "updated": "Dec 24, 2026 4:59 PM",
+  "updated": "Dec 24, 2026 10:13 PM",
   "_meta": {
-    "last_run_utc": "2026-12-24T23:59:24.042057+00:00",
-    "last_full_success_utc": "2026-12-24T23:59:24.042057+00:00",
+    "last_run_utc": "2026-12-25T05:13:50.262985+00:00",
+    "last_full_success_utc": "2026-12-25T05:13:50.262985+00:00",
     "degraded_feeds": [],
     "hourly_sources": {
       "ben_lomond": true,
@@ -11,7 +11,7 @@
     }
   },
   "tab": {
-    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 24, 2026 4:59 PM • Refreshes hourly)",
+    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 24, 2026 10:13 PM • Refreshes hourly)",
     "sources": [
       {
         "label": "NRCS SNOTEL (#332 & #634)",
