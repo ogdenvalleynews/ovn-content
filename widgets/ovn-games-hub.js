@@ -1325,8 +1325,39 @@
       const resultsDiv = document.getElementById("ovn-finder-results");
       const inputField = document.getElementById("ovn-finder-query");
 
-      fetch("https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt")
-        .then((response) => response.text())
+      const DICT_URLS = [
+        "https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt",
+        "https://cdn.jsdelivr.net/gh/dolph/dictionary@master/enable1.txt"
+      ];
+
+      async function fetchDictionaryWithRetry(retries = 3, delayMs = 450) {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          const url = DICT_URLS[attempt % DICT_URLS.length];
+          try {
+            const response = await fetch(url);
+            if (!response.ok) {
+              const retryable = response.status === 503 || response.status === 429 || response.status >= 500;
+              if (retryable && attempt < retries) {
+                const jitter = Math.floor(Math.random() * 150);
+                await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+                continue;
+              }
+              throw new Error(`HTTP ${response.status}`);
+            }
+            const text = await response.text();
+            if (!text || text.trim().startsWith("<")) {
+              throw new Error("Invalid dictionary payload");
+            }
+            return text;
+          } catch (err) {
+            if (attempt === retries) throw err;
+            const jitter = Math.floor(Math.random() * 150);
+            await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+          }
+        }
+      }
+
+      fetchDictionaryWithRetry()
         .then((text) => {
           dictionary = text.split(/\r?\n/).map((w) => w.trim()).filter((w) => w.length > 1);
           findBtn.innerText = "Find Words";
