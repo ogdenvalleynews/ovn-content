@@ -639,8 +639,39 @@
       </div>
     `;
 
-    const DATA_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-data.json";
-    const TRAFFIC_AADT_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-traffic-aadt.json";
+    const RAW_PREFIX = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/";
+    const PAGES_PREFIX = "https://ogdenvalleynews.github.io/ovn-content/";
+    const DATA_URL = RAW_PREFIX + "ovn-ski-data.json";
+    const TRAFFIC_AADT_URL = RAW_PREFIX + "ovn-traffic-aadt.json";
+    const LIVE_BUCKET_MS = 2 * 60 * 1000;
+    const TRENDS_BUCKET_MS = 15 * 60 * 1000;
+
+    async function fetchJsonWithRetry(url, bucketMs, retries = 3, delayMs = 450) {
+      const bucket = Math.floor(Date.now() / bucketMs);
+      const fallbackUrl = url.startsWith(RAW_PREFIX)
+        ? PAGES_PREFIX + url.slice(RAW_PREFIX.length)
+        : null;
+
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const useFallback = Boolean(fallbackUrl && attempt % 2 === 1);
+        const target = `${useFallback ? fallbackUrl : url}?t=${bucket}`;
+        try {
+          const resp = await fetch(target);
+          if (resp.ok) return await resp.json();
+          const retryable = resp.status === 503 || resp.status === 429 || resp.status >= 500;
+          if (retryable && attempt < retries) {
+            const jitter = Math.floor(Math.random() * 150);
+            await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+            continue;
+          }
+          throw new Error("HTTP " + resp.status);
+        } catch (err) {
+          if (attempt === retries) throw err;
+          const jitter = Math.floor(Math.random() * 150);
+          await new Promise((r) => setTimeout(r, delayMs * (attempt + 1) + jitter));
+        }
+      }
+    }
     const DEFAULT_CENTER = [41.289146, -111.787485];
     const DEFAULT_ZOOM = 11.5;
     const $ = (id) => document.getElementById(id);
@@ -868,12 +899,7 @@
     }
 
     function loadTrendsData() {
-      const cacheBust = Math.floor(Date.now() / 300000);
-      fetch(`${TRAFFIC_AADT_URL}?v=${cacheBust}`)
-        .then((res) => {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
+      fetchJsonWithRetry(TRAFFIC_AADT_URL, TRENDS_BUCKET_MS)
         .then((data) => {
           renderTrendsTab(data && data.tab ? data.tab : null, data && data.updated ? data.updated : "");
         })
@@ -1193,14 +1219,13 @@
 
     async function loadData() {
       try {
-        const resp = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        liveData = await resp.json();
+        liveData = await fetchJsonWithRetry(DATA_URL, LIVE_BUCKET_MS);
         if (liveData.updated_utc) {
           $("ovn-t-updated").textContent = "Updated " + new Date(liveData.updated_utc).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
         }
         renderTraffic();
       } catch {
+        if (liveData) return;
         $("ovn-t-updated").textContent = "Feed unavailable";
         $("ovn-t-alert").className = "ovn-t-alert warn";
         $("ovn-t-alert-text").textContent = "Unable to load live traffic data right now.";
