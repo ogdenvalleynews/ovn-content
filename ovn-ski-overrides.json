@@ -35,12 +35,12 @@
       "expires_utc": null
     },
     "ogden_nordic": {
-      "enabled": false,
+      "enabled": true,
       "status": null,
       "projected_opening": null,
-      "snow_24h": null,
+      "snow_24h": "0",
       "base_depth": null,
-      "season_total": null,
+      "season_total": "22.75",
       "lifts_open": null,
       "runs_open": null,
       "expires_utc": null
