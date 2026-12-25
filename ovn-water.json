@@ -1,8 +1,8 @@
 {
-  "updated": "Dec 25, 2026 6:21 AM",
+  "updated": "Dec 25, 2026 12:38 PM",
   "_meta": {
-    "last_run_utc": "2026-12-25T13:21:41.641034+00:00",
-    "last_full_success_utc": "2026-12-25T13:21:41.641034+00:00",
+    "last_run_utc": "2026-12-25T19:38:39.952767+00:00",
+    "last_full_success_utc": "2026-12-25T19:38:39.952767+00:00",
     "degraded_feeds": [],
     "hourly_sources": {
       "ben_lomond": true,
@@ -11,7 +11,7 @@
     }
   },
   "tab": {
-    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 25, 2026 6:21 AM • Refreshes hourly)",
+    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 25, 2026 12:38 PM • Refreshes hourly)",
     "sources": [
       {
         "label": "NRCS SNOTEL (#332 & #634)",
@@ -39,14 +39,14 @@
         "value": "7.3\"",
         "delta": "74% of 1991-2020 med",
         "trend": "down",
-        "note": "Snow depth: 25\" • Hourly"
+        "note": "Snow depth: 24\" • Hourly"
       },
       {
         "label": "Monte Cristo SWE",
         "value": "8.1\"",
         "delta": "90% of 1991-2020 med",
         "trend": "flat",
-        "note": "Snow depth: 35\" • Hourly"
+        "note": "Snow depth: 34\" • Hourly"
       },
       {
         "label": "S. Fork Ogden River",
