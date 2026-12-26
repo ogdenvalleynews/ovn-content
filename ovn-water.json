@@ -1,8 +1,8 @@
 {
-  "updated": "Dec 25, 2026 4:47 PM",
+  "updated": "Dec 25, 2026 10:11 PM",
   "_meta": {
-    "last_run_utc": "2026-12-25T23:47:22.406027+00:00",
-    "last_full_success_utc": "2026-12-25T23:47:22.406027+00:00",
+    "last_run_utc": "2026-12-26T05:11:53.163137+00:00",
+    "last_full_success_utc": "2026-12-26T05:11:53.163137+00:00",
     "degraded_feeds": [],
     "hourly_sources": {
       "ben_lomond": true,
@@ -11,7 +11,7 @@
     }
   },
   "tab": {
-    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 25, 2026 4:47 PM • Refreshes hourly)",
+    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 25, 2026 10:11 PM • Refreshes hourly)",
     "sources": [
       {
         "label": "NRCS SNOTEL (#332 & #634)",
@@ -43,10 +43,10 @@
       },
       {
         "label": "Monte Cristo SWE",
-        "value": "8.1\"",
-        "delta": "90% of 1991-2020 med",
+        "value": "8.2\"",
+        "delta": "91% of 1991-2020 med",
         "trend": "flat",
-        "note": "Snow depth: 34\" • Hourly"
+        "note": "Snow depth: 35\" • Hourly"
       },
       {
         "label": "S. Fork Ogden River",
@@ -58,7 +58,7 @@
     ],
     "headline": "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting",
     "paragraphs": [
-      "Ben Lomond Peak SNOTEL (7,690 ft) currently holds 7.3 inches of snow water equivalent (74% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) stands at 8.1 inches (90% of median)—key benchmarks tracked by the Utah Division of Water Resources for Weber Basin runoff forecasts.",
+      "Ben Lomond Peak SNOTEL (7,690 ft) currently holds 7.3 inches of snow water equivalent (74% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) stands at 8.2 inches (91% of median)—key benchmarks tracked by the Utah Division of Water Resources for Weber Basin runoff forecasts.",
       "Pineview Reservoir holds 3,333 acre-feet (3.0% of its 110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near Huntsville (22.4 cfs). Under Utah Division of Water Rights Ogden River Distribution System accounting, natural flow and storage releases are apportioned between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
     ],
     "takeaway": "",
@@ -77,7 +77,7 @@
       },
       {
         "label": "Monte Cristo SWE",
-        "value": "8.1\" (90% med)"
+        "value": "8.2\" (91% med)"
       },
       {
         "label": "Div. Water Resources Outlook",
