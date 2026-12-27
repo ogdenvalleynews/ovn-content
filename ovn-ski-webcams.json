@@ -2,18 +2,21 @@
   "snowbasin": [
     {
       "name": "Needles",
-      "type": "image",
-      "url": "https://b15.hdrelay.com/camera/1b6ed87c-f919-4e59-b9cc-7480e3ca31c3/snapshot"
+      "type": "hls",
+      "url": "https://b15.hdrelay.com/camera/1b6ed87c-f919-4e59-b9cc-7480e3ca31c3/relay/playlist.m3u8",
+      "poster": "https://b15.hdrelay.com/camera/1b6ed87c-f919-4e59-b9cc-7480e3ca31c3/snapshot"
     },
     {
       "name": "Middle Bowl Base",
-      "type": "image",
-      "url": "https://b15.hdrelay.com/camera/62101a0b8db58d080b9eac83/snapshot"
+      "type": "hls",
+      "url": "https://b15.hdrelay.com/camera/62101a0b8db58d080b9eac83/relay/playlist.m3u8",
+      "poster": "https://b15.hdrelay.com/camera/62101a0b8db58d080b9eac83/snapshot"
     },
     {
       "name": "Wildcat Base",
-      "type": "image",
-      "url": "https://b15.hdrelay.com/camera/61e1c2e0faf0bf0b5629ac59/snapshot"
+      "type": "hls",
+      "url": "https://b15.hdrelay.com/camera/61e1c2e0faf0bf0b5629ac59/relay/playlist.m3u8",
+      "poster": "https://b15.hdrelay.com/camera/61e1c2e0faf0bf0b5629ac59/snapshot"
     },
     {
       "name": "Top of DeMoisy",
@@ -22,8 +25,9 @@
     },
     {
       "name": "Base Area",
-      "type": "image",
-      "url": "https://b15.hdrelay.com/camera/621944828db58d080b9eac8b/snapshot"
+      "type": "hls",
+      "url": "https://b15.hdrelay.com/camera/621944828db58d080b9eac8b/relay/playlist.m3u8",
+      "poster": "https://b15.hdrelay.com/camera/621944828db58d080b9eac8b/snapshot"
     },
     {
       "name": "Strawberry Patio",
@@ -32,8 +36,9 @@
     },
     {
       "name": "Earl's Plaza",
-      "type": "image",
-      "url": "https://b15.hdrelay.com/camera/6192dd615233cdcad76d7dba/snapshot"
+      "type": "hls",
+      "url": "https://b15.hdrelay.com/camera/6192dd615233cdcad76d7dba/relay/playlist.m3u8",
+      "poster": "https://b15.hdrelay.com/camera/6192dd615233cdcad76d7dba/snapshot"
     }
   ],
   "powder_mountain": [
