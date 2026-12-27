@@ -705,6 +705,55 @@
           ]
         ]
       }
+    ],
+    "ogden-nordic": [
+      {
+        "key": "on-12th",
+        "label": "12th St / Ogden Canyon (UT-39)",
+        "tag": "From Ogden",
+        "dest": "Ogden Nordic, Liberty, UT",
+        "waypoints": [
+          [-112.015696, 41.244623],
+          [-111.8428, 41.2537],
+          [-111.8415, 41.298],
+          [-111.90217, 41.37124]
+        ]
+      },
+      {
+        "key": "on-2700n",
+        "label": "I-15 to 2700 N / Divide",
+        "tag": "From North Ogden",
+        "dest": "Ogden Nordic, Liberty, UT",
+        "waypoints": [
+          [-111.999, 41.3075],
+          [-111.9195, 41.369],
+          [-111.90217, 41.37124]
+        ]
+      },
+      {
+        "key": "on-i15-i84",
+        "label": "I-15 to I-84 / Trappers Loop",
+        "tag": "From SLC / South",
+        "dest": "Ogden Nordic, Liberty, UT",
+        "waypoints": [
+          [-111.9708, 41.1325],
+          [-111.8325, 41.1365],
+          [-111.8229, 41.2447],
+          [-111.90217, 41.37124]
+        ]
+      },
+      {
+        "key": "on-i84-wb",
+        "label": "I-84 Westbound / Trappers Loop",
+        "tag": "From Morgan / East",
+        "dest": "Ogden Nordic, Liberty, UT",
+        "waypoints": [
+          [-111.6765, 41.045],
+          [-111.8295, 41.137],
+          [-111.8229, 41.2447],
+          [-111.90217, 41.37124]
+        ]
+      }
     ]
   }
 }
