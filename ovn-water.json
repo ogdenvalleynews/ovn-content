@@ -1,17 +1,21 @@
 {
-  "updated": "Dec 27, 2026 8:57 AM",
+  "updated": "Dec 27, 2026 1:28 PM",
   "_meta": {
-    "last_run_utc": "2026-12-27T15:57:23.543628+00:00",
+    "last_run_utc": "2026-12-27T20:28:33.241394+00:00",
     "last_full_success_utc": "2026-12-27T15:57:23.543628+00:00",
-    "degraded_feeds": [],
+    "degraded_feeds": [
+      "nrcs_ben_lomond",
+      "nrcs_monte_cristo",
+      "usbr_pineview"
+    ],
     "hourly_sources": {
-      "ben_lomond": true,
-      "monte_cristo": true,
+      "ben_lomond": false,
+      "monte_cristo": false,
       "sf_ogden": false
     }
   },
   "tab": {
-    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 27, 2026 8:57 AM • Refreshes hourly)",
+    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 27, 2026 1:28 PM • Refreshes hourly)",
     "sources": [
       {
         "label": "NRCS SNOTEL (#332 & #634)",
