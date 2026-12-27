@@ -20,8 +20,9 @@
     },
     {
       "name": "Top of DeMoisy",
-      "type": "image",
-      "url": "https://b15.hdrelay.com/camera/64cd66793523045919f02c58/snapshot"
+      "type": "hls",
+      "url": "https://b15.hdrelay.com/camera/64cd66793523045919f02c58/relay/playlist.m3u8",
+      "poster": "https://b15.hdrelay.com/camera/64cd66793523045919f02c58/snapshot"
     },
     {
       "name": "Base Area",
@@ -31,8 +32,9 @@
     },
     {
       "name": "Strawberry Patio",
-      "type": "image",
-      "url": "https://b15.hdrelay.com/camera/65652b36eb0e282336694064/snapshot"
+      "type": "hls",
+      "url": "https://b15.hdrelay.com/camera/65652b36eb0e282336694064/relay/playlist.m3u8",
+      "poster": "https://b15.hdrelay.com/camera/65652b36eb0e282336694064/snapshot"
     },
     {
       "name": "Earl's Plaza",
@@ -84,22 +86,26 @@
     {
       "name": "South Entrance Trail Cam",
       "type": "iframe",
-      "url": "https://g1.ipcamlive.com/player/player.php?alias=656a90a9d8f05"
+      "url": "https://g1.ipcamlive.com/player/player.php?alias=656a90a9d8f05",
+      "poster": "https://g1.ipcamlive.com/player/snapshot.php?alias=656a90a9d8f05"
     },
     {
       "name": "Parking Lot Webcam",
       "type": "iframe",
-      "url": "https://g1.ipcamlive.com/player/player.php?alias=656a871728f9a"
+      "url": "https://g1.ipcamlive.com/player/player.php?alias=656a871728f9a",
+      "poster": "https://g1.ipcamlive.com/player/snapshot.php?alias=656a871728f9a"
     },
     {
       "name": "Overflow Parking Lot Webcam",
       "type": "iframe",
-      "url": "https://g1.ipcamlive.com/player/player.php?alias=6861a3b5a51f7"
+      "url": "https://g1.ipcamlive.com/player/player.php?alias=6861a3b5a51f7",
+      "poster": "https://g1.ipcamlive.com/player/snapshot.php?alias=6861a3b5a51f7"
     },
     {
       "name": "Snow Stake & Temp",
       "type": "iframe",
-      "url": "https://g1.ipcamlive.com/player/player.php?alias=675b08744d9f1"
+      "url": "https://g1.ipcamlive.com/player/player.php?alias=675b08744d9f1",
+      "poster": "https://g1.ipcamlive.com/player/snapshot.php?alias=675b08744d9f1"
     }
   ]
 }
