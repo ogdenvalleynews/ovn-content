@@ -1,0 +1,40 @@
+{
+  "snowbasin": [
+    {
+      "name": "Needles",
+      "type": "iframe",
+      "url": "PASTE_EMBED_OR_IMAGE_URL_HERE"
+    },
+    {
+      "name": "Earl's Plaza",
+      "type": "image",
+      "url": "PASTE_DIRECT_JPG_URL_HERE"
+    }
+  ],
+  "powder_mountain": [
+    {
+      "name": "24-Hour Snow Stake",
+      "type": "image",
+      "url": "PASTE_DIRECT_JPG_URL_HERE"
+    },
+    {
+      "name": "Timberline Base",
+      "type": "image",
+      "url": "PASTE_DIRECT_JPG_URL_HERE"
+    }
+  ],
+  "nordic_valley": [
+    {
+      "name": "Base Area (5,440')",
+      "type": "iframe",
+      "url": "PASTE_EMBED_OR_IMAGE_URL_HERE"
+    }
+  ],
+  "ogden_nordic": [
+    {
+      "name": "Snow Stake",
+      "type": "image",
+      "url": "PASTE_DIRECT_JPG_URL_HERE"
+    }
+  ]
+}
