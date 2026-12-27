@@ -426,50 +426,6 @@
   "routeCatalog": {
     "snowbasin": [
       {
-        "key": "sb-i15-i84",
-        "label": "I-15 to I-84 / Trappers Loop",
-        "tag": "From SLC / South",
-        "dest": "Snowbasin Resort, Huntsville, UT",
-        "waypoints": [
-          [
-            -111.898985,
-            40.985092
-          ],
-          [
-            -111.828668,
-            41.137821
-          ],
-          [
-            -111.828455,
-            41.138782
-          ],
-          [
-            -111.8254,
-            41.2016
-          ],
-          [
-            -111.8569,
-            41.216
-          ]
-        ]
-      },
-      {
-        "key": "sb-i84-wb",
-        "label": "I-84 Westbound / Mountain Green",
-        "tag": "From Morgan / East",
-        "dest": "Snowbasin Resort, Huntsville, UT",
-        "waypoints": [
-          [
-            -111.442618,
-            40.97234
-          ],
-          [
-            -111.8569,
-            41.216
-          ]
-        ]
-      },
-      {
         "key": "sb-12th",
         "label": "12th St / Ogden Canyon (UT-39)",
         "tag": "From Ogden",
@@ -506,6 +462,50 @@
           [
             -111.776773,
             41.247424
+          ],
+          [
+            -111.8569,
+            41.216
+          ]
+        ]
+      },
+      {
+        "key": "sb-i15-i84",
+        "label": "I-15 to I-84 / Trappers Loop",
+        "tag": "From SLC / South",
+        "dest": "Snowbasin Resort, Huntsville, UT",
+        "waypoints": [
+          [
+            -111.898985,
+            40.985092
+          ],
+          [
+            -111.828668,
+            41.137821
+          ],
+          [
+            -111.828455,
+            41.138782
+          ],
+          [
+            -111.8254,
+            41.2016
+          ],
+          [
+            -111.8569,
+            41.216
+          ]
+        ]
+      },
+      {
+        "key": "sb-i84-wb",
+        "label": "I-84 Westbound / Mountain Green",
+        "tag": "From Morgan / East",
+        "dest": "Snowbasin Resort, Huntsville, UT",
+        "waypoints": [
+          [
+            -111.442618,
+            40.97234
           ],
           [
             -111.8569,
