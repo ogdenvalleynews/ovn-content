@@ -44,28 +44,33 @@
   "powder_mountain": [
     {
       "name": "Snow Stake",
-      "type": "image",
-      "url": "https://storage.googleapis.com/prism-cam-00107/1080-watermark.jpg"
+      "type": "mp4",
+      "url": "https://storage.googleapis.com/prism-cam-00107/running/00107_timelapse_1080.mp4",
+      "poster": "https://storage.googleapis.com/prism-cam-00107/1080-watermark.jpg"
     },
     {
       "name": "Village Base",
-      "type": "image",
-      "url": "https://storage.googleapis.com/prism-cam-00108/1080-watermark.jpg"
+      "type": "mp4",
+      "url": "https://storage.googleapis.com/prism-cam-00108/running/00108_timelapse_1080.mp4",
+      "poster": "https://storage.googleapis.com/prism-cam-00108/1080-watermark.jpg"
     },
     {
       "name": "Lightning Ridge",
-      "type": "image",
-      "url": "https://storage.googleapis.com/prism-cam-00109/360.jpg"
+      "type": "mp4",
+      "url": "https://storage.googleapis.com/prism-cam-00109/running/00109_timelapse_1080.mp4",
+      "poster": "https://storage.googleapis.com/prism-cam-00109/360.jpg"
     },
     {
       "name": "Paradise",
-      "type": "image",
-      "url": "https://storage.googleapis.com/prism-cam-00112/360.jpg"
+      "type": "mp4",
+      "url": "https://storage.googleapis.com/prism-cam-00112/running/00112_timelapse_1080.mp4",
+      "poster": "https://storage.googleapis.com/prism-cam-00112/360.jpg"
     },
     {
       "name": "Timberline",
-      "type": "image",
-      "url": "https://storage.googleapis.com/prism-cam-00113/360.jpg"
+      "type": "mp4",
+      "url": "https://storage.googleapis.com/prism-cam-00113/running/00113_timelapse_1080.mp4",
+      "poster": "https://storage.googleapis.com/prism-cam-00113/360.jpg"
     }
   ],
   "nordic_valley": [
