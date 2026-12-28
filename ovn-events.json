@@ -120,6 +120,16 @@
   ],
   "flex": [
     {
+      "date_label": "Nov. 28 – Jan. 1",
+      "end_date": "2027-01-01",
+      "text": "Ogden Christmas Village Opening Night + Holiday Electric Light Parade, Municipal Gardens / Washington Blvd, Ogden. Santa Run at 4:30 p.m., parade at 5:30 p.m., fireworks to close. Christmas Village then runs nightly Nov 28 – Jan 1 — free, and genuinely magical for kids."
+    },
+    {
+      "date_label": "Dec. 21 - Jan. 2",
+      "end_date": "2027-01-02",
+      "text": "Winter Break for Weber School District students. No school."
+    },
+    {
       "id": "flex-2026-12-28-47-pok-mon-club-at-the-ogde",
       "date_label": "Dec. 28",
       "end_date": "2026-12-28",
@@ -161,26 +171,14 @@
       "text": "WSU men’s basketball vs. Northern Arizona, 2:00 p.m. at the Dee Events Center, free for WSU students and employees, general admission starts at $11. Purchase tickets on the Weber State ticket website."
     },
     {
-      "id": "flex-2027-01-01-christmas-village",
-      "date_label": "Nov. 28 – Jan. 1",
-      "end_date": "2027-01-01",
-      "text": "Ogden Christmas Village Opening Night + Holiday Electric Light Parade, Municipal Gardens / Washington Blvd, Ogden. Santa Run at 4:30 p.m., parade at 5:30 p.m., fireworks to close. Christmas Village then runs nightly Nov 28 – Jan 1 — free, and genuinely magical for kids."
-    },
-    {
-      "id": "flex-2027-01-01-41-winter-break-for-weber-s",
-      "date_label": "Dec. 21 - Jan. 1",
-      "end_date": "2027-01-01",
-      "text": "Winter Break for Weber School District students. No school."
-    },
-    {
       "date_label": "Jan. 1",
       "end_date": "2027-01-01",
       "text": "New Years Day"
     },
     {
-      "date_label": "Dec. 21 - Jan. 2",
-      "end_date": "2027-01-02",
-      "text": "Winter Break for Weber School District students. No school."
+      "date_label": "Jan. 1-31",
+      "end_date": "2027-01-31",
+      "text": "Passive Program: Finish the Sentence at the Ogden Valley Library. Share your thoughts by completing a fun sentence starter. Add your answer to our display and see what others have to say."
     },
     {
       "date_label": "Jan. 4",
@@ -308,6 +306,11 @@
       "text": "Ogden Nordic Moonlight Glide 6:00 p.m. We'll supply the hot chocolate, treats, and a fire pit to warm up by. You bring your equipment, a headlamp and the fun. Season Pass OR Daily Trail Pass required. No walking, tours, special courses, or rentals available. Visit ogdennordic.com for more information."
     },
     {
+      "date_label": "Jan. 23-Feb. 27",
+      "end_date": "2027-02-27",
+      "text": "Winter Farmer’s Market Ogden"
+    },
+    {
       "date_label": "Jan. 25",
       "end_date": "2027-01-25",
       "text": "Pokémon Club at the Ogden Valley Library at 4:00 p.m. Celebrate all things Pokémon. Recommended for grades 1-6."
@@ -351,16 +354,6 @@
       "date_label": "Jan. 30",
       "end_date": "2027-01-30",
       "text": "Lori Thomas' pottery workshop featuring Lidded Gift containers will be taught in two parts. The first part will be Saturday, January 30 and the second will be Saturday, February 6, both from 10:00 a.m. - 12:00 p.m. These ceramic lidded boxes are versatile vessels crafted from clay and can be used as everyday storage with decorative charm. This workshop costs $75. Mountain Arts & Music located at 2595 N. Hwy 162 #5 – Eden, next to the Eden Post Office. Visit www.mountainartsandmusic.org for more info."
-    },
-    {
-      "date_label": "Jan. 1-31",
-      "end_date": "2027-01-31",
-      "text": "Passive Program: Finish the Sentence at the Ogden Valley Library. Share your thoughts by completing a fun sentence starter. Add your answer to our display and see what others have to say."
-    },
-    {
-      "date_label": "Jan. 23-Feb. 27",
-      "end_date": "2027-02-27",
-      "text": "Winter Farmer’s Market Ogden"
     }
   ]
 }
