@@ -125,6 +125,11 @@
       "text": "Ogden Christmas Village Opening Night + Holiday Electric Light Parade, Municipal Gardens / Washington Blvd, Ogden. Santa Run at 4:30 p.m., parade at 5:30 p.m., fireworks to close. Christmas Village then runs nightly Nov 28 – Jan 1 — free, and genuinely magical for kids."
     },
     {
+      "date_label": "Dec. 1-31",
+      "end_date": "2026-12-31",
+      "text": "Passive Program: Would You Rather: Winter Edition at the Ogden Valley Library. Swing by our passive program to cast your vote on our winter-themed dilemmas. New prompts added regularly."
+    },
+    {
       "date_label": "Dec. 21 - Jan. 2",
       "end_date": "2027-01-02",
       "text": "Winter Break for Weber School District students. No school."
@@ -146,12 +151,6 @@
       "date_label": "Dec. 30",
       "end_date": "2026-12-30",
       "text": "Democracy Art Day: Action Badges & Postcards with the Utah Museum of Fine Arts at 11 a.m.-4 p.m. | Museums at Union Station: Make buttons, postcards and stickers to share your own message to celebrate self-expression in democracy."
-    },
-    {
-      "id": "flex-2026-12-31-05-passive-program-would-yo",
-      "date_label": "Dec. 1-31",
-      "end_date": "2026-12-31",
-      "text": "Passive Program: Would You Rather: Winter Edition at the Ogden Valley Library. Swing by our passive program to cast your vote on our winter-themed dilemmas. New prompts added regularly."
     },
     {
       "id": "flex-2026-12-31-50-new-years-eve",
