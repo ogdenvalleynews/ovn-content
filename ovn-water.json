@@ -1,17 +1,17 @@
 {
-  "updated": "Dec 28, 2026 12:52 AM",
+  "updated": "Dec 28, 2026 11:45 AM",
   "_meta": {
-    "last_run_utc": "2026-12-28T07:52:12.443085+00:00",
-    "last_full_success_utc": "2026-12-28T07:52:12.443085+00:00",
+    "last_run_utc": "2026-12-28T18:45:55.278402+00:00",
+    "last_full_success_utc": "2026-12-28T18:45:55.278402+00:00",
     "degraded_feeds": [],
     "hourly_sources": {
       "ben_lomond": true,
       "monte_cristo": true,
-      "sf_ogden": false
+      "sf_ogden": true
     }
   },
   "tab": {
-    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 28, 2026 12:52 AM • Refreshes hourly)",
+    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 28, 2026 11:45 AM • Refreshes hourly)",
     "sources": [
       {
         "label": "NRCS SNOTEL (#332 & #634)",
@@ -36,30 +36,30 @@
       },
       {
         "label": "Ben Lomond SWE",
-        "value": "7.3\"",
+        "value": "7.4\"",
         "delta": "69% of 1991-2020 med",
         "trend": "down",
-        "note": "Snow depth: 24\" • Hourly"
+        "note": "Snow depth: 23\" • Hourly"
       },
       {
         "label": "Monte Cristo SWE",
         "value": "8.1\"",
-        "delta": "86% of 1991-2020 med",
+        "delta": "84% of 1991-2020 med",
         "trend": "flat",
         "note": "Snow depth: 33\" • Hourly"
       },
       {
         "label": "S. Fork Ogden River",
-        "value": "22.4 cfs",
-        "delta": "Near Huntsville",
+        "value": "22.3 cfs",
+        "delta": "Near Huntsville (Live)",
         "trend": "flat",
         "note": "USGS Gauge 10137500"
       }
     ],
     "headline": "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting",
     "paragraphs": [
-      "Ben Lomond Peak SNOTEL (7,690 ft) currently holds 7.3 inches of snow water equivalent (69% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) stands at 8.1 inches (86% of median)—key benchmarks tracked by the Utah Division of Water Resources for Weber Basin runoff forecasts.",
-      "Pineview Reservoir holds 3,333 acre-feet (3.0% of its 110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near Huntsville (22.4 cfs). Under Utah Division of Water Rights Ogden River Distribution System accounting, natural flow and storage releases are apportioned between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
+      "Ben Lomond Peak SNOTEL (7,690 ft) currently holds 7.4 inches of snow water equivalent (69% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) stands at 8.1 inches (84% of median)—key benchmarks tracked by the Utah Division of Water Resources for Weber Basin runoff forecasts.",
+      "Pineview Reservoir holds 3,333 acre-feet (3.0% of its 110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near Huntsville (22.3 cfs). Under Utah Division of Water Rights Ogden River Distribution System accounting, natural flow and storage releases are apportioned between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
     ],
     "takeaway": "",
     "highlights": [
@@ -73,11 +73,11 @@
       },
       {
         "label": "Ben Lomond Peak SWE",
-        "value": "7.3\" (69% med)"
+        "value": "7.4\" (69% med)"
       },
       {
         "label": "Monte Cristo SWE",
-        "value": "8.1\" (86% med)"
+        "value": "8.1\" (84% med)"
       },
       {
         "label": "Div. Water Resources Outlook",
@@ -91,10 +91,6 @@
     "chart": {
       "title": "Ben Lomond Peak Snow Water Equivalent (12-Mo Daily, Inches)",
       "series": [
-        {
-          "date": "2025-12-28",
-          "value": 5.6
-        },
         {
           "date": "2025-12-29",
           "value": 5.6
@@ -1545,10 +1541,14 @@
         },
         {
           "date": "2026-12-26",
-          "value": 7.2
+          "value": 7.3
         },
         {
           "date": "2026-12-27",
+          "value": 7.3
+        },
+        {
+          "date": "2026-12-28",
           "value": 7.3
         }
       ],
@@ -1562,10 +1562,6 @@
     "chart2": {
       "title": "Monte Cristo Snow Water Equivalent (12-Mo Daily, Inches)",
       "series": [
-        {
-          "date": "2025-12-28",
-          "value": 6.8
-        },
         {
           "date": "2025-12-29",
           "value": 6.8
@@ -3021,6 +3017,10 @@
         {
           "date": "2026-12-27",
           "value": 8.2
+        },
+        {
+          "date": "2026-12-28",
+          "value": 8.1
         }
       ],
       "color": "#2e7d32",
@@ -5939,6 +5939,14 @@
         {
           "date": "2026-12-22",
           "value": 22.4
+        },
+        {
+          "date": "2026-12-26",
+          "value": 24.4
+        },
+        {
+          "date": "2026-12-27",
+          "value": 23.6
         }
       ],
       "color": "#0d9488",
