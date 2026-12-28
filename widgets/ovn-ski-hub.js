@@ -522,6 +522,26 @@
         #ovn-ski-hub .ovn-lightbox.fullsize .ovn-lb-stage { flex: 1; display: block; overflow: auto; text-align: center; }
         #ovn-ski-hub .ovn-lightbox.fullsize .ovn-lb-stage img { width: auto; max-width: none; max-height: none; display: inline-block; }
 
+        /* Resort Webcams Modal */
+        #ovn-ski-hub .ovn-lightbox.cams-mode .ovn-lightbox-inner { max-width: 1040px; width: 100%; max-height: 92vh; }
+        #ovn-ski-hub .ovn-lightbox.cams-mode .ovn-lb-stage { flex: 1; min-height: 0; background: #f4f7f9; overflow-y: auto; text-align: left; }
+        #ovn-ski-hub .ovn-lightbox.cams-mode .ovn-lb-content { padding: 14px; }
+        #ovn-ski-hub .ovn-cams-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        #ovn-ski-hub .ovn-cams-grid.single-cam { grid-template-columns: minmax(0, 1fr); max-width: 780px; margin: 0 auto; }
+        #ovn-ski-hub .ovn-cam-tile { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+        #ovn-ski-hub .ovn-cam-tile-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 11px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 700; color: #111827; }
+        #ovn-ski-hub .ovn-cam-tile-head a { font-size: 12px; font-weight: 600; color: #5b72dc; text-decoration: none; white-space: nowrap; }
+        #ovn-ski-hub .ovn-cam-tile-head a:hover { text-decoration: underline; }
+        #ovn-ski-hub .ovn-cam-live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #dc2626; margin-right: 6px; vertical-align: middle; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22); }
+        #ovn-ski-hub .ovn-cam-media { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; overflow: hidden; }
+        #ovn-ski-hub .ovn-cam-media img,
+        #ovn-ski-hub .ovn-cam-media video,
+        #ovn-ski-hub .ovn-cam-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; border: 0; object-fit: cover; display: block; }
+        #ovn-ski-hub .ovn-cam-play-btn { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(15, 23, 42, 0.32); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s ease; }
+        #ovn-ski-hub .ovn-cam-play-btn:hover { background: rgba(15, 23, 42, 0.48); }
+        #ovn-ski-hub .ovn-cam-play-pill { background: rgba(17, 17, 17, 0.88); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 8px 16px; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.2px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+        #ovn-ski-hub .ovn-cam-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; color: #e2e8f0; font-size: 13px; }
+
         /* App Banner (Slate Section Card matching Weather/Traffic/Economy) */
         #ovn-ski-hub .ovn-app-banner {
           display: flex;
@@ -559,6 +579,8 @@
           #ovn-ski-hub .ovn-bus-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           #ovn-ski-hub .ovn-resort-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           #ovn-ski-hub .ovn-route-group-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          #ovn-ski-hub .ovn-cams-grid { grid-template-columns: minmax(0, 1fr); }
+          #ovn-ski-hub .ovn-lightbox.cams-mode { padding: 10px; }
         }
         @media (max-width: 540px) {
           #ovn-ski-hub .ovn-tabs { grid-template-columns: 1fr; }
@@ -730,6 +752,7 @@
     const DIRECTIONS_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-directions.json";
     const SPONSORS_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-sponsors.json";
     const OVERRIDES_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-overrides.json";
+    const WEBCAMS_URL = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/ovn-ski-webcams.json";
     const MAPS_BASE = "https://raw.githubusercontent.com/ogdenvalleynews/ovn-content/main/images/ski/maps/";
 
     const UTA_BUS_SCHEDULES = {
@@ -883,7 +906,10 @@
       }
     ];
 
-    let liveData = null, overridesData = null, prebakedRoutes = {}, directionsData = {}, directionsLoaded = false, routeMap = null;
+    let liveData = null, overridesData = null, webcamsData = {}, prebakedRoutes = {}, directionsData = {}, directionsLoaded = false, routeMap = null;
+    let activeCamsObserver = null;
+    const activeHlsInstances = new Map();
+    let hlsScriptPromise = null;
     let routeLayer = null, conditionLayer = null, camLayer = null, rwisLayer = null, vmsLayer = null, plowLayer = null;
     let showCamPins = true, showRwisPins = false, showVmsPins = false, showPlowPins = true;
     let activeResort = "Snowbasin", activeRouteId = "sb-12th", activeReqVmsCoords = [];
@@ -958,8 +984,35 @@
       if (routeMap && plowLayer) showPlowPins ? plowLayer.addTo(routeMap) : routeMap.removeLayer(plowLayer);
     });
 
+    function cleanupCamsModal() {
+      if (activeCamsObserver) {
+        activeCamsObserver.disconnect();
+        activeCamsObserver = null;
+      }
+      activeHlsInstances.forEach((hls) => {
+        try { hls.destroy(); } catch (_) {}
+      });
+      activeHlsInstances.clear();
+    }
+
+    function ensureHlsJs() {
+      if (window.Hls) return Promise.resolve(window.Hls);
+      if (!hlsScriptPromise) {
+        hlsScriptPromise = new Promise((resolve) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js";
+          s.async = true;
+          s.onload = () => resolve(window.Hls || null);
+          s.onerror = () => resolve(null);
+          document.head.appendChild(s);
+        });
+      }
+      return hlsScriptPromise;
+    }
+
     function closeLightbox() {
-      $("ovn-lightbox").classList.remove("open", "fullsize", "card-mode");
+      cleanupCamsModal();
+      $("ovn-lightbox").classList.remove("open", "fullsize", "card-mode", "cams-mode");
       $("ovn-lb-stage").classList.remove("loading");
       const img = $("ovn-lb-img");
       img.onload = null;
@@ -977,6 +1030,7 @@
     }
 
     function openLightbox(src, title, opts) {
+      cleanupCamsModal();
       const stage = $("ovn-lb-stage"), img = $("ovn-lb-img");
       const pagesEl = $("ovn-lb-pages"), discEl = $("ovn-lb-disclaimer");
       const options = opts || {};
@@ -986,7 +1040,7 @@
       if ($("ovn-lb-content")) { $("ovn-lb-content").innerHTML = ""; $("ovn-lb-content").classList.remove("show"); }
       $("ovn-lb-full").style.display = "";
       $("ovn-lb-title").textContent = title;
-      $("ovn-lightbox").classList.remove("fullsize", "card-mode");
+      $("ovn-lightbox").classList.remove("fullsize", "card-mode", "cams-mode");
       $("ovn-lb-full").textContent = "View Full Size";
 
       if (options.disclaimerHtml) {
@@ -1041,6 +1095,7 @@
     }
 
     function openLightboxHtml(html, title) {
+      cleanupCamsModal();
       const stage = $("ovn-lb-stage"), img = $("ovn-lb-img"), content = $("ovn-lb-content");
       stage.classList.remove("loading");
       img.onload = null;
@@ -1055,8 +1110,209 @@
       $("ovn-lb-pages").innerHTML = "";
       $("ovn-lb-disclaimer").classList.remove("show");
       $("ovn-lb-disclaimer").innerHTML = "";
-      $("ovn-lightbox").classList.remove("fullsize");
+      $("ovn-lightbox").classList.remove("fullsize", "cams-mode");
       $("ovn-lightbox").classList.add("open", "card-mode");
+    }
+
+    function openResortCamsModal(m) {
+      cleanupCamsModal();
+      const list = (webcamsData && Array.isArray(webcamsData[m.key]))
+        ? webcamsData[m.key].filter((c) => c && c.url && !String(c.url).startsWith("PASTE_"))
+        : [];
+
+      if (!list.length) {
+        window.open(m.cams, "_blank", "noopener");
+        return;
+      }
+
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const bust = Date.now();
+      const gridClass = list.length === 1 ? "ovn-cams-grid single-cam" : "ovn-cams-grid";
+
+      const gridHtml = `<div class="${gridClass}">${list.map((cam, idx) => {
+        const safeUrl = String(cam.url).replace(/^http:\/\//i, "https://");
+        const label = esc(cam.name || "Mountain Cam");
+        const isClickToPlayIframe = cam.type === "iframe" && Boolean(cam.poster);
+        if (cam.type === "hls" || cam.type === "mp4" || isClickToPlayIframe) {
+          const posterBase = cam.poster ? String(cam.poster).replace(/^http:\/\//i, "https://") : "";
+          const posterUrl = posterBase ? posterBase + (posterBase.includes("?") ? "&" : "?") + "t=" + bust : "";
+          const isMp4 = cam.type === "mp4";
+          const pillLabel = isMp4 ? "&#9654; 24-Hr Timelapse" : "&#9654; Watch Live";
+          const headLink = isClickToPlayIframe
+            ? `<a href="${esc(safeUrl)}" target="_blank" rel="noopener">Open &nearr;</a>`
+            : (posterUrl ? `<a href="${esc(posterUrl)}" target="_blank" rel="noopener">Snapshot &nearr;</a>` : "");
+          return `<div class="ovn-cam-tile" data-video-idx="${idx}" data-video-type="${cam.type}" data-video-url="${esc(safeUrl)}" data-poster="${esc(posterUrl)}" data-pill="${esc(pillLabel)}">
+            <div class="ovn-cam-tile-head"><span><span class="ovn-cam-live-dot" style="display:none;"></span>${label}</span>${headLink}</div>
+            <div class="ovn-cam-media">
+              ${posterUrl ? `<img src="${esc(posterUrl)}" alt="${label}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ""}
+              <button type="button" class="ovn-cam-play-btn" aria-label="Play video for ${label}">
+                <span class="ovn-cam-play-pill">${pillLabel}</span>
+              </button>
+            </div>
+          </div>`;
+        }
+        if (cam.type === "iframe") {
+          return `<div class="ovn-cam-tile">
+            <div class="ovn-cam-tile-head"><span>${label}</span><a href="${esc(safeUrl)}" target="_blank" rel="noopener">Open &nearr;</a></div>
+            <div class="ovn-cam-media"><iframe src="${esc(safeUrl)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          </div>`;
+        }
+        if (cam.type === "link") {
+          return `<div class="ovn-cam-tile">
+            <div class="ovn-cam-tile-head"><span>${label}</span></div>
+            <div class="ovn-cam-media"><div class="ovn-cam-fallback"><span>Live stream hosted on resort site</span><a class="ovn-link-btn" href="${esc(safeUrl)}" target="_blank" rel="noopener">Watch Live &nearr;</a></div></div>
+          </div>`;
+        }
+        const imgUrl = cam.cacheBust === false
+          ? safeUrl
+          : safeUrl + (safeUrl.includes("?") ? "&" : "?") + "t=" + bust;
+        return `<div class="ovn-cam-tile">
+          <div class="ovn-cam-tile-head"><span>${label}</span><a href="${esc(imgUrl)}" target="_blank" rel="noopener">Full Size &nearr;</a></div>
+          <div class="ovn-cam-media"><img src="${esc(imgUrl)}" alt="${label}" loading="lazy" referrerpolicy="no-referrer"></div>
+        </div>`;
+      }).join("")}</div>`;
+
+      const stage = $("ovn-lb-stage"), img = $("ovn-lb-img"), content = $("ovn-lb-content");
+      const pagesEl = $("ovn-lb-pages"), discEl = $("ovn-lb-disclaimer");
+      stage.classList.remove("loading");
+      img.onload = null; img.onerror = null; img.removeAttribute("src"); img.style.display = "none";
+      content.innerHTML = gridHtml;
+      content.classList.add("show");
+      $("ovn-lb-title").textContent = `${m.name} — Resort Webcams`;
+      $("ovn-lb-full").style.display = "none";
+
+      pagesEl.innerHTML = `<button type="button" class="ovn-link-btn secondary" id="ovn-cams-refresh" style="padding:6px 10px;font-size:12px;">Refresh Cams</button><a class="ovn-link-btn" href="${esc(m.cams)}" target="_blank" rel="noopener" style="padding:6px 10px;font-size:12px;">Official Cams Page &nearr;</a>`;
+      pagesEl.classList.add("show");
+      const refBtn = $("ovn-cams-refresh");
+      if (refBtn) refBtn.addEventListener("click", () => openResortCamsModal(m));
+
+      discEl.innerHTML = "";
+      discEl.classList.remove("show");
+      $("ovn-lightbox").classList.remove("fullsize", "card-mode");
+      $("ovn-lightbox").classList.add("open", "cams-mode");
+
+      let activeVideoTile = null;
+
+      const restoreSnapshot = (tile, labelText) => {
+        const hls = activeHlsInstances.get(tile);
+        if (hls) {
+          try { hls.destroy(); } catch (_) {}
+          activeHlsInstances.delete(tile);
+        }
+        if (activeVideoTile === tile) activeVideoTile = null;
+        const dot = tile.querySelector(".ovn-cam-live-dot");
+        if (dot) dot.style.display = "none";
+        const media = tile.querySelector(".ovn-cam-media");
+        const poster = tile.dataset.poster;
+        if (!media) return;
+        const defaultPill = tile.dataset.pill || "&#9654; Watch Live";
+        media.innerHTML = `${poster ? `<img src="${esc(poster)}" alt="Mountain Cam" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ""}
+          <button type="button" class="ovn-cam-play-btn" aria-label="Play video">
+            <span class="ovn-cam-play-pill">${labelText || defaultPill}</span>
+          </button>`;
+        const btn = media.querySelector(".ovn-cam-play-btn");
+        if (btn) btn.addEventListener("click", () => startTile(tile));
+      };
+
+      const stopAllOtherTiles = (currentTile) => {
+        if (activeVideoTile && activeVideoTile !== currentTile) {
+          restoreSnapshot(activeVideoTile);
+        }
+        [...activeHlsInstances.keys()].forEach((otherTile) => {
+          if (otherTile !== currentTile) restoreSnapshot(otherTile);
+        });
+      };
+
+      const startTile = async (tile) => {
+        if (activeHlsInstances.has(tile) || activeVideoTile === tile) return;
+        stopAllOtherTiles(tile);
+
+        const type = tile.dataset.videoType;
+        const url = tile.dataset.videoUrl;
+        const poster = tile.dataset.poster;
+        const media = tile.querySelector(".ovn-cam-media");
+        if (!media || !url) return;
+
+        const dot = tile.querySelector(".ovn-cam-live-dot");
+
+        if (type === "iframe") {
+          activeVideoTile = tile;
+          media.innerHTML = `<iframe src="${esc(url)}" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+          if (dot) dot.style.display = "inline-block";
+          return;
+        }
+
+        const pill = media.querySelector(".ovn-cam-play-pill");
+        if (pill) pill.textContent = type === "mp4" ? "Loading Timelapse..." : "Loading Live...";
+
+        const video = document.createElement("video");
+        video.muted = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.controls = true;
+        if (type === "mp4") video.loop = true;
+        if (poster) video.poster = poster;
+
+        const markLive = () => { if (dot && type === "hls") dot.style.display = "inline-block"; };
+        const markFail = () => restoreSnapshot(tile, type === "mp4" ? "Timelapse Unavailable — Retry" : "Stream Offline — Retry");
+
+        if (type === "mp4" || video.canPlayType("application/vnd.apple.mpegurl")) {
+          activeVideoTile = tile;
+          media.innerHTML = "";
+          media.appendChild(video);
+          video.src = type === "mp4" ? url + (url.includes("?") ? "&" : "?") + "t=" + Date.now() : url;
+          video.addEventListener("playing", markLive, { once: true });
+          video.addEventListener("error", markFail, { once: true });
+          video.play().catch(() => {});
+          return;
+        }
+
+        const Hls = await ensureHlsJs();
+        if (!Hls || !Hls.isSupported() || !$("ovn-lightbox").classList.contains("open")) {
+          restoreSnapshot(tile);
+          return;
+        }
+        if (activeHlsInstances.has(tile)) return;
+
+        activeVideoTile = tile;
+        media.innerHTML = "";
+        media.appendChild(video);
+        const hls = new Hls({
+          lowLatencyMode: false,
+          liveSyncDurationCount: 3,
+          maxBufferLength: 15,
+          manifestLoadingMaxRetry: 3,
+          fragLoadingMaxRetry: 4
+        });
+        activeHlsInstances.set(tile, hls);
+
+        let recoverCount = 0;
+        hls.loadSource(url);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => { video.play().catch(() => {}); });
+        video.addEventListener("playing", markLive, { once: true });
+
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (!data || !data.fatal) return;
+          if (recoverCount < 2) {
+            recoverCount++;
+            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+              setTimeout(() => { if (activeHlsInstances.get(tile) === hls) hls.startLoad(); }, 1000);
+              return;
+            }
+            if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+              hls.recoverMediaError();
+              return;
+            }
+          }
+          markFail();
+        });
+      };
+
+      content.querySelectorAll(".ovn-cam-tile[data-video-url]").forEach((tile) => {
+        const btn = tile.querySelector(".ovn-cam-play-btn");
+        if (btn) btn.addEventListener("click", () => startTile(tile));
+      });
     }
 
     document.querySelectorAll("#ovn-ski-hub .ovn-bus-btn").forEach((btn) => {
@@ -1197,7 +1453,7 @@
           ${drawerHtml}
           <div class="ovn-links">
             <a class="ovn-link-btn" target="_blank" rel="noopener" href="${m.report}">${m.reportLabel || "Snow Report"}</a>
-            <a class="ovn-link-btn" target="_blank" rel="noopener" href="${m.cams}">${m.camsLabel || "Resort Cams"}</a>
+            <button type="button" class="ovn-link-btn ovn-cams-btn" data-key="${m.key}">${m.camsLabel || "Resort Cams"}</button>
             <button type="button" class="ovn-link-btn ovn-map-btn" data-src="${m.trailMap}" data-title="${m.name} Trail Map">Trail Map</button>
             <a class="ovn-link-btn" target="_blank" rel="noopener" href="${m.tickets}">${m.ticketsLabel || "Lift Tickets"}</a>
             <a class="ovn-link-btn" target="_blank" rel="noopener" href="${m.home}">Website</a>
@@ -1208,6 +1464,12 @@
 
       el.querySelectorAll(".ovn-map-btn").forEach((btn) => {
         btn.addEventListener("click", () => openLightbox(btn.dataset.src, btn.dataset.title));
+      });
+      el.querySelectorAll(".ovn-cams-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const meta = metaList.find((item) => item.key === btn.dataset.key);
+          if (meta) openResortCamsModal(meta);
+        });
       });
       el.querySelectorAll(".ovn-dir-jump-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1613,7 +1875,7 @@
     const PAGES_PREFIX = "https://ogdenvalleynews.github.io/ovn-content/";
     const LIVE_BUCKET_MS = 2 * 60 * 1000;
     const STATIC_BUCKET_MS = 15 * 60 * 1000;
-    let routesLoadedOk = false, directionsLoadedOk = false, sponsorsLoadedOk = false, dashboardLoadedOk = false;
+    let routesLoadedOk = false, directionsLoadedOk = false, sponsorsLoadedOk = false, webcamsLoadedOk = false, dashboardLoadedOk = false;
 
     function getCacheBucket(windowMs) {
       return Math.floor(Date.now() / windowMs);
@@ -1688,6 +1950,15 @@
       }
     }
 
+    async function loadWebcams() {
+      try {
+        webcamsData = (await fetchJsonWithRetry(WEBCAMS_URL, STATIC_BUCKET_MS)) || {};
+        webcamsLoadedOk = true;
+      } catch (err) {
+        console.warn("Resort webcams config unavailable:", err);
+      }
+    }
+
     async function loadDashboard() {
       if (!dashboardLoadedOk) {
         $("ovn-updated").textContent = "Refreshing...";
@@ -1723,6 +1994,7 @@
       if (!routesLoadedOk) setTimeout(loadRoutes, 120);
       if (!directionsLoadedOk) setTimeout(loadDirections, 240);
       if (!sponsorsLoadedOk) setTimeout(loadSponsors, 360);
+      if (!webcamsLoadedOk) setTimeout(loadWebcams, 480);
     }
 
     document.addEventListener("visibilitychange", () => {
