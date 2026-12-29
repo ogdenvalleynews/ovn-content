@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T02:20:01.032007+00:00",
+  "updated_utc": "2026-12-29T02:20:34.386586+00:00",
   "udot": {
     "cameras": [
       {
@@ -8558,7 +8558,7 @@
         "is_full_closure": false,
         "lat": 41.1398811340332,
         "lon": -112.061683654785,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 37264,
@@ -8571,7 +8571,7 @@
         "is_full_closure": false,
         "lat": 40.7536087036133,
         "lon": -111.57202911377,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 37356,
@@ -8584,7 +8584,7 @@
         "is_full_closure": false,
         "lat": 41.1846084594727,
         "lon": -112.011108398438,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 37551,
@@ -8597,7 +8597,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 37552,
@@ -8610,7 +8610,7 @@
         "is_full_closure": false,
         "lat": 40.9654884338379,
         "lon": -111.890907287598,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 38315,
@@ -8623,7 +8623,7 @@
         "is_full_closure": false,
         "lat": 41.0032272338867,
         "lon": -111.92830657959,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 38319,
@@ -8636,7 +8636,7 @@
         "is_full_closure": false,
         "lat": 40.9887390136719,
         "lon": -111.901420593262,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 38320,
@@ -8649,7 +8649,7 @@
         "is_full_closure": false,
         "lat": 40.9921798706055,
         "lon": -111.903396606445,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 38332,
@@ -8662,7 +8662,7 @@
         "is_full_closure": false,
         "lat": 40.9791374206543,
         "lon": -111.898040771484,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 39014,
@@ -8675,7 +8675,7 @@
         "is_full_closure": false,
         "lat": 41.2544212341309,
         "lon": -111.85994720459,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 39113,
@@ -8688,7 +8688,7 @@
         "is_full_closure": false,
         "lat": 41.1372184753418,
         "lon": -111.862312316895,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 39247,
@@ -8701,7 +8701,7 @@
         "is_full_closure": false,
         "lat": 41.1396598815918,
         "lon": -111.853317260742,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 39534,
@@ -8714,7 +8714,7 @@
         "is_full_closure": false,
         "lat": 40.9892196655273,
         "lon": -111.905921936035,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 40967,
@@ -8740,7 +8740,7 @@
         "is_full_closure": false,
         "lat": 41.1835403442383,
         "lon": -112.014419555664,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 41147,
@@ -8753,7 +8753,7 @@
         "is_full_closure": false,
         "lat": 41.175121307373,
         "lon": -112.009948730469,
-        "last_updated": 1798510715
+        "last_updated": 1798510775
       },
       {
         "id": 41548,
@@ -8774,12 +8774,12 @@
         "subtype": "traffic incident",
         "roadway": "I-15",
         "direction": "SB",
-        "description": "Crash, SB I-15 at SR-154 (Bangerter Hwy). Right Shoulder Blocked.",
+        "description": "Crash, SB I-15 at SR-154 (Bangerter Hwy). No Lanes Blocked.",
         "severity": "Intermediate",
         "is_full_closure": false,
         "lat": 40.4983978271484,
         "lon": -111.891372680664,
-        "last_updated": 1798508417
+        "last_updated": 1798510725
       },
       {
         "id": 41650,
@@ -8805,7 +8805,7 @@
       "free_flow_speed": 39,
       "current_travel_time": 552,
       "free_flow_travel_time": 455,
-      "confidence": 0.910209,
+      "confidence": 0.906447,
       "road_closure": false,
       "coordinates": [
         [
