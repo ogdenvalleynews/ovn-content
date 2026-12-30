@@ -1,8 +1,8 @@
 {
-  "updated": "Dec 30, 2026 8:53 AM",
+  "updated": "Dec 30, 2026 2:54 PM",
   "_meta": {
-    "last_run_utc": "2026-12-30T15:53:37.165159+00:00",
-    "last_full_success_utc": "2026-12-30T15:53:37.165159+00:00",
+    "last_run_utc": "2026-12-30T21:54:39.854965+00:00",
+    "last_full_success_utc": "2026-12-30T21:54:39.854965+00:00",
     "degraded_feeds": [],
     "hourly_sources": {
       "ben_lomond": true,
@@ -11,7 +11,7 @@
     }
   },
   "tab": {
-    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 30, 2026 8:53 AM • Refreshes hourly)",
+    "banner": "Current Readings — Hourly NRCS SNOTEL & USGS river gauges; daily USBR Pineview storage (Observed Dec 30, 2026 2:54 PM • Refreshes hourly)",
     "sources": [
       {
         "label": "NRCS SNOTEL (#332 & #634)",
@@ -36,15 +36,15 @@
       },
       {
         "label": "Ben Lomond SWE",
-        "value": "7.2\"",
-        "delta": "65% of 1991-2020 med",
+        "value": "7.3\"",
+        "delta": "66% of 1991-2020 med",
         "trend": "down",
         "note": "Snow depth: 23\" • Hourly"
       },
       {
         "label": "Monte Cristo SWE",
-        "value": "8.1\"",
-        "delta": "83% of 1991-2020 med",
+        "value": "8.2\"",
+        "delta": "84% of 1991-2020 med",
         "trend": "flat",
         "note": "Snow depth: 32\" • Hourly"
       },
@@ -58,7 +58,7 @@
     ],
     "headline": "Ogden Valley Snowpack, Pineview Reservoir & Watershed Accounting",
     "paragraphs": [
-      "Ben Lomond Peak SNOTEL (7,690 ft) currently holds 7.2 inches of snow water equivalent (65% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) stands at 8.1 inches (83% of median)—key benchmarks tracked by the Utah Division of Water Resources for Weber Basin runoff forecasts.",
+      "Ben Lomond Peak SNOTEL (7,690 ft) currently holds 7.3 inches of snow water equivalent (66% of the 1991–2020 median), while Monte Cristo SNOTEL (8,930 ft) stands at 8.2 inches (84% of median)—key benchmarks tracked by the Utah Division of Water Resources for Weber Basin runoff forecasts.",
       "Pineview Reservoir holds 3,333 acre-feet (3.0% of its 110,150 AF conservation pool), fed in part by South Fork Ogden River inflows near Huntsville (23.0 cfs). Under Utah Division of Water Rights Ogden River Distribution System accounting, natural flow and storage releases are apportioned between Ogden River Water Users, Huntsville irrigation companies, and Weber Basin M&I contracts."
     ],
     "takeaway": "",
@@ -73,11 +73,11 @@
       },
       {
         "label": "Ben Lomond Peak SWE",
-        "value": "7.2\" (65% med)"
+        "value": "7.3\" (66% med)"
       },
       {
         "label": "Monte Cristo SWE",
-        "value": "8.1\" (83% med)"
+        "value": "8.2\" (84% med)"
       },
       {
         "label": "Div. Water Resources Outlook",
@@ -3012,7 +3012,7 @@
         },
         {
           "date": "2026-12-28",
-          "value": 8.1
+          "value": 8.2
         },
         {
           "date": "2026-12-29",
@@ -3020,7 +3020,7 @@
         },
         {
           "date": "2026-12-30",
-          "value": 8.1
+          "value": 8.2
         }
       ],
       "color": "#2e7d32",
