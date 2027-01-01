@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T20:04:53Z",
+  "updated_at": "2027-01-01T20:16:14Z",
   "source": "api",
   "android": {
     "status": "ok",
@@ -7,19 +7,19 @@
     "active_devices": 34,
     "latest_date": "2026-12-18",
     "package_name": "com.ogdenvalleynews.ovn",
-    "last_30_days": 22,
-    "last_7_days": 3,
-    "synced_at": "2026-12-31"
+    "last_30_days": 19,
+    "last_7_days": 2,
+    "synced_at": "2027-01-01"
   },
   "ios": {
     "status": "not_configured",
     "total_downloads": 0,
     "bundle_id": "com.ogdenvalleynews.ovn",
-    "total_installs": 104,
-    "last_30_days": 53,
+    "total_installs": 105,
+    "last_30_days": 49,
     "last_7_days": 4,
     "updates_30d": 3,
-    "synced_at": "2026-12-31"
+    "synced_at": "2027-01-01"
   },
   "daily": [
     {
@@ -609,6 +609,12 @@
       "android": 0,
       "ios": 0,
       "total": 0
+    },
+    {
+      "date": "2026-12-31",
+      "android": 0,
+      "ios": 1,
+      "total": 1
     }
   ],
   "snapshots": [
@@ -665,6 +671,12 @@
       "android_total": 39,
       "ios_total": 104,
       "combined_total": 143
+    },
+    {
+      "date": "2027-01-01",
+      "android_total": 39,
+      "ios_total": 105,
+      "combined_total": 144
     }
   ]
 }
